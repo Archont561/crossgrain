@@ -154,6 +154,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          manifest_digest=$(awk '$1=="manifest"{print $3; exit}' ".isolock/seeds/${ISOLOCK_PROFILE}-${ISOLOCK_PLATFORM}.manifest")
+          test -n "$manifest_digest"
+          pixi run --locked isolock fetch --config "$ISOLOCK_CONFIG" \
+            --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --manifest "$manifest_digest"
           pixi run --locked isolock plan --config "$ISOLOCK_CONFIG" \
             --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --ci
           pixi run --locked isolock push --config "$ISOLOCK_CONFIG" \
