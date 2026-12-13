@@ -53,6 +53,7 @@ def test_dogfood_workspace_plan_and_task_contracts():
         "docs:css-test",
         "crossgrain:check-boundaries",
         "crossgrain:test",
+        "scripts-test",
         "test",
         "check",
     )
@@ -81,6 +82,7 @@ def test_dogfood_workspace_plan_and_task_contracts():
         "docs:css-test",
         "crossgrain:check-boundaries",
         "crossgrain:test",
+        "scripts-test",
         "test",
         "check",
     ):
@@ -91,7 +93,7 @@ def test_dogfood_workspace_plan_and_task_contracts():
     )
     assert (
         workspace.tasks["crossgrain:test"].command
-        == "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
+        == "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests crossgrain/scripts/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
     )
     assert "src/**/*.j2" in workspace.tasks["crossgrain:test"].inputs
     assert "tests/**/*.py" in workspace.tasks["crossgrain:test"].inputs
@@ -228,8 +230,9 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
-        "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml",
-        "python -c \"print('Project tests complete')\"",
+        "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests crossgrain/scripts/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml",
+        "python -m pytest -q -c crossgrain/pyproject.toml scripts/tests",
+        "python -c \"print('Tests complete')\"",
         "python -c \"print('Crossgrain checks complete')\"",
     ]
     assert [cwd for _, cwd in commands] == [
@@ -249,6 +252,7 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         tmp_path / "docs",
         project,
         project,
+        tmp_path,
         tmp_path,
         tmp_path,
     ]
@@ -287,6 +291,7 @@ def test_dogfood_check_failure_blocks_test_and_aggregate(tmp_path, monkeypatch):
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
+        "python -m pytest -q -c crossgrain/pyproject.toml scripts/tests",
     ]
     assert (
         "blocked crossgrain:test" in result.output and "blocked check" in result.output

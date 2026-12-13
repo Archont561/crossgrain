@@ -33,6 +33,18 @@ inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/**/*", "cr
 cache = false
 tags = ["test", "repository", "non-slow"]
 
+[tasks.scripts-test]
+command = "python -m pytest -q -c crossgrain/pyproject.toml scripts/tests"
+inputs = ["scripts/**/*", "crossgrain/pyproject.toml", "pixi.lock"]
+cache = false
+tags = ["test", "repository"]
+
+[tasks.scripts-test-fast]
+command = "python -m pytest -q -m 'not slow' -c crossgrain/pyproject.toml scripts/tests"
+inputs = ["scripts/**/*", "crossgrain/pyproject.toml", "pixi.lock"]
+cache = false
+tags = ["test", "repository", "non-slow"]
+
 [tasks.json-schema-check]
 command = "python scripts/validate_json_schemas.py"
 inputs = ["scripts/validate_json_schemas.py", ".alint/schemas/**/*.json"]
@@ -59,8 +71,8 @@ cache = false
 tags = ["check", "repository"]
 
 [tasks.test]
-command = "python -c \"print('Project tests complete')\""
-depends = ["crossgrain:test"]
+command = "python -c \"print('Tests complete')\""
+depends = ["crossgrain:test", "scripts-test"]
 inputs = ["crossgrain.toml"]
 cache = false
 tags = ["test", "ci"]
