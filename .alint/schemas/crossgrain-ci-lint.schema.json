@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CI lint and repository policy test tasks",
+  "type": "object",
+  "required": [
+    "tasks"
+  ],
+  "properties": {
+    "tasks": {
+      "type": "object",
+      "required": [
+        "ci-lint",
+        "lint-changed",
+        "repo-check",
+        "repo-policy-test",
+        "repo-policy-test-fast",
+        "json-schema-check",
+        "gherkin-lint",
+        "jinja-lint",
+        "backlog-config-check",
+        "isolock-config-check",
+        "tox-config-check",
+        "pixi-lock-check",
+        "pyproject-check",
+        "lint-repo",
+        "check"
+      ],
+      "properties": {
+        "ci-lint": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "lefthook run ci --no-auto-install"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "lint-changed": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/lint_changed.py"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "lint-repo": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/lint_repo.py"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "gherkin-lint": {
+          "type": "object",
+          "required": [
+            "command",
+            "pixi",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "gherlint lint crossgrain/features"
+            },
+            "pixi": {
+              "type": "object",
+              "required": [
+                "environment",
+                "locked"
+              ],
+              "properties": {
+                "environment": {
+                  "const": "gherkin"
+                },
+                "locked": {
+                  "const": true
+                }
+              }
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "jinja-lint": {
+          "type": "object",
+          "required": [
+            "command",
+            "pixi",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/lint_jinja.py"
+            },
+            "pixi": {
+              "type": "object",
+              "required": [
+                "environment",
+                "locked"
+              ],
+              "properties": {
+                "environment": {
+                  "const": "jinja"
+                },
+                "locked": {
+                  "const": true
+                }
+              }
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "backlog-config-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/validate_backlog_config.py"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "isolock-config-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "isolock config check"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "tox-config-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/validate_tox_config.py"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "pixi-lock-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/check_pixi_lock.py"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "pyproject-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "validate-pyproject crossgrain/pyproject.toml"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "check": {
+          "type": "object",
+          "required": [
+            "depends"
+          ],
+          "properties": {
+            "depends": {
+              "type": "array",
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "lint-repo"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "gherkin-lint"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "jinja-lint"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "backlog-config-check"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "isolock-config-check"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "tox-config-check"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "pixi-lock-check"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "pyproject-check"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "docs:typecheck"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "docs:css-test"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "json-schema-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python scripts/validate_json_schemas.py"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "repo-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "depends"
+          ],
+          "properties": {
+            "command": {
+              "const": "alint check"
+            },
+            "depends": {
+              "type": "array",
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "repo-policy-test"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "json-schema-check"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "repo-policy-test": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python -m pytest -q -c crossgrain/pyproject.toml .alint/tests"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "repo-policy-test-fast": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "python -m pytest -q -m 'not slow' -c crossgrain/pyproject.toml .alint/tests"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

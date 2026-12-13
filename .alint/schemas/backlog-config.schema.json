@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crossgrain.example/schemas/backlog-config.schema.json",
+  "title": "Repository backlog configuration",
+  "type": "object",
+  "required": [
+    "project_name",
+    "default_status",
+    "statuses",
+    "labels",
+    "date_format",
+    "max_column_width",
+    "auto_open_browser",
+    "default_port",
+    "remote_operations",
+    "auto_commit",
+    "filesystem_only",
+    "bypass_git_hooks",
+    "check_active_branches",
+    "active_branch_days",
+    "task_prefix"
+  ],
+  "properties": {
+    "project_name": {"type": "string", "minLength": 1},
+    "default_status": {"type": "string", "minLength": 1},
+    "statuses": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "labels": {"type": "array", "items": {"type": "string"}},
+    "date_format": {"type": "string", "minLength": 1},
+    "max_column_width": {"type": "integer", "minimum": 1},
+    "auto_open_browser": {"type": "boolean"},
+    "default_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "remote_operations": {"type": "boolean"},
+    "auto_commit": {"type": "boolean"},
+    "filesystem_only": {"type": "boolean"},
+    "bypass_git_hooks": {"type": "boolean"},
+    "check_active_branches": {"type": "boolean"},
+    "active_branch_days": {"type": "integer", "minimum": 1},
+    "task_prefix": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

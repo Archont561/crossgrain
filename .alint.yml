@@ -1,0 +1,390 @@
+# Repository policy. Crossgrain orchestrates alint; alint owns these structural rules.
+version: 1
+rules:
+  - id: require-crossgrain-toml
+    kind: file_exists
+    paths: crossgrain.toml
+    level: error
+  - id: require-pixi-toml
+    kind: file_exists
+    paths: pixi.toml
+    level: error
+  - id: require-pixi-lock-check-script
+    kind: file_exists
+    paths: scripts/check_pixi_lock.py
+    level: error
+  - id: require-pixi-lock
+    kind: file_exists
+    paths: pixi.lock
+    level: error
+  - id: require-renovate-config
+    kind: file_exists
+    paths: renovate.json
+    level: error
+  - id: require-lychee-config
+    kind: file_exists
+    paths: lychee.toml
+    level: error
+  - id: require-lychee-config-schema
+    kind: file_exists
+    paths: .alint/schemas/lychee-config.schema.json
+    level: error
+  - id: lychee-config-schema
+    kind: json_schema_passes
+    paths: lychee.toml
+    schema_path: .alint/schemas/lychee-config.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep Lychee defaults aligned with repository link checking."
+  - id: require-rude-config
+    kind: file_exists
+    paths: rude.toml
+    level: error
+  - id: require-rumdl-config
+    kind: file_exists
+    paths: .rumdl.toml
+    level: error
+  - id: require-rumdl-config-schema
+    kind: file_exists
+    paths: .alint/schemas/rumdl-config.schema.json
+    level: error
+  - id: rumdl-config-schema
+    kind: json_schema_passes
+    paths: .rumdl.toml
+    schema_path: .alint/schemas/rumdl-config.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep rumdl's MDX lint settings and per-file ignores explicit."
+  - id: require-vale-config
+    kind: file_exists
+    paths: .vale.ini
+    level: error
+  - id: require-vale-config-schema
+    kind: file_exists
+    paths: .alint/schemas/vale-config.schema.json
+    level: error
+  - id: vale-config-schema
+    kind: json_schema_passes
+    paths: .vale.ini
+    schema_path: .alint/schemas/vale-config.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep Vale's prose styles and scoped terminology rules explicit."
+  - id: require-rude-config-schema
+    kind: file_exists
+    paths: .alint/schemas/rude-config.schema.json
+    level: error
+  - id: rude-config-schema
+    kind: json_schema_passes
+    paths: rude.toml
+    schema_path: .alint/schemas/rude-config.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep Rude's rule selection and exceptions explicit."
+  - id: require-importlinter-config
+    kind: file_exists
+    paths: crossgrain/.importlinter
+    level: error
+  - id: require-readme-md
+    kind: file_exists
+    paths: README.md
+    level: error
+  - id: require-codecov-yml
+    kind: file_exists
+    paths: codecov.yml
+    level: error
+  - id: require-codecov-schema
+    kind: file_exists
+    paths: .alint/schemas/codecov.schema.json
+    level: error
+  - id: require-backlog-config
+    kind: file_exists
+    paths: backlog/config.yml
+    level: error
+  - id: require-backlog-config-schema
+    kind: file_exists
+    paths: .alint/schemas/backlog-config.schema.json
+    level: error
+  - id: require-backlog-config-validator
+    kind: file_exists
+    paths: scripts/validate_backlog_config.py
+    level: error
+  - id: require-tox-config
+    kind: file_exists
+    paths: tox.ini
+    level: error
+  - id: require-tox-config-schema
+    kind: file_exists
+    paths: .alint/schemas/tox-config.schema.json
+    level: error
+  - id: require-tox-config-validator
+    kind: file_exists
+    paths: scripts/validate_tox_config.py
+    level: error
+  - id: codecov-config-schema
+    kind: json_schema_passes
+    paths: codecov.yml
+    schema_path: .alint/schemas/codecov.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep Codecov coverage settings aligned with the Python CI report."
+  - id: require-gitignore
+    kind: file_exists
+    paths: .gitignore
+    level: error
+  - id: require-alint-yml
+    kind: file_exists
+    paths: .alint.yml
+    level: error
+  - id: require-alint-schemas-pixi-no-tasks-schema-json
+    kind: file_exists
+    paths: .alint/schemas/pixi-no-tasks.schema.json
+    level: error
+  - id: require-alint-schemas-ci-schema-json
+    kind: file_exists
+    paths: .alint/schemas/ci.schema.json
+    level: error
+  - id: require-alint-schemas-lefthook-schema-json
+    kind: file_exists
+    paths: .alint/schemas/lefthook.schema.json
+    level: error
+  - id: require-release-schema
+    kind: file_exists
+    paths: .alint/schemas/release.schema.json
+    level: error
+  - id: require-release-ci-script
+    kind: file_exists
+    paths: scripts/release_ci.py
+    level: error
+  - id: require-json-schema-validator-script
+    kind: file_exists
+    paths: scripts/validate_json_schemas.py
+    level: error
+  - id: require-jinja-lint-script
+    kind: file_exists
+    paths: scripts/lint_jinja.py
+    level: error
+  - id: require-github-workflows-ci-yml
+    kind: file_exists
+    paths: .github/workflows/ci.yml
+    level: error
+  - id: require-github-workflows-release-yml
+    kind: file_exists
+    paths: .github/workflows/release.yml
+    level: error
+  - id: require-release-notes-script
+    kind: file_exists
+    paths: scripts/release_notes.py
+    level: error
+  - id: require-crossgrain-build-script
+    kind: file_exists
+    paths: crossgrain/scripts/build.py
+    level: error
+  - id: require-commit-msg-hook-script
+    kind: file_exists
+    paths: scripts/commit-msg/convco.sh
+    level: error
+  - id: require-lefthook-yml
+    kind: file_exists
+    paths: lefthook.yml
+    level: error
+  - id: require-crossgrain-project-manifest
+    kind: file_exists
+    paths: crossgrain/crossgrain.toml
+    level: error
+  - id: require-crossgrain-pyproject
+    kind: file_exists
+    paths: crossgrain/pyproject.toml
+    level: error
+  - id: require-crossgrain-readme
+    kind: file_exists
+    paths: crossgrain/README.md
+    level: error
+  - id: require-crossgrain-package-init
+    kind: file_exists
+    paths: crossgrain/src/crossgrain/__init__.py
+    level: error
+  - id: require-crossgrain-dogfood-feature
+    kind: file_exists
+    paths: crossgrain/features/dogfood.feature
+    level: error
+  - id: require-docs-crossgrain-toml
+    kind: file_exists
+    paths: docs/crossgrain.toml
+    level: error
+  - id: require-bun-workspace-manifest
+    kind: file_exists
+    paths: package.json
+    level: error
+  - id: require-docs-package-json
+    kind: file_exists
+    paths: docs/package.json
+    level: error
+  - id: require-bun-workspace-lock
+    kind: file_exists
+    paths: bun.lock
+    level: error
+  - id: no-github-scripts-directory
+    kind: dir_absent
+    paths: .github/scripts
+    level: error
+    message: "Put repository automation in the root scripts/ directory."
+  - id: no-root-tools-directory
+    kind: dir_absent
+    paths: tools
+    level: error
+    message: "Put root automation in scripts/."
+  - id: keep-agent-skills-out-of-repo-markdown-lint
+    kind: file_content_forbidden
+    paths: scripts/_utils/lint.py
+    pattern: '\.agents'
+    level: error
+    message: "Keep .agents content out of repository-wide Markdown lint."
+  - id: no-pixi-tasks
+    kind: json_schema_passes
+    paths: pixi.toml
+    schema_path: .alint/schemas/pixi-no-tasks.schema.json
+    expect_matches: true
+    level: error
+    message: "Define automation in crossgrain.toml, not Pixi tasks."
+  - id: crossgrain-ci-lint-enforced
+    kind: json_schema_passes
+    paths: crossgrain.toml
+    schema_path: .alint/schemas/crossgrain-ci-lint.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep CI lint and repository policy tests wired through Crossgrain."
+  - id: crossgrain-secret-scans-enforced
+    kind: json_schema_passes
+    paths: crossgrain.toml
+    schema_path: .alint/schemas/crossgrain-secret-scans.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep staged and history secret scans uncached and redacted."
+  - id: crossgrain-import-boundaries-enforced
+    kind: json_schema_passes
+    paths: crossgrain/crossgrain.toml
+    schema_path: .alint/schemas/crossgrain-import-boundaries.schema.json
+    expect_matches: true
+    level: error
+    message: "Run import-linter before tests and generate Python coverage in the full suite."
+  - id: no-crossgrain-fixtures
+    kind: dir_absent
+    paths: crossgrain/fixtures
+    level: error
+    message: "Use executable Gherkin features and isolated test data instead."
+  - id: crossgrain-feature-specs
+    kind: dir_contains
+    select: crossgrain/features
+    require: ["*.feature"]
+    level: error
+  - id: require-agent-skills-lock
+    kind: file_exists
+    paths: skills-lock.json
+    level: error
+    message: "Pin installed agent skills in skills-lock.json."
+  - id: require-agent-skills
+    kind: dir_contains
+    select: .agents/skills
+    require: [bdd-scenarios, tdd, clean-code-principles]
+    level: error
+    message: "Keep the BDD, TDD, and clean-code agent skills installed under .agents/skills/."
+  - id: require-agent-skill-docs
+    kind: dir_contains
+    select: ".agents/skills/*"
+    require: [SKILL.md]
+    level: error
+    message: "Every installed project skill must include SKILL.md."
+  - id: required-crossgrain-files
+    kind: dir_contains
+    select: "crossgrain"
+    require: [crossgrain.toml, README.md]
+    level: error
+  - id: no-root-python-manifest
+    kind: file_absent
+    paths: pyproject.toml
+    level: error
+    message: "Python metadata belongs to crossgrain/pyproject.toml."
+  - id: ci-uses-crossgrain
+    kind: json_schema_passes
+    paths: .github/workflows/ci.yml
+    schema_path: .alint/schemas/ci.schema.json
+    expect_matches: true
+    level: error
+  - id: release-uses-crossgrain
+    kind: json_schema_passes
+    paths: .github/workflows/release.yml
+    schema_path: .alint/schemas/release.schema.json
+    expect_matches: true
+    level: error
+    message: "Release run steps must invoke locked release-environment Crossgrain tasks."
+  - id: hooks-use-crossgrain
+    kind: json_schema_passes
+    paths: lefthook.yml
+    schema_path: .alint/schemas/lefthook.schema.json
+    expect_matches: true
+    level: error
+  - id: no-merge-conflicts
+    kind: no_merge_conflict_markers
+    paths: ["**/*.py", "**/*.toml", "**/*.yml", "**/*.yaml", "**/*.md", "**/*.mdx", "**/*.ts", "**/*.tsx", "**/*.feature", "**/*.json"]
+    level: error
+  - id: no-bidi-controls
+    kind: no_bidi_controls
+    paths: ["**/*.py", "**/*.toml", "**/*.yml", "**/*.yaml", "**/*.md", "**/*.mdx", "**/*.ts", "**/*.tsx", "**/*.feature", "**/*.json"]
+    level: error
+  - id: project-source-and-tests-layout
+    kind: for_each_dir
+    select: "crossgrain"
+    require:
+      - kind: file_exists
+        paths: "{path}/crossgrain.toml"
+      - kind: dir_exists
+        paths: "{path}/src"
+      - kind: dir_exists
+        paths: "{path}/tests"
+      - kind: dir_exists
+        paths: "{path}/features"
+      - kind: file_exists
+        paths: "{path}/features/*.feature"
+      - kind: dir_absent
+        paths: "{path}/tests/features"
+    level: error
+  # Each non-dunder Python source maps to the same relative path under tests,
+  # with test_ prefixed to its filename. File existence is not proof of coverage.
+  - id: python-source-has-mirrored-test
+    kind: for_each_file
+    select:
+      - "crossgrain/src/**/*.py"
+      - "!crossgrain/src/**/__*__.py"
+    require:
+      - kind: file_graph
+        nodes: "{path}"
+        edges:
+          derive_target:
+            from: '^crossgrain/src/(.*/)?([^/]+)\.py$'
+            to: 'crossgrain/tests/${1}test_${2}.py'
+        require: no_dangling
+    level: error
+  - id: require-devcontainer-config
+    kind: file_exists
+    paths: .devcontainer/devcontainer.json
+    level: error
+  - id: require-hadolint-config
+    kind: file_exists
+    paths: .hadolint.yaml
+    level: error
+  - id: require-devcontainer-dockerfile
+    kind: file_exists
+    paths: .devcontainer/Dockerfile
+    level: error
+  - id: require-devcontainer-schema
+    kind: file_exists
+    paths: .alint/schemas/devcontainer.schema.json
+    level: error
+  - id: devcontainer-json-schema
+    kind: json_schema_passes
+    paths: .devcontainer/devcontainer.json
+    schema_path: .alint/schemas/devcontainer.schema.json
+    expect_matches: true
+    level: error
+    message: "Keep the devcontainer configuration aligned with the Dev Containers specification."

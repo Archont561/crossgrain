@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Codecov policy for Crossgrain coverage uploads",
+  "type": "object",
+  "required": ["codecov", "coverage", "flags", "comment", "ignore"],
+  "properties": {
+    "codecov": {
+      "type": "object",
+      "required": ["require_ci_to_pass"],
+      "properties": {
+        "require_ci_to_pass": { "const": true }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["precision", "round", "range", "status"],
+      "properties": {
+        "precision": { "const": 2 },
+        "round": { "const": "down" },
+        "range": { "const": "90...100" },
+        "status": {
+          "type": "object",
+          "required": ["project", "patch"],
+          "properties": {
+            "project": { "$ref": "#/$defs/status" },
+            "patch": { "$ref": "#/$defs/status" }
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "required": ["python"],
+      "properties": {
+        "python": {
+          "type": "object",
+          "required": ["paths", "carryforward"],
+          "properties": {
+            "paths": { "const": ["crossgrain/src/"] },
+            "carryforward": { "const": false }
+          }
+        }
+      }
+    },
+    "comment": {
+      "type": "object",
+      "required": ["layout", "behavior", "require_changes"],
+      "properties": {
+        "layout": { "const": "reach,diff,flags,files" },
+        "behavior": { "const": "default" },
+        "require_changes": { "const": false }
+      }
+    },
+    "ignore": {
+      "type": "array",
+      "allOf": [
+        { "contains": { "const": "**/tests/**" } },
+        { "contains": { "const": "docs/**" } }
+      ]
+    }
+  },
+  "$defs": {
+    "status": {
+      "type": "object",
+      "required": ["default", "python"],
+      "properties": {
+        "default": { "const": false },
+        "python": {
+          "type": "object",
+          "required": ["flags", "target", "threshold"],
+          "properties": {
+            "flags": { "const": ["python"] },
+            "target": { "const": "90%" },
+            "threshold": { "const": "0%" }
+          }
+        }
+      }
+    }
+  }
+}

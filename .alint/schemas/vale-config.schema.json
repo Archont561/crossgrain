@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vale prose-lint policy",
+  "type": "object",
+  "required": [
+    "StylesPath",
+    "MinAlertLevel",
+    "Vocab",
+    "formats",
+    "*.{md,mdx}",
+    "docs/**/*.{md,mdx}"
+  ],
+  "properties": {
+    "StylesPath": { "const": ".vale/styles" },
+    "MinAlertLevel": { "const": "warning" },
+    "Vocab": { "const": "Crossgrain" },
+    "formats": {
+      "type": "object",
+      "required": ["mdx"],
+      "properties": { "mdx": { "const": "md" } }
+    },
+    "*.{md,mdx}": {
+      "type": "object",
+      "required": ["BasedOnStyles", "Vale.Terms"],
+      "properties": {
+        "BasedOnStyles": { "const": "Vale" },
+        "Vale.Terms": { "const": "NO" }
+      }
+    },
+    "docs/**/*.{md,mdx}": {
+      "type": "object",
+      "required": [
+        "BasedOnStyles",
+        "Vale.Terms",
+        "Microsoft.Contractions",
+        "Microsoft.Terms"
+      ],
+      "properties": {
+        "BasedOnStyles": { "const": "Vale, Microsoft, Google, write-good" },
+        "Vale.Terms": { "const": "NO" },
+        "Microsoft.Contractions": { "const": "NO" },
+        "Microsoft.Terms": { "const": "NO" }
+      }
+    }
+  }
+}
