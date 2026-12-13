@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "fastjsonschema",
+  "version": "2.22.3",
+  "sha256": "f670b443830b75aca3f00b75949efa20f4b2a80302ec7a21505c28dd54cffd43",
+  "filename": "fastjsonschema-2.22.3-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/d7/0d/6caab33488dc9d26440c24221fa610c7c8b83c30715ab45d31f0e004308e/fastjsonschema-2.22.3-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

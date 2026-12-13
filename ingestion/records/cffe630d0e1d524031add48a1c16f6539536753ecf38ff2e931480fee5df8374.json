@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "parse-type",
+  "version": "0.6.6",
+  "sha256": "3ca79bbe71e170dfccc8ec6c341edfd1c2a0fc1e5cfd18330f93af938de2348c",
+  "filename": "parse_type-0.6.6-py2.py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

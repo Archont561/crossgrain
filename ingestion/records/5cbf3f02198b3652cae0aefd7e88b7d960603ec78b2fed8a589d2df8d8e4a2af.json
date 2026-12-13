@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "pytest-bdd",
+  "version": "8.1.0",
+  "sha256": "2124051e71a05ad7db15296e39013593f72ebf96796e1b023a40e5453c47e5fb",
+  "filename": "pytest_bdd-8.1.0-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/9f/7d/1461076b0cc9a9e6fa8b51b9dea2677182ba8bc248d99d95ca321f2c666f/pytest_bdd-8.1.0-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

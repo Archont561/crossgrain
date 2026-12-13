@@ -929,6 +929,180 @@
       "version": "1.5.7",
       "registry": "Conda",
       "digest": "47d682b9f6d6ec9eb1a6e6c3e75ea6273e899e78fb7fc59f81d39745009fbc60"
+    },
+    {
+      "name": "alint",
+      "version": "0.22.1",
+      "registry": "Pypi",
+      "digest": "2300a034de8bf56a6385e70aac1724b696b79d835dce4d5f23bf619522e55194"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "registry": "Pypi",
+      "digest": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "name": "cssbeautifier",
+      "version": "2.0.3",
+      "registry": "Pypi",
+      "digest": "14650d9c8a47adcb80a7697a866a3921fe0332ef74a92e1039d09086aa0c5001"
+    },
+    {
+      "name": "djlint",
+      "version": "1.54.8",
+      "registry": "Pypi",
+      "digest": "c261e970ba9a243d60de4d46cd7c08a4ffa94a07a75d64c02816008b2a47b36a"
+    },
+    {
+      "name": "editorconfig",
+      "version": "0.17.1",
+      "registry": "Pypi",
+      "digest": "1eda9c2c0db8c16dbd50111b710572a5e6de934e39772de1959d41f64fc17c82"
+    },
+    {
+      "name": "fastjsonschema",
+      "version": "2.22.3",
+      "registry": "Pypi",
+      "digest": "f670b443830b75aca3f00b75949efa20f4b2a80302ec7a21505c28dd54cffd43"
+    },
+    {
+      "name": "gherkin-official",
+      "version": "29.0.0",
+      "registry": "Pypi",
+      "digest": "26967b0d537a302119066742669e0e8b663e632769330be675457ae993e1d1bc"
+    },
+    {
+      "name": "gherkin-official",
+      "version": "43.1.0",
+      "registry": "Pypi",
+      "digest": "1304e68170d979a9b94cb9c1aea2e77178239f03b7dc0b9a4b859d8db4f0d6e7"
+    },
+    {
+      "name": "gherlint",
+      "version": "0.5.0",
+      "registry": "Pypi",
+      "digest": "da4e54748b88381ca9caa996cb199e2a3f0c2573be3b325f78d4818135df1ac7"
+    },
+    {
+      "name": "hadolint-py",
+      "version": "2.16.1.0",
+      "registry": "Pypi",
+      "digest": "3264acc6e06f00b26f00c13c59ced6d79358a0be64e1095bd81371ee87605044"
+    },
+    {
+      "name": "jsbeautifier",
+      "version": "2.0.3",
+      "registry": "Pypi",
+      "digest": "f0190e279a2cdb827556ada63f41c9c63c11f8116ee06e264b24aa50311cbee3"
+    },
+    {
+      "name": "json5",
+      "version": "0.17.3",
+      "registry": "Pypi",
+      "digest": "2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a"
+    },
+    {
+      "name": "lefthook",
+      "version": "2.3.2",
+      "registry": "Pypi",
+      "digest": "c4c47efa91bbc6b9e8db4c467fb6cff2caafd2b49ef6916381898544f6be37ff"
+    },
+    {
+      "name": "mako",
+      "version": "1.4.3",
+      "registry": "Pypi",
+      "digest": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f"
+    },
+    {
+      "name": "parse",
+      "version": "1.22.4",
+      "registry": "Pypi",
+      "digest": "ae430a4477316eed4a9710f642b2db968ec89d5d82e6b0908b8169673b476847"
+    },
+    {
+      "name": "parse-type",
+      "version": "0.6.6",
+      "registry": "Pypi",
+      "digest": "3ca79bbe71e170dfccc8ec6c341edfd1c2a0fc1e5cfd18330f93af938de2348c"
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "registry": "Pypi",
+      "digest": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"
+    },
+    {
+      "name": "pydantic",
+      "version": "1.10.27",
+      "registry": "Pypi",
+      "digest": "e2882264f36d8c9e33e28c246a1fb5ac72b1a3807aa8a56a0391496485643da2"
+    },
+    {
+      "name": "pytest-bdd",
+      "version": "8.1.0",
+      "registry": "Pypi",
+      "digest": "2124051e71a05ad7db15296e39013593f72ebf96796e1b023a40e5453c47e5fb"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "registry": "Pypi",
+      "digest": "50588147ab2c6a59b5f990a4905db80899a6c2bd197e046a6201f1e67587e794"
+    },
+    {
+      "name": "regex",
+      "version": "2026.12.8",
+      "registry": "Pypi",
+      "digest": "a4be20f0062b190d5465d3c2f6f98b9cd4d6ac242975b24ea5186cb9ce379640"
+    },
+    {
+      "name": "rude",
+      "version": "0.1a4",
+      "registry": "Pypi",
+      "digest": "e076477f9e206338521d50493cf9044a2353b37b778d0cb974ac0f4bc85828a0"
+    },
+    {
+      "name": "rude-clean-code",
+      "version": "0.4.0",
+      "registry": "Pypi",
+      "digest": "56e67ec87366d070e881328d4f1468cfb0f10662ba4ec6bbe9e0549bcfd8791f"
+    },
+    {
+      "name": "rumdl",
+      "version": "0.4.1",
+      "registry": "Pypi",
+      "digest": "fa5639089a9b3cc9da05ed209f93ca3aebb0b82023a970d6b6e9483e30ebadf8"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "registry": "Pypi",
+      "digest": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    },
+    {
+      "name": "tomli",
+      "version": "2.5.0",
+      "registry": "Pypi",
+      "digest": "5d8bac3d603c97e6854424e5b2b5b741bdbde387e09f162fb0446812b4a8362b"
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "registry": "Pypi",
+      "digest": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "registry": "Pypi",
+      "digest": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "name": "validate-pyproject",
+      "version": "0.27",
+      "registry": "Pypi",
+      "digest": "6ad8a9a80480a5a833753f4e1c1b22cb01b8a5ad0015b1e9dbd4a5f8e898aba0"
     }
   ],
   "artifact_metadata": [
@@ -1858,6 +2032,180 @@
     },
     {
       "filename": "zstd-1.5.7-hb78ec9c_7.conda",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "alint-0.22.1-py3-none-manylinux_2_17_x86_64.musllinux_1_2_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cssbeautifier-2.0.3-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "djlint-1.54.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "editorconfig-0.17.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fastjsonschema-2.22.3-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "gherkin_official-29.0.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "gherkin_official-43.1.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "gherlint-0.5.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "jsbeautifier-2.0.3-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "json5-0.17.3-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mako-1.4.3-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "parse-1.22.4-py2.py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "parse_type-0.6.6-py2.py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pathspec-1.1.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pydantic-1.10.27-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pytest_bdd-8.1.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pyyaml-6.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "regex-2026.12.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rude-0.1a4-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rude_clean_code-0.4.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rumdl-0.4.1-py3-none-manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "six-1.17.0-py2.py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tomli-2.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tomlkit-0.15.3-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "validate_pyproject-0.27-py3-none-any.whl",
       "subdir": null,
       "registry_metadata": null,
       "requires_python": null

@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "json5",
+  "version": "0.17.3",
+  "sha256": "2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a",
+  "filename": "json5-0.17.3-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "cssbeautifier",
+  "version": "2.0.3",
+  "sha256": "14650d9c8a47adcb80a7697a866a3921fe0332ef74a92e1039d09086aa0c5001",
+  "filename": "cssbeautifier-2.0.3-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/b5/a5/36ebf05de5ae042cc10923f8d78189364076ed5c3f58f0dfe1e639d3ef10/cssbeautifier-2.0.3-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

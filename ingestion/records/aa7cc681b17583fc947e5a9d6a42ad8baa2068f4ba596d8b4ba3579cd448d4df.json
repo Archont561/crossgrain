@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "pydantic",
+  "version": "1.10.27",
+  "sha256": "e2882264f36d8c9e33e28c246a1fb5ac72b1a3807aa8a56a0391496485643da2",
+  "filename": "pydantic-1.10.27-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source": "https://files.pythonhosted.org/packages/72/f5/83179949035ff69c204beb71e48a349c2ea7653caadac951bcc6a11683b9/pydantic-1.10.27-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

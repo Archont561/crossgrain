@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "lefthook",
+  "version": "2.3.2",
+  "sha256": "c4c47efa91bbc6b9e8db4c467fb6cff2caafd2b49ef6916381898544f6be37ff",
+  "filename": "lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
+  "source": "https://files.pythonhosted.org/packages/14/ef/a13db699cdb088f31bd68a253df39e0c177656cd20a1a165cf68142fb290/lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

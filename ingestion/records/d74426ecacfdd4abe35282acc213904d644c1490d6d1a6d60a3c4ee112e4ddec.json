@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "validate-pyproject",
+  "version": "0.27",
+  "sha256": "6ad8a9a80480a5a833753f4e1c1b22cb01b8a5ad0015b1e9dbd4a5f8e898aba0",
+  "filename": "validate_pyproject-0.27-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

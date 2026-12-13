@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "editorconfig",
+  "version": "0.17.1",
+  "sha256": "1eda9c2c0db8c16dbd50111b710572a5e6de934e39772de1959d41f64fc17c82",
+  "filename": "editorconfig-0.17.1-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/96/fd/a40c621ff207f3ce8e484aa0fc8ba4eb6e3ecf52e15b42ba764b457a9550/editorconfig-0.17.1-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
