@@ -1,0 +1,33 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "generic",
+      "name": "docs-bun-lock",
+      "version": "2",
+      "sha256": "caec44fd9c6f3e3474e2cb358c7afd9c3d880a8a34508d76316e85e83d34d930",
+      "filename": "bun.lock",
+      "source": "file:///home/user/crossgrain/.isolock/npm/docs/bun.lock",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "docs-isolock-catalog",
+      "version": "2",
+      "sha256": "e96f89e55d4e6e1f15b9f6b4933b828e371f0c893ec1694b6f680e829959df0a",
+      "filename": "isolock.catalog.json",
+      "source": "file:///home/user/crossgrain/isolock.catalog.json",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "docs-bun-lock",
+  "version": "2",
+  "sha256": "caec44fd9c6f3e3474e2cb358c7afd9c3d880a8a34508d76316e85e83d34d930",
+  "filename": "bun.lock",
+  "source": "file:///home/user/crossgrain/.isolock/npm/docs/bun.lock",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
