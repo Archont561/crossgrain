@@ -1,9 +1,10 @@
 """CLI inspection and fail-safe scaffolds against the real Crossgrain workspace."""
 
 import subprocess
+
 import pytest
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def invoke(args):
@@ -13,7 +14,6 @@ def invoke(args):
 @pytest.mark.parametrize(
     "args",
     [
-        ["release", "units"],
         ["release", "plan"],
         ["release", "plan", "crossgrain", "--base", "HEAD"],
         ["release", "prepare", "crossgrain", "--dry-run"],
@@ -34,3 +34,19 @@ def test_scaffolds_fail_without_side_effects(repo, monkeypatch, args):
         "not implemented" in result.output and "no changes were made" in result.output
     )
     assert [p.read_bytes() for p in paths] == before
+
+
+def test_release_units_lists_configured_groups(repo, monkeypatch):
+    monkeypatch.chdir(repo)
+    result = invoke(["release", "units"])
+    assert result.exit_code == 0, result.output
+    assert "crossgrain" in result.stdout
+    assert "fixed" in result.stdout
+
+
+def test_release_status_reports_sync(repo, monkeypatch):
+    monkeypatch.chdir(repo)
+    result = invoke(["release", "status"])
+    assert result.exit_code == 0, result.output
+    assert "crossgrain" in result.stdout
+    assert "ok" in result.stdout

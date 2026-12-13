@@ -20,6 +20,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
 from .settings import ManifestSettings
 
 NonEmpty = Annotated[str, Field(min_length=1)]
@@ -139,12 +140,60 @@ class WorkspaceDocumentationSettings(DocumentationSettings):
     workspace_templates: dict[NonEmpty, NonEmpty] = Field(default_factory=dict)
 
 
+class VersionManifest(CrossgrainModel):
+    """A manifest file that carries a version to stamp."""
+
+    path: NonEmpty
+    kind: Literal[
+        "pyproject",
+        "npm",
+        "cargo",
+        "cargo-workspace",
+        "rattler-recipe",
+        "python-module",
+        "version-file",
+        "toml",
+        "json",
+    ]
+    key: NonEmpty | None = None  # required for toml/json kinds
+
+    @model_validator(mode="after")
+    def validate_key(self) -> VersionManifest:
+        if self.kind in {"toml", "json"} and not self.key:
+            raise ValueError(f"{self.kind} manifest requires key: {self.path}")
+        return self
+
+
+class ReleaseUnit(CrossgrainModel):
+    """A group of projects/manifests versioned together."""
+
+    name: NonEmpty
+    projects: list[NonEmpty] = Field(default_factory=list)
+    strategy: Literal["independent", "fixed", "linked", "unversioned"] = "fixed"
+    version: NonEmpty | None = None
+    version_source: NonEmpty | None = None
+    manifests: list[VersionManifest] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_unit(self) -> ReleaseUnit:
+        if self.strategy in {"fixed", "linked"} and self.version is None:
+            raise ValueError("fixed/linked release units require a version")
+        if not self.projects and not self.manifests:
+            raise ValueError("release unit must declare projects or manifests")
+        return self
+
+
+class ReleaseConfig(CrossgrainModel):
+    units: list[ReleaseUnit] = Field(default_factory=list)
+
+
 class WorkspaceManifest(CrossgrainModel):
     workspace: WorkspaceMetadata
     settings: ManifestSettings = Field(default_factory=ManifestSettings)
     documentation: WorkspaceDocumentationSettings = Field(
         default_factory=WorkspaceDocumentationSettings
     )
+    release: ReleaseConfig = Field(default_factory=ReleaseConfig)
     tasks: dict[NonEmpty, TaskDefinition] = Field(default_factory=dict)
 
 
@@ -267,12 +316,3 @@ class PolicyRule(CrossgrainModel):
     source_tags: list[NonEmpty] = Field(default_factory=list)
     target_tags: list[NonEmpty] = Field(default_factory=list)
     description: str | None = None
-
-
-class ReleaseUnit(CrossgrainModel):
-    """Design model only; no release configuration or operations yet."""
-
-    name: NonEmpty
-    projects: list[NonEmpty] = Field(min_length=1)
-    strategy: Literal["independent", "fixed", "linked", "unversioned"]
-    version_source: NonEmpty | None = None

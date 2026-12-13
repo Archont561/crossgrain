@@ -16,7 +16,7 @@ crossgrain = "crossgrain.cli:app"
 packages = ["src/crossgrain"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "scripts/tests"]
 # Mirrored directories can contain several test_graph.py, test_settings.py, etc.
 addopts = ["--import-mode=importlib", "--strict-markers"]
 markers = ["slow: excluded from pre-push; included in the full test suite"]

@@ -14,7 +14,7 @@ cache = false
 tags = ["check", "architecture"]
 
 [tasks.test]
-command = "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
+command = "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests crossgrain/scripts/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
 depends = ["check-boundaries"]
 inputs = [
   "src/**/*.py",
