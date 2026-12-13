@@ -1,0 +1,25 @@
+---
+title: Workspaces, projects, and task graphs
+description: Understand how Crossgrain separates project relationships from task prerequisites.
+---
+
+A Crossgrain workspace is a directory tree with one root `crossgrain.toml`. That manifest declares project path patterns and may also define workspace-root tasks. Each discovered project has its own `crossgrain.toml`, which describes project metadata and its tasks. Native package manifests remain the responsibility of the project's language ecosystem.
+
+The workspace manifest discovers directories; project names come from the `[project].name` field in each project manifest. The path and the name are related by discovery but are not required to be identical.
+
+## Two graphs describe different things
+
+Crossgrain keeps project relationships and task prerequisites in separate graphs:
+
+- A **project dependency** says that one project is related to or depends on another. It contributes to project impact analysis.
+- A **task prerequisite** says that one task must complete before another task can run. It contributes to task planning and execution.
+
+A project dependency does not automatically install a package or create a task prerequisite. Declare both relationships when both meanings apply.
+
+For example, `app` may depend on `core` as a project, while `app:build` separately declares `core:build` in its task's `depends` list. The [first-workspace tutorial](/docs/tutorials/first-workspace) walks through this distinction.
+
+## Why keep the graphs separate?
+
+Project relationships describe the organization of a workspace. Task prerequisites describe an execution order. Conflating them would make a project edge imply work that a user may not want to run, or make a task order stand in for a domain relationship that is useful even when no tasks run.
+
+To inspect them, use `crossgrain graph projects` and `crossgrain graph tasks`. For the fields that declare them, see the [manifest reference](/docs/reference/manifests).

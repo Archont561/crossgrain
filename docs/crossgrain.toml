@@ -1,0 +1,38 @@
+[project]
+name = "docs"
+description = "Crossgrain documentation site"
+kind = "application"
+languages = ["typescript"]
+tags = ["docs"]
+sources = ["src/**/*", "tests/**/*", "scripts/**/*", "*.ts", "*.tsx", "*.mjs", "*.json", "package.json", "../bun.lock"]
+
+[tasks.typecheck]
+command = "bun run typecheck"
+inputs = ["src/**/*.ts", "src/**/*.tsx", "mdx-components.tsx", "uno.config.ts", "tsconfig.json", "package.json", "../bun.lock"]
+cache = false
+
+[tasks.typecheck.pixi]
+environment = "docs"
+locked = true
+
+[tasks.css-test]
+command = "bun run test"
+inputs = ["tests/**/*.test.mjs", "package.json", "../bun.lock"]
+cache = false
+
+[tasks.css-test.pixi]
+environment = "docs"
+locked = true
+
+[tasks.build]
+require-env = "docs"
+command = "bun run build"
+depends = ["typecheck"]
+inputs = ["src/**/*", "tests/**/*", "scripts/**/*", "*.ts", "*.tsx", "*.mjs", "*.json", "package.json", "../bun.lock"]
+cache = false
+
+[tasks.prose]
+command = "python ../scripts/prose.py"
+inputs = ["README.md", "src/content/**/*.md", "src/content/**/*.mdx", "../scripts/prose.py", "../scripts/_utils/**/*", "../.vale.ini", "../.vale/**/*"]
+cache = false
+tags = ["docs", "check", "prose"]

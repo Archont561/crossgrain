@@ -1,0 +1,28 @@
+---
+title: What Crossgrain does not guarantee
+description: The boundaries of this experimental workspace task runner.
+---
+
+Crossgrain coordinates declared tasks. Its guarantees stop at the boundaries of the manifests, commands, and tools it can observe.
+
+## Cache and execution
+
+- **The cache is not hermetic.** Tool versions, inherited environment, network responses, current time, and other ambient state may not be fingerprinted. Crossgrain has no remote cache or artifact restoration.
+- **Declared inputs matter.** A missing input can make a cached result stale or affected-work analysis incomplete. Set `cache = false` when relevant state cannot be declared.
+- **Shell commands remain ordinary commands.** Crossgrain does not sandbox them or infer their side effects and dependencies.
+- **Watch mode polls.** It is not an immediate repository-policy guard and cannot observe arbitrary external state.
+
+## Workspace and artifacts
+
+- **Affected-work analysis is conservative and declaration-based.** Workspace changes can affect every project; undeclared task inputs can hide relevant changes.
+- **Artifact inspection is not freshness validation.** A present output may be stale, invalid, or left by an earlier run.
+- **Mutation is not a multi-file transaction.** Individual writes are guarded, but rollback across multiple files is best-effort rather than crash-atomic.
+- **Project dependencies are not package installation or task edges.** Declare native dependencies and task prerequisites in the tools that own them.
+
+## Prototype scope
+
+- **Crossgrain does not provision environments.** Use Pixi or the relevant ecosystem tool for dependencies and environment activation.
+- **General release lifecycle commands are not implemented.** `crossgrain release` is a scaffold, not a publishing service. This repository's own release workflow is separate.
+- **Platform coverage is limited.** The prototype has been exercised on Linux x86-64; other platforms need independent verification.
+
+For exact command and field behavior, consult the [CLI reference](/docs/reference/cli) and [manifest reference](/docs/reference/manifests). This page summarizes boundaries rather than every configuration detail.

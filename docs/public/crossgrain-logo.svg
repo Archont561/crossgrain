@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 230" role="img" aria-labelledby="title desc">
+  <title id="title">Crossgrain</title>
+  <desc id="desc">Four flowing grain lines crossed by a diagonal path, marked by a lime node, beside the Crossgrain wordmark.</desc>
+  <g fill="none" stroke="#204b38" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 14C54 13 75 17 101 37c25 19 47 44 102 43"/>
+    <path d="M12 59c37 0 59 4 82 21 28 20 55 46 109 45"/>
+    <path d="M12 104c37 0 59 4 82 21 28 20 55 46 109 45"/>
+    <path d="M12 149c37 0 59 4 82 21 28 20 55 46 109 45"/>
+    <path d="M12 207 203 13" stroke-width="11"/>
+  </g>
+  <circle cx="89" cy="129" r="13" fill="#c7df8c" stroke="#204b38" stroke-width="7"/>
+  <text x="263" y="151" fill="#20372d" font-family="Arial, Helvetica, sans-serif" font-size="106" font-weight="600" letter-spacing="-5.6">crossgrain</text>
+</svg>

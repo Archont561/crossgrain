@@ -1,0 +1,24 @@
+---
+title: Affected-work analysis
+description: How Crossgrain uses changed paths, project relationships, and task inputs to select work.
+---
+
+Affected-work analysis answers two related questions: which selected tasks are affected by a set of changes, and which projects are affected. It is an explanation based on declared paths and relationships, not a guarantee that every indirect consequence of a change has been discovered.
+
+## Project impact
+
+Crossgrain assigns a changed path to the most specific discovered project directory that contains it. Project dependencies then propagate impact from a prerequisite project to projects that depend on it.
+
+A path outside a discovered project is treated as a workspace-level or unclassified change. To avoid missing work, Crossgrain conservatively marks every project affected by such a change.
+
+## Task selection
+
+Task-level analysis starts from the selector and its prerequisites. A task is considered affected when its owning project is affected, a changed path matches one of its declared `inputs`, or one of its prerequisites is affected. Explanations list the reasons for each selected task.
+
+Changes to files that are not declared as inputs may not identify a workspace-root task as affected. Declare inputs carefully, and treat an empty explanation as “no declared reason found,” not proof that no work is needed.
+
+## Git comparison boundary
+
+The CLI compares a required `--base` revision with the current working tree, including staged and untracked files. The result depends on the changes Git can observe and the workspace graph Crossgrain successfully loads. This is not a semantic code analysis, and it does not infer build dependencies from imports or tool configuration.
+
+Use [Find work affected by changes](/docs/how-to/inspect-changes) for the command workflow and output options.

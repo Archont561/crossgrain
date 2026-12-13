@@ -1,0 +1,77 @@
+---
+title: Run a task or task group
+description: Select tasks, inspect the plan, and control how Crossgrain runs them.
+---
+
+Use this guide when you already know what work you want Crossgrain to run. For the exact selector grammar and option list, see the [CLI reference](/docs/reference/cli).
+
+## Check the task selection first
+
+From a workspace directory, list available tasks:
+
+```sh
+crossgrain list
+```
+
+A workspace-root task is selected by its name. A project task uses `PROJECT:TASK`; for example:
+
+```sh
+crossgrain plan app:build
+```
+
+To select a task by name in every project that defines it, use an empty project scope:
+
+```sh
+crossgrain plan ':test'
+```
+
+`plan` prints the prerequisite-first closure without running commands. Review the result, especially when a selector matches several projects.
+
+## Run the plan
+
+Run one project task and its prerequisites:
+
+```sh
+crossgrain run app:build
+```
+
+Run all project tasks named `test`:
+
+```sh
+crossgrain run ':test'
+```
+
+Crossgrain deduplicates shared prerequisites. Independent ready tasks can run concurrently; set the maximum with `-j`:
+
+```sh
+crossgrain run ':test' --jobs 4
+```
+
+Use `--tag` to narrow the initial selection. Repeat it to require multiple tags:
+
+```sh
+crossgrain run ':test' --tag check
+```
+
+Prerequisites of the selected tasks still run, even if they do not have the requested tags.
+
+## Control caching and watch for changes
+
+Use `--fresh` to skip cache hits for this run while refreshing eligible cache records, or `--no-cache` to disable cache reads and writes:
+
+```sh
+crossgrain run app:build --fresh
+crossgrain run app:build --no-cache
+```
+
+To rerun when declared inputs or project sources change, use watch mode:
+
+```sh
+crossgrain run app:build --watch
+```
+
+Watch mode polls; it is not an immediate file-system notification or a repository-policy guard. Stop it with Ctrl-C. For the cache's inputs, outputs, and limitations, see [How caching works](/docs/explanation/caching).
+
+## If the run fails
+
+A nonzero task exit blocks its dependents. Read the first failing task's output, fix the underlying issue, then rerun the same selector. If you are unsure which prerequisites will run, use `crossgrain plan SELECTOR` again before retrying.

@@ -1,0 +1,4 @@
+{
+  "title": "How-to guides",
+  "pages": ["install-crossgrain", "run-task", "manage-projects", "inspect-changes", "generate-docs", "pixi-integration", "offline-development", "work-on-crossgrain"]
+}

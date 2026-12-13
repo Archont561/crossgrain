@@ -1,0 +1,27 @@
+---
+title: Introduction
+description: Choose Crossgrain documentation that fits what you need to do.
+---
+
+Crossgrain coordinates projects and tasks in a workspace. It helps you describe relationships, plan work in the right order, and run ordinary commands without replacing the tools each project already uses.
+
+<Callout type="warn" title="Prototype status">
+Crossgrain is experimental. It is not a production build system, and its cache is not hermetic. Read [What Crossgrain does not guarantee](/docs/explanation/limitations) before relying on it for critical work.
+</Callout>
+
+## Choose what you need
+
+- **Get started:** [install Crossgrain](/docs/how-to/install-crossgrain), then follow the [first-workspace tutorial](/docs/tutorials/first-workspace).
+- **Get a task done:** use a [how-to guide](/docs/how-to) to run tasks, manage projects, inspect changes, generate documentation, or optionally integrate Pixi.
+- **Look up a detail:** consult the [reference](/docs/reference) for CLI commands, manifest fields, selectors, and outputs.
+- **Understand the design:** read the [explanations](/docs/explanation) for the workspace model, task planning, caching, and limitations.
+
+## What Crossgrain does
+
+- Discovers projects from the workspace `crossgrain.toml`.
+- Plans task prerequisites, detects cycles, and runs independent tasks in parallel.
+- Explains affected tasks and projects from Git changes and declared inputs.
+- Passes declared outputs to dependent tasks and summarizes supported reports.
+- Delegates checks to existing tools and can generate project documentation from templates.
+
+Crossgrain is not a package or environment manager. Pixi, Cargo, npm, and similar tools remain responsible for dependencies. Linters such as Alint and Import Linter enforce their own rules; Crossgrain coordinates the commands that invoke them.

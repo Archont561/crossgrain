@@ -1,0 +1,38 @@
+---
+title: Artifacts and reports
+description: How declared outputs, output references, and report summaries behave.
+---
+
+This page describes the output metadata that Crossgrain consumes. For the manifest syntax that declares an output, see [Artifact definitions](/docs/reference/manifests#artifact-definitions).
+
+## Declared outputs
+
+Each output has a name and a workspace-contained path. The optional `role` and `format` fields describe the output; they do not select a renderer or guarantee a particular file format. Outputs are resolved relative to the task's working directory.
+
+Inspect declarations with:
+
+```sh
+crossgrain artifact list
+crossgrain artifact list crossgrain:test
+crossgrain artifact show crossgrain:test:coverage
+```
+
+`artifact list` can be limited to a selector and its prerequisites. Add `--json` for JSON output. `artifact show` accepts `TASK:OUTPUT` for a workspace-root task or `PROJECT:TASK:OUTPUT` for a project task.
+
+The `exists` status reports only whether the path is present. It does not indicate freshness, successful production by the latest run, or validity of the contents.
+
+## Pass outputs to dependent tasks
+
+When a task depends on another task with declared outputs, Crossgrain passes the output paths to the dependent task through environment variables. For example, an output named `core_bundle` is available as `CROSSGRAIN_INPUT_CORE_BUNDLE`; the producing task receives its own declared output path as `CROSSGRAIN_OUTPUT_CORE_BUNDLE`.
+
+The complete direct-prerequisite input/output metadata is also made available as `CROSSGRAIN_INPUTS_JSON` and `CROSSGRAIN_OUTPUTS_JSON`. These variables provide paths and declared role/format metadata, not file contents.
+
+## Summarize reports
+
+Use `crossgrain report SELECTOR --role ROLE` to summarize supported report files that exist. The supported roles are `coverage`, `diagnostics`, and `tests`. For example:
+
+```sh
+crossgrain report crossgrain:test --role coverage
+```
+
+Report summaries do not merge files and do not verify that a report is fresh. The supported formats are intentionally limited; use the producing tool when you need full report analysis.

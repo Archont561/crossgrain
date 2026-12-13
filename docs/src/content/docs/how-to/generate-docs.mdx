@@ -1,0 +1,53 @@
+---
+title: Generate project documentation
+description: Preview or write a project README and AGENTS.md from templates.
+---
+
+Crossgrain can generate `README.md` and `AGENTS.md` from project metadata. Generation does not run project tasks.
+
+## Preview the generated files
+
+From the workspace root, inspect the proposed documents without changing files:
+
+```sh
+crossgrain project docs crossgrain --dry-run
+```
+
+By default, Crossgrain previews both documents. To preview one, pass `--document readme` or `--document agents`:
+
+```sh
+crossgrain project docs crossgrain --document readme --dry-run
+```
+
+## Write or replace a document
+
+After reviewing the preview, write a document that does not already exist:
+
+```sh
+crossgrain project docs crossgrain --document readme
+```
+
+Existing files are protected. If you intend to replace the complete file, including handwritten text, preview first and then explicitly force the write:
+
+```sh
+crossgrain project docs crossgrain --document readme --dry-run
+crossgrain project docs crossgrain --document readme --force
+```
+
+Review generated agent instructions before using them. Generated files are starting points, not a substitute for project-specific guidance.
+
+## Customize a template
+
+Project template precedence is CLI override, project manifest, workspace manifest, then built-in. Configure workspace-relative paths in the project manifest:
+
+```toml
+[documentation]
+readme_template = "templates/readme.md.j2"
+agents_template = "templates/agents.md.j2"
+```
+
+Use `crossgrain project template readme` or `crossgrain project template agents` to print the built-in template before customizing it.
+
+Crossgrain also supports workspace-root documents. Preview them with `crossgrain workspace-docs --dry-run`; use `--document readme` or `--document agents` to select one. Root templates are configured separately from project templates. See [Documentation template settings](/docs/reference/manifests#documentation-settings) for configuration fields and the template context.
+
+Templates use strict undefined variables and should be trusted. Sandboxing is not a security boundary. Task environment values are omitted from the context, but commands themselves can contain sensitive text.

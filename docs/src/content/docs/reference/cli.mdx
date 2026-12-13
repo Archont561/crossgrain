@@ -1,0 +1,67 @@
+---
+title: CLI reference
+description: Command names, task selectors, and command-line options.
+---
+
+Run `crossgrain --help` or `crossgrain COMMAND --help` for the installed version's complete option display. This page summarizes the CLI behavior and common commands.
+
+## Task selectors
+
+| Selector | Selects |
+| --- | --- |
+| `check` | A workspace-root task named `check`. |
+| `crossgrain:test` | The `test` task in the project named `crossgrain`. |
+| `:test` | Every project task named `test`. |
+| `packages/*:build` | A task in projects whose workspace-relative paths match the glob. |
+
+A task selector only determines the initial tasks. `plan` and `run` include their prerequisite closure. `--tag TAG` filters the initial selection; repeat the option to require every supplied tag. Task and owning-project tags can both satisfy a filter.
+
+## Task commands
+
+| Command | Purpose |
+| --- | --- |
+| `crossgrain list` | List project and workspace-root tasks. |
+| `crossgrain plan SELECTOR` | Print the prerequisite-first plan without running it. Accepts repeatable `--tag`. |
+| `crossgrain run SELECTOR` | Run selected tasks and prerequisites. |
+| `crossgrain affected SELECTOR --base REV` | Explain affected selected tasks; add `--run` to execute them. |
+| `crossgrain check boundaries` | Run the configured boundary-check task. |
+| `crossgrain check commits` | Run the configured commit-check task. |
+
+`crossgrain run` options:
+
+- `--tag TAG`: filter initial selection; repeat to require multiple tags.
+- `--jobs`, `-j N`: override concurrency; `N` must be at least 1.
+- `--fresh`: bypass cache hits but update eligible cache records.
+- `--cache` / `--no-cache`: override cache reads and writes.
+- `--watch`: poll declared inputs and project sources for changes.
+- `--interval SECONDS`: set the watch polling interval; it must be at least 0.1 seconds.
+
+`crossgrain affected` requires `--base REV`. It also accepts `--tag`, `--run`, `--jobs`, `--fresh`, and `--cache` / `--no-cache`. The base is compared with the working tree, including staged and untracked changes.
+
+## Workspace and project commands
+
+| Command | Purpose |
+| --- | --- |
+| `crossgrain validate` | Validate the workspace manifests, discovered projects, paths, and task graph. |
+| `crossgrain ontology` | Print the validated workspace ontology and resolved edges as JSON. |
+| `crossgrain settings` | Print effective workspace and environment settings as JSON. |
+| `crossgrain init [PATH]` | Create a minimal workspace manifest without overwriting files; the default path is `.`. |
+| `crossgrain project list` / `show NAME` | Inspect discovered projects and their metadata, dependencies, and tasks. |
+| `crossgrain project create NAME --template minimal` | Create a minimal manifest-only project. |
+| `crossgrain project add PATH` / `remove NAME` | Register an existing project path or unregister it without deleting files. |
+| `crossgrain project link PROJECT DEPENDENCY` / `unlink` | Edit project relationships, not task prerequisites or package installations. |
+| `crossgrain graph projects` / `tasks` | Display project or task prerequisite edges. |
+
+Project create/add/remove/link/unlink support `--dry-run`. See [Add and manage projects](/docs/how-to/manage-projects) before applying mutations.
+
+## Outputs and other commands
+
+- `crossgrain artifact list [SELECTOR]` lists declared outputs; `--json` returns JSON. When given a selector, the list includes its prerequisites.
+- `crossgrain artifact show TASK:OUTPUT` or `crossgrain artifact show PROJECT:TASK:OUTPUT` displays one output.
+- `crossgrain report SELECTOR --role ROLE` summarizes existing supported reports. Roles are `coverage`, `diagnostics`, and `tests`.
+- `crossgrain impact --base REV` explains affected projects; add `--json` for JSON output.
+- `crossgrain scaffold NAME --language {bash,python,typescript}` creates a script and prints a manifest snippet. It does not edit manifests; `--project NAME` places it in a project rather than the workspace root.
+- `crossgrain workspace-docs` previews or writes workspace-root documentation. Use `--document` to select a document and `--force` to replace existing files.
+- `crossgrain project docs NAME` generates project README/AGENTS documents. Existing files require `--force`; `--dry-run` previews changes.
+
+`crossgrain release` is an unimplemented lifecycle scaffold, not a release tool. See [prototype limitations](/docs/explanation/limitations).

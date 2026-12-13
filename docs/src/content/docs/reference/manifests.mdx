@@ -1,0 +1,114 @@
+---
+title: Manifest reference
+description: Fields and validation rules for workspace, project, and task manifests.
+---
+
+Crossgrain reads a workspace manifest named `crossgrain.toml` from the workspace root and one `crossgrain.toml` from each discovered project directory. Python package metadata belongs in `pyproject.toml`; Crossgrain does not treat it as a project manifest. Manifests are strict: unknown fields and invalid types are errors.
+
+## Workspace manifest
+
+The root manifest requires `[workspace]`:
+
+```toml
+[workspace]
+name = "example"
+description = "Example workspace"
+projects = ["packages/*"]
+project_excludes = ["packages/archived"]
+
+[settings]
+jobs = 4
+cache = true
+watch_interval = 1.0
+
+[tasks.check]
+command = "python -m pytest -q"
+```
+
+`projects` is a list of workspace-relative paths or glob patterns. A matched project directory must contain `crossgrain.toml`. `project_excludes` lists exact project paths to exclude from discovery; it does not accept globs.
+
+| `[workspace]` field | Type | Meaning |
+| --- | --- | --- |
+| `name` | string, optional | Workspace name. |
+| `description` | string, optional | Short description. |
+| `version` | non-empty string, optional | Workspace version metadata. |
+| `metadata` | table, optional | Additional JSON-compatible metadata. |
+| `projects` | list of strings | Project paths or discovery globs; defaults to an empty list. |
+| `project_excludes` | list of strings | Exact project paths omitted from discovery. |
+
+`[settings]` accepts `jobs` (integer ≥ 1), `cache` (boolean), and `watch_interval` (number ≥ 0.1 seconds). Defaults are `1`, `true`, and `1.0`. CLI options take precedence over `CROSSGRAIN_*` environment settings, which take precedence over manifest settings.
+
+Root-level `[tasks.NAME]` tables use the task fields below and run from the workspace root.
+
+## Project manifest
+
+Each discovered project requires a `[project]` table:
+
+```toml
+[project]
+name = "app"
+description = "Application"
+kind = "application"
+languages = ["python"]
+tags = ["service"]
+dependencies = ["core"]
+sources = ["src/**/*", "tests/**/*"]
+
+[tasks.build]
+command = "python scripts/build.py"
+depends = ["core:build"]
+```
+
+| `[project]` field | Type | Meaning |
+| --- | --- | --- |
+| `name` | non-empty string | Project's unique name; colons are not allowed. |
+| `description`, `version`, `kind` | string, optional | Descriptive metadata. |
+| `metadata` | table, optional | Additional JSON-compatible metadata. |
+| `languages`, `tags`, `dependencies`, `sources` | list of strings | Languages, selection tags, project prerequisites, and source globs. `sources` defaults to `["**/*"]`. |
+
+A project task runs with the project directory as its working directory. A bare prerequisite such as `"test"` means a task in the same project; `"core:build"` names another project's task; `":check"` explicitly names a workspace-root task.
+
+## Task fields
+
+Define tasks as `[tasks.NAME]` tables in either manifest:
+
+| Field | Type/default | Meaning |
+| --- | --- | --- |
+| `command` | required non-empty string | Shell command to run. |
+| `depends` | list of strings; empty by default | Task prerequisites. |
+| `inputs` | list of strings; omitted by default | Input globs relative to the task's working directory. Needed for task caching. |
+| `outputs` | named table; empty by default | Declared task outputs; see [Artifacts and reports](/docs/reference/artifacts). |
+| `tags` | list of strings; empty by default | Tags used when filtering initial task selection. |
+| `env` | string-to-string table; empty by default | Environment values passed to the task command. |
+| `cache` | boolean; `true` | Whether the task may use the local cache when otherwise eligible. |
+| `require-env` | string, optional | Require the caller to have activated a named Pixi environment. |
+| `pixi` | table, optional | Run the command in a named Pixi environment; see [Pixi integration](/docs/how-to/pixi-integration). |
+
+`require-env` and `pixi` are mutually exclusive. Cache eligibility also requires explicit `inputs`, declared outputs, and declared outputs for each prerequisite. Set `cache = false` for commands whose results depend on untracked or ambient state. See [How caching works](/docs/explanation/caching) for the complete behavior and limits.
+
+## Artifact definitions
+
+An output value may be a path string:
+
+```toml
+[tasks.build]
+command = "python scripts/build.py"
+outputs.bundle = "dist/app.tar"
+```
+
+Or a table containing a required `path` and optional descriptive `role` and `format`:
+
+```toml
+[tasks.test.outputs.results]
+path = "reports/junit.xml"
+role = "tests"
+format = "junit"
+```
+
+Output paths are relative to the task's working directory, must stay within the workspace, and cannot be the workspace or project directory itself. Unknown fields and overlapping output paths are rejected.
+
+## Documentation settings
+
+Project manifests may use `[documentation]` with `readme_template` and `agents_template`. The root manifest additionally supports `workspace_readme_template`, `workspace_agents_template`, and a `workspace_templates` table for the supported extra workspace documents: `contributing`, `license`, `security`, and `code-of-conduct`. Template paths are relative to the workspace root.
+
+For a safe preview and write workflow, see [Generate project documentation](/docs/how-to/generate-docs).

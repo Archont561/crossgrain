@@ -1,0 +1,22 @@
+---
+title: Planning and execution
+description: How Crossgrain turns selected tasks into an ordered run.
+---
+
+A task selector names the work a user intends to run. Crossgrain treats that selection as the starting point, then adds every declared prerequisite needed to perform it. This preserves the user's goal while making the dependency order explicit.
+
+## From selection to plan
+
+The planner resolves a selector to one or more initial tasks. It follows each task's `depends` edges, detects cycles and missing references, and produces a prerequisite-first order. Shared prerequisites are included once. `crossgrain plan SELECTOR` exposes this closure without executing commands.
+
+This is why a selected task may appear after tasks not explicitly selected: those earlier tasks are prerequisites, not extra initial selections.
+
+## Scheduling the plan
+
+During execution, tasks whose prerequisites have succeeded are ready. Independent ready tasks may run concurrently up to the configured `jobs` limit. If a task fails, its dependent tasks are blocked; unrelated tasks can still finish.
+
+Crossgrain runs ordinary shell commands in the owning project directory, or in the workspace root for a root task. It does not reinterpret a command as a build rule or replace the tools it invokes. Declared outputs are passed to direct dependent tasks through environment variables; see [Artifacts and reports](/docs/reference/artifacts).
+
+## Execution is deliberately bounded
+
+Planning and scheduling use declared graph edges. Crossgrain does not infer prerequisites from language imports, package metadata, or the behavior of arbitrary shell commands. A correct task graph therefore depends on accurate manifests. Use `crossgrain validate` to check declared references and cycles, and inspect a plan before running unfamiliar selectors.

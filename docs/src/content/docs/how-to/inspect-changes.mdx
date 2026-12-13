@@ -1,0 +1,40 @@
+---
+title: Find work affected by changes
+description: Use Git changes to identify affected tasks or projects before running them.
+---
+
+Use this guide when you want to understand what a change may affect. Crossgrain needs a Git revision as the comparison base, so run these commands from a Git checkout.
+
+## Select affected tasks
+
+Choose the task group you would normally run, then ask Crossgrain to explain which selected tasks are affected:
+
+```sh
+crossgrain affected ':test' --base origin/main
+```
+
+`--base` is compared with the current working tree, including staged and untracked files. The command prints affected selected tasks and the reasons they were selected. It is conservative: workspace-level or unclassified changes can affect every project.
+
+To execute the affected selection after reviewing it, add `--run`:
+
+```sh
+crossgrain affected ':test' --base origin/main --run
+```
+
+You can also pass `--tag` to filter the initial task selection, or `--jobs` to set concurrency for an execution.
+
+## Inspect affected projects only
+
+If you want project-level impact rather than a task plan, use:
+
+```sh
+crossgrain impact --base origin/main
+```
+
+Add `--json` for machine-readable output:
+
+```sh
+crossgrain impact --base origin/main --json
+```
+
+The explanation describes direct file ownership and project dependencies. It does not run tasks. For how the conservative analysis works, see [Affected-work analysis](/docs/explanation/affected-work).
