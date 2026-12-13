@@ -1,0 +1,43 @@
+import json
+import os
+import sys
+
+from typer.testing import CliRunner
+from crossgrain.cli import app
+
+
+def invoke(*args):
+    return CliRunner().invoke(app, list(args))
+
+
+def test_checks_delegate_fail_propagation_and_commit_base(repo):
+    py = json.dumps(sys.executable)
+    runner = repo / "check_script.py"
+    runner.write_text(
+        "import os, pathlib\npathlib.Path('check-base.txt').write_text(os.environ['CROSSGRAIN_CHECK_BASE'])\n"
+    )
+    with (repo / "crossgrain.toml").open("a") as f:
+        f.write(
+            f"""\n[tasks.check]\ncommand = {json.dumps(f'{py} -c "print(123)"')}\n[tasks.check-boundaries]\ncommand = {json.dumps(f'{py} -c "import sys; sys.exit(7)"')}\n[tasks.check-commits]\ncommand = {json.dumps(f"{py} check_script.py")}\ninputs=["check_script.py"]\n[tasks.check-commits.outputs.marker]\npath="check-base.txt"\n"""
+        )
+    all_check = invoke("check")
+    assert all_check.exit_code == 0, all_check.output
+    failed = invoke("check", "boundaries")
+    assert failed.exit_code == 1 and "failed" in failed.stdout
+    os.environ["CROSSGRAIN_CHECK_BASE"] = "stale"
+    try:
+        commits = invoke("check", "commits", "--base", "hello;not-a-command")
+        assert commits.exit_code == 0, commits.output
+        assert (repo / "check-base.txt").read_text() == "hello;not-a-command"
+        assert os.environ["CROSSGRAIN_CHECK_BASE"] == "stale"
+        assert invoke("check", "commits").exit_code == 0
+        assert (repo / "check-base.txt").read_text() == ""
+    finally:
+        del os.environ["CROSSGRAIN_CHECK_BASE"]
+    assert not (repo / ".crossgrain/cache").exists()
+
+
+def test_check_unconfigured_fails(repo):
+    for args in [("check",), ("check", "boundaries"), ("check", "commits")]:
+        result = invoke(*args)
+        assert result.exit_code == 1 and "not configured" in result.output

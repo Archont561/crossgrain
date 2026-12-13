@@ -1,0 +1,160 @@
+name: Isolock storage publication
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Publish reviewed payloads, or publish a profile after its plan is locked to the storage generation
+        required: true
+        default: payloads
+        type: choice
+        options:
+          - payloads
+          - profile
+      registry:
+        description: Registry to publish for a payload run
+        required: true
+        default: conda
+        type: choice
+        options:
+          - conda
+          - pypi
+          - npm
+          - cargo
+          - generic
+      packages:
+        description: Exact reviewed NAME==VERSION selections (whitespace-separated); required for payload runs
+        required: false
+        default: ''
+        type: string
+      generic_source:
+        description: For generic pins, download HTTPS originals or supply matching files from the checked-out workspace
+        required: true
+        default: download
+        type: choice
+        options:
+          - download
+          - workspace
+      manifest:
+        description: Tracked reviewed manifest at the default branch
+        required: true
+        default: isolock.ingest.json
+        type: string
+      profile:
+        description: Locked profile to publish in a profile run
+        required: true
+        default: default
+        type: string
+      platform:
+        description: Platform of the locked profile
+        required: true
+        default: linux-64
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isolock-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish reviewed Isolock data
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the default code branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Install the locked Pixi environment
+        uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.84.2
+          environments: default
+          locked: true
+
+      - name: Validate storage destination and configure the publisher identity
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          STORAGE_CONFIG: isolock.toml
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" == "$DEFAULT_BRANCH" ]] || {
+            echo 'Isolock publication is allowed only from the repository default branch.' >&2
+            exit 1
+          }
+          storage_source=$(python3 -c 'import sys,tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["storage"]["source"])' "$STORAGE_CONFIG")
+          storage_ref=$(python3 -c 'import sys,tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["storage"]["reference"])' "$STORAGE_CONFIG")
+          expected_source="https://github.com/${GITHUB_REPOSITORY}.git"
+          [[ "$storage_source" == "$expected_source" ]] || {
+            printf 'Refusing unexpected storage source: %s\n' "$storage_source" >&2
+            exit 1
+          }
+          [[ "$storage_ref" == 'isolock/v1' ]] || {
+            printf 'Refusing unexpected storage reference: %s\n' "$storage_ref" >&2
+            exit 1
+          }
+          git remote set-url origin "$storage_source"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          printf 'Publishing to %s at refs/heads/%s\n' "$storage_source" "$storage_ref"
+          pixi run --locked isolock config check --config "$STORAGE_CONFIG"
+
+      - name: Ingest and publish the selected reviewed payloads
+        if: inputs.operation == 'payloads'
+        env:
+          ISOLOCK_CONFIG: isolock.toml
+          ISOLOCK_MANIFEST: ${{ inputs.manifest }}
+          ISOLOCK_REGISTRY: ${{ inputs.registry }}
+          ISOLOCK_PACKAGES: ${{ inputs.packages }}
+          ISOLOCK_GENERIC_SOURCE: ${{ inputs.generic_source }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -f "$ISOLOCK_MANIFEST" ]] || { echo 'Reviewed manifest does not exist.' >&2; exit 1; }
+          git ls-files --error-unmatch -- "$ISOLOCK_MANIFEST" >/dev/null
+          read -r -a packages <<< "$ISOLOCK_PACKAGES"
+          ((${#packages[@]} > 0)) || { echo 'Provide at least one exact NAME==VERSION selection.' >&2; exit 1; }
+          for package in "${packages[@]}"; do
+            [[ "$package" == *'=='* && "$package" != -* ]] || {
+              printf 'Invalid package selection: %s\n' "$package" >&2
+              exit 1
+            }
+          done
+          ingest_args=(--config "$ISOLOCK_CONFIG" --manifest "$ISOLOCK_MANIFEST" --registry "$ISOLOCK_REGISTRY")
+          if [[ "$ISOLOCK_REGISTRY" == generic && "$ISOLOCK_GENERIC_SOURCE" == workspace ]]; then
+            ingest_args+=(--artifacts .)
+          else
+            [[ "$ISOLOCK_GENERIC_SOURCE" != workspace || "$ISOLOCK_REGISTRY" == generic ]] || {
+              echo 'Workspace originals are supported only for the generic registry.' >&2
+              exit 1
+            }
+            ingest_args+=(--download)
+          fi
+          pixi run --locked isolock ingest "${ingest_args[@]}" -- "${packages[@]}"
+          pixi run --locked isolock push --config "$ISOLOCK_CONFIG" \
+            --manifest "$ISOLOCK_MANIFEST" --registry "$ISOLOCK_REGISTRY" \
+            --remote origin -- "${packages[@]}"
+
+      - name: Verify and publish the locked profile
+        if: inputs.operation == 'profile'
+        env:
+          ISOLOCK_CONFIG: isolock.toml
+          ISOLOCK_PROFILE: ${{ inputs.profile }}
+          ISOLOCK_PLATFORM: ${{ inputs.platform }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          pixi run --locked isolock plan --config "$ISOLOCK_CONFIG" \
+            --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --ci
+          pixi run --locked isolock push --config "$ISOLOCK_CONFIG" \
+            --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --remote origin

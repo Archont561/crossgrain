@@ -1,0 +1,15 @@
+# {{ project.name | markdown }}
+{% if project.description %}
+{{ project.description }}
+{% endif %}
+
+This project lives at {{ project.root | code }} in workspace {{ (workspace.name or 'unnamed workspace') | code }}.
+
+## Declared tasks
+{% if tasks %}
+{% for task in tasks %}
+- {{ task.name | code }}: {{ task.command | code }}
+{% endfor %}
+{% else %}
+No tasks are declared.
+{% endif %}

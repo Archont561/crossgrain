@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import typer
+from ._app import app
+from .common import checked, workspace
+import json
+import time
+from ..services.changes import git_changes
+from ..services.execution import run
+from ..services.planning import PlanningService
+from ..services.selectors import SelectorService
+from ..services.affected import AffectedService
+from ..services.scaffold import scaffold_script
+from ..services.watch import WatchService
+
+
+@app.command("list")
+@checked
+def list_tasks():
+    """List project and root tasks."""
+    ws = workspace()
+    for k, t in sorted(ws.tasks.items()):
+        typer.echo(
+            f"{k}\t{ws.projects[t.project].path.relative_to(ws.root) if t.project else '.'}\t{','.join(t.tags)}"
+        )
+
+
+@app.command()
+@checked
+def plan(
+    selector: str,
+    tag: list[str] = typer.Option(
+        None, "--tag", help="Filter initial selection; repeat for all tags."
+    ),
+):
+    """Print the prerequisite-first task plan without running it."""
+    ws = workspace()
+    task_plan = PlanningService(ws).plan(selector, tag)
+    selected = task_plan.selected
+    for k in task_plan.order:
+        t = ws.tasks[k]
+        typer.echo(
+            f"{k}"
+            + (" [selected]" if k in selected else "")
+            + (f" <- {', '.join(t.deps)}" if t.deps else "")
+        )
+
+
+@app.command("run")
+@checked
+def run_command(
+    selector: str,
+    tag: list[str] = typer.Option(None, "--tag"),
+    jobs: int | None = typer.Option(
+        None, "--jobs", "-j", min=1, help="Override configured concurrency."
+    ),
+    fresh: bool = typer.Option(
+        False, "--fresh", help="Bypass cache hits but update eligible cache records."
+    ),
+    cache: bool | None = typer.Option(
+        None, "--cache/--no-cache", help="Override configured cache reads and writes."
+    ),
+    watch: bool = typer.Option(
+        False, "--watch", help="Poll declared inputs and project sources for changes."
+    ),
+    interval: float | None = typer.Option(
+        None, "--interval", min=0.1, help="Override watch polling interval."
+    ),
+):
+    """Run a selector and its prerequisite closure."""
+    ws = workspace()
+    selected = list(PlanningService(ws).plan(selector, tag).selected)
+
+    def resolved(w):
+        return w.effective_settings(jobs=jobs, cache=cache, watch_interval=interval)
+
+    config = resolved(ws)
+    ok = run(ws, selected, config.jobs, fresh, typer.echo, cache_enabled=config.cache)
+    if not watch:
+        if not ok:
+            raise typer.Exit(1)
+        return
+    typer.echo("Watching inputs and project sources; Ctrl-C to stop.")
+    watcher = WatchService(
+        load=workspace,
+        execute=run,
+        sleep=time.sleep,
+        emit=typer.echo,
+        warn=lambda message: typer.echo(message, err=True),
+    )
+    if not watcher.watch(ws, selector, tag, config, resolved, ok, fresh):
+        raise typer.Exit(1)
+
+
+@app.command()
+@checked
+def affected(
+    selector: str,
+    base: str = typer.Option(
+        ...,
+        "--base",
+        help="Git revision compared to working tree, including staged and untracked files.",
+    ),
+    tag: list[str] = typer.Option(None, "--tag"),
+    execute: bool = typer.Option(False, "--run"),
+    jobs: int | None = typer.Option(None, "--jobs", "-j", min=1),
+    fresh: bool = typer.Option(False, "--fresh"),
+    cache: bool | None = typer.Option(None, "--cache/--no-cache"),
+):
+    """Explain conservative affected project selection and optionally run it."""
+    ws = workspace()
+    changes = git_changes(ws.root, base)
+    chosen, reasons = AffectedService(ws).affected(
+        SelectorService(ws).select(selector, tag), changes
+    )
+    if not chosen:
+        typer.echo("No selected tasks affected.")
+        return
+    for k in chosen:
+        typer.echo(f"{k}:")
+        for why in reasons[k]:
+            typer.echo(f"  - {why}")
+    if execute:
+        config = ws.effective_settings(jobs=jobs, cache=cache)
+        if not run(
+            ws, chosen, config.jobs, fresh, typer.echo, cache_enabled=config.cache
+        ):
+            raise typer.Exit(1)
+
+
+@app.command()
+@checked
+def scaffold(
+    name: str,
+    language: str = typer.Option(
+        ..., "--language", "-l", help="bash, python, or typescript"
+    ),
+    project: str = typer.Option("", "--project", help="Project name; omit for root."),
+):
+    """Create a script and print a task snippet; never modify manifests."""
+    ws = workspace()
+    created = scaffold_script(ws, name, language, project)
+    typer.echo(
+        f'Created {created.script.relative_to(ws.root)}\nAdd to {created.manifest}:\n\n[tasks.{json.dumps(name)}]\ncommand = "{created.interpreter} scripts/{name}.{created.extension}"\ninputs = ["scripts/{name}.{created.extension}"]'
+    )

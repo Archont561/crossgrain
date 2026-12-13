@@ -1,0 +1,73 @@
+[importlinter]
+root_package = crossgrain
+include_external_packages = True
+
+[importlinter:contract:1]
+name = Services never depend on presentation, compatibility facade, or CLI frameworks
+type = forbidden
+source_modules =
+    crossgrain.services
+forbidden_modules =
+    crossgrain.cli
+    crossgrain.core
+    typer
+
+[importlinter:contract:2]
+name = Adapters do not depend on application or presentation layers
+type = forbidden
+source_modules =
+    crossgrain.adapters
+forbidden_modules =
+    crossgrain.services
+    crossgrain.cli
+    crossgrain.core
+    typer
+
+[importlinter:contract:3]
+name = Domain and settings do not depend on services, adapters, or presentation
+type = forbidden
+source_modules =
+    crossgrain.domain
+    crossgrain.domain_utils
+    crossgrain.models
+    crossgrain.settings
+    crossgrain.errors
+forbidden_modules =
+    crossgrain.services
+    crossgrain.adapters
+    crossgrain.cli
+    crossgrain.core
+    typer
+
+[importlinter:contract:4]
+name = CLI uses services rather than adapters or compatibility facade directly
+type = forbidden
+source_modules =
+    crossgrain.cli
+forbidden_modules =
+    crossgrain.adapters
+    crossgrain.core
+    subprocess
+allow_indirect_imports = True
+
+[importlinter:contract:5]
+name = Services use process adapters rather than subprocess directly
+type = forbidden
+source_modules =
+    crossgrain.services
+forbidden_modules =
+    subprocess
+allow_indirect_imports = True
+
+[importlinter:contract:6]
+name = Domain and settings do not import subprocess
+type = forbidden
+source_modules =
+    crossgrain.domain
+    crossgrain.domain_utils
+    crossgrain.models
+    crossgrain.settings
+    crossgrain.errors
+forbidden_modules =
+    subprocess
+

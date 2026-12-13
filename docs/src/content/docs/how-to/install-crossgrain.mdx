@@ -1,0 +1,44 @@
+---
+title: Install Crossgrain
+description: Install the Crossgrain command-line tool in a Python environment.
+---
+
+Crossgrain is a command-line task runner. You can invoke it directly from your shell; Pixi and other environment managers are optional integrations, not required launchers.
+
+> **Prototype note:** Crossgrain is not published to PyPI yet. For now, install it from a local checkout of this repository. When a release is published, the normal package install will be `python -m pip install crossgrain`.
+
+## Install from a checkout
+
+You need Python 3.11 or newer. From the repository root, create and activate a virtual environment, then install the project in editable mode:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e ./crossgrain
+```
+
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Confirm that the command is available:
+
+```sh
+crossgrain --help
+crossgrain validate
+```
+
+`crossgrain validate` checks the workspace manifests and task graph. Run Crossgrain from the workspace root or from a subdirectory within that workspace.
+
+## Run it without activating the environment
+
+If you use `uv`, you can run the command inside the local project environment without manually activating it:
+
+```sh
+uv run --project ./crossgrain crossgrain --help
+uv run --project ./crossgrain crossgrain validate
+```
+
+For optional Pixi environment integration, see [Integrate Pixi with Crossgrain](/docs/how-to/pixi-integration).

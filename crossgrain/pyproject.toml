@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crossgrain"
+version = "0.1.0"
+description = "Experimental workspace-aware task runner for coordinating project work"
+requires-python = ">=3.11"
+dependencies = ["typer>=0.12,<1", "pydantic>=2.7,<3", "pydantic-settings>=2.2,<3", "tomlkit>=0.13,<1", "jinja2>=3.1,<4"]
+
+[project.scripts]
+crossgrain = "crossgrain.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crossgrain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Mirrored directories can contain several test_graph.py, test_settings.py, etc.
+addopts = ["--import-mode=importlib", "--strict-markers"]
+markers = ["slow: excluded from pre-push; included in the full test suite"]
+
+[tool.coverage.run]
+relative_files = true

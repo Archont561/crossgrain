@@ -1,0 +1,251 @@
+"""Run task DAGs using the process adapter and cache service."""
+
+from __future__ import annotations
+import concurrent.futures
+import json
+import os
+import threading
+from ..adapters.processes import run_shell, shell_quote
+from ..domain import WorkspaceView
+from ..domain_utils import token
+from ..errors import CrossgrainError
+from .settings import effective_settings
+from .cache import CacheService
+from .planning import PlanningService
+from .graph import GraphService
+
+
+class ExecutionService:
+    """Execute a plan and send status messages to a caller-owned callback."""
+
+    def __init__(self, workspace: WorkspaceView):
+        self.workspace = workspace
+
+    def run(
+        self,
+        selected: list[str],
+        jobs: int,
+        fresh: bool = False,
+        emit=None,
+        *,
+        cache_enabled: bool | None = None,
+        runtime_env: dict[str, str] | None = None,
+    ) -> bool:
+        ws = self.workspace
+        if emit is None:
+            emit = lambda message: None
+        if runtime_env:
+            cache_enabled = (
+                False  # runtime overrides are not part of cache fingerprints
+            )
+        graph = GraphService(ws)
+        order = list(PlanningService(ws, graph).plan_selected(selected).order)
+        # Validate the entire prerequisite closure before any task or cache hit.
+        # Pixi metadata is inherited, not accepted from task/runtime overrides.
+        required = {}
+        for key in order:
+            task = ws.tasks[key]
+            expected = task.definition.require_env
+            if expected is not None:
+                required.setdefault(expected, []).append(key)
+        if len(required) > 1:
+            details = "; ".join(
+                f"{name!r}: {', '.join(keys)}" for name, keys in required.items()
+            )
+            raise CrossgrainError(
+                "incompatible Pixi environment requirements in task graph: "
+                + details
+                + ". Run separate compatible task graphs."
+            )
+        if required:
+            expected, keys = next(iter(required.items()))
+            actual = os.environ.get("PIXI_ENVIRONMENT_NAME")
+            if actual != expected:
+                selector = (
+                    shell_quote(selected[0]) if len(selected) == 1 else "<selector>"
+                )
+                environment_option = shell_quote("--environment=" + expected)
+                raise CrossgrainError(
+                    f"{', '.join(keys)} require Pixi environment {expected!r}; "
+                    f"current environment is {actual!r}. "
+                    f"Run: pixi run --locked {environment_option} crossgrain run {selector}"
+                )
+            for key in order:
+                task = ws.tasks[key]
+                if task.definition.require_env is not None:
+                    for overrides in (task.env, runtime_env or {}):
+                        if (
+                            "PIXI_ENVIRONMENT_NAME" in overrides
+                            and overrides["PIXI_ENVIRONMENT_NAME"] != expected
+                        ):
+                            raise CrossgrainError(
+                                f"{key}: task or runtime environment cannot override the required PIXI_ENVIRONMENT_NAME"
+                            )
+        actual_environment = os.environ.get("PIXI_ENVIRONMENT_NAME")
+        for key in order:
+            task = ws.tasks[key]
+            target_environment = (
+                task.definition.pixi.environment
+                if task.definition.pixi is not None
+                else None
+            )
+            if target_environment is not None:
+                for overrides in (task.env, runtime_env or {}):
+                    if (
+                        "PIXI_ENVIRONMENT_NAME" in overrides
+                        and overrides["PIXI_ENVIRONMENT_NAME"] != target_environment
+                    ):
+                        raise CrossgrainError(
+                            f"{key}: task or runtime environment cannot override the target PIXI_ENVIRONMENT_NAME"
+                        )
+        alternate_environment_tasks = [
+            key
+            for key in order
+            if ws.tasks[key].definition.pixi is not None
+            and ws.tasks[key].definition.pixi.environment != actual_environment
+        ]
+        if alternate_environment_tasks and not os.environ.get("PIXI_EXE"):
+            required_environment = ws.tasks[
+                alternate_environment_tasks[0]
+            ].definition.pixi.environment
+            raise CrossgrainError(
+                f"tasks require Pixi environment {required_environment!r}, but PIXI_EXE is not set; "
+                "run Crossgrain from a Pixi-managed environment"
+            )
+        states = {}
+        if cache_enabled is None:
+            cache_enabled = effective_settings(ws.manifest.settings).cache
+        cache = CacheService(ws, cache_enabled)
+        lock = threading.Lock()
+
+        def say(s):
+            with lock:
+                emit(s)
+
+        def run_task(t, ticket):
+            k = t.key
+            env = os.environ.copy()
+            env.update(t.env)
+            env.update(runtime_env or {})
+            for n, o in t.outputs.items():
+                value = str(o["absolute"])
+                suffix = token(n)
+                env["CROSSGRAIN_OUTPUT_" + suffix] = value
+            inputs = {}
+            for d in t.deps:
+                for n, o in ws.tasks[d].outputs.items():
+                    value = str(o["absolute"])
+                    suffix = token(n)
+                    env["CROSSGRAIN_INPUT_" + suffix] = value
+                    inputs[n] = {
+                        "path": str(o["absolute"]),
+                        "producer": d,
+                        "role": o.get("role"),
+                        "format": o.get("format"),
+                    }
+            inputs_json = json.dumps(inputs)
+            outputs_json = json.dumps(
+                {
+                    n: {
+                        "path": str(o["absolute"]),
+                        "role": o.get("role"),
+                        "format": o.get("format"),
+                    }
+                    for n, o in t.outputs.items()
+                }
+            )
+            env["CROSSGRAIN_INPUTS_JSON"] = inputs_json
+            env["CROSSGRAIN_OUTPUTS_JSON"] = outputs_json
+            say(f"run     {k}")
+            command = t.command
+            pixi_options = t.definition.pixi
+            if (
+                pixi_options is not None
+                and os.environ.get("PIXI_ENVIRONMENT_NAME") != pixi_options.environment
+            ):
+                pixi_executable = shell_quote(os.environ["PIXI_EXE"])
+                environment_option = shell_quote(
+                    "--environment=" + pixi_options.environment
+                )
+                locked_option = " --locked" if pixi_options.locked else ""
+                command = (
+                    f"{pixi_executable} run{locked_option} "
+                    f"{environment_option} -- {command}"
+                )
+            code = run_shell(command, cwd=t.cwd, env=env)
+            if code:
+                say(f"failed  {k} (exit {code})")
+                return False
+            absent = [n for n, o in t.outputs.items() if not o["absolute"].exists()]
+            if absent:
+                say(f"failed  {k} (missing declared outputs: {', '.join(absent)})")
+                return False
+            if ticket:
+                cache.store(ticket, t)
+            say(f"done    {k}")
+            return True
+
+        def execute(k):
+            t = ws.tasks[k]
+            ticket = cache.ticket(t)
+            if ticket is None:
+                return run_task(t, None)
+            with cache.locked(ticket):
+                # Another process may have completed or inputs may have changed
+                # while this invocation waited for the per-task lock.
+                ticket = cache.refresh(ticket, t, ws)
+                if not fresh and cache.hit(ticket, t):
+                    say(f"cached  {k}")
+                    return True
+                # Failed or stale executions must never leave a reusable record.
+                cache.invalidate(ticket)
+                return run_task(t, ticket)
+
+        pending = set(order)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            running = {}
+            while pending or running:
+                for k in order:
+                    if k not in pending:
+                        continue
+                    deps = graph.task_prerequisites(k)
+                    if any(states.get(d) in ("failed", "blocked") for d in deps):
+                        states[k] = "blocked"
+                        pending.remove(k)
+                        say(f"blocked {k}")
+                        continue
+                    if (
+                        all(states.get(d) == "success" for d in deps)
+                        and len(running) < jobs
+                    ):
+                        pending.remove(k)
+                        running[pool.submit(execute, k)] = k
+                if running:
+                    done, _ = concurrent.futures.wait(
+                        running, return_when=concurrent.futures.FIRST_COMPLETED
+                    )
+                    for f in done:
+                        k = running.pop(f)
+                        try:
+                            states[k] = "success" if f.result() else "failed"
+                        except Exception as e:
+                            say(f"failed  {k}: {e}")
+                            states[k] = "failed"
+                elif pending:
+                    raise CrossgrainError("scheduler stalled")
+        return all(v == "success" for v in states.values())
+
+
+def run(
+    ws: WorkspaceView,
+    selected: list[str],
+    jobs: int,
+    fresh: bool,
+    emit=None,
+    *,
+    cache_enabled: bool | None = None,
+) -> bool:
+    """Functional service entry point for callers and the compatibility facade."""
+    return ExecutionService(ws).run(
+        selected, jobs, fresh, emit, cache_enabled=cache_enabled
+    )

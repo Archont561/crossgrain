@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lefthook delegates staged lint, commit messages and fast tests to Crossgrain",
+  "type": "object",
+  "required": [
+    "source_dir",
+    "pre-commit",
+    "commit-msg",
+    "pre-push",
+    "ci"
+  ],
+  "properties": {
+    "source_dir": {
+      "const": "scripts"
+    },
+    "pre-commit": {
+      "type": "object",
+      "required": [
+        "jobs",
+        "parallel"
+      ],
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "run"
+                ],
+                "properties": {
+                  "name": {
+                    "const": "lint-staged"
+                  },
+                  "run": {
+                    "const": "pixi run --locked crossgrain run lint-staged"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "args"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skip"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "only"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "glob"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "exclude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "group"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "run"
+                ],
+                "properties": {
+                  "name": {
+                    "const": "secrets-staged"
+                  },
+                  "run": {
+                    "const": "pixi run --locked crossgrain run secrets-staged"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "args"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skip"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "only"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "glob"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "exclude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "group"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "parallel": {
+          "const": true
+        }
+      }
+    },
+    "commit-msg": {
+      "type": "object",
+      "required": [
+        "jobs"
+      ],
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "script",
+                  "runner"
+                ],
+                "properties": {
+                  "name": {
+                    "const": "convco"
+                  },
+                  "script": {
+                    "const": "convco.sh"
+                  },
+                  "runner": {
+                    "const": "sh"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "args"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skip"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "only"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "glob"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "exclude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "group"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "pre-push": {
+      "type": "object",
+      "required": [
+        "jobs",
+        "parallel"
+      ],
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "run"
+                ],
+                "properties": {
+                  "name": {
+                    "const": "non-slow-tests"
+                  },
+                  "run": {
+                    "const": "pixi run --locked crossgrain run ':test-fast' --tag non-slow"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "args"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skip"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "only"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "glob"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "exclude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "group"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "run"
+                ],
+                "properties": {
+                  "name": {
+                    "const": "non-slow-repo-policy-tests"
+                  },
+                  "run": {
+                    "const": "pixi run --locked crossgrain run repo-policy-test-fast"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "args"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skip"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "only"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "glob"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "exclude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "group"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "parallel": {
+          "const": true
+        }
+      }
+    },
+    "ci": {
+      "type": "object",
+      "required": [
+        "jobs"
+      ],
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "run"
+                ],
+                "properties": {
+                  "name": {
+                    "const": "lint-changed"
+                  },
+                  "run": {
+                    "const": "pixi run --locked crossgrain run lint-changed"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "args"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "skip"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "only"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "glob"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "exclude"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "group"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

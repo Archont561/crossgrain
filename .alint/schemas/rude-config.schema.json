@@ -1,0 +1,598 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rude Python lint configuration",
+  "description": "Repository Rude policy and the documented rude-clean-code 0.4.0 options for the selected CC0-CC6 and CC9 profiles.",
+  "type": "object",
+  "required": [
+    "tool"
+  ],
+  "$defs": {
+    "nonNegativeInteger": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "booleanOption": {
+      "type": "object",
+      "properties": {
+        "exclude_tests": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "emptyRuleOptions": {
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "tool": {
+      "type": "object",
+      "required": [
+        "rude"
+      ],
+      "properties": {
+        "rude": {
+          "type": "object",
+          "required": [
+            "select",
+            "ignore"
+          ],
+          "properties": {
+            "select": {
+              "const": [
+                "F",
+                "CC0",
+                "CC1",
+                "CC2",
+                "CC3",
+                "CC4",
+                "CC5",
+                "CC6",
+                "CC9"
+              ],
+              "description": "Repository-required Rude and Clean Code rule selection."
+            },
+            "ignore": {
+              "const": [
+                "F823"
+              ],
+              "description": "Ignore the known F823 closure-variable false positive."
+            },
+            "rules": {
+              "type": "object",
+              "description": "Optional per-rule overrides supported by rude-clean-code 0.4.0 for the selected CC0-CC6 and CC9 profiles.",
+              "properties": {
+                "CC001": {
+                  "type": "object",
+                  "properties": {
+                    "max_lines": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    },
+                    "exclude_tests": {
+                      "type": "boolean"
+                    },
+                    "exclude_paths": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC002": {
+                  "type": "object",
+                  "properties": {
+                    "allowed_names": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "allow_lazy_getattr": {
+                      "type": "boolean"
+                    },
+                    "exclude_tests": {
+                      "type": "boolean"
+                    },
+                    "exclude_paths": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC003": {
+                  "type": "object",
+                  "properties": {
+                    "allow_empty": {
+                      "type": "boolean"
+                    },
+                    "require_reexports_in_all": {
+                      "type": "boolean"
+                    },
+                    "exclude_tests": {
+                      "type": "boolean"
+                    },
+                    "exclude_paths": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC004": {
+                  "type": "object",
+                  "properties": {
+                    "max_relative_depth": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC005": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                },
+                "CC101": {
+                  "type": "object",
+                  "properties": {
+                    "max_lines": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC102": {
+                  "type": "object",
+                  "properties": {
+                    "max_parameters": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC103": {
+                  "type": "object",
+                  "properties": {
+                    "max_returns": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC104": {
+                  "type": "object",
+                  "properties": {
+                    "max_locals": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC105": {
+                  "type": "object",
+                  "properties": {
+                    "flag_names": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC106": {
+                  "type": "object",
+                  "properties": {
+                    "ignore_prefixes": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "exclude_tests": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC107": {
+                  "type": "object",
+                  "properties": {
+                    "ignore_decorators": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC108": {
+                  "type": "object",
+                  "properties": {
+                    "min_params": {
+                      "type": "integer",
+                      "minimum": 2
+                    },
+                    "min_functions": {
+                      "type": "integer",
+                      "minimum": 2
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC201": {
+                  "type": "object",
+                  "properties": {
+                    "max_lines": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC202": {
+                  "type": "object",
+                  "properties": {
+                    "max_methods": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC204": {
+                  "type": "object",
+                  "properties": {
+                    "max_dependencies": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC205": {
+                  "type": "object",
+                  "properties": {
+                    "max_clusters": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "min_methods": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC206": {
+                  "type": "object",
+                  "properties": {
+                    "max_public_methods": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC207": {
+                  "type": "object",
+                  "properties": {
+                    "max_bases": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    },
+                    "ignore_bases": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC301": {
+                  "type": "object",
+                  "properties": {
+                    "max_depth": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC302": {
+                  "type": "object",
+                  "properties": {
+                    "max_operands": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC303": {
+                  "type": "object",
+                  "properties": {
+                    "max_branches": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC304": {
+                  "type": "object",
+                  "properties": {
+                    "max_operators": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC305": {
+                  "type": "object",
+                  "properties": {
+                    "min_consumers": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC306": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                },
+                "CC307": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                },
+                "CC308": {
+                  "$ref": "#/$defs/booleanOption"
+                },
+                "CC309": {
+                  "$ref": "#/$defs/booleanOption"
+                },
+                "CC310": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                },
+                "CC311": {
+                  "type": "object",
+                  "properties": {
+                    "max_lines": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC401": {
+                  "type": "object",
+                  "properties": {
+                    "vague_names": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC402": {
+                  "type": "object",
+                  "properties": {
+                    "vague_names": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "max_short_scope": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC403": {
+                  "type": "object",
+                  "properties": {
+                    "min_occurrences": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC501": {
+                  "type": "object",
+                  "properties": {
+                    "min_lines": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC503": {
+                  "type": "object",
+                  "properties": {
+                    "min_functions": {
+                      "type": "integer",
+                      "minimum": 2
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC504": {
+                  "type": "object",
+                  "properties": {
+                    "min_occurrences": {
+                      "type": "integer",
+                      "minimum": 2
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC601": {
+                  "type": "object",
+                  "properties": {
+                    "min_isinstance": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC602": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                },
+                "CC603": {
+                  "type": "object",
+                  "properties": {
+                    "max_unimplemented": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC604": {
+                  "type": "object",
+                  "properties": {
+                    "max_chain_depth": {
+                      "$ref": "#/$defs/nonNegativeInteger"
+                    },
+                    "allowed_prefixes": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "ignore_multiline": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC605": {
+                  "type": "object",
+                  "properties": {
+                    "exclude_tests": {
+                      "type": "boolean"
+                    },
+                    "allowed_members": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "flagged_dunders": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC606": {
+                  "type": "object",
+                  "properties": {
+                    "min_attribute_reads": {
+                      "type": "integer",
+                      "minimum": 2
+                    },
+                    "ignored_types": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "exclude_tests": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC901": {
+                  "type": "object",
+                  "properties": {
+                    "check_modules": {
+                      "type": "boolean"
+                    },
+                    "check_classes": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC902": {
+                  "type": "object",
+                  "properties": {
+                    "min_lines": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC903": {
+                  "type": "object",
+                  "properties": {
+                    "reference_pattern": {
+                      "type": "string"
+                    },
+                    "keywords": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "expiry_pattern": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reference_date": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "forbidden_markers": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "exclude_tests": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC904": {
+                  "type": "object",
+                  "properties": {
+                    "max_overlap": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC905": {
+                  "type": "object",
+                  "properties": {
+                    "keywords": {
+                      "$ref": "#/$defs/stringList"
+                    },
+                    "min_description_chars": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC906": {
+                  "type": "object",
+                  "properties": {
+                    "require_reason_for": {
+                      "$ref": "#/$defs/stringList"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC907": {
+                  "type": "object",
+                  "properties": {
+                    "check_modules": {
+                      "type": "boolean"
+                    },
+                    "check_classes": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC908": {
+                  "type": "object",
+                  "properties": {
+                    "report_missing": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CC909": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                },
+                "CC910": {
+                  "$ref": "#/$defs/emptyRuleOptions"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

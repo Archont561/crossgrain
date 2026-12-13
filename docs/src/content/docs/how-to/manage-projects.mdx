@@ -1,0 +1,59 @@
+---
+title: Add and manage projects
+description: Register, create, link, and remove projects in a workspace.
+---
+
+Use this guide to change which project directories Crossgrain discovers or to declare a relationship between projects. These operations edit workspace metadata; they do not install packages or delete project files.
+
+## Register an existing project
+
+If the directory already contains a valid `crossgrain.toml`, register its path relative to the workspace root. Preview first:
+
+```sh
+crossgrain project add packages/existing --dry-run
+```
+
+Review the diff. If it is correct, repeat the command without `--dry-run`:
+
+```sh
+crossgrain project add packages/existing
+```
+
+## Create a manifest-only project
+
+Create a minimal project registration and preview the result:
+
+```sh
+crossgrain project create analytics --template minimal --path packages/analytics --kind application --language python --dry-run
+```
+
+After reviewing it, rerun without `--dry-run`. The minimal template creates a Crossgrain project manifest only. It does not create a Python package, source tree, or ecosystem-specific manifest.
+
+## Declare a project relationship
+
+Link a project to a prerequisite project:
+
+```sh
+crossgrain project link analytics core --dry-run
+```
+
+Remove `--dry-run` to apply the change after reviewing the preview. This is a project-graph relationship; if an `analytics:build` task must wait for `core:build`, also declare that task prerequisite in the project's `crossgrain.toml`.
+
+## Unregister a project
+
+Unregister a project without deleting its files:
+
+```sh
+crossgrain project remove analytics --dry-run
+```
+
+Review the change, then rerun without `--dry-run`. Remove references to the project from other project dependencies and task prerequisites first. If a discovery glob still matches the directory, add its exact relative path to `project_excludes` in the workspace manifest.
+
+Validate after editing:
+
+```sh
+crossgrain validate
+crossgrain project list
+```
+
+For the fields accepted in each manifest, see the [manifest reference](/docs/reference/manifests). The distinction between project relationships and task prerequisites is explained in [Workspaces, projects, and task graphs](/docs/explanation/workspace-model).

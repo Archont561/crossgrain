@@ -1,0 +1,49 @@
+---
+title: Set up and check the Crossgrain repository
+description: Install the repository development environment, run checks, and install hooks.
+---
+
+This guide is for contributors working in the Crossgrain repository. It is not an installation guide for a published Crossgrain package.
+
+## Install the development environment
+
+From the repository root, install the locked Pixi environment:
+
+```sh
+pixi install --locked
+```
+
+Pixi provisions the editable Python package and development tools. Crossgrain runs the commands declared in the workspace and project manifests; it does not install or activate environments itself.
+
+For the Linux Git-only/offline restore path, see [Develop Crossgrain offline with Isolock](/docs/how-to/offline-development). That path deliberately omits the editable package and runs the checked-out source through `PYTHONPATH`; the docs Bun package closure is not yet covered.
+
+## Run checks
+
+Validate the workspace and inspect the full check plan before running it:
+
+```sh
+pixi run --locked crossgrain validate
+pixi run --locked crossgrain plan check
+```
+
+Run the complete repository check:
+
+```sh
+pixi run --locked crossgrain check
+```
+
+This invokes repository policy and schema checks, import-boundary checks, project tests, documentation checks, and other configured tasks. The Python test task writes `coverage/python.xml`.
+
+For a narrower task, use `crossgrain list` to find it, then `crossgrain plan TASK` before `crossgrain run TASK`. The project task working directory is `crossgrain/`; root tasks run from the repository root.
+
+## Install Git hooks
+
+In a Git checkout, install Lefthook's configured hooks:
+
+```sh
+pixi run --locked lefthook install
+```
+
+The pre-commit checks staged content, including lint and secret scans. The pre-push hook runs import-boundary and non-slow tests. CI runs the complete check for relevant changes and may skip the Python suite when every changed path is an MDX file under `docs/`.
+
+For task graph and manifest details, see the [CLI reference](/docs/reference/cli) and [manifest reference](/docs/reference/manifests). The repository's root `SECURITY.md` file covers secret handling and its caveats.

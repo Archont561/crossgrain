@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lychee repository link-check policy",
+  "type": "object",
+  "required": ["no_progress", "include_fragments", "fallback_extensions"],
+  "properties": {
+    "no_progress": { "const": true },
+    "include_fragments": { "const": "anchor-only" },
+    "fallback_extensions": { "const": ["mdx", "md"] }
+  }
+}

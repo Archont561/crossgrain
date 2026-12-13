@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rumdl Markdown lint policy",
+  "type": "object",
+  "required": ["global", "per-file-ignores"],
+  "properties": {
+    "global": {
+      "type": "object",
+      "required": ["disable", "flavor", "respect-gitignore"],
+      "properties": {
+        "disable": { "const": ["MD013"] },
+        "flavor": { "const": "mdx" },
+        "respect-gitignore": { "const": true }
+      }
+    },
+    "per-file-ignores": {
+      "type": "object",
+      "required": [".vale/styles/write-good/README.md"],
+      "properties": {
+        ".vale/styles/write-good/README.md": { "const": ["MD040", "MD041"] }
+      }
+    }
+  }
+}

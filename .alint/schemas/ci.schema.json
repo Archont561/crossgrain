@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CI invokes the Crossgrain check gate",
+  "type": "object",
+  "required": [
+    "permissions",
+    "jobs"
+  ],
+  "properties": {
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "contents": {
+          "const": "read"
+        }
+      },
+      "required": [
+        "contents"
+      ]
+    },
+    "jobs": {
+      "type": "object",
+      "required": [
+        "check"
+      ],
+      "properties": {
+        "check": {
+          "type": "object",
+          "required": [
+            "timeout-minutes",
+            "steps"
+          ],
+          "properties": {
+            "timeout-minutes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "steps": {
+              "type": "array",
+              "allOf": [
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "run",
+                      "if"
+                    ],
+                    "properties": {
+                      "run": {
+                        "const": "pixi run --locked crossgrain check"
+                      },
+                      "if": {
+                        "const": "steps.changed.outputs.docs_only != 'true'"
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "run",
+                      "id"
+                    ],
+                    "properties": {
+                      "run": {
+                        "const": "pixi run --locked crossgrain run ci-lint"
+                      },
+                      "id": {
+                        "const": "changed"
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "run"
+                    ],
+                    "properties": {
+                      "run": {
+                        "const": "pixi run --locked crossgrain run secrets-history"
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "uses",
+                      "with"
+                    ],
+                    "properties": {
+                      "uses": {
+                        "pattern": "^actions/checkout@"
+                      },
+                      "with": {
+                        "type": "object",
+                        "required": [
+                          "fetch-depth"
+                        ],
+                        "properties": {
+                          "fetch-depth": {
+                            "const": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "uses",
+                      "with",
+                      "if"
+                    ],
+                    "properties": {
+                      "uses": {
+                        "const": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5"
+                      },
+                      "with": {
+                        "type": "object",
+                        "required": [
+                          "token",
+                          "files",
+                          "flags",
+                          "disable_search",
+                          "fail_ci_if_error",
+                          "version"
+                        ],
+                        "properties": {
+                          "token": {
+                            "const": "${{ secrets.CODECOV_TOKEN }}"
+                          },
+                          "files": {
+                            "const": "coverage/python.xml"
+                          },
+                          "flags": {
+                            "const": "python"
+                          },
+                          "disable_search": {
+                            "const": true
+                          },
+                          "fail_ci_if_error": {
+                            "const": true
+                          },
+                          "version": {
+                            "const": "v11.3.2"
+                          }
+                        }
+                      },
+                      "if": {
+                        "const": "steps.changed.outputs.docs_only != 'true'"
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "run",
+                      "if"
+                    ],
+                    "properties": {
+                      "run": {
+                        "const": "pixi run --locked crossgrain run repo-check"
+                      },
+                      "if": {
+                        "const": "steps.changed.outputs.docs_only == 'true'"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

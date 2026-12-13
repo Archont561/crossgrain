@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "enabledManagers": [
+    "bun",
+    "github-actions",
+    "pep621",
+    "pixi"
+  ],
+  "constraints": {
+    "pixi": "0.84.2"
+  },
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Group non-major Bun dependency updates",
+      "matchManagers": ["bun"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Bun non-major dependencies"
+    },
+    {
+      "description": "Group non-major Pixi dependency updates",
+      "matchManagers": ["pixi"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Pixi non-major dependencies"
+    },
+    {
+      "description": "Group non-major Python metadata updates",
+      "matchManagers": ["pep621"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Python non-major dependencies"
+    },
+    {
+      "description": "Group non-major GitHub Actions updates",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions non-major updates"
+    }
+  ]
+}

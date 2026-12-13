@@ -1,0 +1,278 @@
+"""Typed ontology and manifest schemas.
+
+Manifest models are validated by the runner. Graph and lifecycle models define
+an experimental interchange vocabulary; they do not themselves execute tasks,
+record runs, or implement release management.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+from enum import Enum
+from typing import Annotated, Literal
+
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    field_validator,
+    model_validator,
+)
+from .settings import ManifestSettings
+
+NonEmpty = Annotated[str, Field(min_length=1)]
+
+
+class CrossgrainModel(BaseModel):
+    """Common strict model: spelling mistakes are errors, not silently ignored."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class WorkspaceMetadata(CrossgrainModel):
+    name: NonEmpty | None = None
+    description: str | None = None
+    version: NonEmpty | None = None
+    metadata: dict[NonEmpty, JsonValue] = Field(default_factory=dict)
+    projects: list[NonEmpty] = Field(default_factory=list)
+    project_excludes: list[NonEmpty] = Field(default_factory=list)
+
+
+class ProjectMetadata(CrossgrainModel):
+    name: NonEmpty
+    description: str | None = None
+    version: NonEmpty | None = None
+    metadata: dict[NonEmpty, JsonValue] = Field(default_factory=dict)
+    kind: NonEmpty | None = None
+    languages: list[NonEmpty] = Field(default_factory=list)
+    tags: list[NonEmpty] = Field(default_factory=list)
+    dependencies: list[NonEmpty] = Field(default_factory=list)
+    sources: list[NonEmpty] = Field(default_factory=lambda: ["**/*"])
+
+    @field_validator("name")
+    @classmethod
+    def no_colon(cls, name: str) -> str:
+        if ":" in name:
+            raise ValueError("project names cannot contain a colon")
+        return name
+
+
+class ArtifactDefinition(CrossgrainModel):
+    path: NonEmpty
+    role: NonEmpty | None = None
+    format: NonEmpty | None = None
+
+
+class PixiTaskOptions(CrossgrainModel):
+    """Pixi environment and lock behavior for one task command."""
+
+    environment: NonEmpty
+    locked: bool = True
+
+    @field_validator("environment")
+    @classmethod
+    def valid_environment_name(cls, value: str) -> str:
+        if value != value.strip() or any(
+            ord(char) < 32 or ord(char) == 127 for char in value
+        ):
+            raise ValueError(
+                "Pixi environment name cannot have surrounding whitespace or control characters"
+            )
+        return value
+
+
+class TaskDefinition(CrossgrainModel):
+    command: NonEmpty
+    depends: list[NonEmpty] = Field(default_factory=list)
+    inputs: list[NonEmpty] | None = None
+    outputs: dict[NonEmpty, NonEmpty | ArtifactDefinition] = Field(default_factory=dict)
+    tags: list[NonEmpty] = Field(default_factory=list)
+    env: dict[NonEmpty, str] = Field(default_factory=dict)
+    require_env: NonEmpty | None = Field(
+        default=None,
+        validation_alias=AliasChoices("require-env", "require_env"),
+        serialization_alias="require-env",
+    )
+    pixi: PixiTaskOptions | None = None
+    cache: bool = True
+
+    @field_validator("require_env")
+    @classmethod
+    def valid_pixi_environment(cls, value: str | None) -> str | None:
+        if value is not None and (
+            value != value.strip()
+            or any(ord(char) < 32 or ord(char) == 127 for char in value)
+        ):
+            raise ValueError(
+                "Pixi environment name cannot have surrounding whitespace or control characters"
+            )
+        return value
+
+    @model_validator(mode="after")
+    def validate_environment_mode(self):
+        if self.require_env is not None and self.pixi is not None:
+            raise ValueError("require-env and pixi options cannot be combined")
+        return self
+
+    @field_validator("command")
+    @classmethod
+    def nonblank_command(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("command cannot be blank")
+        return value
+
+
+class DocumentationSettings(CrossgrainModel):
+    """Optional template paths, relative to the workspace root; builtin is reserved."""
+
+    readme_template: NonEmpty | None = None
+    agents_template: NonEmpty | None = None
+
+
+class WorkspaceDocumentationSettings(DocumentationSettings):
+    """Separate workspace-root templates from defaults for project documents."""
+
+    workspace_readme_template: NonEmpty | None = None
+    workspace_agents_template: NonEmpty | None = None
+    workspace_templates: dict[NonEmpty, NonEmpty] = Field(default_factory=dict)
+
+
+class WorkspaceManifest(CrossgrainModel):
+    workspace: WorkspaceMetadata
+    settings: ManifestSettings = Field(default_factory=ManifestSettings)
+    documentation: WorkspaceDocumentationSettings = Field(
+        default_factory=WorkspaceDocumentationSettings
+    )
+    tasks: dict[NonEmpty, TaskDefinition] = Field(default_factory=dict)
+
+
+class ProjectManifest(CrossgrainModel):
+    project: ProjectMetadata
+    documentation: DocumentationSettings = Field(default_factory=DocumentationSettings)
+    tasks: dict[NonEmpty, TaskDefinition] = Field(default_factory=dict)
+
+
+class ProjectNode(CrossgrainModel):
+    """A discovered project's metadata and workspace-relative root."""
+
+    root: NonEmpty
+    metadata: ProjectMetadata
+
+
+class TaskRef(CrossgrainModel):
+    project: NonEmpty | None = None  # None means workspace root
+    name: NonEmpty
+
+
+class TaskNode(CrossgrainModel):
+    ref: TaskRef
+    cwd: NonEmpty  # workspace-relative directory; root is '.'
+    definition: TaskDefinition
+
+
+class ProjectDependency(CrossgrainModel):
+    project: NonEmpty
+    prerequisite: NonEmpty
+
+
+class TaskDependency(CrossgrainModel):
+    task: TaskRef
+    prerequisite: TaskRef
+
+
+class WorkspaceOntology(CrossgrainModel):
+    """Resolved snapshot of definitions and edges, not an execution record."""
+
+    workspace: WorkspaceMetadata
+    projects: list[ProjectNode] = Field(default_factory=list)
+    tasks: list[TaskNode] = Field(default_factory=list)
+    project_dependencies: list[ProjectDependency] = Field(default_factory=list)
+    task_dependencies: list[TaskDependency] = Field(default_factory=list)
+
+
+class ArtifactRef(CrossgrainModel):
+    producer: TaskRef
+    name: NonEmpty
+
+
+class ArtifactInstance(CrossgrainModel):
+    artifact: ArtifactRef
+    run_id: NonEmpty
+    path: NonEmpty
+    digest: NonEmpty | None = None
+
+
+class TaskRunState(str, Enum):
+    PENDING = "pending"
+    READY = "ready"
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+    BLOCKED = "blocked"
+    CACHED = "cached"
+    CANCELLED = "cancelled"
+
+
+class TaskRun(CrossgrainModel):
+    run_id: NonEmpty
+    task: TaskRef
+    state: TaskRunState = Field(strict=False)
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    exit_code: int | None = None
+    artifacts: list[ArtifactInstance] = Field(default_factory=list)
+
+
+class ChangeKind(str, Enum):
+    ADDED = "added"
+    MODIFIED = "modified"
+    DELETED = "deleted"
+    RENAMED = "renamed"
+    UNKNOWN = "unknown"
+
+
+class FileChange(CrossgrainModel):
+    path: NonEmpty
+    kind: ChangeKind = Field(strict=False)
+    old_path: NonEmpty | None = None
+
+    @model_validator(mode="after")
+    def validate_old_path(self):
+        if self.kind == ChangeKind.RENAMED and self.old_path is None:
+            raise ValueError("renamed changes require old_path")
+        if self.kind != ChangeKind.RENAMED and self.old_path is not None:
+            raise ValueError("old_path is only valid for renamed changes")
+        return self
+
+
+class ChangeSet(CrossgrainModel):
+    base_revision: NonEmpty
+    changes: list[FileChange] = Field(default_factory=list)
+
+
+class OwnedFile(CrossgrainModel):
+    """Proposed ownership fact; a null project means workspace-owned."""
+
+    path: NonEmpty
+    project: NonEmpty | None = None
+
+
+class PolicyRule(CrossgrainModel):
+    """Proposed dependency boundary, not evaluated by the current runner."""
+
+    name: NonEmpty
+    effect: Literal["allow", "deny"]
+    source_tags: list[NonEmpty] = Field(default_factory=list)
+    target_tags: list[NonEmpty] = Field(default_factory=list)
+    description: str | None = None
+
+
+class ReleaseUnit(CrossgrainModel):
+    """Design model only; no release configuration or operations yet."""
+
+    name: NonEmpty
+    projects: list[NonEmpty] = Field(min_length=1)
+    strategy: Literal["independent", "fixed", "linked", "unversioned"]
+    version_source: NonEmpty | None = None

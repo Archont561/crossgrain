@@ -1,0 +1,31 @@
+---
+title: How caching works
+description: What Crossgrain fingerprints, when a task is cacheable, and what remains outside the cache.
+---
+
+Crossgrain's cache is a local optimization for tasks with declared inputs and outputs. It is not a sandbox and does not make an arbitrary shell command reproducible.
+
+## Eligibility and cache records
+
+Caching is considered only when all of these conditions hold:
+
+- workspace caching is enabled and the task has not set `cache = false`;
+- the task explicitly declares `inputs` (an empty list is still an explicit declaration);
+- the task declares at least one output; and
+- every direct prerequisite declares outputs.
+
+For an eligible task, Crossgrain fingerprints its command and working directory, declared input patterns and matching file contents, relevant workspace and project manifests, the project's declared source files, task environment and Pixi options, and direct prerequisite output metadata and contents. A cache hit also requires the declared outputs to still exist with the recorded content hashes.
+
+Cache records live locally under `.crossgrain/cache`. Crossgrain does not restore output files from a cache record; if an output is missing or differs, the task runs again.
+
+## What the fingerprint cannot know
+
+The cache does not automatically capture all state that can influence a shell command. Inherited environment variables, tool versions found on `PATH`, network responses, current time, external services, and other host state may be missing from the fingerprint. A task can therefore produce different results for the same recorded inputs.
+
+Declare every file that can affect a result, including relevant lockfiles and tool configuration. If correctness depends on ambient state that cannot be represented as inputs, set `cache = false` or invoke Crossgrain with `--no-cache`.
+
+## Fresh runs and watch mode
+
+`--fresh` bypasses cache hits for a run but updates eligible cache records. `--no-cache` disables both reads and writes. Watch mode polls the fingerprints of selected tasks and reruns when they change; it does not make tasks hermetic or monitor arbitrary external state.
+
+For the manifest fields, see [Task fields](/docs/reference/manifests#task-fields). For what artifact inspection reports, see [Artifacts and reports](/docs/reference/artifacts).

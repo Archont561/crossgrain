@@ -1,0 +1,4 @@
+# Shared defaults; tasks explicitly choose offline mode and an absolute site root.
+no_progress = true
+include_fragments = "anchor-only"
+fallback_extensions = ["mdx", "md"]

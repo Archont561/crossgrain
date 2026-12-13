@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run Python architecture checks and generate a coverage report",
+  "type": "object",
+  "required": [
+    "tasks"
+  ],
+  "properties": {
+    "tasks": {
+      "type": "object",
+      "required": [
+        "check-boundaries",
+        "test",
+        "test-fast"
+      ],
+      "properties": {
+        "check-boundaries": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "lint-imports .importlinter"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "test": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/checked-test"
+            },
+            {
+              "type": "object",
+              "required": [
+                "command",
+                "outputs"
+              ],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "--cov=crossgrain/src/crossgrain(?:\\s|$)"
+                    },
+                    {
+                      "pattern": "--cov-report=xml:coverage/python\\.xml(?:\\s|$)"
+                    }
+                  ]
+                },
+                "outputs": {
+                  "type": "object",
+                  "required": [
+                    "coverage"
+                  ],
+                  "properties": {
+                    "coverage": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "role",
+                        "format"
+                      ],
+                      "properties": {
+                        "path": {
+                          "const": "../coverage/python.xml"
+                        },
+                        "role": {
+                          "const": "coverage"
+                        },
+                        "format": {
+                          "const": "cobertura"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "test-fast": {
+          "$ref": "#/$defs/checked-test"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "checked-test": {
+      "type": "object",
+      "required": [
+        "depends"
+      ],
+      "properties": {
+        "depends": {
+          "type": "array",
+          "contains": {
+            "const": "check-boundaries"
+          }
+        }
+      }
+    }
+  }
+}

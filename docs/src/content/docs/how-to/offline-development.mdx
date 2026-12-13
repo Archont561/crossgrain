@@ -1,0 +1,94 @@
+---
+title: Develop Crossgrain offline with Isolock
+description: Restore locked Linux development profiles from the Crossgrain Git storage ref, then run Pixi offline.
+---
+
+Crossgrain's Isolock integration uses **Git-only dependency transport**: a clean checkout fetches the `isolock/v1` storage ref over Git and then materializes Pixi environments offline. Package-manager dependency acquisition does not contact Conda, PyPI, or npm registries during the offline sync step.
+
+This is not an operating-system network sandbox. Arbitrary tasks can still open network connections; the guarantee concerns Isolock/Pixi dependency acquisition and the documented offline commands.
+
+## Current scope and status
+
+- The repository pins Isolock **0.2.2** and defines `default`, `docs`, `release`, `gherkin`, and `jinja` profiles for Linux x86-64 (`linux-64`).
+- The editable local `crossgrain` package is omitted from restored profiles. Run Crossgrain from the checked-out source tree instead of installing a copied workspace package.
+- Profile plans, a generated default seed manifest, and the POSIX bootstrap script live under `.isolock/`. The repository ignores CAS payloads, Git transport state, and materialized profiles.
+- The docs profile currently restores its Pixi tools only. Isolock 0.2.2 rejects the repository's Bun lockfile as invalid, so the NPM package closure is not covered by offline restore. Docs typecheck/build tasks therefore are not yet covered by the full offline guarantee.
+- The production storage configuration targets `https://github.com/Archont561/crossgrain.git`, ref `isolock/v1`. No current-profile payloads have been published there, and a cold restore from that production ref has not been tested.
+- A separate throwaway local bare-Git roundtrip passed with one compact earlier `default` profile fixture: Isolock 0.2.2 published its payload manifest and profile to local `isolock/v2`; a cold code checkout fetched 141 selected blobs, completed `sync --locked --offline`, and `crossgrain validate` returned `Valid: 2 projects, 38 tasks`. This does not validate the current five-profile payloads or production GitHub storage.
+- The candidate ingestion manifest and generated seed manifest for the current profiles still need independent review against trusted upstream metadata and originals. Do not publish these candidates until that review is complete.
+
+## First restore from Git
+
+From a clean Linux x86-64 checkout with Git, `tar`, and a SHA-256 utility:
+
+```sh
+sh scripts/restore_isolock_profiles.sh --remote
+```
+
+The bootstrap script provisions the verified Isolock and Pixi seed tools, fetches the locked default plan and payload closure from Git, and performs `sync --locked --offline`. The helper then fetches each remaining profile closure from Git and runs the same offline sync. This restore flow has not yet been tested against the production remote.
+
+Git fallback transfers a broader storage snapshot, not a blob-selective pack. Isolock selects and verifies the required closure locally. Keep storage objects on the dedicated `isolock/v1` ref; do not check CAS payloads or materialized environments into the code branch.
+
+If the required plan objects and CAS payloads are already present locally, use:
+
+```sh
+sh scripts/restore_isolock_profiles.sh --offline
+```
+
+This mode performs no Git fetch. It fails if any required plan or artifact is absent.
+
+## Run Crossgrain from the checkout
+
+Because the editable workspace distribution is omitted, source the profile activation file, put `crossgrain/src` on `PYTHONPATH`, and run the checked-out module:
+
+```sh
+. .isolock/activate/default-linux-64
+PYTHONPATH="$PWD/crossgrain/src" "$(readlink -f .pixi/envs/default/bin/python)" \
+  -m crossgrain validate
+```
+
+Isolock activation prepends the restored profile's `bin/` to `PATH`; it does not set `PIXI_ENVIRONMENT_NAME` or `CONDA_PREFIX`. Its `python` launcher also sets a profile-specific `PYTHONPATH`, so the command above calls the underlying Pixi interpreter directly to add the checked-out source. Crossgrain tasks that require a Pixi environment marker may therefore reject this activation until an explicit, trustworthy environment-identity integration is designed. Do not set the marker blindly: an environment variable alone does not prove which dependencies are active. Restore the relevant profile before using its tools. Until Isolock supports the checked-in Bun lock format or an explicitly reviewed alternative captures its dependency closure, do not treat documentation checks as an offline-ready gate.
+
+## Publish the storage generation
+
+The GitHub Actions workflow `.github/workflows/isolock.yml` is adapted from Isolock's documented workflow template. Isolock 0.2.2 does not generate a workflow file; its adoption guide says to copy and review the template. This repository's workflow runs only by manual dispatch from the default code branch, validates the configured GitHub source and `isolock/v1` ref, and uses a write-scoped token only for publication.
+
+Publication has two phases. The workflow does not resolve versions or generate/rewrite profile plans.
+
+### 1. Review and publish payloads
+
+Review the candidate records in `isolock.ingest.json` and the seed manifest against trusted upstream metadata and originals. Then dispatch one payload run per registry and exact `NAME==VERSION` batch. For example:
+
+```sh
+gh workflow run isolock.yml \
+  -f operation=payloads \
+  -f registry=conda \
+  -f packages='_openmp_mutex==4.5 python==3.13.18' \
+  -f manifest=isolock.ingest.json
+```
+
+Repeat for each reviewed Conda, PyPI, npm, Cargo, or generic batch. For HTTPS pins (including generic tool seeds), select `generic_source=download`. For generic `file://` project inputs such as `pixi.toml` and `pixi.lock`, use `generic_source=workspace`; the workflow supplies the checked-out originals and does not download them. The manifest and selected pins must already be committed on the default code branch.
+
+The payload runs call `isolock ingest` and then `isolock push --manifest ... --remote origin`. Isolock uses non-force, linear Git publication to the ref configured by `isolock.toml`; the workflow checks that the configured destination is this repository and the configured ref is exactly `isolock/v1`.
+
+### 2. Lock and publish profiles
+
+After every artifact and byte-pinned input used by the profiles has been published, regenerate the five plans against the new payload commit and commit the updated plan files to the code branch:
+
+```sh
+for profile in default docs release gherkin jinja; do
+  isolock plan --profile "$profile" --platform linux-64
+done
+git add .isolock/plans
+git commit -m 'chore(deps): lock Isolock profiles to published storage'
+```
+
+Then dispatch the workflow once per profile, choosing `operation=profile` and the profile/platform. The workflow runs `isolock plan --ci` to verify the committed plan before `isolock push --profile`; it will fail closed if the plan is stale or the payload generation is incomplete. Do not force-push or rewrite the storage ref to bypass that check.
+
+The current manifest and seeds are still candidates, not independently reviewed pins. No current-profile payloads have been ingested or pushed to GitHub; review them before dispatching these jobs.
+
+## Verify offline behavior
+
+A successful profile plan does not prove that payloads have been published. After publication, test a clean checkout with cold Pixi and Isolock caches, restore from the Git ref, and run representative commands with `--locked --offline`. For the docs profile, first add successful Isolock-compatible coverage for Bun's dependency closure. Do not claim OS-level network isolation based on Isolock's offline options.
+
+See Isolock's [offline build tutorial](https://archont561.github.io/isolock/docs/tutorial-offline-build), [adoption guide](https://archont561.github.io/isolock/docs/guides/adoption), [reviewed ingestion guide](https://archont561.github.io/isolock/docs/guides/ingestion), and [profile materialization reference](https://archont561.github.io/isolock/docs/reference/profiles-materialize) for the upstream guarantees and boundaries.

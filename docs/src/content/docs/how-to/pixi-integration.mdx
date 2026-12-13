@@ -1,0 +1,69 @@
+---
+title: Integrate Pixi with Crossgrain
+description: Use Pixi for task environments while keeping Crossgrain as the command that plans and runs workspace tasks.
+---
+
+Pixi is optional. Crossgrain remains the entry point for workspace operations; use Pixi when you want it to provision dependencies or run a selected task in a named environment.
+
+## Install Crossgrain normally
+
+Install Crossgrain into your Python environment as described in [Install Crossgrain](/docs/how-to/install-crossgrain). Once its command is on `PATH`, invoke it directly:
+
+```sh
+crossgrain validate
+crossgrain list
+crossgrain plan app:build
+crossgrain run app:build
+```
+
+You do not need to prefix each command with `pixi run`.
+
+## Let Pixi provide Crossgrain's environment
+
+A repository may use Pixi to create the Python environment that contains Crossgrain and other developer tools. In that case, invoke Crossgrain through Pixi only at the outer boundary:
+
+```sh
+pixi install --locked
+pixi run --locked crossgrain validate
+pixi run --locked crossgrain run app:build
+```
+
+Once the environment is activated and `crossgrain` is on `PATH`, continue using `crossgrain ...` directly.
+
+## Run a task in a named Pixi environment
+
+If a particular task needs dependencies from a named Pixi environment, declare the integration on that task:
+
+```toml
+[tasks.feature-lint]
+command = "gherlint lint features"
+
+[tasks.feature-lint.pixi]
+environment = "gherkin"
+locked = true
+```
+
+Run it through Crossgrain:
+
+```sh
+crossgrain plan feature-lint
+crossgrain run feature-lint
+```
+
+When the current Pixi environment differs from `gherkin`, Crossgrain uses the inherited `PIXI_EXE` to run the command through `pixi run --locked --environment=gherkin`. If the current environment already matches, it runs the command directly. For this task-level integration, launch Crossgrain from a Pixi-managed environment so `PIXI_EXE` is available.
+
+Set `locked = false` only when you intentionally want Pixi to resolve outside the lock file.
+
+## Require an already-activated environment instead
+
+Use `require-env` when a task must run in an environment that the caller has activated. Crossgrain checks the requirement for the whole selected task graph but does not switch environments:
+
+```toml
+[tasks.publish-check]
+command = "python scripts/check_release.py"
+require-env = "release"
+```
+
+If the requirement is missing or mismatched, Crossgrain stops and prints a `pixi run --environment=release` hint. Conflicting requirements in one task graph fail; run separate compatible graphs. Do not combine `require-env` with the `[tasks.NAME.pixi]` options on the same task.
+
+For exact fields and constraints, see the [task manifest reference](/docs/reference/manifests#task-fields).

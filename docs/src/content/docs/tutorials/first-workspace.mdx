@@ -1,0 +1,98 @@
+---
+title: Explore your first workspace
+description: Learn how project relationships shape a task plan in a working example.
+---
+
+In this tutorial, you will explore a small workspace with a `core` project and an `app` project. You will see how a project dependency differs from a task prerequisite, then ask Crossgrain to plan and run an app build.
+
+By the end, the app build will have used an output produced by the core build. You do not need to author new files or edit configuration for this exercise; the build will write generated outputs.
+
+## Before you begin
+
+You need Python 3.11 or newer and Crossgrain installed. If you are using this repository checkout, install Crossgrain once from the repository root:
+
+```sh
+python -m pip install -e ./crossgrain
+```
+
+The example workspace is `crossgrain/examples/demo/`. Move into it:
+
+```sh
+cd crossgrain/examples/demo
+```
+
+## Discover the projects
+
+Validate the example before running any task:
+
+```sh
+crossgrain validate
+```
+
+You should see:
+
+```text
+Valid: 2 projects, 5 tasks
+```
+
+List the discovered projects:
+
+```sh
+crossgrain project list
+```
+
+The example contains `core` and `app`. The `app` project declares `core` as a project dependency in `packages/app/crossgrain.toml`. This describes a relationship between projects; it does not, by itself, schedule a task.
+
+## Connect the task graph
+
+The app's `build` task explicitly depends on `core:build`. Inspect the project graph:
+
+```sh
+crossgrain graph projects
+```
+
+It includes:
+
+```text
+app -> core
+core
+```
+
+Now inspect the task plan for just the app build:
+
+```sh
+crossgrain plan app:build
+```
+
+The plan is prerequisite-first:
+
+```text
+core:build
+app:build [selected] <- core:build
+```
+
+`app:build` is the task you selected. Crossgrain adds `core:build` because the app task declares it as a prerequisite.
+
+## Build the app
+
+Run the task graph:
+
+```sh
+crossgrain run app:build
+```
+
+Crossgrain runs `core:build` before `app:build`. The core task writes its declared `core_bundle` output. The app task receives that path through the `CROSSGRAIN_INPUT_CORE_BUNDLE` environment variable and uses the bundle to create its own output.
+
+List the declared outputs and check that they now exist:
+
+```sh
+crossgrain artifact list app:build
+```
+
+The list includes outputs from the selected task and its prerequisites. Existence means a file is present; it does not prove that the output is fresh or came from the most recent successful run.
+
+## What you learned
+
+You used a project dependency to describe the relationship between `app` and `core`, and a task prerequisite to express the build order. These are separate graphs: a project edge does not automatically create a task edge. The app task also consumed the core task's declared output without hard-coding its location.
+
+Continue with [how to run tasks](/docs/how-to/run-task), or look up [task selectors and options](/docs/reference/cli).

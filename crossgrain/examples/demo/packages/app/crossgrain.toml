@@ -1,0 +1,23 @@
+[project]
+name = "app"
+dependencies = ["core"]
+tags = ["application"]
+
+[tasks.build]
+command = "python scripts/build.py"
+depends = ["core:build"]
+inputs = ["scripts/*.py", "src.txt"]
+tags = ["build"]
+[tasks.build.outputs.app_bundle]
+path = "generated/app.txt"
+role = "bundle"
+format = "text"
+
+[tasks.test]
+command = "python scripts/test.py"
+inputs = ["scripts/*.py", "src.txt"]
+tags = ["check"]
+[tasks.test.outputs.app_tests]
+path = "generated/tests.xml"
+role = "tests"
+format = "junit"

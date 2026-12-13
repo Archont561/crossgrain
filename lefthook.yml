@@ -1,0 +1,30 @@
+# Install locally with: pixi run --locked lefthook install
+source_dir: scripts
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: lint-staged
+      run: pixi run --locked crossgrain run lint-staged
+    - name: secrets-staged
+      run: pixi run --locked crossgrain run secrets-staged
+
+commit-msg:
+  jobs:
+    - name: convco
+      script: convco.sh
+      runner: sh
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: non-slow-tests
+      run: "pixi run --locked crossgrain run ':test-fast' --tag non-slow"
+    - name: non-slow-repo-policy-tests
+      run: pixi run --locked crossgrain run repo-policy-test-fast
+
+# GitHub Actions runs this group using its base commit from the event payload.
+ci:
+  jobs:
+    - name: lint-changed
+      run: pixi run --locked crossgrain run lint-changed
