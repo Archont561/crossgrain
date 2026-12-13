@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "python_abi",
+  "version": "3.13",
+  "sha256": "9dc0cb6a20ebc7e9bcd8c6868f2bec083c114b0ba20b7118405c036533d5c522",
+  "filename": "python_abi-3.13-9_cp313.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/python_abi-3.13-9_cp313.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "tomlkit",
+  "version": "0.15.3",
+  "sha256": "7471ddcf2008624d98f6b82461fef84612486dca90160b15064f82f3621b0de2",
+  "filename": "tomlkit-0.15.3-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.3-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

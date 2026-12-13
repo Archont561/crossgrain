@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "idna",
+  "version": "3.21",
+  "sha256": "ec6a2dfb061a2a486adf44cf5d1af2dfd80459f2ad55d91c8ce1fe6957f8178f",
+  "filename": "idna-3.21-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/idna-3.21-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

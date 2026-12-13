@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "protobuf",
+  "version": "7.36.2",
+  "sha256": "a11bb58360f9eb4dd8bf36080e66adad2c16261e08a63572998c91b8e3c41a20",
+  "filename": "protobuf-7.36.2-py313h8e0dfa9_2.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.36.2-py313h8e0dfa9_2.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

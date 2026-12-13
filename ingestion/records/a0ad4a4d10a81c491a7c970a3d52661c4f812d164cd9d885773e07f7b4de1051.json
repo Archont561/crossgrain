@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "hatchling",
+  "version": "1.33.0",
+  "sha256": "c8d6e3b4fe83dbe1a78396bbb29bd6e982504f03c42994680d5d45f166a73d80",
+  "filename": "hatchling-1.33.0-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/hatchling-1.33.0-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

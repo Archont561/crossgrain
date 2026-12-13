@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "pytest",
+  "version": "8.4.2",
+  "sha256": "39f41a52eb6f927caf5cd42a2ff98a09bb850ce9758b432869374b6253826962",
+  "filename": "pytest-8.4.2-pyhcf101f3_1.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/pytest-8.4.2-pyhcf101f3_1.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

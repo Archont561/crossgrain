@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "gitleaks",
+  "version": "8.30.1",
+  "sha256": "85e94dc4f428d96c3af3813efcab698c59005f7b57678ce321e46f5486e58c74",
+  "filename": "gitleaks-8.30.1-hb0f4dca_0.conda",
+  "source": "https://prefix.dev/github-releases/linux-64/gitleaks-8.30.1-hb0f4dca_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

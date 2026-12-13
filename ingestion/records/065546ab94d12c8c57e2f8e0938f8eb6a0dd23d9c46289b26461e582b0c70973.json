@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "import-linter",
+  "version": "2.17",
+  "sha256": "4a63a0a1c79a8d6b297e8fca0bb4b591ea45ad3dee4998c361a1b6f4dfbaf3a9",
+  "filename": "import-linter-2.17-pyhd8ed1ab_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/import-linter-2.17-pyhd8ed1ab_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

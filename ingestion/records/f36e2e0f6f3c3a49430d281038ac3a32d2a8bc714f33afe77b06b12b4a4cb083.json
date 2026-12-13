@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "virtualenv",
+  "version": "21.17.2",
+  "sha256": "6fe489d399bffa26e9a05bcf0bf78516b8dda0cfaf4ed6ee267cfc7492650a27",
+  "filename": "virtualenv-21.17.2-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.17.2-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

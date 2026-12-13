@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "editables",
+  "version": "0.6",
+  "sha256": "bb826ff403b8195467e7cd5f504bc14767b424dac27bb225508ca2c1852554b2",
+  "filename": "editables-0.6-pyhcf101f3_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

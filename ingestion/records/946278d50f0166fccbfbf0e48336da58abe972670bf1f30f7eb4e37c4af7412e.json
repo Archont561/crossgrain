@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "python-build",
+  "version": "1.6.1",
+  "sha256": "28100eda1e92e786c25753d0ea9def9375d692726d2c76444a040be686b4dd9a",
+  "filename": "python-build-1.6.1-pyhc364b38_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/python-build-1.6.1-pyhc364b38_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "nodejs",
+  "version": "22.23.5",
+  "sha256": "fefe7c8b20019903863db5ecedad2e965b48baae8823b862c6621096ec3a7c7e",
+  "filename": "nodejs-22.23.5-h7cdbfde_2.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/nodejs-22.23.5-h7cdbfde_2.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

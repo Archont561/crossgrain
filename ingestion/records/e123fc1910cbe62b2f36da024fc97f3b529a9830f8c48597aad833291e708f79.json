@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "vale",
+  "version": "3.30.0",
+  "sha256": "557487221e5963d222317a7a0275b682d12112291ce6ad5cc0e8d3a1c0505d4e",
+  "filename": "vale-3.30.0-hee9eb32_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/vale-3.30.0-hee9eb32_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

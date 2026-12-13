@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "python-gil",
+  "version": "3.13.18",
+  "sha256": "ccc2df348afe4c8019e53c171933b34b225784d1c3cfcd0643bc300225040c55",
+  "filename": "python-gil-3.13.18-h4df99d1_101.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/python-gil-3.13.18-h4df99d1_101.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

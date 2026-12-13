@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "tox",
+  "version": "4.68.3",
+  "sha256": "fd0985ed736483db50f761e87e256e23dc55c474cbae1058c17da7ed6cbd0db5",
+  "filename": "tox-4.68.3-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/tox-4.68.3-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

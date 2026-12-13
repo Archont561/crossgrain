@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "rpds-py",
+  "version": "2026.9.1",
+  "sha256": "67fd7f97ec015ae8bff455cd12494bef714e6b82c2f17928eda8d71c66f86426",
+  "filename": "rpds-py-2026.9.1-py313ha296275_1.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/rpds-py-2026.9.1-py313ha296275_1.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

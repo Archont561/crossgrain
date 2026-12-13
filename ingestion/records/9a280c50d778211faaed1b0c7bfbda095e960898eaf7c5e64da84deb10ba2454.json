@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "uvloop",
+  "version": "0.23.0",
+  "sha256": "971d81b19f59d0c2be555b702e881102ea6994a35e6ac8c331dd81e6255a8852",
+  "filename": "uvloop-0.23.0-py313hd42f317_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/uvloop-0.23.0-py313hd42f317_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

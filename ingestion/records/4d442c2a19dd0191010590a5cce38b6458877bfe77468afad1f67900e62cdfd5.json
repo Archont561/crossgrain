@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "platformdirs",
+  "version": "4.14.10",
+  "sha256": "916d3612f71cef3b40ae0892c8c7c56188e404905e94cc61a36bd20cb43d6946",
+  "filename": "platformdirs-4.14.10-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/platformdirs-4.14.10-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

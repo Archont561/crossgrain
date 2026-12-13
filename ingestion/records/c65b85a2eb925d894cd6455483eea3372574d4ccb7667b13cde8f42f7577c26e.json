@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "libpython",
+  "version": "3.13.18",
+  "sha256": "80fc8a30a3cf3714b5457d99a632055cd8bbf4104d71dfd0f35fbf59b50db97f",
+  "filename": "libpython-3.13.18-hd51c5da_101_cp313.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/libpython-3.13.18-hd51c5da_101_cp313.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "python",
+  "version": "3.13.18",
+  "sha256": "476704d22ff735761f426b342a746f006b227393e3540a384140282f8b7298a4",
+  "filename": "python-3.13.18-hf47f18c_101_cp313.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/python-3.13.18-hf47f18c_101_cp313.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

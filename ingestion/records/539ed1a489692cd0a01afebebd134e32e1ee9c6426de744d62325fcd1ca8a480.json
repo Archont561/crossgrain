@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "trove-classifiers",
+  "version": "2026.9.21.13",
+  "sha256": "43cde9446d690a198ab5b35801d08e2926afe7202495aaa3df98702cb4a19f9a",
+  "filename": "trove-classifiers-2026.9.21.13-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

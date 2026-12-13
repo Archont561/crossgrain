@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "fastapi",
+  "version": "0.166.0",
+  "sha256": "b9b64d4e8a5a113163d2337cd74a1d263012ff7bac3c5ecda87d2dada00ae584",
+  "filename": "fastapi-0.166.0-h9f0b7d5_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/fastapi-0.166.0-h9f0b7d5_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

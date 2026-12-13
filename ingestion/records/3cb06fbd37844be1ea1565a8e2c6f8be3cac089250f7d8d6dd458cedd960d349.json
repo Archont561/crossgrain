@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "fastapi-core",
+  "version": "0.165.2",
+  "sha256": "d68d6a3c76809bea19a7be7d9888a6d2c8fe6baa5bc89c6e427a7ba801e1f4f3",
+  "filename": "fastapi-core-0.165.2-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.165.2-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

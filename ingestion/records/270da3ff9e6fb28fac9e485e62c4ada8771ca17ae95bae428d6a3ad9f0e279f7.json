@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "python-discovery",
+  "version": "1.9.11",
+  "sha256": "5b752bb2adf2f56b0c88460ad3e9464113c9be4abc6e378b93634ddd4559c8bd",
+  "filename": "python-discovery-1.9.11-pyh5ded981_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/python-discovery-1.9.11-pyh5ded981_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

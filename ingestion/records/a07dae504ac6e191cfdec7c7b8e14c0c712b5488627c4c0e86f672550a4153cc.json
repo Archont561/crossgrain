@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "cachetools",
+  "version": "8.0.5",
+  "sha256": "9da07ebca57d5c133a070d2d458690558bcc1c80567ab09a4a7c227fa7b509b7",
+  "filename": "cachetools-8.0.5-pyhd8ed1ab_0.conda",
+  "source": "https://conda.anaconda.org/conda-forge/noarch/cachetools-8.0.5-pyhd8ed1ab_0.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

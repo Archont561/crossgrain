@@ -1,0 +1,14 @@
+{
+  "registry": "conda",
+  "name": "readline",
+  "version": "8.3",
+  "sha256": "01b3fe073a66e321970d09e04b388708f8cbdca5cdfbfcb7c9eeb470ad10383d",
+  "filename": "readline-8.3-hd6e31c0_1.conda",
+  "source": "https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
