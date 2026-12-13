@@ -16,9 +16,9 @@ usage() {
         '       sh .isolock/bootstrap.sh --profile NAME --platform PLATFORM [--remote | --source DIR] [--offline]' \
         '       sh .isolock/bootstrap.sh --help' \
         '' \
-        'Profile mode provisions verified tool seeds. With --remote it fetches the' \
-        'locked profile closure from the Git storage ref, then performs offline sync.' \
-        'Without --remote, the required plan and CAS payloads must already be local.' \
+        'Profile mode provisions the verified Isolock seed, then runs' \
+        'isolock sync for the selected profile. This script and the' \
+        'isolock bootstrap alias are that same command: one step, one name.' \
         '' \
         'Restore an environment (default: active) from .isolock/blobs and' \
         '.isolock/environments/<environment>.manifest. With --remote, fetch' \
@@ -176,8 +176,7 @@ profile_bootstrap() {
     if [ "$offline" -eq 1 ]; then
         "$isolock_seed" sync --profile "$profile" --platform "$platform" --locked --offline
     else
-        "$isolock_seed" fetch --profile "$profile" --platform "$platform" --manifest "$manifest_digest"
-        "$isolock_seed" sync --profile "$profile" --platform "$platform" --locked --offline
+        "$isolock_seed" sync --profile "$profile" --platform "$platform" --manifest "$manifest_digest" --locked
     fi
 }
 case " $* " in *" --profile "*) profile_bootstrap "$@"; exit $?;; esac
