@@ -1,9 +1,9 @@
 """Verify and publish repository release artifacts."""
 
-from pathlib import Path
 import re
 import subprocess
 import tomllib
+from pathlib import Path
 
 from packaging.utils import (
     canonicalize_name,
@@ -88,6 +88,18 @@ def release_artifacts(root: Path) -> list[Path]:
     return files
 
 
+def conda_artifacts(root: Path) -> list[Path]:
+    conda_dir = root / "release-artifacts" / "conda"
+    if not conda_dir.exists():
+        return []
+    if conda_dir.is_symlink() or not conda_dir.is_dir():
+        raise SystemExit("unsafe conda artifacts directory")
+    packages = sorted(p for p in conda_dir.rglob("*.conda") if p.is_file())
+    if any(p.is_symlink() or p.stat().st_size == 0 for p in packages):
+        raise SystemExit("conda artifacts must be nonempty regular files")
+    return packages
+
+
 def validate_distribution_names(files: list[Path], metadata: dict) -> None:
     wheel, sdist = files[:2]
     try:
@@ -115,6 +127,7 @@ def verify(root: Path) -> tuple[str, str, list[Path]]:
 
 def publish_github(root: Path) -> None:
     repository, tag, files = verify(root)
+    conda = conda_artifacts(root)
     subprocess.run(
         [
             "gh",
@@ -122,6 +135,7 @@ def publish_github(root: Path) -> None:
             "create",
             tag,
             *(str(p) for p in files),
+            *(str(p) for p in conda),
             "--repo",
             repository,
             "--verify-tag",
