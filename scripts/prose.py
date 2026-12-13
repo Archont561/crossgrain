@@ -5,7 +5,7 @@ from pathlib import Path
 from _utils import run_checks
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGETS = ["docs/README.md", "docs/content"]
+TARGETS = ["docs/README.md", "docs/src/content"]
 
 
 def main() -> int:

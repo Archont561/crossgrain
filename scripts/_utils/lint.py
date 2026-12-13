@@ -144,7 +144,7 @@ def markdown_files(root: Path) -> list[str]:
 
 def link_command(markdown: list[str], *, root: Path, offline: bool) -> list[str]:
     """Check Markdown links, including docs-site routes and local anchors."""
-    site = root / "docs/content"
+    site = root / "docs/src/content"
     route_root = site if site.is_dir() else root
     command = [
         "lychee",

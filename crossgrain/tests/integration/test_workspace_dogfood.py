@@ -43,6 +43,7 @@ def test_dogfood_workspace_plan_and_task_contracts():
         "pixi-lock-check",
         "pyproject-check",
         "lint-repo",
+        "devcontainer-lint",
         "gherkin-lint",
         "jinja-lint",
         "backlog-config-check",
@@ -70,6 +71,7 @@ def test_dogfood_workspace_plan_and_task_contracts():
         "pixi-lock-check",
         "pyproject-check",
         "lint-repo",
+        "devcontainer-lint",
         "gherkin-lint",
         "jinja-lint",
         "backlog-config-check",
@@ -215,19 +217,21 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         "python scripts/check_pixi_lock.py",
         "validate-pyproject crossgrain/pyproject.toml",
         "python scripts/lint_repo.py",
+        "hadolint .devcontainer/Dockerfile",
         "/test/pixi run --locked --environment=gherkin -- gherlint lint crossgrain/features",
         "/test/pixi run --locked --environment=jinja -- python scripts/lint_jinja.py",
         "python scripts/validate_backlog_config.py",
         "isolock config check",
         "python scripts/validate_tox_config.py",
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
-        "/test/pixi run --locked --environment=docs -- bun run test:css",
+        "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
         "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml",
         "python -c \"print('Project tests complete')\"",
         "python -c \"print('Crossgrain checks complete')\"",
     ]
     assert [cwd for _, cwd in commands] == [
+        tmp_path,
         tmp_path,
         tmp_path,
         tmp_path,
@@ -272,13 +276,14 @@ def test_dogfood_check_failure_blocks_test_and_aggregate(tmp_path, monkeypatch):
         "python scripts/check_pixi_lock.py",
         "validate-pyproject crossgrain/pyproject.toml",
         "python scripts/lint_repo.py",
+        "hadolint .devcontainer/Dockerfile",
         "/test/pixi run --locked --environment=gherkin -- gherlint lint crossgrain/features",
         "/test/pixi run --locked --environment=jinja -- python scripts/lint_jinja.py",
         "python scripts/validate_backlog_config.py",
         "isolock config check",
         "python scripts/validate_tox_config.py",
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
-        "/test/pixi run --locked --environment=docs -- bun run test:css",
+        "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
     ]
     assert (
@@ -298,8 +303,8 @@ def test_documentation_scaffold_is_separate_and_planned():
     )
     assert not workspace.tasks["docs-build"].cache
     assert workspace.tasks["docs-build"].cwd == ROOT
-    assert (ROOT / "docs/content/docs/index.mdx").is_file()
-    assert (ROOT / "docs/app/api/search/route.ts").is_file()
+    assert (ROOT / "docs/src/content/docs/index.mdx").is_file()
+    assert (ROOT / "docs/src/app/api/search/route.ts").is_file()
     assert (ROOT / "bun.lock").is_file()
     workspace_package = json.loads((ROOT / "package.json").read_text())
     assert "docs" in workspace_package["workspaces"]

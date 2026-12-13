@@ -9,7 +9,7 @@ import pytest
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "scripts/_utils/__init__.py").is_file()
+    if (p / "crossgrain" / "crossgrain.toml").is_file()
 )
 
 
