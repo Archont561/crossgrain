@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "docs",
   "platform": "linux-64",
-  "configuration-digest": "274191a37c4da4ada609e2810660b0aa282a2ab53513f8f997a0b834861562d8",
+  "configuration-digest": "17f0611528bbd67ba12464e6e7771107dc5715a723950b6ad4d20922eac339a3",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -53,7 +53,7 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "963196d35814fc9b37fb9f739c58ea2c7e7929c2"
+    "commit": "68318d8bbcca23a0eb2dc4b621e7af7ad3cd5b5d"
   },
   "inputs": {
     ".isolock/npm/docs/bun.lock": "f4a6b1c1768c79db3abe8fccc810e4406f7764a9ca677ea8739159e05a6827fa",
