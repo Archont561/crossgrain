@@ -305,7 +305,7 @@ function validateMinimumOrderQuantity(quantity: number) {
 
 ## Rule of Three
 
-```
+```text
 Wait until you see duplication three times before extracting.
 Two occurrences might be coincidental. Three indicates a pattern.
 ```
