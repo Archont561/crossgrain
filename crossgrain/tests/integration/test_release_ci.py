@@ -29,7 +29,7 @@ def release_ci(tmp_path, monkeypatch):
     project = tmp_path / "crossgrain"
     project.mkdir(parents=True)
     (project / "pyproject.toml").write_text(
-        '[project]\nname="crossgrain"\nversion="0.1.0"\n'
+        '[project]\nname="crossgrain"\nversion="0.1.0"\n', newline="\n"
     )
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     subprocess.run(
@@ -51,7 +51,9 @@ def release_ci(tmp_path, monkeypatch):
     dist.mkdir(parents=True)
     (dist / "crossgrain-0.1.0-py3-none-any.whl").write_bytes(b"wheel")
     (dist / "crossgrain-0.1.0.tar.gz").write_bytes(b"source")
-    (tmp_path / "release-artifacts/CHANGELOG.md").write_text("release notes\n")
+    (tmp_path / "release-artifacts/CHANGELOG.md").write_text(
+        "release notes\n", newline="\n"
+    )
     for key, value in {
         "EXPECTED_COMMIT": commit,
         "GITHUB_REPOSITORY": "owner/repository",
@@ -129,7 +131,7 @@ def test_invalid_artifacts_or_changed_tag_never_publish(
     elif damage == "empty":
         wheel.write_bytes(b"")
     elif damage == "extra":
-        (dist / "other.txt").write_text("unexpected")
+        (dist / "other.txt").write_text("unexpected", newline="\n")
     elif damage == "wrong-name":
         wheel.rename(dist / "other-0.1.0-py3-none-any.whl")
     elif damage == "symlink":
@@ -167,7 +169,7 @@ def test_commit_output_is_required(release_ci, monkeypatch, value):
 def test_commit_output_settings_ignore_dotenv_and_return_path(release_ci, monkeypatch):
     root, module, _ = release_ci
     monkeypatch.chdir(root)
-    (root / ".env").write_text("GITHUB_OUTPUT=unexpected\n")
+    (root / ".env").write_text("GITHUB_OUTPUT=unexpected\n", newline="\n")
     monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
     assert module["CommitOutputEnvironment"]().output is None
     monkeypatch.setenv("GITHUB_OUTPUT", str(root / "path with spaces"))

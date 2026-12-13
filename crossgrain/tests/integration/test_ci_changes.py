@@ -40,7 +40,7 @@ def repository(tmp_path):
     git(tmp_path, "config", "core.autocrlf", "false")
     git(tmp_path, "config", "user.name", "Test")
     git(tmp_path, "config", "user.email", "test@example.invalid")
-    (tmp_path / "initial.py").write_text("value = 1\n")
+    (tmp_path / "initial.py").write_text("value = 1\n", newline="\n")
     git(tmp_path, "add", "initial.py")
     git(tmp_path, "commit", "-qm", "initial")
     return tmp_path
@@ -56,7 +56,7 @@ def test_pull_request_and_push_identify_docs_only(change_module, repository):
     base = git(repository, "rev-parse", "HEAD")
     document = repository / "docs/content/docs/guide with spaces.mdx"
     document.parent.mkdir(parents=True)
-    document.write_text("# Guide\n")
+    document.write_text("# Guide\n", newline="\n")
     commit(repository, "add docs")
     event = {"pull_request": {"base": {"sha": base}}}
     paths = change_module.changed_paths(repository, "pull_request", event)
@@ -107,10 +107,10 @@ def test_ci_lint_uses_changed_files_and_emits_docs_flag(
     base = git(repository, "rev-parse", "HEAD")
     doc = repository / "docs/guide.mdx"
     doc.parent.mkdir()
-    doc.write_text("# Guide\n\nUseful content.\n")
+    doc.write_text("# Guide\n\nUseful content.\n", newline="\n")
     commit(repository, "docs")
     event = tmp_path.parent / (tmp_path.name + "-event.json")
-    event.write_text(json.dumps({"before": base}))
+    event.write_text(json.dumps({"before": base}), newline="\n")
     output = tmp_path.parent / (tmp_path.name + "-output")
     monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
     monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
@@ -121,9 +121,9 @@ def test_ci_lint_uses_changed_files_and_emits_docs_flag(
     log = capsys.readouterr().out
     assert "+ rumdl" in log and "+ lychee" in log and "+ ruff" not in log
     base = git(repository, "rev-parse", "HEAD")
-    (repository / "changed.py").write_text("value = 1\n")
+    (repository / "changed.py").write_text("value = 1\n", newline="\n")
     commit(repository, "python")
-    event.write_text(json.dumps({"before": base}))
+    event.write_text(json.dumps({"before": base}), newline="\n")
     assert change_module.main() == 0
     assert output.read_text().endswith("docs_only=false\n")
     log = capsys.readouterr().out
@@ -174,21 +174,23 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
     (repository / "crossgrain.toml").write_text(
         "[workspace]\nprojects=[]\n"
         '[tasks.ci-lint]\ncommand="lefthook run ci --no-auto-install"\ncache=false\n'
-        '[tasks.lint-changed]\ncommand="python scripts/lint_changed.py"\ncache=false\n'
+        '[tasks.lint-changed]\ncommand="python scripts/lint_changed.py"\ncache=false\n',
+        newline="\n",
     )
     base = commit(repository, "configure ci hook")
     doc = repository / "docs/guide.mdx"
     doc.parent.mkdir()
-    doc.write_text("# Guide\n\nUseful content.\n")
+    doc.write_text("# Guide\n\nUseful content.\n", newline="\n")
     commit(repository, "change docs")
     event = tmp_path.parent / (tmp_path.name + "-hook-event.json")
-    event.write_text(json.dumps({"before": base}))
+    event.write_text(json.dumps({"before": base}), newline="\n")
     output = tmp_path.parent / (tmp_path.name + "-hook-output")
     bin_dir = tmp_path.parent / (tmp_path.name + "-bin")
     bin_dir.mkdir()
     shim = bin_dir / "pixi"
     shim.write_text(
-        '#!/bin/sh\n[ "$1" = run ] || exit 2\nshift\n[ "$1" = --locked ] || exit 2\nshift\nexec "$@"\n'
+        '#!/bin/sh\n[ "$1" = run ] || exit 2\nshift\n[ "$1" = --locked ] || exit 2\nshift\nexec "$@"\n',
+        newline="\n",
     )
     shim.chmod(0o755)
     env = os.environ.copy()
@@ -214,9 +216,9 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
     assert not (repository / ".git/hooks/pre-commit").exists()
 
     base = git(repository, "rev-parse", "HEAD")
-    doc.write_text("# Guide\n\n##Missing space\n")
+    doc.write_text("# Guide\n\n##Missing space\n", newline="\n")
     commit(repository, "break docs")
-    event.write_text(json.dumps({"before": base}))
+    event.write_text(json.dumps({"before": base}), newline="\n")
     output.unlink()
     failed = subprocess.run(
         ["crossgrain", "run", "ci-lint"],
@@ -234,7 +236,9 @@ def test_ci_settings_ignore_dotenv_and_parse_optional_paths(
     change_module, tmp_path, monkeypatch
 ):
     monkeypatch.chdir(tmp_path)
-    (tmp_path / ".env").write_text("GITHUB_EVENT_NAME=push\nGITHUB_OUTPUT=unexpected\n")
+    (tmp_path / ".env").write_text(
+        "GITHUB_EVENT_NAME=push\nGITHUB_OUTPUT=unexpected\n", newline="\n"
+    )
     for name in ("GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH", "GITHUB_OUTPUT"):
         monkeypatch.delenv(name, raising=False)
     settings = change_module.CIEnvironment()
@@ -252,7 +256,7 @@ def test_bad_ci_event_falls_back_without_skipping_checks(
     change_module, repository, tmp_path, monkeypatch, payload
 ):
     event = tmp_path.parent / (tmp_path.name + "-bad-event")
-    event.write_text(payload)
+    event.write_text(payload, newline="\n")
     output = tmp_path.parent / (tmp_path.name + "-bad-output")
     monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
     monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))

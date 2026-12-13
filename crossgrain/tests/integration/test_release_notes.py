@@ -29,7 +29,7 @@ def release_repo(tmp_path, monkeypatch):
     project = tmp_path / "crossgrain"
     project.mkdir(parents=True)
     (project / "pyproject.toml").write_text(
-        '[project]\nname="crossgrain"\nversion="0.1.0"\n'
+        '[project]\nname="crossgrain"\nversion="0.1.0"\n', newline="\n"
     )
 
     def git(*args):
@@ -68,7 +68,7 @@ def run_notes(root, monkeypatch):
     def fake_run(args, *a, **kw):
         if args[0] == "convco":
             Path(args[args.index("--output") + 1]).write_text(
-                "# Changelog\n\n## v0.1.0\n"
+                "# Changelog\n\n## v0.1.0\n", newline="\n"
             )
             return subprocess.CompletedProcess(args, 0)
         return real_run(args, *a, **kw)
@@ -147,7 +147,7 @@ def test_missing_artifact_environment_fails_closed(release_repo, monkeypatch, na
 
 def test_release_settings_are_typed_and_ignore_dotenv(release_repo, monkeypatch):
     monkeypatch.chdir(release_repo)
-    (release_repo / ".env").write_text("CROSSGRAIN_REHEARSAL=maybe\n")
+    (release_repo / ".env").write_text("CROSSGRAIN_REHEARSAL=maybe\n", newline="\n")
     monkeypatch.delenv("CROSSGRAIN_REHEARSAL")
     module = runpy.run_path(str(release_repo / "scripts/release_notes.py"))
     settings = module["load_release_settings"]()
@@ -178,7 +178,7 @@ def test_unsafe_paths_rejected_before_changelog_is_touched(
     release_repo, monkeypatch, variable
 ):
     output = release_repo / "release-artifacts/CHANGELOG.md"
-    output.write_text("keep existing notes")
+    output.write_text("keep existing notes", newline="\n")
     monkeypatch.setenv(variable, str(release_repo / "elsewhere"))
     with pytest.raises(SystemExit, match="unexpected or unsafe"):
         run_notes(release_repo, monkeypatch)

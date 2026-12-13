@@ -26,13 +26,13 @@ def test_impact_no_tasks_reverse_dependents_and_unknown(repo):
     git(repo, "commit", "-qm", "initial")
     clean = invoke("impact", "--base", "HEAD", "--json")
     assert clean.exit_code == 0 and json.loads(clean.stdout)["projects"] == []
-    (repo / "packages/beta/new.txt").write_text("change")
+    (repo / "packages/beta/new.txt").write_text("change", newline="\n")
     result = invoke("impact", "--base", "HEAD", "--json")
     assert result.exit_code == 0, result.output
     items = {p["project"]: p["reasons"] for p in json.loads(result.stdout)["projects"]}
     assert set(items) == {"alpha", "beta"}
     assert "dependency beta is affected" in items["alpha"]
-    (repo / "outside.txt").write_text("change")
+    (repo / "outside.txt").write_text("change", newline="\n")
     result = invoke("impact", "--base", "HEAD")
     assert result.exit_code == 0 and "workspace/unknown change" in result.stdout
     assert invoke("impact", "--base", "not-a-revision").exit_code == 1
@@ -45,7 +45,7 @@ def test_impact_includes_cross_project_task_edges_and_inputs(repo):
     child = repo / "packages/child"
     child.mkdir()
     (child / "crossgrain.toml").write_text(
-        '[project]\nname="child"\ndependencies=["alpha"]\n'
+        '[project]\nname="child"\ndependencies=["alpha"]\n', newline="\n"
     )
     git(repo, "init", "-q")
     git(repo, "config", "core.autocrlf", "false")
@@ -53,7 +53,7 @@ def test_impact_includes_cross_project_task_edges_and_inputs(repo):
     git(repo, "config", "user.name", "Crossgrain Test")
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "initial")
-    (repo / "packages/beta/schema.txt").write_text("change")
+    (repo / "packages/beta/schema.txt").write_text("change", newline="\n")
     result = invoke("impact", "--base", "HEAD", "--json")
     assert result.exit_code == 0, result.output
     reasons = {

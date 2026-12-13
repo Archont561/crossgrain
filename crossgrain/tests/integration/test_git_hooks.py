@@ -68,7 +68,8 @@ def hook_repo(tmp_path, monkeypatch):
     bin_dir.mkdir()
     shim = bin_dir / "pixi"
     shim.write_text(
-        '#!/bin/sh\n[ "$1" = run ] && shift\n[ "$1" = --locked ] && shift\nexec "$@"\n'
+        '#!/bin/sh\n[ "$1" = run ] && shift\n[ "$1" = --locked ] && shift\nexec "$@"\n',
+        newline="\n",
     )
     shim.chmod(0o755)
     monkeypatch.setenv("PATH", str(bin_dir) + os.pathsep + os.environ["PATH"])
@@ -85,13 +86,13 @@ def test_commit_message_hook_checks_original_argument_without_shell_expansion(
     sentinel = tmp_path / "should-not-exist"
     message = tmp_path / f"message $(touch {sentinel}) ' literal.txt"
     message.parent.mkdir(parents=True, exist_ok=True)
-    message.write_text("feat: valid subject\n\n# Git comment\n")
+    message.write_text("feat: valid subject\n\n# Git comment\n", newline="\n")
     hook = hook_repo / ".git/hooks/commit-msg"
     valid = subprocess.run(
         [str(hook), str(message)], cwd=hook_repo, capture_output=True, text=True
     )
     assert valid.returncode == 0, valid.stdout + valid.stderr
-    message.write_text("a bad commit message\n")
+    message.write_text("a bad commit message\n", newline="\n")
     invalid = subprocess.run(
         [str(hook), str(message)], cwd=hook_repo, capture_output=True, text=True
     )
@@ -124,9 +125,12 @@ def test_non_slow_task_excludes_only_slow_tests(tmp_path):
     manifest = tomllib.loads((ROOT / "crossgrain/crossgrain.toml").read_text())
     task = manifest["tasks"]["test-fast"]
     assert "non-slow" in task["tags"] and task["cache"] is False
-    (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers =\n    slow: slow test\n")
+    (tmp_path / "pytest.ini").write_text(
+        "[pytest]\nmarkers =\n    slow: slow test\n", newline="\n"
+    )
     (tmp_path / "test_samples.py").write_text(
-        "import pytest\ndef test_fast(): pass\n@pytest.mark.slow\ndef test_slow(): assert False\n"
+        "import pytest\ndef test_fast(): pass\n@pytest.mark.slow\ndef test_slow(): assert False\n",
+        newline="\n",
     )
     command = shlex.split(task["command"])
     command[0] = sys.executable
@@ -138,7 +142,7 @@ def test_non_slow_task_excludes_only_slow_tests(tmp_path):
 def test_pre_commit_blocks_staged_bad_markdown(hook_repo):
     git = ["git", "-C", str(hook_repo)]
     bad = hook_repo / "bad.md"
-    bad.write_text("# Missing separation\n##Missing space\n")
+    bad.write_text("# Missing separation\n##Missing space\n", newline="\n")
     subprocess.run([*git, "add", "-A"], check=True)
     result = subprocess.run(
         [*git, "commit", "-qm", "docs: add note"], capture_output=True, text=True
@@ -161,7 +165,9 @@ def test_commit_message_hook_fails_when_file_is_missing(hook_repo):
 
 def test_pre_commit_blocks_bad_shell_script(hook_repo):
     git = ["git", "-C", str(hook_repo)]
-    (hook_repo / "bad script.sh").write_text("#!/bin/sh\nprintf '%s\\n' $1\n")
+    (hook_repo / "bad script.sh").write_text(
+        "#!/bin/sh\nprintf '%s\\n' $1\n", newline="\n"
+    )
     subprocess.run([*git, "add", "-A"], check=True)
     result = subprocess.run(
         [*git, "commit", "-qm", "fix: check shell"], capture_output=True, text=True

@@ -25,11 +25,11 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
     ):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("#!/bin/sh\nprintf '%s\\n' \"$1\"\n")
+        path.write_text("#!/bin/sh\nprintf '%s\\n' \"$1\"\n", newline="\n")
     (tmp_path / ".github/workflows").mkdir(parents=True)
     ignored = tmp_path / "node_modules/vendor/bad.sh"
     ignored.parent.mkdir(parents=True)
-    ignored.write_text("#!/bin/sh\nprintf '%s\\n' $1\n")
+    ignored.write_text("#!/bin/sh\nprintf '%s\\n' $1\n", newline="\n")
     commands = []
     actual_run = subprocess.run
 
@@ -47,7 +47,9 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
         "./scripts/helper.bash",
         "./project/demo/scripts/run",
     }
-    (tmp_path / "project/demo/scripts/run").write_text("#!/bin/sh\nprintf '%s\\n' $1\n")
+    (tmp_path / "project/demo/scripts/run").write_text(
+        "#!/bin/sh\nprintf '%s\\n' $1\n", newline="\n"
+    )
     assert module["main"]() == 1
 
 
@@ -63,7 +65,7 @@ def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
     module["main"].__globals__["run_checks"] = lambda checks, *, cwd, verbose: 0
     (tmp_path / ".github/workflows").mkdir(parents=True)
     target = tmp_path / "target"
-    target.write_text("#!/bin/sh\necho safe\n")
+    target.write_text("#!/bin/sh\necho safe\n", newline="\n")
     generated_python = tmp_path / ".tox/platform/bin/python"
     generated_python.parent.mkdir(parents=True)
     generated_python.symlink_to(target)
@@ -80,6 +82,6 @@ def test_full_tree_rejects_shell_script_symlink(tmp_path, monkeypatch):
     module = runpy.run_path(str(ROOT / "scripts/lint_repo.py"))
     module["main"].__globals__["ROOT"] = tmp_path
     (tmp_path / ".github/workflows").mkdir(parents=True)
-    (tmp_path / "target").write_text("#!/bin/sh\necho safe\n")
+    (tmp_path / "target").write_text("#!/bin/sh\necho safe\n", newline="\n")
     (tmp_path / "link.sh").symlink_to("target")
     assert module["main"]() == 2

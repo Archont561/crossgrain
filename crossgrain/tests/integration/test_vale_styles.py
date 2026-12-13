@@ -43,7 +43,8 @@ def checks(result):
 def test_three_vendored_styles_apply_to_documentation(vale_tree):
     doc = vale_tree / "docs/src/content/example.mdx"
     doc.write_text(
-        "# Test\n\nFirstly, open the file.\n\nThis works!\n\nThere is an example.\n\nThis is clearly useful.\n"
+        "# Test\n\nFirstly, open the file.\n\nThis works!\n\nThere is an example.\n\nThis is clearly useful.\n",
+        newline="\n",
     )
     result = vale(vale_tree, doc)
     assert result.returncode != 0, result.stderr
@@ -59,8 +60,8 @@ def test_styles_are_scoped_to_docs_and_warnings_are_advisory(vale_tree):
     body = "# Test\n\nThis is clearly useful.\n"
     doc = vale_tree / "docs/src/content/example.mdx"
     other = vale_tree / "other.md"
-    doc.write_text(body)
-    other.write_text(body)
+    doc.write_text(body, newline="\n")
+    other.write_text(body, newline="\n")
     advice = vale(vale_tree, doc, "--no-exit")
     assert advice.returncode == 0 and "write-good.Weasel" in checks(advice)
     gate = vale(vale_tree, doc, "--minAlertLevel=error")
@@ -87,10 +88,10 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
     (vale_tree / "docs/README.md").write_text(
-        "# Documentation\n\nThis is clearly useful.\n"
+        "# Documentation\n\nThis is clearly useful.\n", newline="\n"
     )
     doc = vale_tree / "docs/src/content/example.mdx"
-    doc.write_text("# Example\n\nThis works well.\n")
+    doc.write_text("# Example\n\nThis works well.\n", newline="\n")
     result = subprocess.run(
         ["crossgrain", "run", "docs:prose"],
         cwd=vale_tree,
@@ -99,7 +100,7 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "write-good.Weasel" in result.stdout
-    doc.write_text("# Example\n\nThis works!\n")
+    doc.write_text("# Example\n\nThis works!\n", newline="\n")
     failed = subprocess.run(
         ["crossgrain", "run", "docs:prose"],
         cwd=vale_tree,
