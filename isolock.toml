@@ -39,7 +39,12 @@ platforms = ["linux-64"]
 environment = "docs"
 pixi-lock = "pixi.lock"
 pixi-manifest = "pixi.toml"
-# Bun lockfile parsing is currently rejected by Isolock 0.2.2; the docs profile covers Pixi tools only until that format is supported.
+# Root bun.lock is lockfileVersion 2 (Bun 1.4.2); chaste-bun 0.6.0 (Isolock 0.2.2)
+# accepts only 0..=1. .isolock/npm/docs/bun.lock is a derived docs-rooted v1 view with
+# identical package resolution (no dependency changes) for Isolock planning. The catalog
+# records the npm tarballs (sha256 + SRI) for the resolved linux-64 docs closure.
+javascript-lock = ".isolock/npm/docs/bun.lock"
+catalog = "isolock.catalog.json"
 omitted-workspace-packages = ["crossgrain"]
 
 [profiles.docs.platform-tools.linux-64.seeds.isolock]
