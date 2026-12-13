@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss-linux-x64-musl",
+  "version": "1.33.0",
+  "sha256": "f3a1a10f3c393db5ce03438035b94fcd48bc7b7b52bb97f76a3ed52784624441",
+  "filename": "lightningcss-linux-x64-musl-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

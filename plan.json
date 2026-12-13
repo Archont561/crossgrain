@@ -1103,6 +1103,2586 @@
       "version": "0.27",
       "registry": "Pypi",
       "digest": "6ad8a9a80480a5a833753f4e1c1b22cb01b8a5ad0015b1e9dbd4a5f8e898aba0"
+    },
+    {
+      "name": "@antfu/install-pkg",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "aca612ba75936c58179a6c7c89fc5e4b71a7b53f26dfc4bd3d3709b3c51b21f4"
+    },
+    {
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "registry": "Npm",
+      "digest": "e6eb8913a08b551436d65f9a5cfbdcc8006f58e6798226d24e695c25679b5e49"
+    },
+    {
+      "name": "@floating-ui/core",
+      "version": "1.8.0",
+      "registry": "Npm",
+      "digest": "c86371bdb19948a71591d36f23ec33d2b54e06503bd5c2e00a2dbbfa389622fd"
+    },
+    {
+      "name": "@floating-ui/dom",
+      "version": "1.8.0",
+      "registry": "Npm",
+      "digest": "b9511cc8fd8898c7c67143ff8dd93a3d427108632c801a546ae72ab1df3cd6a5"
+    },
+    {
+      "name": "@floating-ui/react-dom",
+      "version": "2.1.9",
+      "registry": "Npm",
+      "digest": "c60ae5915affc398222f7c24350069f2e4a3a18dd2ef641bc45ad6e0d4148739"
+    },
+    {
+      "name": "@floating-ui/utils",
+      "version": "0.2.12",
+      "registry": "Npm",
+      "digest": "fe0800a3de3d9c819bf63e525bf26080ce692969dda400c715780141a187928f"
+    },
+    {
+      "name": "@fuma-translate/react",
+      "version": "1.0.2",
+      "registry": "Npm",
+      "digest": "8b00f1e24e2bc03216f1f868d417db358b2cb5000a2a3c2435c086fa3a72ac38"
+    },
+    {
+      "name": "@fumadocs/tailwind",
+      "version": "0.1.5",
+      "registry": "Npm",
+      "digest": "32fb8099ca3ce63636092fa9f35473f984f01781b80352aa780383de104b73a3"
+    },
+    {
+      "name": "@fumari/image-size",
+      "version": "0.1.1",
+      "registry": "Npm",
+      "digest": "fdb7d642f5b3aec21518b7bb9044629a4c8af93886ed32a7265b910c94e95368"
+    },
+    {
+      "name": "@fumari/oxc-wasm",
+      "version": "0.1.0",
+      "registry": "Npm",
+      "digest": "30023faa597c140838f15e6e8f8e4486541c0a8ccd6832e9bb59ca8dec37b98a"
+    },
+    {
+      "name": "@iconify/types",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "5f7e04471bc860469083c4678e531de379a74dcf569c2715052e40cc8b25fce4"
+    },
+    {
+      "name": "@iconify/utils",
+      "version": "3.1.8",
+      "registry": "Npm",
+      "digest": "841576152ed8fa5f8cf89de22875c77a6dd3d1ebd0604ac5b46dff4e4c0fec20"
+    },
+    {
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "registry": "Npm",
+      "digest": "6c2df3ac33d4b8647191ad8942a579e6004be00c25846677eab85f04702d85b1"
+    },
+    {
+      "name": "@img/sharp-darwin-arm64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "eced7e4ac797fbd5010a5f79f65db13baf4e0dc82815df63a2a17051667463aa"
+    },
+    {
+      "name": "@img/sharp-darwin-x64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "ade99fc9cd018cb229d2fbaf39b75ea8b3031ccea4a3cc69cdf45cdaad003c5e"
+    },
+    {
+      "name": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "78bdb0bf89937cc6b97ee9ab98157f47d077702fead38ee598296716cc83f5b1"
+    },
+    {
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "621dcd7e48eabaa250f822f6cba9aabc77fc1349c448e1c2e46837c9049f4e70"
+    },
+    {
+      "name": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "7738f7ad3b97c4ff5bbb9ccc272e71717ba7b55c224fdd30fedfbf5a3ede20d4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "c91d56b600270fc6d8e04d9f48ace7c19f396223c51701a6b6f14637df585219"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "f84ec2e063e030d8aaa223f6461b01788544a8aac4b989d7e33b0c6e3797bc1b"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "29baae2bbcfc9925479c78c217d6b627d35abcf616d414193712d97c3865abce"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "48cad5a9fe74f8c42e34d450046f8590054065e5a9e15938351c3b681845c055"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "7a54b969b7566cbf453f55197b590be66815a4f535647cda22442cfd461fd8ca"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "608d489355053a22215a3f6cf0f5741f907c3b5ff38b7fb5c9f4e84e8298e008"
+    },
+    {
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "25dcf22711d68d794b89a424e5c9e765527ed5bc8d641ba45d3868c6a84026f7"
+    },
+    {
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "registry": "Npm",
+      "digest": "477d52ada4f4eb410c65d38c4593c998c0f85d3433d574ae55d0d9130cb1649e"
+    },
+    {
+      "name": "@img/sharp-linux-arm",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "e35509949b7258f221a2138533666276164a6b6bba9d7dc32325424ca05e2595"
+    },
+    {
+      "name": "@img/sharp-linux-arm64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "5e0db562d3aa96cabed71d41bf9b527f60140923096b91014565e298e34c1493"
+    },
+    {
+      "name": "@img/sharp-linux-ppc64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "290fe3c6b6615fa5d1ac60f977306e4b47570b85f1a245c3c2a4afeda4df4915"
+    },
+    {
+      "name": "@img/sharp-linux-riscv64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "90c333e5a2694d5a8702a4dc235f68e040bb2215333110c1c31b26bc63147782"
+    },
+    {
+      "name": "@img/sharp-linux-s390x",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "9fb27c5aa0132217475840c5b6379536ff45d4d43f9c5421e7151bd3881512c7"
+    },
+    {
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "30e90ad87be175bfa95d0b4ad0fc787967d0636724a8fec12d99254fadf3ccd5"
+    },
+    {
+      "name": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "b73a3d8c93e984da914dfdc8ec442b4839e590f613ee4b9ac153d98847a04466"
+    },
+    {
+      "name": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "f2eec07c3ae0d9f3b12ee16bb62a62e7fb439d8c1ce4d14e48614201356c5adf"
+    },
+    {
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "011130ad2328435c4bedb619466518ea5429150b5ae20eed9db8d5a40d65d5d9"
+    },
+    {
+      "name": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "8cc67371999100aa3505c4e5bbac7bfd3a475dbc7aec57d9290f98e52bd28ccc"
+    },
+    {
+      "name": "@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "50ea8a6132c239ca0d5a86649a8bd6882ad5bc148eeda91db8e5eb17253aac16"
+    },
+    {
+      "name": "@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "701cabe127252cefabef259ab0438aa5f8e61ade231f8202b671bdb81a528b06"
+    },
+    {
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37"
+    },
+    {
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "registry": "Npm",
+      "digest": "bc16f658c1f6d63e0c8738ab881d03f49f1955d8f853cdcb8f7d315cf62f0082"
+    },
+    {
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "registry": "Npm",
+      "digest": "70b16782a39ad16672e47c33473559a25bff9640214df91cb9dd153005d71a02"
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "registry": "Npm",
+      "digest": "09e2fd7a6d33bac00b0f2d8a40701c941fcc25c968be108568650f6a06b8fb22"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "registry": "Npm",
+      "digest": "f30a35f6af8c347d01b8ff2f8662272f7d986cf21b916704d86c249a90b97e25"
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "registry": "Npm",
+      "digest": "c64c71a119630d5abe8246889edf334b2ca9ddad094e20d623332956b1453ccf"
+    },
+    {
+      "name": "@mdx-js/mdx",
+      "version": "3.1.1",
+      "registry": "Npm",
+      "digest": "e075dc0b89256c396a6862d67c77afb5d8d2e649fb0d7e076d56fefb69b5fae3"
+    },
+    {
+      "name": "@next/env",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "27e7eb955a08dce98f1c881b4adf9afc1afa2f015c409a49707659fbbc3a2364"
+    },
+    {
+      "name": "@next/safe-image-optimization",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "b03d388cd15ef80ae29f56bb427e6466eab565f0131bfb31c26d03617fdc566a"
+    },
+    {
+      "name": "@next/safe-image-optimization-darwin-arm64",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "0670b50812febdbcf44090bc3202894d8caaa84fa3b348ce4b5eef6ab4ce9036"
+    },
+    {
+      "name": "@next/safe-image-optimization-darwin-x64",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "923263fb731cc752670fa2f7d5a169f0dda8f867429ee29784115f9c45e9939b"
+    },
+    {
+      "name": "@next/safe-image-optimization-freebsd-wasm",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "be9cf385d85c543b004e4236b25ca72ef4f925f479416dc860afd77004551a1a"
+    },
+    {
+      "name": "@next/safe-image-optimization-linux-arm64-gnu",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "6edb3c9686a4256d13f928e1fe1f44168c4a418d962fd6904d76942eb0f03ef9"
+    },
+    {
+      "name": "@next/safe-image-optimization-linux-arm64-musl",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "719b3d5200b0db86be22a3884442e14d61ce135e8f67749bebf6e4a877cff822"
+    },
+    {
+      "name": "@next/safe-image-optimization-linux-riscv64-gnu",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "0b429007fda7e9934df8b43578b0ba4393e167c9ca9fc9cb4e0d13d4b433997b"
+    },
+    {
+      "name": "@next/safe-image-optimization-linux-x64-gnu",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "c9bc974b0e3140ce54c33b88555ef94c440837f11f8c225ef89d6b2fe770bafb"
+    },
+    {
+      "name": "@next/safe-image-optimization-linux-x64-musl",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "1c5e32513794468d6a530c06d72b0c4ab0cebb84d58c50891909ebbcd27f9bed"
+    },
+    {
+      "name": "@next/safe-image-optimization-webcontainers-wasm",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "e8b412e973c53ccef1702998949d0d937404df332cb8368ebb59595df71d4b82"
+    },
+    {
+      "name": "@next/safe-image-optimization-win32-arm64-msvc",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "fdf32b41eee23d31306d83bc9742814368a90793a131f87b9b815a3a6a10a5f1"
+    },
+    {
+      "name": "@next/safe-image-optimization-win32-x64-msvc",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "0eaaeb9a0a181cd66ca19b665f800d09abaaec4cc53e367ae7f52c8ec4b2c422"
+    },
+    {
+      "name": "@next/swc-darwin-arm64",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "9d6b1950e2c45cd02304e415ebf0742cd9338b7f0e53104c2aa27cd39034f25a"
+    },
+    {
+      "name": "@next/swc-darwin-x64",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "0672b9f3ada00cf14692be2462a4ace6bfdf2b522299c1d8f3c7b585aec9ab68"
+    },
+    {
+      "name": "@next/swc-linux-arm64-gnu",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "8b4948756a1c2db3b538c6c8e949ad83a2adf4a88f78f58a127baa9dbba5d5fb"
+    },
+    {
+      "name": "@next/swc-linux-arm64-musl",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "9bb8296c6ad7e2471d6755e4534fc18bdc9edbdad52d355d86c1ed56a9bbb3e4"
+    },
+    {
+      "name": "@next/swc-linux-x64-gnu",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "e9ac880ec97d743f592dd6d8d0b05463e5a2a051f17cce99cc86c49113f86e92"
+    },
+    {
+      "name": "@next/swc-linux-x64-musl",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "80902ffb8ce46adbc653690dc24a66d79aaec1302c019491dd855b5dd5608915"
+    },
+    {
+      "name": "@next/swc-win32-arm64-msvc",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "1f82eec65b41ac96f5b7ce644fe539f872d0f4d36f987f7bdf0270a26c1396f1"
+    },
+    {
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "c20fe26643867a54cf8708ea52e7ce24c839d1a1fcb5e3982c0ccbd46fdb94a3"
+    },
+    {
+      "name": "@oxc-parser/binding-android-arm-eabi",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "21a3c36e79ff323fff2e269566e34b5b2ba299432b865b527448723b3fb62fd0"
+    },
+    {
+      "name": "@oxc-parser/binding-android-arm64",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "a26ddbf85d9b646bb02ad68b88b7b44ad565fa9943f59a006d75ef391445bbed"
+    },
+    {
+      "name": "@oxc-parser/binding-darwin-arm64",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "418e21dde37a8bf915be358be2f383da07498ebe0b498e4b243f5b71cc28ad4c"
+    },
+    {
+      "name": "@oxc-parser/binding-darwin-x64",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "e1481df68febdbe5c1e61a40523e7d556d61c53d4794db3edb612a797d9db6e8"
+    },
+    {
+      "name": "@oxc-parser/binding-freebsd-x64",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "8fc6952e4a252e7fcad4bc52d8b325a35007ab89267dbaf5959e92a2a14d1f8c"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm-gnueabihf",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "ef29213743ac27137e8c56b3b8ad97da7bd954f61f3c2ff345f5e8c79c0471b7"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm-musleabihf",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "dea7ac9bf6649fe144dd122a977e0fcbb680eec6f271c187f8ebce056f91c20f"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm64-gnu",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "9f1794ffcc56cdbb34fdf0af18d66146a806a0c557fadcd73d334cf5719e9dd5"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm64-musl",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "ed7eb64270124cb763de5b7d67c910e73ce7b4b7e9b5533bae15b69c9fb777af"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-ppc64-gnu",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "80bb5bff91410ae12dbc91d75194ef430ec55f52e05eb2d4720bb08dc84416e6"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-riscv64-gnu",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "7aece8fdafc471d6ad5d19e3ef7ec833805b875b373674414762efd379970d3a"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-riscv64-musl",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "f8f2704010be8a969f36dfaf63ef238dbd934c30463afdb3b76cde33812f5cd5"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-s390x-gnu",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "82c0243b9edc3443bfb7f87da0c54b90d04f4856ecf0040aa84b38abdb7606f3"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-x64-gnu",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "3c06cd85252c41dd02db33aa65878f8a3385d16794f78383335c1a4fc31eb019"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-x64-musl",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "35daa4b0f4dd75f69b9e8918b8a2c6d77aca18befb733c514341a71de6ad7cb9"
+    },
+    {
+      "name": "@oxc-parser/binding-openharmony-arm64",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "ef58caa845cee4b0a41520d86acf21ba2e4b0694ba22d2f9f3f89d3b24bc5d4f"
+    },
+    {
+      "name": "@oxc-parser/binding-win32-arm64-msvc",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "77beb17a9b8b500114ad75f21dea98a8b43b3bb83fca8537e4bbd608c89881cf"
+    },
+    {
+      "name": "@oxc-parser/binding-win32-ia32-msvc",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "c852160a7fd440eb298f8bd385c168728e3b7ee932f02d289e11289ae1df3f61"
+    },
+    {
+      "name": "@oxc-parser/binding-win32-x64-msvc",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "bb2481029de63375187c46a276f170fc7b9ef97dd1f993addcccfe673e63bb72"
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "7e1105c4141537ea62f08aafb0aa108f8f0626868a9ffdc8087cdb9b29b4d389"
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.161.0",
+      "registry": "Npm",
+      "digest": "87367a71ea639bb1a55dd16f4a1c94c83ec4e08ec0b45c024a114e783a929350"
+    },
+    {
+      "name": "@quansync/fs",
+      "version": "1.1.0",
+      "registry": "Npm",
+      "digest": "b42e8610d6452858e02ed0a8cc625daad161d1d4af02441a93b9f6d421d7d74a"
+    },
+    {
+      "name": "@radix-ui/react-accordion",
+      "version": "1.3.4",
+      "registry": "Npm",
+      "digest": "64bb010c2cee3f5cc4d125759bf302fd9fe35cda01c73a6f4898428a39a6d08c"
+    },
+    {
+      "name": "@radix-ui/react-arrow",
+      "version": "1.1.20",
+      "registry": "Npm",
+      "digest": "749c0e9901fa923f38a084b212feeabbfbf25c0488a050c31b99122859c15ffa"
+    },
+    {
+      "name": "@radix-ui/react-collapsible",
+      "version": "1.2.4",
+      "registry": "Npm",
+      "digest": "c6620a1863c3a2871af4026b1973a2edbf7e9769d767375b883e118df76fb081"
+    },
+    {
+      "name": "@radix-ui/react-collection",
+      "version": "1.2.3",
+      "registry": "Npm",
+      "digest": "25c8a1880131654f904084649f9c0fe260bbf579e5437c404300127a01211836"
+    },
+    {
+      "name": "@radix-ui/react-compose-refs",
+      "version": "1.1.7",
+      "registry": "Npm",
+      "digest": "214d68ac137488746e25b05c43874bded7c2ac0df160b362333c8e8c34817039"
+    },
+    {
+      "name": "@radix-ui/react-context",
+      "version": "1.3.2",
+      "registry": "Npm",
+      "digest": "cf1be4991c7aa464d87e72c72151192ea56469e65d9922aaba2348d10390b1f7"
+    },
+    {
+      "name": "@radix-ui/react-dialog",
+      "version": "1.3.4",
+      "registry": "Npm",
+      "digest": "acc4b45c50ff87fd5181d757b6e929d805f24e6b4586bfdc3b3fdffda92fe9d6"
+    },
+    {
+      "name": "@radix-ui/react-direction",
+      "version": "1.2.2",
+      "registry": "Npm",
+      "digest": "8789df499f4642ba6a42ecb1467d57870b8bd5f9ec968342d2ee37aa3d60d946"
+    },
+    {
+      "name": "@radix-ui/react-dismissable-layer",
+      "version": "1.2.4",
+      "registry": "Npm",
+      "digest": "6d3bacd9c74fbb978db4a869f7936cd79e81e01ec94c10edaa242ee3e013a24a"
+    },
+    {
+      "name": "@radix-ui/react-focus-guards",
+      "version": "1.2.2",
+      "registry": "Npm",
+      "digest": "3083bd28832815638e368b0d402a584a68c5b411965df0936bf7187933d10ece"
+    },
+    {
+      "name": "@radix-ui/react-focus-scope",
+      "version": "1.3.4",
+      "registry": "Npm",
+      "digest": "417c55a36af453b7ad3cc67c6e3870ccd746e44e6bb361780b847d43e6b78f4b"
+    },
+    {
+      "name": "@radix-ui/react-id",
+      "version": "1.1.6",
+      "registry": "Npm",
+      "digest": "a718da6a2dee0fd0eacea6d79ae2aca556b12b45c519a0d1c56ff9bfef1dadf9"
+    },
+    {
+      "name": "@radix-ui/react-navigation-menu",
+      "version": "1.4.4",
+      "registry": "Npm",
+      "digest": "af272a1dc97d8b9d06e96012fb674729a01b4c88ca5471ba582ccff712f36d6c"
+    },
+    {
+      "name": "@radix-ui/react-popover",
+      "version": "1.3.4",
+      "registry": "Npm",
+      "digest": "f47742719d0a1378992d9cc9deaf4f24f080a67090943995525b15a92321b1f4"
+    },
+    {
+      "name": "@radix-ui/react-popper",
+      "version": "1.4.3",
+      "registry": "Npm",
+      "digest": "0eb09e165121f67f2bae402b56e11958d193eeac864d9304626920c588f9c32b"
+    },
+    {
+      "name": "@radix-ui/react-portal",
+      "version": "1.2.3",
+      "registry": "Npm",
+      "digest": "189e3809888df7d7a0647a221fd502c2fcebb4844786e4aa2cc5c7867e98a233"
+    },
+    {
+      "name": "@radix-ui/react-presence",
+      "version": "1.1.13",
+      "registry": "Npm",
+      "digest": "b136ba9b713de138395afe59e7b1b23b7d8ee4b4cdf63e538c7cad540f0c5175"
+    },
+    {
+      "name": "@radix-ui/react-primitive",
+      "version": "2.2.3",
+      "registry": "Npm",
+      "digest": "9764917261c4545679b8e77fb377578d07c8eb30511f305d8b3b63d68498f94d"
+    },
+    {
+      "name": "@radix-ui/react-roving-focus",
+      "version": "1.2.4",
+      "registry": "Npm",
+      "digest": "f143a4e6a69aca7420cc22d22daaf8f5e401bb4851b0c6034e00f710dea830bc"
+    },
+    {
+      "name": "@radix-ui/react-scroll-area",
+      "version": "1.4.3",
+      "registry": "Npm",
+      "digest": "8afb6d0ce279195142938e9aa2b20c5ded8025cc1194649f4df720f9954ef9b5"
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "version": "1.5.3",
+      "registry": "Npm",
+      "digest": "740bdebbd2754c0d633b0cbbeba244ba29ac28312eca08d59233ea56fb7c4da4"
+    },
+    {
+      "name": "@radix-ui/react-tabs",
+      "version": "1.2.4",
+      "registry": "Npm",
+      "digest": "2d9be5da400e885620dbb971d00c87ddcd5ea1ab14d72326b2406c500651164e"
+    },
+    {
+      "name": "@radix-ui/react-use-callback-ref",
+      "version": "1.1.7",
+      "registry": "Npm",
+      "digest": "0e04e5b02fde3fc3d5a027d6679bc34c881ef4deb72c6746c920febe80bdfed4"
+    },
+    {
+      "name": "@radix-ui/react-use-controllable-state",
+      "version": "1.3.3",
+      "registry": "Npm",
+      "digest": "9f6ab963610549f2ab9e20d717f3eec8659629539adec89d8a20633fe35e7015"
+    },
+    {
+      "name": "@radix-ui/react-use-effect-event",
+      "version": "0.0.7",
+      "registry": "Npm",
+      "digest": "7ee5322d1e21786295d3ef6d7537f275ecaf54ddf413f9c6e590f56ffe071ca2"
+    },
+    {
+      "name": "@radix-ui/react-use-is-hydrated",
+      "version": "0.1.5",
+      "registry": "Npm",
+      "digest": "855bc5fd2359fc67721fc42ab965650e47f6f830279f9bf3b571ce61b569e03d"
+    },
+    {
+      "name": "@radix-ui/react-use-layout-effect",
+      "version": "1.1.6",
+      "registry": "Npm",
+      "digest": "e947a6505a97eb9614780116ca5c01c73120bb7ab8a9ef6111d73923381d8db5"
+    },
+    {
+      "name": "@radix-ui/react-use-previous",
+      "version": "1.1.6",
+      "registry": "Npm",
+      "digest": "27205d247645c262e37c0bb07b4ccb2fb85a6f8d6dc035d659777e0b28ea7e2f"
+    },
+    {
+      "name": "@radix-ui/react-use-size",
+      "version": "1.1.7",
+      "registry": "Npm",
+      "digest": "e769394d5ddd57d753d0c787b1ce091341324cf33d9c957f916fcf2ad45d19df"
+    },
+    {
+      "name": "@radix-ui/react-visually-hidden",
+      "version": "1.2.16",
+      "registry": "Npm",
+      "digest": "a60b6432ca9dda5209bbb1761ffb82a17f324ef615dacd1845fd04a9d6ec38c1"
+    },
+    {
+      "name": "@radix-ui/utils",
+      "version": "0.0.5",
+      "registry": "Npm",
+      "digest": "6abc5ab6081f0662a88f6363fc2aac995a1e2362753ff3cc66f94e21094a8186"
+    },
+    {
+      "name": "@ramka/react",
+      "version": "0.1.1",
+      "registry": "Npm",
+      "digest": "95ccc7a31b7cb1bfdd69e5d8bc5d9b7d8779d890add47975f7f540d2e2dfd050"
+    },
+    {
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "e4a24ae966dfe5eabce23281be428eda710502fda1fbe1610962e2cd9461962f"
+    },
+    {
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "57be15bda1d85b85ce1ea511fd0b98b77f59108b77e9336179a3056d37460b3f"
+    },
+    {
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "48e29b2522669b159d0d92dc19bfbd10b98b06fcc99c3b998892c8bf1eb5d9a9"
+    },
+    {
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "3a49a336b2878e5a5b9d6539a65372c6548717b276347a5dd7f57522fdc1f6bd"
+    },
+    {
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "81d708ab46cf4f935c1d22bb0b903eab081a77b45189863deddd94b721fbe596"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "85f59fbeeb034d771fffca7f36b020c8c478b22a82375b04c76809a0c47f892c"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "5a5c736953c11f1c5b6c5a9f726a710e01450d734b40dd79970a629c47130ace"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "8b13bfe390e75b63f3e0f265feea857cef60fcf38d708b51e7ac8e68aaaffb85"
+    },
+    {
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "2e66828f1792955b71df3953297cb5196c0c79932a6a8284d64b15aa2988ffcb"
+    },
+    {
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "79dc494711edaaac00936c49df2f04b337fd5eff7191ce4af484529a33c6e50d"
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "14cfdd6598724575571af8bc4a5c7a0caeb29376b90e294af45ca1989bd0b6ba"
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "2bb40d00d51c18b65ba2243948c0aad21cb748793765040ae9a6a4c8a533a8f5"
+    },
+    {
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "3f07c828d454ad0bb3d3b3cc69cfb1bf3b1762bcbae6ce2d0155967157994d99"
+    },
+    {
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "7cac3ebfe510e6380e37b991051f2e00ca40067a20c6861f6f5feffde7cc029a"
+    },
+    {
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "0466b35b3bf0ba7eaa90548c1c42dbd06bedc3364c7c23a477ccc772c02179ec"
+    },
+    {
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "9bbe8aedc80a2d9307443292115e11bcb42508671198a58f22c2b88f09246e21"
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
+      "registry": "Npm",
+      "digest": "1705b7ef154c758e2251e74f38f38cc6f7537291014c12b059fdc7c3fc9b37f5"
+    },
+    {
+      "name": "@shikijs/core",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "4e7491a8643b861dd1035f5693195fc8a0b63a6a24c6fdc4f9ff1f8fffd0ab4b"
+    },
+    {
+      "name": "@shikijs/engine-javascript",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "02c76acc3251c9381ca5f62108434e2dca5824c88f689f8d30608d6cb51dd202"
+    },
+    {
+      "name": "@shikijs/engine-oniguruma",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "3fdbe55cacc04f8af828e488df5791a5a9a5e4e1dea8777f9f1a6fb439ae7c7a"
+    },
+    {
+      "name": "@shikijs/langs",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "35be32fe65a4c82ff7ba1f2aaf2ef1fc81e72db8cdc1de022805b5c11a948506"
+    },
+    {
+      "name": "@shikijs/primitive",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "af8647aa83e6cec3a298d1833a9b7610f92b50294bc962447d6465b7d2863904"
+    },
+    {
+      "name": "@shikijs/themes",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "dbc29e7a6a9b1594ae1d83e0599617b42ca54d55672bbcf900672e9d08611e68"
+    },
+    {
+      "name": "@shikijs/types",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "59851f36e37a86125aa73c086b20c8880a1fea910f3c05ae9f9faf0579f71e6c"
+    },
+    {
+      "name": "@shikijs/vscode-textmate",
+      "version": "10.1.0",
+      "registry": "Npm",
+      "digest": "2a2c14196cf3677469134bfab5fbaa73d1e7dcffba0a5c11321dc5448c873aff"
+    },
+    {
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "registry": "Npm",
+      "digest": "a7cb7268be280ab518d450f8c3b07c86f23417225c0ab53691ed59b3067cceaf"
+    },
+    {
+      "name": "@swc/helpers",
+      "version": "0.5.24",
+      "registry": "Npm",
+      "digest": "2b71d8e442125cbbd03acde46127674fbe36a22358440f96181e2c8213e50e32"
+    },
+    {
+      "name": "@types/debug",
+      "version": "4.1.13",
+      "registry": "Npm",
+      "digest": "19bb8d72e15e4fd407fb1d416aba3c42dde61fc9d50cdfdd313b85d351e56388"
+    },
+    {
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "registry": "Npm",
+      "digest": "7a36d18f2a13dec9bf6b2f51ddfdefc9f7e11478a9d651f08149277f74b76850"
+    },
+    {
+      "name": "@types/estree-jsx",
+      "version": "1.0.5",
+      "registry": "Npm",
+      "digest": "51e4a90e34bab73ec7c2ab32d2a0f166e3a1675559d5e7200575317b7db8883f"
+    },
+    {
+      "name": "@types/hast",
+      "version": "3.0.5",
+      "registry": "Npm",
+      "digest": "a9b9ae07cbef416c00a5f1d7149ca03c5e20e7f5addb67203b7849ac80f1f761"
+    },
+    {
+      "name": "@types/mdast",
+      "version": "4.0.4",
+      "registry": "Npm",
+      "digest": "ca9d3f571a96c57b9412fa9ccc009a356990e5334ce2c56587218a2fa2d57ef3"
+    },
+    {
+      "name": "@types/mdx",
+      "version": "2.0.14",
+      "registry": "Npm",
+      "digest": "20c26e1c168ee8e2e6e09b6c7d20c0b020edfa46c9c4e846075d07f5115a3c96"
+    },
+    {
+      "name": "@types/ms",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "a07f7b4d84e44bd8c55e44ee084f3529d5b3bbb2f212ef1749aced718bcb6c09"
+    },
+    {
+      "name": "@types/node",
+      "version": "22.15.32",
+      "registry": "Npm",
+      "digest": "6d1dd221fa4ab5c370ac3fe9b8f90bdf471e9546852c7cacf2fb1214d7431c70"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.3",
+      "registry": "Npm",
+      "digest": "1d6df62163586f9794cfc73513343eed23ecf1b4267fd1d3e2e29bbf29234a5e"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "registry": "Npm",
+      "digest": "0782e1cd4af4a6a030843235a48e55dc690c36f9428b0b672dc53350806dcf21"
+    },
+    {
+      "name": "@types/unist",
+      "version": "2.0.11",
+      "registry": "Npm",
+      "digest": "367d955567082f39480be382e2d649ff65ab7ab8377e240841bade2df4dd123a"
+    },
+    {
+      "name": "@types/unist",
+      "version": "3.0.3",
+      "registry": "Npm",
+      "digest": "b50fd32f739207d1e8c96ef0b0c9dd003ef9cb0403c5b4eb71796b87332a2843"
+    },
+    {
+      "name": "@ungap/structured-clone",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "f481575dc2f23f404e3eec77eb6726bdf9c7d130f1b43f214291e601acf50996"
+    },
+    {
+      "name": "@unocss/autocomplete",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "128189eb2db6aaab2627d46d9bbccd2aaadce21a80631d4bf5beb297a395aedd"
+    },
+    {
+      "name": "@unocss/cli",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "65c4cdb15226273f73f4499360c5703ce7baa94a15269779c1af649bed2cf626"
+    },
+    {
+      "name": "@unocss/config",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "f5e2245517b162833221cdad263e2d0d12b9110ae26517c504dc3aba1b52519a"
+    },
+    {
+      "name": "@unocss/core",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "7b98ee7e288b5a6d2197ca31c2d2f23b079defd526b1f245cc929401d7935c65"
+    },
+    {
+      "name": "@unocss/extractor-arbitrary-variants",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "ff8735c1ccca1fa4b7c66c5f6f247ca01680d5e72a1b5f0a65bc02d3c8fb3f98"
+    },
+    {
+      "name": "@unocss/inspector",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "c53c79d1323d69dfe906349ca9b112aaedfe03448c44f87796d9e17511a1174f"
+    },
+    {
+      "name": "@unocss/preset-attributify",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "e94745a0f71ef8c953c852c742ba9c8e126851254bf336bc2b882a7232c4738b"
+    },
+    {
+      "name": "@unocss/preset-icons",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "3611508ac947a4fddf9fc2745c9bdb300742108efad7a1987b1e1c24939113b8"
+    },
+    {
+      "name": "@unocss/preset-mini",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "85b6f8b250a78ebb77f8eb5d82350da3837aec435c111d504a1034e24b1b5ea7"
+    },
+    {
+      "name": "@unocss/preset-tagify",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "16b30ddfab77a10bf133038a59a46c4a64c4d98de9fa0ebca2d9b34271a0b719"
+    },
+    {
+      "name": "@unocss/preset-typography",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "f0b8657910abfa27a6c70a66d38892822713fb299bae18d256f5d1e95105a178"
+    },
+    {
+      "name": "@unocss/preset-uno",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "2ad84b71ab2eea2f1f233b3f0563e599d93d03e9c4c75d6a648bd886dc68da3b"
+    },
+    {
+      "name": "@unocss/preset-web-fonts",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "e5389edd7588d7d5fdc7363fcb01cfa400671b611fef735fd39e888e0598fcd6"
+    },
+    {
+      "name": "@unocss/preset-wind",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "5b65a98ef3fd3722bb7aae1273bee9a18a746592e79556eedf67b27bff536de6"
+    },
+    {
+      "name": "@unocss/preset-wind3",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "709c57f4634472f3ad69efc016feed0e91cc77c675927e899f1862911ddfabf1"
+    },
+    {
+      "name": "@unocss/preset-wind4",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "dd25d883decbc7540e639d92a41e7c66e99a1bc1aebf30a0baba2b418e902407"
+    },
+    {
+      "name": "@unocss/rollup",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "7c26f2ee7191c732c212c77e27e990676112f46e78aa33ebbd99acd85fca35da"
+    },
+    {
+      "name": "@unocss/rule-utils",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "2c4329ca1baafe79cb4ddbe0745291e7cbcd56c8707a0dfae0b04c58e3e74183"
+    },
+    {
+      "name": "@unocss/transformer-attributify-jsx",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "37d9bdaff3081a16799a899a0a19157ca8b3862e08c92c2797a247c7692b04bf"
+    },
+    {
+      "name": "@unocss/transformer-compile-class",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "c14ba19129d86c0a94c8efe98d9cb71037107ea56daca44f5de7ee6761f6e736"
+    },
+    {
+      "name": "@unocss/transformer-directives",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "2a49c320740e32e86292f205109de3636768e59b40200217750d1ae97b4ffa43"
+    },
+    {
+      "name": "@unocss/transformer-variant-group",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "3385628817def6bf60eed013299a6e9d82834b2eb69d1cc472619874c48290b2"
+    },
+    {
+      "name": "@unocss/vite",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "0d3b81b6c11dd754263353306ee27d6a318731615b022bad698721f83943a4cd"
+    },
+    {
+      "name": "acorn",
+      "version": "8.19.0",
+      "registry": "Npm",
+      "digest": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf"
+    },
+    {
+      "name": "acorn-jsx",
+      "version": "5.3.2",
+      "registry": "Npm",
+      "digest": "d967b05e40c5396a56d70e0d3150477b969cb6cc1058d68bc2b95ab0159158cc"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.6.0",
+      "registry": "Npm",
+      "digest": "dfb386fd02161f963368be90e9c6616277a66442ce186dd8b953799a91d30c3b"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "6.2.3",
+      "registry": "Npm",
+      "digest": "e939cf5138d7a5d4e34100acd0153577b2953305931157a1cfe9faa56383911b"
+    },
+    {
+      "name": "astring",
+      "version": "1.9.0",
+      "registry": "Npm",
+      "digest": "422cca9707aca293e85eb54fdbbc5a0a167ad415236a325ff342e720e67afb49"
+    },
+    {
+      "name": "bail",
+      "version": "2.0.2",
+      "registry": "Npm",
+      "digest": "11719f7e1f7a31432177dd0cd987e7c967a826426d281c39c0025b474056c88b"
+    },
+    {
+      "name": "baseline-browser-mapping",
+      "version": "2.11.43",
+      "registry": "Npm",
+      "digest": "1ca03a649fd5d28125be6e3dfc0806752741cecac4e2705170f288e23013cebb"
+    },
+    {
+      "name": "cac",
+      "version": "7.1.1",
+      "registry": "Npm",
+      "digest": "c52908e4e79383130af27ee2932cfde45d8bd82e5a5f5a62929752bb1b8ebc1b"
+    },
+    {
+      "name": "caniuse-lite",
+      "version": "1.0.30001832",
+      "registry": "Npm",
+      "digest": "a2838068894ac39a4f011dda99a1be807dbcdd14e5af7b89a14653ef4161945b"
+    },
+    {
+      "name": "ccount",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "bdda8b4b3c7c3049bb118a9a01e3638033473b90c09f58eee1e9f2dda27984ca"
+    },
+    {
+      "name": "chalk",
+      "version": "6.0.1",
+      "registry": "Npm",
+      "digest": "22a5b05d62a304c950f24dedb466ea07fb4b458e58bb37b2fe2c69ed2c9ba6c3"
+    },
+    {
+      "name": "character-entities",
+      "version": "2.0.2",
+      "registry": "Npm",
+      "digest": "0805c120e1147a250a87ed8752265b3bce7a76c44e9728dec1d11380e21fbc3d"
+    },
+    {
+      "name": "character-entities-html4",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "a1cdca963945f3fbb4ac4932d4b8e54ceb66aba5a9bfc7254fb87a1f17cd04e6"
+    },
+    {
+      "name": "character-entities-legacy",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "f36404294f0713ab8e3a08f133195d3085d0367816fc6c74136babcf90fdc988"
+    },
+    {
+      "name": "character-reference-invalid",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "1c7cf768d20811f2e6e72b441986814c0264c668a19c73dd38ca10d66f3ecf02"
+    },
+    {
+      "name": "chokidar",
+      "version": "5.0.0",
+      "registry": "Npm",
+      "digest": "45d07ea7d57ee482c733ab3c547cc49edc1423bc231507e41ff99d2711f7f5e3"
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.7.1",
+      "registry": "Npm",
+      "digest": "a8bcf3309162b18c914f4f2440d0a5b176e3735e0787108b3be2d4ae7f470611"
+    },
+    {
+      "name": "client-only",
+      "version": "0.0.1",
+      "registry": "Npm",
+      "digest": "dcd7bc3868e2d3518d08944559952e4a68f581d89a84b6892de9fd8f40860b19"
+    },
+    {
+      "name": "cliui",
+      "version": "9.0.1",
+      "registry": "Npm",
+      "digest": "26d72549682051eb3e6ae24514ab8d15d21e2d7a54f3a58b0ecb58fe4c5971cd"
+    },
+    {
+      "name": "clsx",
+      "version": "2.1.1",
+      "registry": "Npm",
+      "digest": "6320104b491ca645120e8f99589ce663ff1fb337ba80066719a011bd95320303"
+    },
+    {
+      "name": "cn",
+      "version": "0.5.2",
+      "registry": "Npm",
+      "digest": "b7fefa571a2d3729ee3046ff9209e7ad2c72c66617aff02eee2b69b2730eb0c3"
+    },
+    {
+      "name": "collapse-white-space",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "7e2300655decce051cf4c8ece8cf997ed0c16ce6eb3cec975529d12cfa211d5e"
+    },
+    {
+      "name": "colorette",
+      "version": "2.0.20",
+      "registry": "Npm",
+      "digest": "3f7e2796633b00e3f05c5c19253afc38db5afb1c7a694bcd92bf4acb52264b62"
+    },
+    {
+      "name": "comma-separated-tokens",
+      "version": "2.0.3",
+      "registry": "Npm",
+      "digest": "88123eefbb07a6048efa112653c80f4a0ac2e993bd1388c00273e14de29ec886"
+    },
+    {
+      "name": "compute-scroll-into-view",
+      "version": "3.2.2",
+      "registry": "Npm",
+      "digest": "cbfc94cadffb3ab35d9d6d851fb411306a9aca41c0df48d3306c621f21f0a889"
+    },
+    {
+      "name": "concurrently",
+      "version": "10.1.0",
+      "registry": "Npm",
+      "digest": "2367ba70fe863aaecbb6d471ebf9b6f2105c26025eb7fa949e57b1408d16df50"
+    },
+    {
+      "name": "consola",
+      "version": "3.4.2",
+      "registry": "Npm",
+      "digest": "da9fde00a7cf8bc01706872b4b36e4791b6be5e5a3330b539c702aaf51fb0e71"
+    },
+    {
+      "name": "crossws",
+      "version": "0.4.17",
+      "registry": "Npm",
+      "digest": "380e5b836c5de04c04da711717a00be1e0c51c88bdb0ed9233e058c0e5ba2719"
+    },
+    {
+      "name": "css-tree",
+      "version": "3.2.1",
+      "registry": "Npm",
+      "digest": "4c06bfe733d006103a4c070dcf8e0a3b2eb6b6a83e20e21c32d2d3b9c3ffae0a"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4",
+      "registry": "Npm",
+      "digest": "398d2fefbbc0ccab66ae4d66b0398cc936f8c4647c06b7e6d423f0d2570e45fc"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "registry": "Npm",
+      "digest": "89c1ac9c946ee8905a875837114528e97eeae35e03be3190584b2216af43e4a7"
+    },
+    {
+      "name": "decode-named-character-reference",
+      "version": "1.3.0",
+      "registry": "Npm",
+      "digest": "b4399b50188513b31e4642b25437c9c309776aa34b6acb3eb18a0ee792e16f38"
+    },
+    {
+      "name": "defu",
+      "version": "6.1.7",
+      "registry": "Npm",
+      "digest": "c9a6777f6837633e4eba91ed78dbd0be2d27ab0d9c53948dac6b927c819fbcd3"
+    },
+    {
+      "name": "dequal",
+      "version": "2.0.3",
+      "registry": "Npm",
+      "digest": "941d90d6629878167d10d2a05d8c6df8f8fa13acc826616abb49db63ac6a5c35"
+    },
+    {
+      "name": "destr",
+      "version": "2.0.5",
+      "registry": "Npm",
+      "digest": "74e712f47d901d65965728643865cd47c85a59908f48de042deb96823bd20a64"
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "registry": "Npm",
+      "digest": "270dec0fc06cff86481da8af2dd8f18dee6b602790b14ef0e1c2c18d7da39427"
+    },
+    {
+      "name": "detect-node-es",
+      "version": "1.1.0",
+      "registry": "Npm",
+      "digest": "bc0bc6ee6c25bfd3db4e44dbaa210011dc5a1937a381bbbd92ad857bf5183678"
+    },
+    {
+      "name": "devframe",
+      "version": "1.2.6",
+      "registry": "Npm",
+      "digest": "dd601802b8cd6c8c0d1d29e0293e38f421e89f1cc5bfbb43f9c165b29da5362f"
+    },
+    {
+      "name": "devlop",
+      "version": "1.1.0",
+      "registry": "Npm",
+      "digest": "aed0b5ba97cc3aba851946766b1e4804e92a0d3b2051e047eed4e8bf508ecd5f"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "10.6.0",
+      "registry": "Npm",
+      "digest": "9f40e54c0586f30882ece0ee0d22654394b89321e89cb55e8faf12ed8ccff981"
+    },
+    {
+      "name": "esast-util-from-estree",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "ad6f17323638f570c321758896ba3dd52f10532187c39d2ebf4c4198e13169b9"
+    },
+    {
+      "name": "esast-util-from-js",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "6ee67b533393858541b9eb7c925ee471c5482710481f91dfbd5b83cf57c078f3"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "registry": "Npm",
+      "digest": "ba2755afc0e6c6705326711fd218ebe107a527eccbd6485155fde98ed000bee7"
+    },
+    {
+      "name": "escape-string-regexp",
+      "version": "5.0.0",
+      "registry": "Npm",
+      "digest": "c8b662afe8aa2b852ecc27d766e584a502f8351fbbd890611f2509bf083d28e6"
+    },
+    {
+      "name": "estree-util-attach-comments",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "640efb9d1982192a15d350c2376601312b4b4a1c91bb2ad0048ff81395f3852c"
+    },
+    {
+      "name": "estree-util-build-jsx",
+      "version": "3.0.1",
+      "registry": "Npm",
+      "digest": "3ed8dcf3e41fe8cc2acfa00f3e62f027145de5b0313d808ffd052a31aaa9bafd"
+    },
+    {
+      "name": "estree-util-is-identifier-name",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "fa9ffe7f957ff44a54894dd01e96851824e2f008181921585d69947a60eb702b"
+    },
+    {
+      "name": "estree-util-scope",
+      "version": "1.0.1",
+      "registry": "Npm",
+      "digest": "ca532af47c8cacda22a4751d07885aff0cda1f18a5617df6fa643846f08cef29"
+    },
+    {
+      "name": "estree-util-to-js",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "33f88a0ddeac66d04e99272ade194170dff4373c0d3ccad3819a5b940fe4287e"
+    },
+    {
+      "name": "estree-util-value-to-estree",
+      "version": "3.5.0",
+      "registry": "Npm",
+      "digest": "0eb02d7ba191b90c3e2a1685e961346cd223487070cd3c39ccb4332a09296459"
+    },
+    {
+      "name": "estree-util-visit",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "f90b917162557c516da75a1558df3097834342d3e9b11a248ade9faa9130a238"
+    },
+    {
+      "name": "estree-walker",
+      "version": "3.0.3",
+      "registry": "Npm",
+      "digest": "bbbdfdc16cd9ef099e474f55a4aa344103c01853727136a76ee165fa9d1c72b3"
+    },
+    {
+      "name": "extend",
+      "version": "3.0.2",
+      "registry": "Npm",
+      "digest": "1d91d0b0faa50cba223fa937c7b5a4a662968b1d78b3e59dca5c917dd5cf72b2"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "registry": "Npm",
+      "digest": "241ddcd9f31e2a1fca405326017dbb8333ce174198e887f0f96387c29f0d365e"
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.3",
+      "registry": "Npm",
+      "digest": "c77e7a5d5ff31dd7acea7c44d4a0455e0528cdacbd24a8cb6c82b66d239b587e"
+    },
+    {
+      "name": "fumadocs-core",
+      "version": "16.20.1",
+      "registry": "Npm",
+      "digest": "6514996f36ee21722d7d88a8df0da3f0c17e0b1aee323ec598dd1e53166dd85a"
+    },
+    {
+      "name": "fumadocs-mdx",
+      "version": "16.0.1",
+      "registry": "Npm",
+      "digest": "6f01121693328bfd30ed30b9b3e357af03b47b148195777c3ff471bf7ac5416f"
+    },
+    {
+      "name": "fumadocs-ui",
+      "version": "16.20.1",
+      "registry": "Npm",
+      "digest": "da469d380ea73cd13e2eb0961d24cf34dc538eb92c509080f736d7bec23ed975"
+    },
+    {
+      "name": "fzf",
+      "version": "0.5.2",
+      "registry": "Npm",
+      "digest": "177f1db37e2658b90df42923ba79f3b49b7e92330d60c80c85ef1348b38fb24e"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "registry": "Npm",
+      "digest": "7b13e1c81949ff4c1baae4ac4e34990492d5e8a86dab7e3b90027b1f5126935f"
+    },
+    {
+      "name": "get-east-asian-width",
+      "version": "1.7.0",
+      "registry": "Npm",
+      "digest": "371c7b094731ec5848025a7139eb05facc23cf18bd56ed8f755364e4b90ebd35"
+    },
+    {
+      "name": "get-nonce",
+      "version": "1.0.1",
+      "registry": "Npm",
+      "digest": "943112eb62102f2ef56bad6eb50a3fe12bc0b386da0893614d81c735baa05897"
+    },
+    {
+      "name": "github-slugger",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "ddde66e96b7d722ff2c3d478e7595aeccae7e75dde798d405510d862f1367d0f"
+    },
+    {
+      "name": "h3",
+      "version": "2.0.8",
+      "registry": "Npm",
+      "digest": "c7057a8d25d926432810454476d37c9f0c9ad5da94d159965b150b600c746f56"
+    },
+    {
+      "name": "hast-util-from-dom",
+      "version": "5.0.1",
+      "registry": "Npm",
+      "digest": "2fafecd79507fdecc3c472c3c775a678e2aabb35c74aeb3e67bc3635679ca93d"
+    },
+    {
+      "name": "hast-util-parse-selector",
+      "version": "4.0.0",
+      "registry": "Npm",
+      "digest": "df79b69d2c5a494758576fe4016f1082aecb7ae1cde7cb908ad539ba4d8d8884"
+    },
+    {
+      "name": "hast-util-to-estree",
+      "version": "3.1.4",
+      "registry": "Npm",
+      "digest": "853b99c1a55415527887f8b765c982670dd80d90a3cc432dca979f8197be1d09"
+    },
+    {
+      "name": "hast-util-to-html",
+      "version": "9.0.7",
+      "registry": "Npm",
+      "digest": "82d358c1823dab9d58851112a1e87b740dd66d1932c306c80620ffc33303f404"
+    },
+    {
+      "name": "hast-util-to-jsx-runtime",
+      "version": "2.3.7",
+      "registry": "Npm",
+      "digest": "8ad3f8b27948a58878e2a7798159d57cf91f7630ed933aafd4602b65b1ce5da3"
+    },
+    {
+      "name": "hast-util-whitespace",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "673f97f5bba3cac0184726f519a5750273e4434b839a769f4fbf09e4b4da2ceb"
+    },
+    {
+      "name": "hastscript",
+      "version": "9.0.3",
+      "registry": "Npm",
+      "digest": "7b188413457d96f839985bc308522f0b22e4aefefb52c8e1d09f321ac4ef80f4"
+    },
+    {
+      "name": "html-void-elements",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "301b6ef51a58d296bb3f837c4840211025a7e541f304d4a379e6062e45373530"
+    },
+    {
+      "name": "import-meta-resolve",
+      "version": "4.2.0",
+      "registry": "Npm",
+      "digest": "89d5895c64d5b1099df79ba1f6cf3f054fd0265cb5e17acb94de84d46bc01085"
+    },
+    {
+      "name": "inline-style-parser",
+      "version": "0.2.9",
+      "registry": "Npm",
+      "digest": "f3b563be8b03ad2ab099d32ae18028f56555e2900263e0d2be2034df7c71d7ff"
+    },
+    {
+      "name": "is-alphabetical",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "85dddfd165e6ac37b3229c3b1c181b92d1fdde68fd5a46acf8b14696c9729f81"
+    },
+    {
+      "name": "is-alphanumerical",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "b6f98de1bfab7ed76025357018b57593bacd2d177985cd04bbd2a5059d3ea92b"
+    },
+    {
+      "name": "is-decimal",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "62b6375ccb0869ca7c26ccb1e5049de4c4f272157894360b50cf8466fc4c1beb"
+    },
+    {
+      "name": "is-hexadecimal",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "6234c672b1134b6ebc8b162eb119a4b1beebc6cd9217bdc66b2b9822570f8d81"
+    },
+    {
+      "name": "is-plain-obj",
+      "version": "4.1.0",
+      "registry": "Npm",
+      "digest": "c71d874f7ab7cd560329b080ce790f9768dea503337fe2e2719a18e28be621f7"
+    },
+    {
+      "name": "jiti",
+      "version": "2.7.0",
+      "registry": "Npm",
+      "digest": "8dd0d365fb49c0e7cc42d6a00df6fb2da9056fc24492094346fc34ecdbcf28ca"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "d492f4278bb7234ceaa3c2638ef944e108ea17a23db7c6a2367c14fa725598cf"
+    },
+    {
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "e6fd2befa439a4934dd50a9283820a7b95725246a3251c60588f074aff20509a"
+    },
+    {
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "06e9d271513d7e3f08e680d5e48bb70543c13161ff41bc5b56934726d9a2e913"
+    },
+    {
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "c0b555fe6ec4c5c660503b1e87aad7ac90ba5af1e2cb1742155d485a39d5b973"
+    },
+    {
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "828e9a915d504a2796bdbe56643397d3ac639bf9abc629ba11163e7b7ef150a6"
+    },
+    {
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "b2a0af78c27da36a2449c2fe71eb3730e6c40d7aaab20bdc3689282432bb3117"
+    },
+    {
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "257b51498dfd90fc99b87afd28408ff9b53162e521db4e06a493e356b8536711"
+    },
+    {
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "048a00d8ef519a413e01907a5a50e01d7c4e86ddcde49a5020eed7747196b9f6"
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "fd485dfd57082c4ef864dd867fa87fd8e1a9b5d58ee85c2b76e28e42c8f3e1d3"
+    },
+    {
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "f3a1a10f3c393db5ce03438035b94fcd48bc7b7b52bb97f76a3ed52784624441"
+    },
+    {
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "9c211ef0a63a92626091f7c0a97b0ddb39b4278da5b11d13512b7eed9680bd7d"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "registry": "Npm",
+      "digest": "feb506faf3bdf4139826f521777c71b53c355f8eb6bcdd3220e16c5e131f1197"
+    },
+    {
+      "name": "longest-streak",
+      "version": "3.1.0",
+      "registry": "Npm",
+      "digest": "384446c12b28a0f29cd68b22871cff7c1001fdca5c173930e4eeb4811de210f6"
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.89.0",
+      "registry": "Npm",
+      "digest": "9520d59643eaea466c461d4a125d1c2101aaaf64c1a8444bc59c0e8faa080205"
+    },
+    {
+      "name": "magic-string",
+      "version": "1.4.5",
+      "registry": "Npm",
+      "digest": "2e945a13692fa8ad6bbfa159874fe4f7a12d7e04b7e5c0df5fd29c97fe7022e0"
+    },
+    {
+      "name": "markdown-extensions",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "9f1edb0a3630aab51c113d9bb8ba4f1fe6310c1d6b7812dc1dbf88cef228b9b0"
+    },
+    {
+      "name": "markdown-table",
+      "version": "3.1.0",
+      "registry": "Npm",
+      "digest": "da4361f20f3d772e763bb38896e4d42b5e89c9aa1a75a490af30ef29a526e910"
+    },
+    {
+      "name": "mdast-util-find-and-replace",
+      "version": "3.0.5",
+      "registry": "Npm",
+      "digest": "2679199747f8999b4fc68206848d692ebb5a02b4ad5ecd2421dffa2ddc26f061"
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "cd8c31a2d16c256c340322f19ad6673353ef2cd498ba0fca6dead0a310e90ced"
+    },
+    {
+      "name": "mdast-util-gfm",
+      "version": "3.1.0",
+      "registry": "Npm",
+      "digest": "96204c6cdf253e43ee1431b88c7e46015a26d2b6d1d688a0153ce96eaecbe642"
+    },
+    {
+      "name": "mdast-util-gfm-autolink-literal",
+      "version": "2.1.2",
+      "registry": "Npm",
+      "digest": "7393e420e3785f9555c1a302a2d28ca65089e584abaef0b6fedf01c63cc04f48"
+    },
+    {
+      "name": "mdast-util-gfm-footnote",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "d4d26b4257e56dffa0499654e3e812bee7490c71422ddfc0972e1b30930f117b"
+    },
+    {
+      "name": "mdast-util-gfm-strikethrough",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "624f42cf32ab405c198e77b889ec4c8269d93d6ed8f4d9a47356c78e5fb50a46"
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "23942e7674e325858e90928d2e6c1c84f7b6fac3d4d1accd682af8542a5b7f9f"
+    },
+    {
+      "name": "mdast-util-gfm-task-list-item",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "fe233f6425828acfdde196d6ebb5ebe272e34bed5c95972226362824ba515ff7"
+    },
+    {
+      "name": "mdast-util-mdx",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "4809428758bf3ed9e87c869786c216717e23df4242ad19d11f54bd12c0466941"
+    },
+    {
+      "name": "mdast-util-mdx-expression",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "e63aaa9cf6caedaf03662caa66ac1d93943b9c6ff8b7484dcb0d1f03e8382d7b"
+    },
+    {
+      "name": "mdast-util-mdx-jsx",
+      "version": "3.2.2",
+      "registry": "Npm",
+      "digest": "9482d9ac74fdabf555cdecfb05bddf765bafdfe3e6e15fdfa6c597961bb49e99"
+    },
+    {
+      "name": "mdast-util-mdxjs-esm",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "f62f301b48a383c8b6ff03e2a7091cfa96925af18de733cd59c1dad124dc7606"
+    },
+    {
+      "name": "mdast-util-phrasing",
+      "version": "4.1.0",
+      "registry": "Npm",
+      "digest": "001c22ccbb8f66b889e468ba33c86df25aaf9e2cea1ee1d827fb172431f09835"
+    },
+    {
+      "name": "mdast-util-to-hast",
+      "version": "13.2.2",
+      "registry": "Npm",
+      "digest": "68c085b8ccaa82fd55898a7920ed168c991d4c75eeeb7313d43d57817867b956"
+    },
+    {
+      "name": "mdast-util-to-markdown",
+      "version": "2.2.6",
+      "registry": "Npm",
+      "digest": "66183b71494fb4ed6320a9e36d1f4a111a6f41028d0228f6e2ef99c4821ef7f2"
+    },
+    {
+      "name": "mdast-util-to-string",
+      "version": "4.0.0",
+      "registry": "Npm",
+      "digest": "bbfe70a5652305df7e8e484f674975c69bddbbad048ced52dc71835e64bba37a"
+    },
+    {
+      "name": "mdn-data",
+      "version": "2.27.1",
+      "registry": "Npm",
+      "digest": "63985bd4ce64e9a0142d70465c3a7f54c488f3ef6da3f9512d54a728cde46870"
+    },
+    {
+      "name": "micromark",
+      "version": "4.0.3",
+      "registry": "Npm",
+      "digest": "2f3f1e4dfc15279ffd246cb739200dd7ce823d047d9648938c3e3ee50be5ee02"
+    },
+    {
+      "name": "micromark-core-commonmark",
+      "version": "2.0.4",
+      "registry": "Npm",
+      "digest": "84979e673035ced9448b39f2c6eabc9d6d543b53ec211d1be77fedf72564a5eb"
+    },
+    {
+      "name": "micromark-extension-gfm",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "35f3336120e336f7bf4737a93ca90b5549a353efc9496a31feec97215b756cf1"
+    },
+    {
+      "name": "micromark-extension-gfm-autolink-literal",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "c26bf2024d0741030b554cd784413776291ab4904c1ab45a55fb98e66e5cc3bf"
+    },
+    {
+      "name": "micromark-extension-gfm-footnote",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "a1b9858641efe4ddabf48062397663f9de3fdea1fb43b4c34faa9987eb6f2f8a"
+    },
+    {
+      "name": "micromark-extension-gfm-strikethrough",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "e3d9e7b8ee5d45c4c49835d2172492a5bb34f304dc5efbb68294f69a16d1c762"
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "version": "2.1.2",
+      "registry": "Npm",
+      "digest": "8398e26854cb955c07dfe6394203b9a491d4b77d0a23166102b7acd6030a63e1"
+    },
+    {
+      "name": "micromark-extension-gfm-tagfilter",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "576e1be7c054b25c378e084482bc7fdd05c1a213b544866220b27fed82784128"
+    },
+    {
+      "name": "micromark-extension-gfm-task-list-item",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "2af93a84aca7141d88f8967be748a2f84d5ac6dc7cdb14a62edcbbd8a27b11af"
+    },
+    {
+      "name": "micromark-extension-mdx-expression",
+      "version": "3.0.1",
+      "registry": "Npm",
+      "digest": "389dbd68db8764cbb075ea499112ff641aa47038554276091145879d0ab2650a"
+    },
+    {
+      "name": "micromark-extension-mdx-jsx",
+      "version": "3.0.2",
+      "registry": "Npm",
+      "digest": "1f9912c1b090ea4919e443f3bf82de8bc15ff77060d01686ab437dc2951f9f44"
+    },
+    {
+      "name": "micromark-extension-mdx-md",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "11c153f75cc8d3b1ef38593112d06a188493e3b6db33e2a69d04d98900361c87"
+    },
+    {
+      "name": "micromark-extension-mdxjs",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "bde1dd9bf5cd672596902ee91e4f095cba5ba9e94a47363ccd3864c398203e86"
+    },
+    {
+      "name": "micromark-extension-mdxjs-esm",
+      "version": "3.0.0",
+      "registry": "Npm",
+      "digest": "75e9a0e6e0dcdcd315ddfcc373ad51e33181ba3b4f9e81f5b5b26c809b06d5a0"
+    },
+    {
+      "name": "micromark-factory-destination",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "b4acd1721e4756a61f2482c3424344b8b01bdbf79180cf6e411ed491887bd8db"
+    },
+    {
+      "name": "micromark-factory-label",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "c65fb436893844fb5be29814dc2528a596236423c4c7e5b1130cd49b5bae8c1d"
+    },
+    {
+      "name": "micromark-factory-mdx-expression",
+      "version": "2.0.3",
+      "registry": "Npm",
+      "digest": "0da4ea8778e8366209ba0c8ea48fe498366fccebc95462feca809b860da498dc"
+    },
+    {
+      "name": "micromark-factory-space",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "5218d07cfd00f867e94f4197c9aac409fb8ea17c26ab38a124f9dd79ba8b8a3d"
+    },
+    {
+      "name": "micromark-factory-title",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "2e247f3d7ddef39cde036ee828a66ec410059b3963ce3e376160e48011f257b0"
+    },
+    {
+      "name": "micromark-factory-whitespace",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "57dc50841f76fac5cf46e093b8325397079e10406febebb6c58a58e1528a4fec"
+    },
+    {
+      "name": "micromark-util-character",
+      "version": "2.1.1",
+      "registry": "Npm",
+      "digest": "bacefea968d21cedf290ec319ec92e2bc20e4f7b02f62cb4ad1e7b07c5a45185"
+    },
+    {
+      "name": "micromark-util-chunked",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "a7b753059876eda10e9e14c024d1cf6eb3a2eb2021c79ef59fb483d72cda754a"
+    },
+    {
+      "name": "micromark-util-classify-character",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "ae1040e3100c019e183e474cb7f174eb436d856013169a0c8783a52519bacced"
+    },
+    {
+      "name": "micromark-util-combine-extensions",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "717cb91921ff540a2c776317f31ad005c3c45ec0ae1c188f1b99de621521b4b5"
+    },
+    {
+      "name": "micromark-util-decode-numeric-character-reference",
+      "version": "2.0.2",
+      "registry": "Npm",
+      "digest": "cd26a08f068727f3cc892e8f2549b85065362bd920506649386c791fe349db98"
+    },
+    {
+      "name": "micromark-util-decode-string",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "09ab2cda2d2f4fec4e3b829042866fa3d619d4c48c895233495a4ac49f325059"
+    },
+    {
+      "name": "micromark-util-edit-map",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "da60526f11a9853fdc86c18ceaa8eb7b5058c2537433e66b6ba7cf9d24cac334"
+    },
+    {
+      "name": "micromark-util-encode",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "c553824f256f5f99f8f8b172d25caa7b2270ece5a00774cd1dbbc8bf9cd9090a"
+    },
+    {
+      "name": "micromark-util-events-to-acorn",
+      "version": "2.0.3",
+      "registry": "Npm",
+      "digest": "4eb181e24aa4e9552862215c0dc9b512da2a7bd61b5b46864904dc94a6f3ded4"
+    },
+    {
+      "name": "micromark-util-html-tag-name",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "9d56df2779bb23785d208136430484ccedca4378bd36976c4793ace4c1cae077"
+    },
+    {
+      "name": "micromark-util-normalize-identifier",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "6687cbaaa6a420bad0e5ca2ea0dfaea409ba8dc9e13ca03059291da8b68ceb2d"
+    },
+    {
+      "name": "micromark-util-resolve-all",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "f7c8f03bdbdb16113879dadabc7091aa4277a1c106f202e05af164a917964555"
+    },
+    {
+      "name": "micromark-util-sanitize-uri",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "8fcf4cf2900f807194fc89fb3e4dd5e5b28143cb44e55955a9f31d764264547e"
+    },
+    {
+      "name": "micromark-util-subtokenize",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "10aca3d9ae4d1776f029fa6dbf5d9706291cbafc55ff39ba88141e65b7c59a8b"
+    },
+    {
+      "name": "micromark-util-symbol",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "d8d698fae34d4e5bcdc5caf552449dea8aa46709dc76caea815c931cbd61e222"
+    },
+    {
+      "name": "micromark-util-types",
+      "version": "2.0.3",
+      "registry": "Npm",
+      "digest": "766abb7b986c167f5d00feb235344b491241bb6299a04fe83f027e13239862f9"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "registry": "Npm",
+      "digest": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "registry": "Npm",
+      "digest": "5ae134779aa22c2c04b691d361bc1f3c004c354e81c7ee166ea1c6e848eedc4f"
+    },
+    {
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "registry": "Npm",
+      "digest": "490f38df1e0897cd3f415681393bd598d4b66ffd03cb2e95ead23c6df73f782f"
+    },
+    {
+      "name": "next",
+      "version": "16.5.1",
+      "registry": "Npm",
+      "digest": "35c0fe8dd2536f7347d4b1c75a963db54204cab397977242e6eba3b31b7ce5b1"
+    },
+    {
+      "name": "next-themes",
+      "version": "0.4.6",
+      "registry": "Npm",
+      "digest": "07e1be7d92087c76ac3cfc7b1ecc46cc42963678a48b5d7908f7b64b5db80bb3"
+    },
+    {
+      "name": "node-fetch-native",
+      "version": "1.6.7",
+      "registry": "Npm",
+      "digest": "f60116b7c99ef401e3c46ec7d3ad97d66f5ccf1fd45eee9a2d95136c981314a7"
+    },
+    {
+      "name": "nostics",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "5a7e03be5d4be0c979804173831b03a7a32f34b0e80d494cd3494976f5bb0eea"
+    },
+    {
+      "name": "npm-to-yarn",
+      "version": "3.2.0",
+      "registry": "Npm",
+      "digest": "345479db9e306db9be2f06092c08b94e1c8f20b398830502d836b91207c1077f"
+    },
+    {
+      "name": "ofetch",
+      "version": "1.5.1",
+      "registry": "Npm",
+      "digest": "0483ce6fbfce9f9d67eda8d2544bb8677737729b6a1b2fec7c3b8f290b4a51fa"
+    },
+    {
+      "name": "oniguruma-parser",
+      "version": "0.12.2",
+      "registry": "Npm",
+      "digest": "c36b254375a4b8c306d72bf3191cd5bff7a6b46d75d0fe4775f48eb68460d6b4"
+    },
+    {
+      "name": "oniguruma-to-es",
+      "version": "4.3.6",
+      "registry": "Npm",
+      "digest": "9a5cfbc395d460bb3fec9797c5f4d2dec88303f81f222c261f60422740f6058f"
+    },
+    {
+      "name": "oxc-parser",
+      "version": "0.153.0",
+      "registry": "Npm",
+      "digest": "91a2fb84710292affc43469ebf55b0d3259851b9af050f090d4e397b1a92aefb"
+    },
+    {
+      "name": "oxc-walker",
+      "version": "1.1.1",
+      "registry": "Npm",
+      "digest": "6714367964b67166c15df73d59971be4248d4c3c1c10cbd0e72568eaf6d70056"
+    },
+    {
+      "name": "package-manager-detector",
+      "version": "1.10.0",
+      "registry": "Npm",
+      "digest": "f3417257f7303af65c4c267f2ed3a08782ddb97a4a4d5d60998a5403ab4bfe18"
+    },
+    {
+      "name": "parse-entities",
+      "version": "4.0.2",
+      "registry": "Npm",
+      "digest": "2edcf2a9a2095627bad46b524ae17dff2c97ab4dd13fccc34e2dc407b2a87304"
+    },
+    {
+      "name": "pathe",
+      "version": "2.0.3",
+      "registry": "Npm",
+      "digest": "6e3b73bc5dbb7f8a108ff5d8459b07da04062e822c662339416525510696df36"
+    },
+    {
+      "name": "perfect-debounce",
+      "version": "2.1.0",
+      "registry": "Npm",
+      "digest": "2728cf47733e777bcb5c45c643832e8c7aa5185cb61403ea14cbeaa71673d156"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "registry": "Npm",
+      "digest": "d3aedb2807967b7eb37fd11b03b7e3701e725af79c650d0812ff7213f8f882d9"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "registry": "Npm",
+      "digest": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.23",
+      "registry": "Npm",
+      "digest": "d2cf324ff10baf8c34e1c79309bf2bfe15ee9b6e957f665737b9a9604c0744f1"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.34",
+      "registry": "Npm",
+      "digest": "524cdd605965ab2d602c9b1bc9387a2747b84a6f7ca6bb7dd6462e86168aada8"
+    },
+    {
+      "name": "property-information",
+      "version": "7.2.0",
+      "registry": "Npm",
+      "digest": "22ab7ee8774c8c3c90086f2fec7d2d4cca7c16ac795596ae16cf326c763606c7"
+    },
+    {
+      "name": "quansync",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "79ff9faf2d1e62ce5fe30b70cbe5718e1bd6a69777f10d0a65a0d209c6da201a"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "registry": "Npm",
+      "digest": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "registry": "Npm",
+      "digest": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e"
+    },
+    {
+      "name": "react-remove-scroll",
+      "version": "2.7.2",
+      "registry": "Npm",
+      "digest": "b9c7cc76fbd5cfb209e03b668228d56e14a76afc922434e5964f2d2f36ccf1cc"
+    },
+    {
+      "name": "react-remove-scroll-bar",
+      "version": "2.3.9",
+      "registry": "Npm",
+      "digest": "56a9b273c9217491f8426cf61c5a67cf03b1e76a56481f90e520429f6832d1f9"
+    },
+    {
+      "name": "react-style-singleton",
+      "version": "2.2.3",
+      "registry": "Npm",
+      "digest": "8cd3380ee25e0ac80060dcee138c61433862a992fc21d665da823efbfe43ff0f"
+    },
+    {
+      "name": "readdirp",
+      "version": "5.1.1",
+      "registry": "Npm",
+      "digest": "935a688197715ea14c184e4a56542d6abe99a75b2c6d805d24a4cdf36514d5a5"
+    },
+    {
+      "name": "recma-build-jsx",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "45a55b0633ae903ec5411fcefe2b74842b90ab7e4b1ac95194a92388b0275cb9"
+    },
+    {
+      "name": "recma-jsx",
+      "version": "1.0.1",
+      "registry": "Npm",
+      "digest": "de0434907774a471503261c92856f5f15fe5e0d216b5ef02d4e5dec5c8582d11"
+    },
+    {
+      "name": "recma-parse",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "3bd60f2ad294e7d0b0900e61bc4e9e7e7815cefeab9da5093808dade49135fcd"
+    },
+    {
+      "name": "recma-stringify",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "ed5b3fabc716dea652de84017cca9564c7ae1f1070f41f3cc8f7a9f6a0d8629f"
+    },
+    {
+      "name": "regex",
+      "version": "6.1.0",
+      "registry": "Npm",
+      "digest": "0ae0b62eb4001fe41323c68de5b817bcaa6a8f4121303c3a642adc05b46dba91"
+    },
+    {
+      "name": "regex-recursion",
+      "version": "6.0.2",
+      "registry": "Npm",
+      "digest": "0099aee04c6e7f912ae29e2e900bc5b4c3f837836e632a9c358a7e714fca04e6"
+    },
+    {
+      "name": "regex-utilities",
+      "version": "2.3.0",
+      "registry": "Npm",
+      "digest": "b952edd3197f36694e1e3b72a0f3131c515b256789f98d13d193ee03b2f3ecf5"
+    },
+    {
+      "name": "rehype-recma",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "78094a93b225fd2acd46af9189a6c86e3acfc7a0537a8c949a2bb3737f8bcae0"
+    },
+    {
+      "name": "remark",
+      "version": "15.0.1",
+      "registry": "Npm",
+      "digest": "803cf4fdbae094322ea37b7286294307f0cc72e99ce6b7e2de984027cf3dead9"
+    },
+    {
+      "name": "remark-gfm",
+      "version": "4.0.1",
+      "registry": "Npm",
+      "digest": "a5c7441a02eb0c5f5b0a15b23f04c2a00b9faf698dc3dfb4e5c1a1d0991d4259"
+    },
+    {
+      "name": "remark-mdx",
+      "version": "3.1.1",
+      "registry": "Npm",
+      "digest": "c6970770ff670b7684aa928a5dff0e71a071deb580282449b51b00c67893e085"
+    },
+    {
+      "name": "remark-parse",
+      "version": "11.0.0",
+      "registry": "Npm",
+      "digest": "381d16667f0d394ac045dad61cea875d680a49eae0cbe88a87b0259dc4b2dd33"
+    },
+    {
+      "name": "remark-rehype",
+      "version": "11.1.2",
+      "registry": "Npm",
+      "digest": "7bb4ca02a6fe89bbfa5e56485bb5086e2cfa13bbbf7455cd29faac20a6eeaa82"
+    },
+    {
+      "name": "remark-stringify",
+      "version": "11.0.0",
+      "registry": "Npm",
+      "digest": "b2190b6baf1b5e6e1b36f23c24c1658f2dab1a4315370435530cd8f78c390175"
+    },
+    {
+      "name": "rolldown",
+      "version": "1.4.0",
+      "registry": "Npm",
+      "digest": "319e0723f9e524361b84823a726ffc8922ea7ff3605b6037a47651c0fe9c5253"
+    },
+    {
+      "name": "rou3",
+      "version": "1.0.0",
+      "registry": "Npm",
+      "digest": "25aec0fa32fbfbb2bbaf801c1db3886bd97389f59344cbcd798a73712cee28e1"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "registry": "Npm",
+      "digest": "2312f8ffd9726ffd7bd53ea12c5f13663d09a3dc3326f448c70b88f5ef6fac82"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "registry": "Npm",
+      "digest": "302995d590e3c0a11eeb40d1d0f299c1df1800135d599d85cdd5faeb614f32d6"
+    },
+    {
+      "name": "scroll-into-view-if-needed",
+      "version": "3.2.1",
+      "registry": "Npm",
+      "digest": "ebf8ee4b3b0c746a15bdc35abdcdf043bdfbf8d0fdfb6b8cfd5ccbb2555fe108"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "registry": "Npm",
+      "digest": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf"
+    },
+    {
+      "name": "sharp",
+      "version": "0.35.6",
+      "registry": "Npm",
+      "digest": "a25cc735c6353da86410bbdbd2d8de88d66f6bf392cb791f2a70c3b784df2022"
+    },
+    {
+      "name": "shell-quote",
+      "version": "1.12.0",
+      "registry": "Npm",
+      "digest": "3cdb295c8aa0565ff782e8e3e482a83caba67110857ac3b74aad4312407898a6"
+    },
+    {
+      "name": "shiki",
+      "version": "4.6.1",
+      "registry": "Npm",
+      "digest": "72a5b26ea6fc1fed09bd538bb6a404b79284df8a31ff30770660fa2a755c9879"
+    },
+    {
+      "name": "source-map",
+      "version": "0.7.6",
+      "registry": "Npm",
+      "digest": "a846beb72106a0aff68f93e5850e54523d90328d5a57ac93cb8c9f63cbebc16b"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "registry": "Npm",
+      "digest": "93b42c8ee33df072842141fa9218dbf264646db91290fba0cec6b4401aeee08d"
+    },
+    {
+      "name": "space-separated-tokens",
+      "version": "2.0.2",
+      "registry": "Npm",
+      "digest": "b386cce96593975cebbb054a8e287eb15c2e004cd6ef416f7a26b5c265930b67"
+    },
+    {
+      "name": "srvx",
+      "version": "1.0.9",
+      "registry": "Npm",
+      "digest": "8ec8c9c638b907509ed46224bf868f1cfd7032c50d9dcf4de91ad5bc42068462"
+    },
+    {
+      "name": "string-width",
+      "version": "7.2.0",
+      "registry": "Npm",
+      "digest": "3e90901a98cadef6986fe2953e6d181f49730d81c7855776a6337fef93bbf1f3"
+    },
+    {
+      "name": "string-width",
+      "version": "8.3.0",
+      "registry": "Npm",
+      "digest": "b9332abee5a45017221999b9133d77f092b81d0b1d747fc030abe1119a148339"
+    },
+    {
+      "name": "stringify-entities",
+      "version": "4.0.5",
+      "registry": "Npm",
+      "digest": "a46d9dc16e21dbdb1b7dcd7714d7cf240adb482ddf8bd864492b61b0fd6cc39b"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "registry": "Npm",
+      "digest": "2fa01de86a5022ef32773abbc4e84a53a1c5d31f5a5cbf03ed2575f10408543f"
+    },
+    {
+      "name": "style-to-object",
+      "version": "2.0.2",
+      "registry": "Npm",
+      "digest": "3eb7982199dfa6922d06274cfe46d4ec52329b3c3af706be316829f8595c98f2"
+    },
+    {
+      "name": "styled-jsx",
+      "version": "5.1.6",
+      "registry": "Npm",
+      "digest": "42484b6c98ce658ee672927a3f7b9ac8920dfff3e406c01fbd62e2a8761bb7f9"
+    },
+    {
+      "name": "supports-color",
+      "version": "11.0.0",
+      "registry": "Npm",
+      "digest": "28446d11b34648b29c57775d983b7ae7e88e9070cfa9861e28305678cd6bb4a3"
+    },
+    {
+      "name": "tinyexec",
+      "version": "1.5.1",
+      "registry": "Npm",
+      "digest": "214122762a519f65d8ded4fcfc8d4284ae04b8f2b3038cda8e2ecc2c73cac747"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "registry": "Npm",
+      "digest": "afb4afae9175f8b873ac13e1d21cea0997a0bcb40c3598613a834490058cb562"
+    },
+    {
+      "name": "tree-kill",
+      "version": "1.2.2",
+      "registry": "Npm",
+      "digest": "4a188633a6c3f39f12dca8b38bd682081e499459f6f07f362996d3e860e66061"
+    },
+    {
+      "name": "trim-lines",
+      "version": "3.0.1",
+      "registry": "Npm",
+      "digest": "5880f0ef03e792c4705dc0789f2999671d4796d1d10a0110df059f25c565d63d"
+    },
+    {
+      "name": "trough",
+      "version": "2.2.0",
+      "registry": "Npm",
+      "digest": "0a357f8de5e3a6f69fa3672daf31a19a87fc153b21085790c78fa4097263ab58"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "registry": "Npm",
+      "digest": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "registry": "Npm",
+      "digest": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3"
+    },
+    {
+      "name": "ufo",
+      "version": "1.6.4",
+      "registry": "Npm",
+      "digest": "b060e20d485ef8f6a8b9d58dc0fb28e8b9607dfeabf2b6007a73e60f012e6ab0"
+    },
+    {
+      "name": "unconfig",
+      "version": "7.5.0",
+      "registry": "Npm",
+      "digest": "d6525d8b0b3a93f276490b369b7abc0c62664def964c3a6a058cf9a95edc6dfc"
+    },
+    {
+      "name": "unconfig-core",
+      "version": "7.5.0",
+      "registry": "Npm",
+      "digest": "94d4ba5f47188808fa160eede68e0b39deb0fa82bd40db9fd2bdc233f915eed8"
+    },
+    {
+      "name": "undici-types",
+      "version": "6.21.0",
+      "registry": "Npm",
+      "digest": "cfa1a9a5e18988850e548f4f6b629c58da32dc32bebb116e58ea301e516fd16d"
+    },
+    {
+      "name": "unified",
+      "version": "11.0.5",
+      "registry": "Npm",
+      "digest": "bc6d6d9e336d7d775f3c369f0a29462523ae75254d4a6e4888b95eba44c4aa78"
+    },
+    {
+      "name": "unist-util-is",
+      "version": "6.0.1",
+      "registry": "Npm",
+      "digest": "6d406238b6e281d38d30c30f77287ce8d70f6d9c4503612f979333865aaafff5"
+    },
+    {
+      "name": "unist-util-position",
+      "version": "5.0.0",
+      "registry": "Npm",
+      "digest": "248cefc2080c0a78817b20e88da7324e7dee7175c5df8ac0e6d193d2d381c200"
+    },
+    {
+      "name": "unist-util-position-from-estree",
+      "version": "2.0.0",
+      "registry": "Npm",
+      "digest": "0f9407e73353e6efff5e3073f7ce4a1e13159b85903204cd1719287ee6f0b1b0"
+    },
+    {
+      "name": "unist-util-stringify-position",
+      "version": "4.0.0",
+      "registry": "Npm",
+      "digest": "8692d2396f091680fe342c344acc4594534a9a811b0a9cbcfae7d71c694168b4"
+    },
+    {
+      "name": "unist-util-visit",
+      "version": "5.2.0",
+      "registry": "Npm",
+      "digest": "d11174ce27d62827bd8e1f573756ff4e8b601d466041ddaa693755a37ac917fc"
+    },
+    {
+      "name": "unist-util-visit-parents",
+      "version": "6.1.0",
+      "registry": "Npm",
+      "digest": "8db8c8c35f8f786cc42e1c9b8934ef1cf32d1f38e8bc126e3ab71c91243d97f4"
+    },
+    {
+      "name": "unocss",
+      "version": "66.14.0",
+      "registry": "Npm",
+      "digest": "fbb32684934b6ecfbb6bc05fb4cae21da0ef905a33318abbd6cf1e28e08e0073"
+    },
+    {
+      "name": "unplugin-utils",
+      "version": "0.3.2",
+      "registry": "Npm",
+      "digest": "36f1d0bbd3874ce03564d6453aefc87d9106ffd6c4a95ea40e339ac85877f1d8"
+    },
+    {
+      "name": "use-callback-ref",
+      "version": "1.3.3",
+      "registry": "Npm",
+      "digest": "f1c0efff7a48011a8ad317c555fd043ef6e427c78b00ca2d438682958d880600"
+    },
+    {
+      "name": "use-sidecar",
+      "version": "1.1.3",
+      "registry": "Npm",
+      "digest": "06e3040fe38ac958402bbda2cd640b556786048b6bd3d97900eec1d80702c0f8"
+    },
+    {
+      "name": "vfile",
+      "version": "6.0.3",
+      "registry": "Npm",
+      "digest": "a0dbad2fd8dcc9ae9f652dee6ba49a1db5db2843a8ec2ceb9190ccdba0e0df0c"
+    },
+    {
+      "name": "vfile-message",
+      "version": "4.0.4",
+      "registry": "Npm",
+      "digest": "f4a82ce6b4d2b70b26e69b5e3e63ddec1944fbee25c505229884a06eca6c5311"
+    },
+    {
+      "name": "vite",
+      "version": "8.4.2",
+      "registry": "Npm",
+      "digest": "b5b11206a57709faf460c32d1819f8fb9fe88dd4099d407720a9ee2d7e821dfc"
+    },
+    {
+      "name": "web-namespaces",
+      "version": "2.0.1",
+      "registry": "Npm",
+      "digest": "df250d9dc73331f79700486335f046bdebb09158d172754220cc546fb5149a84"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "9.0.2",
+      "registry": "Npm",
+      "digest": "0a42a5c5cee0936544691a75aa7aef11620971c961988473f99b5a6540f78e7e"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "registry": "Npm",
+      "digest": "d43743bad3a7cb3af5d3b6bf70fd32fe3923ea86e4148109c6dd0126deada769"
+    },
+    {
+      "name": "yaml",
+      "version": "2.9.1",
+      "registry": "Npm",
+      "digest": "4ef6c54cf559b8a207b7b518378230805a1c84af239b14960e8c67c7d59de5d3"
+    },
+    {
+      "name": "yargs",
+      "version": "18.2.0",
+      "registry": "Npm",
+      "digest": "44ddd9d39e41a7d73dd794b6d229f2b92fd655d394ef59e2ca34d31df6181d13"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "22.0.0",
+      "registry": "Npm",
+      "digest": "2b640247b9ca6f540c708dfea99bafeae59a46db66f491fb5b6d55fce1614d65"
+    },
+    {
+      "name": "zbsearch",
+      "version": "4.0.4",
+      "registry": "Npm",
+      "digest": "e39bdbe82676c8f7e0e18bc3dac6c10f71b2f8e637273eb0283abbf923471e55"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "registry": "Npm",
+      "digest": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698"
+    },
+    {
+      "name": "zwitch",
+      "version": "2.0.4",
+      "registry": "Npm",
+      "digest": "2c162e000f5fb5a816987d6f8ad7aad295203f777a5992d514ae4660778a51a4"
     }
   ],
   "artifact_metadata": [
@@ -2206,6 +4786,2586 @@
     },
     {
       "filename": "validate_pyproject-0.27-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "install-pkg-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "runtime-1.11.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "core-1.8.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "dom-1.8.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-dom-2.1.9.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "utils-0.2.12.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-1.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tailwind-0.1.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "image-size-0.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "oxc-wasm-0.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "types-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "utils-3.1.8.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "colour-1.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-darwin-arm64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-darwin-x64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-freebsd-wasm32-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-darwin-arm64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-darwin-x64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linux-arm-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linux-arm64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linux-ppc64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linux-riscv64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linux-s390x-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linux-x64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linux-arm-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linux-arm64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linux-ppc64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linux-riscv64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linux-s390x-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linux-x64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linuxmusl-arm64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-linuxmusl-x64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-wasm32-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-webcontainers-wasm32-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-win32-arm64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-win32-ia32-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-win32-x64-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "gen-mapping-0.3.13.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remapping-2.3.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "resolve-uri-3.1.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sourcemap-codec-1.6.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "trace-mapping-0.3.31.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdx-3.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "env-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-darwin-arm64-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-darwin-x64-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-linux-arm64-gnu-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-linux-riscv64-gnu-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-linux-x64-gnu-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-linux-x64-musl-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "safe-image-optimization-win32-x64-msvc-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-darwin-arm64-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-darwin-x64-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-linux-arm64-gnu-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-linux-arm64-musl-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-linux-x64-gnu-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-linux-x64-musl-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-win32-arm64-msvc-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "swc-win32-x64-msvc-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-android-arm-eabi-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-android-arm64-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-darwin-arm64-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-darwin-x64-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-freebsd-x64-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm-gnueabihf-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm-musleabihf-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm64-gnu-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm64-musl-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-ppc64-gnu-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-riscv64-gnu-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-riscv64-musl-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-s390x-gnu-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-x64-gnu-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-x64-musl-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-openharmony-arm64-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-win32-arm64-msvc-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-win32-ia32-msvc-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-win32-x64-msvc-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "types-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "types-0.161.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fs-1.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-accordion-1.3.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-arrow-1.1.20.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-collapsible-1.2.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-collection-1.2.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-compose-refs-1.1.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-context-1.3.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-dialog-1.3.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-direction-1.2.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-dismissable-layer-1.2.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-focus-guards-1.2.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-focus-scope-1.3.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-id-1.1.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-navigation-menu-1.4.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-popover-1.3.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-popper-1.4.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-portal-1.2.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-presence-1.1.13.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-primitive-2.2.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-roving-focus-1.2.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-scroll-area-1.4.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-slot-1.5.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-tabs-1.2.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-callback-ref-1.1.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-controllable-state-1.3.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-effect-event-0.0.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-is-hydrated-0.1.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-layout-effect-1.1.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-previous-1.1.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-use-size-1.1.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-visually-hidden-1.2.16.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "utils-0.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-0.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-android-arm-eabi-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-android-arm64-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-darwin-arm64-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-darwin-x64-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-freebsd-x64-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm-gnueabihf-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm64-gnu-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-arm64-musl-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-ppc64-gnu-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-s390x-gnu-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-x64-gnu-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-linux-x64-musl-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-openharmony-arm64-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-wasm32-wasi-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-win32-arm64-msvc-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "binding-win32-x64-msvc-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pluginutils-1.1.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "core-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "engine-javascript-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "engine-oniguruma-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "langs-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "primitive-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "themes-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "types-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "vscode-textmate-10.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "spec-1.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "helpers-0.5.24.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "debug-4.1.13.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-1.0.11.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-jsx-1.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-3.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-4.0.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdx-2.0.14.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ms-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "node-22.15.32.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-19.3.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-dom-19.3.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-2.0.11.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-3.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "structured-clone-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "autocomplete-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cli-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "config-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "core-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "extractor-arbitrary-variants-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "inspector-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-attributify-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-icons-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-mini-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-tagify-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-typography-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-uno-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-web-fonts-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-wind-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-wind3-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "preset-wind4-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rollup-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rule-utils-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "transformer-attributify-jsx-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "transformer-compile-class-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "transformer-directives-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "transformer-variant-group-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "vite-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "acorn-8.19.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "acorn-jsx-5.3.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ansi-regex-6.6.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ansi-styles-6.2.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "astring-1.9.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "bail-2.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "baseline-browser-mapping-2.11.43.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cac-7.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "caniuse-lite-1.0.30001832.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ccount-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "chalk-6.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "character-entities-2.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "character-entities-html4-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "character-entities-legacy-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "character-reference-invalid-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "chokidar-5.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "class-variance-authority-0.7.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "client-only-0.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cliui-9.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "clsx-2.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cn-0.5.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "collapse-white-space-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "colorette-2.0.20.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "comma-separated-tokens-2.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "compute-scroll-into-view-3.2.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "concurrently-10.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "consola-3.4.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "crossws-0.4.17.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "css-tree-3.2.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "csstype-3.2.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "debug-4.4.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "decode-named-character-reference-1.3.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "defu-6.1.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "dequal-2.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "destr-2.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "detect-libc-2.1.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "detect-node-es-1.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "devframe-1.2.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "devlop-1.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "emoji-regex-10.6.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "esast-util-from-estree-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "esast-util-from-js-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "escalade-3.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "escape-string-regexp-5.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-attach-comments-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-build-jsx-3.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-is-identifier-name-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-scope-1.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-to-js-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-value-to-estree-3.5.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-util-visit-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "estree-walker-3.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "extend-3.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fdir-6.5.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fsevents-2.3.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fumadocs-core-16.20.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fumadocs-mdx-16.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fumadocs-ui-16.20.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "fzf-0.5.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "get-caller-file-2.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "get-east-asian-width-1.7.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "get-nonce-1.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "github-slugger-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "h3-2.0.8.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-util-from-dom-5.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-util-parse-selector-4.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-util-to-estree-3.1.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-util-to-html-9.0.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-util-to-jsx-runtime-2.3.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hast-util-whitespace-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "hastscript-9.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "html-void-elements-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "import-meta-resolve-4.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "inline-style-parser-0.2.9.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "is-alphabetical-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "is-alphanumerical-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "is-decimal-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "is-hexadecimal-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "is-plain-obj-4.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "jiti-2.7.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-android-arm64-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-darwin-arm64-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-darwin-x64-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-freebsd-x64-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-linux-arm64-gnu-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-linux-arm64-musl-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-linux-x64-gnu-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-linux-x64-musl-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-win32-arm64-msvc-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lightningcss-win32-x64-msvc-1.33.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "longest-streak-3.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "lucide-react-1.89.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "magic-string-1.4.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "markdown-extensions-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "markdown-table-3.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-find-and-replace-3.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-from-markdown-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-gfm-3.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-gfm-autolink-literal-2.1.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-gfm-footnote-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-gfm-strikethrough-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-gfm-table-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-gfm-task-list-item-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-mdx-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-mdx-expression-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-mdx-jsx-3.2.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-mdxjs-esm-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-phrasing-4.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-to-hast-13.2.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-to-markdown-2.2.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdast-util-to-string-4.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mdn-data-2.27.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-4.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-core-commonmark-2.0.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-autolink-literal-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-footnote-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-strikethrough-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-table-2.1.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-tagfilter-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-gfm-task-list-item-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-mdx-expression-3.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-mdx-jsx-3.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-mdx-md-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-mdxjs-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-extension-mdxjs-esm-3.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-factory-destination-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-factory-label-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-factory-mdx-expression-2.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-factory-space-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-factory-title-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-factory-whitespace-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-character-2.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-chunked-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-classify-character-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-combine-extensions-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-decode-numeric-character-reference-2.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-decode-string-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-edit-map-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-encode-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-events-to-acorn-2.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-html-tag-name-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-normalize-identifier-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-resolve-all-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-sanitize-uri-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-subtokenize-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-symbol-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "micromark-util-types-2.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ms-2.1.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "nanoid-3.3.20.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "napi-windows-process-start-time-0.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "next-16.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "next-themes-0.4.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "node-fetch-native-1.6.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "nostics-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "npm-to-yarn-3.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ofetch-1.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "oniguruma-parser-0.12.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "oniguruma-to-es-4.3.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "oxc-parser-0.153.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "oxc-walker-1.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "package-manager-detector-1.10.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "parse-entities-4.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pathe-2.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "perfect-debounce-2.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "picocolors-1.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "picomatch-4.0.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "postcss-8.5.23.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "postcss-8.5.34.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "property-information-7.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "quansync-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-19.3.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-dom-19.3.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-remove-scroll-2.7.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-remove-scroll-bar-2.3.9.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "react-style-singleton-2.2.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "readdirp-5.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "recma-build-jsx-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "recma-jsx-1.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "recma-parse-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "recma-stringify-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "regex-6.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "regex-recursion-6.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "regex-utilities-2.3.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rehype-recma-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remark-15.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remark-gfm-4.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remark-mdx-3.1.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remark-parse-11.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remark-rehype-11.1.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "remark-stringify-11.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rolldown-1.4.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rou3-1.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "rxjs-7.8.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "scheduler-0.28.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "scroll-into-view-if-needed-3.2.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "semver-7.8.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sharp-0.35.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "shell-quote-1.12.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "shiki-4.6.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "source-map-0.7.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "source-map-js-1.3.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "space-separated-tokens-2.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "srvx-1.0.9.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "string-width-7.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "string-width-8.3.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "stringify-entities-4.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "strip-ansi-7.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "style-to-object-2.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "styled-jsx-5.1.6.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "supports-color-11.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tinyexec-1.5.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tinyglobby-0.2.17.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tree-kill-1.2.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "trim-lines-3.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "trough-2.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "tslib-2.9.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "typescript-5.9.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "ufo-1.6.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unconfig-7.5.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unconfig-core-7.5.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "undici-types-6.21.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unified-11.0.5.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-util-is-6.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-util-position-5.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-util-position-from-estree-2.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-util-stringify-position-4.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-util-visit-5.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unist-util-visit-parents-6.1.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unocss-66.14.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "unplugin-utils-0.3.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "use-callback-ref-1.3.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "use-sidecar-1.1.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "vfile-6.0.3.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "vfile-message-4.0.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "vite-8.4.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "web-namespaces-2.0.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "wrap-ansi-9.0.2.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "y18n-5.0.8.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "yaml-2.9.1.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "yargs-18.2.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "yargs-parser-22.0.0.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "zbsearch-4.0.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "zod-4.6.7.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "zwitch-2.0.4.tgz",
       "subdir": null,
       "registry_metadata": null,
       "requires_python": null

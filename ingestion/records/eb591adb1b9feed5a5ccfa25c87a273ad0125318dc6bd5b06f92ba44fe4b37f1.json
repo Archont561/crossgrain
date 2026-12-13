@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "get-caller-file",
+  "version": "2.0.5",
+  "sha256": "7b13e1c81949ff4c1baae4ac4e34990492d5e8a86dab7e3b90027b1f5126935f",
+  "filename": "get-caller-file-2.0.5.tgz",
+  "source": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

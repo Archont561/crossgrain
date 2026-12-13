@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "shell-quote",
+  "version": "1.12.0",
+  "sha256": "3cdb295c8aa0565ff782e8e3e482a83caba67110857ac3b74aad4312407898a6",
+  "filename": "shell-quote-1.12.0.tgz",
+  "source": "https://registry.npmjs.org/shell-quote/-/shell-quote-1.12.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

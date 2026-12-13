@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "quansync",
+  "version": "1.0.0",
+  "sha256": "79ff9faf2d1e62ce5fe30b70cbe5718e1bd6a69777f10d0a65a0d209c6da201a",
+  "filename": "quansync-1.0.0.tgz",
+  "source": "https://registry.npmjs.org/quansync/-/quansync-1.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

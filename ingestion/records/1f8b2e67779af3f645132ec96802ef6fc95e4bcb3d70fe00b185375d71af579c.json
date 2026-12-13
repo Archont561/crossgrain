@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "remark-gfm",
+  "version": "4.0.1",
+  "sha256": "a5c7441a02eb0c5f5b0a15b23f04c2a00b9faf698dc3dfb4e5c1a1d0991d4259",
+  "filename": "remark-gfm-4.0.1.tgz",
+  "source": "https://registry.npmjs.org/remark-gfm/-/remark-gfm-4.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

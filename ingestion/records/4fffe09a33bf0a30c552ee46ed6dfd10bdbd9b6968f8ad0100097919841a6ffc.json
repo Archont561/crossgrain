@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-attributify",
+  "version": "66.14.0",
+  "sha256": "e94745a0f71ef8c953c852c742ba9c8e126851254bf336bc2b882a7232c4738b",
+  "filename": "preset-attributify-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-attributify/-/preset-attributify-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-project/types",
+  "version": "0.161.0",
+  "sha256": "87367a71ea639bb1a55dd16f4a1c94c83ec4e08ec0b45c024a114e783a929350",
+  "filename": "types-0.161.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

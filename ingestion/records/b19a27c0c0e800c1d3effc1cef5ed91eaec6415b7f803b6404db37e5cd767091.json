@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-linux-arm-musleabihf",
+  "version": "0.153.0",
+  "sha256": "dea7ac9bf6649fe144dd122a977e0fcbb680eec6f271c187f8ebce056f91c20f",
+  "filename": "binding-linux-arm-musleabihf-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

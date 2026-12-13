@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-factory-whitespace",
+  "version": "2.0.1",
+  "sha256": "57dc50841f76fac5cf46e093b8325397079e10406febebb6c58a58e1528a4fec",
+  "filename": "micromark-factory-whitespace-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-factory-whitespace/-/micromark-factory-whitespace-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

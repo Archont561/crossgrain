@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "regex",
+  "version": "6.1.0",
+  "sha256": "0ae0b62eb4001fe41323c68de5b817bcaa6a8f4121303c3a642adc05b46dba91",
+  "filename": "regex-6.1.0.tgz",
+  "source": "https://registry.npmjs.org/regex/-/regex-6.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

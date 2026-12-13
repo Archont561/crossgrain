@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-typography",
+  "version": "66.14.0",
+  "sha256": "f0b8657910abfa27a6c70a66d38892822713fb299bae18d256f5d1e95105a178",
+  "filename": "preset-typography-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-typography/-/preset-typography-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

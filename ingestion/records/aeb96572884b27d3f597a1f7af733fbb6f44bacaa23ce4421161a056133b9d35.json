@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "ansi-regex",
+  "version": "6.6.0",
+  "sha256": "dfb386fd02161f963368be90e9c6616277a66442ce186dd8b953799a91d30c3b",
+  "filename": "ansi-regex-6.6.0.tgz",
+  "source": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

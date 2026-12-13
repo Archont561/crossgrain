@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-gfm-table",
+  "version": "2.1.2",
+  "sha256": "8398e26854cb955c07dfe6394203b9a491d4b77d0a23166102b7acd6030a63e1",
+  "filename": "micromark-extension-gfm-table-2.1.2.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-gfm-table/-/micromark-extension-gfm-table-2.1.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

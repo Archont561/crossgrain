@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-mini",
+  "version": "66.14.0",
+  "sha256": "85b6f8b250a78ebb77f8eb5d82350da3837aec435c111d504a1034e24b1b5ea7",
+  "filename": "preset-mini-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-mini/-/preset-mini-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

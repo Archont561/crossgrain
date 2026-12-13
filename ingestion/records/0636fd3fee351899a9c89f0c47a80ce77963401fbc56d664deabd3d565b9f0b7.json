@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdn-data",
+  "version": "2.27.1",
+  "sha256": "63985bd4ce64e9a0142d70465c3a7f54c488f3ef6da3f9512d54a728cde46870",
+  "filename": "mdn-data-2.27.1.tgz",
+  "source": "https://registry.npmjs.org/mdn-data/-/mdn-data-2.27.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "yaml",
+  "version": "2.9.1",
+  "sha256": "4ef6c54cf559b8a207b7b518378230805a1c84af239b14960e8c67c7d59de5d3",
+  "filename": "yaml-2.9.1.tgz",
+  "source": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

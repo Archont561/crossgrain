@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-presence",
+  "version": "1.1.13",
+  "sha256": "b136ba9b713de138395afe59e7b1b23b7d8ee4b4cdf63e538c7cad540f0c5175",
+  "filename": "react-presence-1.1.13.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.13.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

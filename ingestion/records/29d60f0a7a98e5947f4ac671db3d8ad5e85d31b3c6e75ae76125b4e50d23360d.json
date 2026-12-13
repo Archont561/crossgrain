@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "regex-utilities",
+  "version": "2.3.0",
+  "sha256": "b952edd3197f36694e1e3b72a0f3131c515b256789f98d13d193ee03b2f3ecf5",
+  "filename": "regex-utilities-2.3.0.tgz",
+  "source": "https://registry.npmjs.org/regex-utilities/-/regex-utilities-2.3.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

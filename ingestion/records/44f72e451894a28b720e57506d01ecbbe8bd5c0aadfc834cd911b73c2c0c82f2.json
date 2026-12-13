@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-linux-arm",
+  "version": "0.35.6",
+  "sha256": "e35509949b7258f221a2138533666276164a6b6bba9d7dc32325424ca05e2595",
+  "filename": "sharp-linux-arm-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-linux-arm/-/sharp-linux-arm-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

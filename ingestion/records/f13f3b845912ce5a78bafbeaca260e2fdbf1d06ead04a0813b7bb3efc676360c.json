@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-tabs",
+  "version": "1.2.4",
+  "sha256": "2d9be5da400e885620dbb971d00c87ddcd5ea1ab14d72326b2406c500651164e",
+  "filename": "react-tabs-1.2.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.2.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-linux-s390x-gnu",
+  "version": "0.153.0",
+  "sha256": "82c0243b9edc3443bfb7f87da0c54b90d04f4856ecf0040aa84b38abdb7606f3",
+  "filename": "binding-linux-s390x-gnu-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

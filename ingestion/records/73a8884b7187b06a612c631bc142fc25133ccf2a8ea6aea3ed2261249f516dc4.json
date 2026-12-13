@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-scope",
+  "version": "1.0.1",
+  "sha256": "ca532af47c8cacda22a4751d07885aff0cda1f18a5617df6fa643846f08cef29",
+  "filename": "estree-util-scope-1.0.1.tgz",
+  "source": "https://registry.npmjs.org/estree-util-scope/-/estree-util-scope-1.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

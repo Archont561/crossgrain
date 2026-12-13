@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@ungap/structured-clone",
+  "version": "1.4.0",
+  "sha256": "f481575dc2f23f404e3eec77eb6726bdf9c7d130f1b43f214291e601acf50996",
+  "filename": "structured-clone-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-tagify",
+  "version": "66.14.0",
+  "sha256": "16b30ddfab77a10bf133038a59a46c4a64c4d98de9fa0ebca2d9b34271a0b719",
+  "filename": "preset-tagify-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-tagify/-/preset-tagify-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

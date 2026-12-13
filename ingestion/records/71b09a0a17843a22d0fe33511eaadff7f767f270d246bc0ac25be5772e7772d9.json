@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "class-variance-authority",
+  "version": "0.7.1",
+  "sha256": "a8bcf3309162b18c914f4f2440d0a5b176e3735e0787108b3be2d4ae7f470611",
+  "filename": "class-variance-authority-0.7.1.tgz",
+  "source": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

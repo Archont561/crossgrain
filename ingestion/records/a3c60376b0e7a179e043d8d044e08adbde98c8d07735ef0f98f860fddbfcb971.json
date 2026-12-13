@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/vite",
+  "version": "66.14.0",
+  "sha256": "0d3b81b6c11dd754263353306ee27d6a318731615b022bad698721f83943a4cd",
+  "filename": "vite-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/vite/-/vite-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "cac",
+  "version": "7.1.1",
+  "sha256": "c52908e4e79383130af27ee2932cfde45d8bd82e5a5f5a62929752bb1b8ebc1b",
+  "filename": "cac-7.1.1.tgz",
+  "source": "https://registry.npmjs.org/cac/-/cac-7.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

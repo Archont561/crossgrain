@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-navigation-menu",
+  "version": "1.4.4",
+  "sha256": "af272a1dc97d8b9d06e96012fb674729a01b4c88ca5471ba582ccff712f36d6c",
+  "filename": "react-navigation-menu-1.4.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-navigation-menu/-/react-navigation-menu-1.4.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

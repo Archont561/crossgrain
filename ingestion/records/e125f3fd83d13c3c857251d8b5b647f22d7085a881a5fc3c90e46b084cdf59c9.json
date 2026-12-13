@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@fuma-translate/react",
+  "version": "1.0.2",
+  "sha256": "8b00f1e24e2bc03216f1f868d417db358b2cb5000a2a3c2435c086fa3a72ac38",
+  "filename": "react-1.0.2.tgz",
+  "source": "https://registry.npmjs.org/@fuma-translate/react/-/react-1.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

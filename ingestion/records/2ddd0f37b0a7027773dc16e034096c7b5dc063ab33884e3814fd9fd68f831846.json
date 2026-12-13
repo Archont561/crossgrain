@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@iconify/types",
+  "version": "2.0.0",
+  "sha256": "5f7e04471bc860469083c4678e531de379a74dcf569c2715052e40cc8b25fce4",
+  "filename": "types-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/@iconify/types/-/types-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

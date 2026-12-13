@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/env",
+  "version": "16.5.1",
+  "sha256": "27e7eb955a08dce98f1c881b4adf9afc1afa2f015c409a49707659fbbc3a2364",
+  "filename": "env-16.5.1.tgz",
+  "source": "https://registry.npmjs.org/@next/env/-/env-16.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

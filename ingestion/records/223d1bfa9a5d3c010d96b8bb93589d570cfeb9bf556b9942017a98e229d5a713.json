@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-gfm-autolink-literal",
+  "version": "2.1.0",
+  "sha256": "c26bf2024d0741030b554cd784413776291ab4904c1ab45a55fb98e66e5cc3bf",
+  "filename": "micromark-extension-gfm-autolink-literal-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/-/micromark-extension-gfm-autolink-literal-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

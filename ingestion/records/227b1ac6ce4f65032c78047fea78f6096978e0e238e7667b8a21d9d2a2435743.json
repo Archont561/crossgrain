@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-accordion",
+  "version": "1.3.4",
+  "sha256": "64bb010c2cee3f5cc4d125759bf302fd9fe35cda01c73a6f4898428a39a6d08c",
+  "filename": "react-accordion-1.3.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-accordion/-/react-accordion-1.3.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

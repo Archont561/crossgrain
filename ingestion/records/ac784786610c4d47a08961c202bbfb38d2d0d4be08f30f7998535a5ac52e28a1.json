@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-types",
+  "version": "2.0.3",
+  "sha256": "766abb7b986c167f5d00feb235344b491241bb6299a04fe83f027e13239862f9",
+  "filename": "micromark-util-types-2.0.3.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-types/-/micromark-util-types-2.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

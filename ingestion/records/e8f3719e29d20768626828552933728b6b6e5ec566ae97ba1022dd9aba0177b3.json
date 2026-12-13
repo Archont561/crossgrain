@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/engine-oniguruma",
+  "version": "4.6.1",
+  "sha256": "3fdbe55cacc04f8af828e488df5791a5a9a5e4e1dea8777f9f1a6fb439ae7c7a",
+  "filename": "engine-oniguruma-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/engine-oniguruma/-/engine-oniguruma-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-mdx-jsx",
+  "version": "3.2.2",
+  "sha256": "9482d9ac74fdabf555cdecfb05bddf765bafdfe3e6e15fdfa6c597961bb49e99",
+  "filename": "mdast-util-mdx-jsx-3.2.2.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-mdx-jsx/-/mdast-util-mdx-jsx-3.2.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

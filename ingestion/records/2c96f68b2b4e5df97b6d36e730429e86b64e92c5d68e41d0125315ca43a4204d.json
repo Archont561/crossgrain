@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unist-util-position-from-estree",
+  "version": "2.0.0",
+  "sha256": "0f9407e73353e6efff5e3073f7ce4a1e13159b85903204cd1719287ee6f0b1b0",
+  "filename": "unist-util-position-from-estree-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/unist-util-position-from-estree/-/unist-util-position-from-estree-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

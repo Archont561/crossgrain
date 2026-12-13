@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-gfm-strikethrough",
+  "version": "2.1.0",
+  "sha256": "e3d9e7b8ee5d45c4c49835d2172492a5bb34f304dc5efbb68294f69a16d1c762",
+  "filename": "micromark-extension-gfm-strikethrough-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-gfm-strikethrough/-/micromark-extension-gfm-strikethrough-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

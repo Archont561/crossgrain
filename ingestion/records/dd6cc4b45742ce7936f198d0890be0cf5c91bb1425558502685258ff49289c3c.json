@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "style-to-object",
+  "version": "2.0.2",
+  "sha256": "3eb7982199dfa6922d06274cfe46d4ec52329b3c3af706be316829f8595c98f2",
+  "filename": "style-to-object-2.0.2.tgz",
+  "source": "https://registry.npmjs.org/style-to-object/-/style-to-object-2.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

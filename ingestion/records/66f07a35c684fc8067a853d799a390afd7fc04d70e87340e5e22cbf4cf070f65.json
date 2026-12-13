@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "escalade",
+  "version": "3.2.0",
+  "sha256": "ba2755afc0e6c6705326711fd218ebe107a527eccbd6485155fde98ed000bee7",
+  "filename": "escalade-3.2.0.tgz",
+  "source": "https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

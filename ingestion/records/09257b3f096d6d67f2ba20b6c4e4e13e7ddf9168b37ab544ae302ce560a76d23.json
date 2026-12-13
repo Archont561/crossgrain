@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unist-util-position",
+  "version": "5.0.0",
+  "sha256": "248cefc2080c0a78817b20e88da7324e7dee7175c5df8ac0e6d193d2d381c200",
+  "filename": "unist-util-position-5.0.0.tgz",
+  "source": "https://registry.npmjs.org/unist-util-position/-/unist-util-position-5.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

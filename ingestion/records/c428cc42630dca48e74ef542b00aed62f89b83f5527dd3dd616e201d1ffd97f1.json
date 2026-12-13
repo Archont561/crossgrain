@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-linux-s390x",
+  "version": "0.35.6",
+  "sha256": "9fb27c5aa0132217475840c5b6379536ff45d4d43f9c5421e7151bd3881512c7",
+  "filename": "sharp-linux-s390x-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-linux-s390x/-/sharp-linux-s390x-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

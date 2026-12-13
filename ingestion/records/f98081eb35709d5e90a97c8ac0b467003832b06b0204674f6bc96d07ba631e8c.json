@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "perfect-debounce",
+  "version": "2.1.0",
+  "sha256": "2728cf47733e777bcb5c45c643832e8c7aa5185cb61403ea14cbeaa71673d156",
+  "filename": "perfect-debounce-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/perfect-debounce/-/perfect-debounce-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-win32-x64-msvc",
+  "version": "1.4.0",
+  "sha256": "9bbe8aedc80a2d9307443292115e11bcb42508671198a58f22c2b88f09246e21",
+  "filename": "binding-win32-x64-msvc-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

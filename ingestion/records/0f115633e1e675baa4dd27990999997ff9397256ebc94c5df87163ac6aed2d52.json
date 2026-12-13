@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@fumari/oxc-wasm",
+  "version": "0.1.0",
+  "sha256": "30023faa597c140838f15e6e8f8e4486541c0a8ccd6832e9bb59ca8dec37b98a",
+  "filename": "oxc-wasm-0.1.0.tgz",
+  "source": "https://registry.npmjs.org/@fumari/oxc-wasm/-/oxc-wasm-0.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unconfig-core",
+  "version": "7.5.0",
+  "sha256": "94d4ba5f47188808fa160eede68e0b39deb0fa82bd40db9fd2bdc233f915eed8",
+  "filename": "unconfig-core-7.5.0.tgz",
+  "source": "https://registry.npmjs.org/unconfig-core/-/unconfig-core-7.5.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "tree-kill",
+  "version": "1.2.2",
+  "sha256": "4a188633a6c3f39f12dca8b38bd682081e499459f6f07f362996d3e860e66061",
+  "filename": "tree-kill-1.2.2.tgz",
+  "source": "https://registry.npmjs.org/tree-kill/-/tree-kill-1.2.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "markdown-extensions",
+  "version": "2.0.0",
+  "sha256": "9f1edb0a3630aab51c113d9bb8ba4f1fe6310c1d6b7812dc1dbf88cef228b9b0",
+  "filename": "markdown-extensions-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/markdown-extensions/-/markdown-extensions-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

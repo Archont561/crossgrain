@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "is-alphanumerical",
+  "version": "2.0.1",
+  "sha256": "b6f98de1bfab7ed76025357018b57593bacd2d177985cd04bbd2a5059d3ea92b",
+  "filename": "is-alphanumerical-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/is-alphanumerical/-/is-alphanumerical-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

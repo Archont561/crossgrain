@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "string-width",
+  "version": "8.3.0",
+  "sha256": "b9332abee5a45017221999b9133d77f092b81d0b1d747fc030abe1119a148339",
+  "filename": "string-width-8.3.0.tgz",
+  "source": "https://registry.npmjs.org/string-width/-/string-width-8.3.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

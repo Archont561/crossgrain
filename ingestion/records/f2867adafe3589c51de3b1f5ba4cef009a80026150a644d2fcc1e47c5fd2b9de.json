@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss-darwin-arm64",
+  "version": "1.33.0",
+  "sha256": "06e9d271513d7e3f08e680d5e48bb70543c13161ff41bc5b56934726d9a2e913",
+  "filename": "lightningcss-darwin-arm64-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

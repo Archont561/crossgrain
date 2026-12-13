@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-events-to-acorn",
+  "version": "2.0.3",
+  "sha256": "4eb181e24aa4e9552862215c0dc9b512da2a7bd61b5b46864904dc94a6f3ded4",
+  "filename": "micromark-util-events-to-acorn-2.0.3.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-events-to-acorn/-/micromark-util-events-to-acorn-2.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

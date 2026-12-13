@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-combine-extensions",
+  "version": "2.0.1",
+  "sha256": "717cb91921ff540a2c776317f31ad005c3c45ec0ae1c188f1b99de621521b4b5",
+  "filename": "micromark-util-combine-extensions-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-combine-extensions/-/micromark-util-combine-extensions-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

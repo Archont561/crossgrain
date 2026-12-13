@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/safe-image-optimization-darwin-x64",
+  "version": "0.0.5",
+  "sha256": "923263fb731cc752670fa2f7d5a169f0dda8f867429ee29784115f9c45e9939b",
+  "filename": "safe-image-optimization-darwin-x64-0.0.5.tgz",
+  "source": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-x64/-/safe-image-optimization-darwin-x64-0.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

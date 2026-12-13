@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-focus-guards",
+  "version": "1.2.2",
+  "sha256": "3083bd28832815638e368b0d402a584a68c5b411965df0936bf7187933d10ece",
+  "filename": "react-focus-guards-1.2.2.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

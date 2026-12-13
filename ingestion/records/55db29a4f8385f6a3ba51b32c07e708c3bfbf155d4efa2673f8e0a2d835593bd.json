@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "recma-stringify",
+  "version": "1.0.0",
+  "sha256": "ed5b3fabc716dea652de84017cca9564c7ae1f1070f41f3cc8f7a9f6a0d8629f",
+  "filename": "recma-stringify-1.0.0.tgz",
+  "source": "https://registry.npmjs.org/recma-stringify/-/recma-stringify-1.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-openharmony-arm64",
+  "version": "0.153.0",
+  "sha256": "ef58caa845cee4b0a41520d86acf21ba2e4b0694ba22d2f9f3f89d3b24bc5d4f",
+  "filename": "binding-openharmony-arm64-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-openharmony-arm64/-/binding-openharmony-arm64-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/transformer-variant-group",
+  "version": "66.14.0",
+  "sha256": "3385628817def6bf60eed013299a6e9d82834b2eb69d1cc472619874c48290b2",
+  "filename": "transformer-variant-group-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/transformer-variant-group/-/transformer-variant-group-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

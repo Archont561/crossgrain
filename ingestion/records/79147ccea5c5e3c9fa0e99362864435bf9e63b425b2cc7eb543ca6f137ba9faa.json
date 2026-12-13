@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "comma-separated-tokens",
+  "version": "2.0.3",
+  "sha256": "88123eefbb07a6048efa112653c80f4a0ac2e993bd1388c00273e14de29ec886",
+  "filename": "comma-separated-tokens-2.0.3.tgz",
+  "source": "https://registry.npmjs.org/comma-separated-tokens/-/comma-separated-tokens-2.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

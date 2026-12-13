@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "web-namespaces",
+  "version": "2.0.1",
+  "sha256": "df250d9dc73331f79700486335f046bdebb09158d172754220cc546fb5149a84",
+  "filename": "web-namespaces-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/web-namespaces/-/web-namespaces-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

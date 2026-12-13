@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/engine-javascript",
+  "version": "4.6.1",
+  "sha256": "02c76acc3251c9381ca5f62108434e2dca5824c88f689f8d30608d6cb51dd202",
+  "filename": "engine-javascript-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/engine-javascript/-/engine-javascript-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

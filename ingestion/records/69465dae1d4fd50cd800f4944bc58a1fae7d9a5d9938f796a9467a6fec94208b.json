@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-gfm-strikethrough",
+  "version": "2.0.1",
+  "sha256": "624f42cf32ab405c198e77b889ec4c8269d93d6ed8f4d9a47356c78e5fb50a46",
+  "filename": "mdast-util-gfm-strikethrough-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-gfm-strikethrough/-/mdast-util-gfm-strikethrough-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

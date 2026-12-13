@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss-linux-arm64-gnu",
+  "version": "1.33.0",
+  "sha256": "257b51498dfd90fc99b87afd28408ff9b53162e521db4e06a493e356b8536711",
+  "filename": "lightningcss-linux-arm64-gnu-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

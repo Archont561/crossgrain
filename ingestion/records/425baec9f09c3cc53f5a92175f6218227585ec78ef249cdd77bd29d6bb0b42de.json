@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-collection",
+  "version": "1.2.3",
+  "sha256": "25c8a1880131654f904084649f9c0fe260bbf579e5437c404300127a01211836",
+  "filename": "react-collection-1.2.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-collection/-/react-collection-1.2.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

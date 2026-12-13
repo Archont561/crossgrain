@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-effect-event",
+  "version": "0.0.7",
+  "sha256": "7ee5322d1e21786295d3ef6d7537f275ecaf54ddf413f9c6e590f56ffe071ca2",
+  "filename": "react-use-effect-event-0.0.7.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

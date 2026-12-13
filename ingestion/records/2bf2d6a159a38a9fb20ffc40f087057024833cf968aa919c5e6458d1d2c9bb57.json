@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "get-nonce",
+  "version": "1.0.1",
+  "sha256": "943112eb62102f2ef56bad6eb50a3fe12bc0b386da0893614d81c735baa05897",
+  "filename": "get-nonce-1.0.1.tgz",
+  "source": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

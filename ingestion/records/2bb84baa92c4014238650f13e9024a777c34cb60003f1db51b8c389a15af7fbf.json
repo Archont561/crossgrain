@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-gfm-tagfilter",
+  "version": "2.0.0",
+  "sha256": "576e1be7c054b25c378e084482bc7fdd05c1a213b544866220b27fed82784128",
+  "filename": "micromark-extension-gfm-tagfilter-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-gfm-tagfilter/-/micromark-extension-gfm-tagfilter-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

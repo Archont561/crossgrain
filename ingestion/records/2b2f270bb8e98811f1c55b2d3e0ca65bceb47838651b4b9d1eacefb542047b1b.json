@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "string-width",
+  "version": "7.2.0",
+  "sha256": "3e90901a98cadef6986fe2953e6d181f49730d81c7855776a6337fef93bbf1f3",
+  "filename": "string-width-7.2.0.tgz",
+  "source": "https://registry.npmjs.org/string-width/-/string-width-7.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

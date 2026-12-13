@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "esast-util-from-js",
+  "version": "2.0.1",
+  "sha256": "6ee67b533393858541b9eb7c925ee471c5482710481f91dfbd5b83cf57c078f3",
+  "filename": "esast-util-from-js-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/esast-util-from-js/-/esast-util-from-js-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

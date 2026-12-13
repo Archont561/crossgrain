@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "oxc-walker",
+  "version": "1.1.1",
+  "sha256": "6714367964b67166c15df73d59971be4248d4c3c1c10cbd0e72568eaf6d70056",
+  "filename": "oxc-walker-1.1.1.tgz",
+  "source": "https://registry.npmjs.org/oxc-walker/-/oxc-walker-1.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

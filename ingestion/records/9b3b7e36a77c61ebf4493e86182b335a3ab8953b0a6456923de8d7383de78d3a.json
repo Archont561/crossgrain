@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "scheduler",
+  "version": "0.28.0",
+  "sha256": "302995d590e3c0a11eeb40d1d0f299c1df1800135d599d85cdd5faeb614f32d6",
+  "filename": "scheduler-0.28.0.tgz",
+  "source": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-factory-title",
+  "version": "2.0.1",
+  "sha256": "2e247f3d7ddef39cde036ee828a66ec410059b3963ce3e376160e48011f257b0",
+  "filename": "micromark-factory-title-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-factory-title/-/micromark-factory-title-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-previous",
+  "version": "1.1.6",
+  "sha256": "27205d247645c262e37c0bb07b4ccb2fb85a6f8d6dc035d659777e0b28ea7e2f",
+  "filename": "react-use-previous-1.1.6.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-previous/-/react-use-previous-1.1.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

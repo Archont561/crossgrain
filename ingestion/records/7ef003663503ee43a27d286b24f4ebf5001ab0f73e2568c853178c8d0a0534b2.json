@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@types/hast",
+  "version": "3.0.5",
+  "sha256": "a9b9ae07cbef416c00a5f1d7149ca03c5e20e7f5addb67203b7849ac80f1f761",
+  "filename": "hast-3.0.5.tgz",
+  "source": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

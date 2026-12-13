@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "remark",
+  "version": "15.0.1",
+  "sha256": "803cf4fdbae094322ea37b7286294307f0cc72e99ce6b7e2de984027cf3dead9",
+  "filename": "remark-15.0.1.tgz",
+  "source": "https://registry.npmjs.org/remark/-/remark-15.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

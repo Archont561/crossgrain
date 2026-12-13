@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@ramka/react",
+  "version": "0.1.1",
+  "sha256": "95ccc7a31b7cb1bfdd69e5d8bc5d9b7d8779d890add47975f7f540d2e2dfd050",
+  "filename": "react-0.1.1.tgz",
+  "source": "https://registry.npmjs.org/@ramka/react/-/react-0.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

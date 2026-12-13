@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-android-arm-eabi",
+  "version": "1.4.0",
+  "sha256": "e4a24ae966dfe5eabce23281be428eda710502fda1fbe1610962e2cd9461962f",
+  "filename": "binding-android-arm-eabi-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

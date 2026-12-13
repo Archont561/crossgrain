@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-compose-refs",
+  "version": "1.1.7",
+  "sha256": "214d68ac137488746e25b05c43874bded7c2ac0df160b362333c8e8c34817039",
+  "filename": "react-compose-refs-1.1.7.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

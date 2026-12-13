@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "tinyexec",
+  "version": "1.5.1",
+  "sha256": "214122762a519f65d8ded4fcfc8d4284ae04b8f2b3038cda8e2ecc2c73cac747",
+  "filename": "tinyexec-1.5.1.tgz",
+  "source": "https://registry.npmjs.org/tinyexec/-/tinyexec-1.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

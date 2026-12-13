@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-libvips-linux-riscv64",
+  "version": "1.3.5",
+  "sha256": "48cad5a9fe74f8c42e34d450046f8590054065e5a9e15938351c3b681845c055",
+  "filename": "sharp-libvips-linux-riscv64-1.3.5.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.3.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "picomatch",
+  "version": "4.0.7",
+  "sha256": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8",
+  "filename": "picomatch-4.0.7.tgz",
+  "source": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

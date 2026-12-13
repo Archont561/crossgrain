@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-is-hydrated",
+  "version": "0.1.5",
+  "sha256": "855bc5fd2359fc67721fc42ab965650e47f6f830279f9bf3b571ce61b569e03d",
+  "filename": "react-use-is-hydrated-0.1.5.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-is-hydrated/-/react-use-is-hydrated-0.1.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

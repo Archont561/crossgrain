@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "rolldown",
+  "version": "1.4.0",
+  "sha256": "319e0723f9e524361b84823a726ffc8922ea7ff3605b6037a47651c0fe9c5253",
+  "filename": "rolldown-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/rolldown/-/rolldown-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

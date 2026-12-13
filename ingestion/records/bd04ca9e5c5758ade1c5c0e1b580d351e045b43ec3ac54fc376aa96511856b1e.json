@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@fumari/image-size",
+  "version": "0.1.1",
+  "sha256": "fdb7d642f5b3aec21518b7bb9044629a4c8af93886ed32a7265b910c94e95368",
+  "filename": "image-size-0.1.1.tgz",
+  "source": "https://registry.npmjs.org/@fumari/image-size/-/image-size-0.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

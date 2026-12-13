@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-focus-scope",
+  "version": "1.3.4",
+  "sha256": "417c55a36af453b7ad3cc67c6e3870ccd746e44e6bb361780b847d43e6b78f4b",
+  "filename": "react-focus-scope-1.3.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

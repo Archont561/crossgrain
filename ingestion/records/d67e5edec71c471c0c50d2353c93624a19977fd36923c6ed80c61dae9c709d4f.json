@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "oniguruma-parser",
+  "version": "0.12.2",
+  "sha256": "c36b254375a4b8c306d72bf3191cd5bff7a6b46d75d0fe4775f48eb68460d6b4",
+  "filename": "oniguruma-parser-0.12.2.tgz",
+  "source": "https://registry.npmjs.org/oniguruma-parser/-/oniguruma-parser-0.12.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

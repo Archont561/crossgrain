@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-callback-ref",
+  "version": "1.1.7",
+  "sha256": "0e04e5b02fde3fc3d5a027d6679bc34c881ef4deb72c6746c920febe80bdfed4",
+  "filename": "react-use-callback-ref-1.1.7.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

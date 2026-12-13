@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-gfm-footnote",
+  "version": "2.1.0",
+  "sha256": "d4d26b4257e56dffa0499654e3e812bee7490c71422ddfc0972e1b30930f117b",
+  "filename": "mdast-util-gfm-footnote-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-gfm-footnote/-/mdast-util-gfm-footnote-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

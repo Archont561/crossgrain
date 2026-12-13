@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-mdx-expression",
+  "version": "3.0.1",
+  "sha256": "389dbd68db8764cbb075ea499112ff641aa47038554276091145879d0ab2650a",
+  "filename": "micromark-extension-mdx-expression-3.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-mdx-expression/-/micromark-extension-mdx-expression-3.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

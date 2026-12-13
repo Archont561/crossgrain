@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-controllable-state",
+  "version": "1.3.3",
+  "sha256": "9f6ab963610549f2ab9e20d717f3eec8659629539adec89d8a20633fe35e7015",
+  "filename": "react-use-controllable-state-1.3.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

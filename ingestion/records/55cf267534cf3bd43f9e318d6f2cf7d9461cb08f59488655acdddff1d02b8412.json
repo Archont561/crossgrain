@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-size",
+  "version": "1.1.7",
+  "sha256": "e769394d5ddd57d753d0c787b1ce091341324cf33d9c957f916fcf2ad45d19df",
+  "filename": "react-use-size-1.1.7.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

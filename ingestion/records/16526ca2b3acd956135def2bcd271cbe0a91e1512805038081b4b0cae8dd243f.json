@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unist-util-visit",
+  "version": "5.2.0",
+  "sha256": "d11174ce27d62827bd8e1f573756ff4e8b601d466041ddaa693755a37ac917fc",
+  "filename": "unist-util-visit-5.2.0.tgz",
+  "source": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

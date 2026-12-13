@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@antfu/install-pkg",
+  "version": "2.1.0",
+  "sha256": "aca612ba75936c58179a6c7c89fc5e4b71a7b53f26dfc4bd3d3709b3c51b21f4",
+  "filename": "install-pkg-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/@antfu/install-pkg/-/install-pkg-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

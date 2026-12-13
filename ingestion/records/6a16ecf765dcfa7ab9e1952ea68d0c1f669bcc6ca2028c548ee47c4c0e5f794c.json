@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-primitive",
+  "version": "2.2.3",
+  "sha256": "9764917261c4545679b8e77fb377578d07c8eb30511f305d8b3b63d68498f94d",
+  "filename": "react-primitive-2.2.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

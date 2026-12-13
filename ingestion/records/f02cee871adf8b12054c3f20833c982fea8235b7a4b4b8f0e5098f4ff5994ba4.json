@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/safe-image-optimization-freebsd-wasm",
+  "version": "0.0.5",
+  "sha256": "be9cf385d85c543b004e4236b25ca72ef4f925f479416dc860afd77004551a1a",
+  "filename": "safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+  "source": "https://registry.npmjs.org/@next/safe-image-optimization-freebsd-wasm/-/safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

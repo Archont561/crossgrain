@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-popper",
+  "version": "1.4.3",
+  "sha256": "0eb09e165121f67f2bae402b56e11958d193eeac864d9304626920c588f9c32b",
+  "filename": "react-popper-1.4.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.4.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

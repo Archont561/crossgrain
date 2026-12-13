@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "space-separated-tokens",
+  "version": "2.0.2",
+  "sha256": "b386cce96593975cebbb054a8e287eb15c2e004cd6ef416f7a26b5c265930b67",
+  "filename": "space-separated-tokens-2.0.2.tgz",
+  "source": "https://registry.npmjs.org/space-separated-tokens/-/space-separated-tokens-2.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

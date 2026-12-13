@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-android-arm64",
+  "version": "0.153.0",
+  "sha256": "a26ddbf85d9b646bb02ad68b88b7b44ad565fa9943f59a006d75ef391445bbed",
+  "filename": "binding-android-arm64-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-android-arm64/-/binding-android-arm64-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

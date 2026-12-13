@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "oxc-parser",
+  "version": "0.153.0",
+  "sha256": "91a2fb84710292affc43469ebf55b0d3259851b9af050f090d4e397b1a92aefb",
+  "filename": "oxc-parser-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/oxc-parser/-/oxc-parser-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

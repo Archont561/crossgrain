@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-gfm-table",
+  "version": "2.0.1",
+  "sha256": "23942e7674e325858e90928d2e6c1c84f7b6fac3d4d1accd682af8542a5b7f9f",
+  "filename": "mdast-util-gfm-table-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-gfm-table/-/mdast-util-gfm-table-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

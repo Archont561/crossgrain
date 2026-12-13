@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unist-util-stringify-position",
+  "version": "4.0.0",
+  "sha256": "8692d2396f091680fe342c344acc4594534a9a811b0a9cbcfae7d71c694168b4",
+  "filename": "unist-util-stringify-position-4.0.0.tgz",
+  "source": "https://registry.npmjs.org/unist-util-stringify-position/-/unist-util-stringify-position-4.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

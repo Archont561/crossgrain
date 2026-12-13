@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-is-identifier-name",
+  "version": "3.0.0",
+  "sha256": "fa9ffe7f957ff44a54894dd01e96851824e2f008181921585d69947a60eb702b",
+  "filename": "estree-util-is-identifier-name-3.0.0.tgz",
+  "source": "https://registry.npmjs.org/estree-util-is-identifier-name/-/estree-util-is-identifier-name-3.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

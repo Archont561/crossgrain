@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/langs",
+  "version": "4.6.1",
+  "sha256": "35be32fe65a4c82ff7ba1f2aaf2ef1fc81e72db8cdc1de022805b5c11a948506",
+  "filename": "langs-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/langs/-/langs-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

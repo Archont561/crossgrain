@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "react-style-singleton",
+  "version": "2.2.3",
+  "sha256": "8cd3380ee25e0ac80060dcee138c61433862a992fc21d665da823efbfe43ff0f",
+  "filename": "react-style-singleton-2.2.3.tgz",
+  "source": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

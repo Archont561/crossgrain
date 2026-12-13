@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "styled-jsx",
+  "version": "5.1.6",
+  "sha256": "42484b6c98ce658ee672927a3f7b9ac8920dfff3e406c01fbd62e2a8761bb7f9",
+  "filename": "styled-jsx-5.1.6.tgz",
+  "source": "https://registry.npmjs.org/styled-jsx/-/styled-jsx-5.1.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

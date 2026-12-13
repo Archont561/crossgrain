@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/cli",
+  "version": "66.14.0",
+  "sha256": "65c4cdb15226273f73f4499360c5703ce7baa94a15269779c1af649bed2cf626",
+  "filename": "cli-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/cli/-/cli-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

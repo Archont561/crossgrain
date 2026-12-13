@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "astring",
+  "version": "1.9.0",
+  "sha256": "422cca9707aca293e85eb54fdbbc5a0a167ad415236a325ff342e720e67afb49",
+  "filename": "astring-1.9.0.tgz",
+  "source": "https://registry.npmjs.org/astring/-/astring-1.9.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

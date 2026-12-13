@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-context",
+  "version": "1.3.2",
+  "sha256": "cf1be4991c7aa464d87e72c72151192ea56469e65d9922aaba2348d10390b1f7",
+  "filename": "react-context-1.3.2.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

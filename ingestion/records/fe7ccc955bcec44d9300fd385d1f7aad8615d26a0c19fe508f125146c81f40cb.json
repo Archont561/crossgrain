@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-gfm-task-list-item",
+  "version": "2.1.0",
+  "sha256": "2af93a84aca7141d88f8967be748a2f84d5ac6dc7cdb14a62edcbbd8a27b11af",
+  "filename": "micromark-extension-gfm-task-list-item-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-gfm-task-list-item/-/micromark-extension-gfm-task-list-item-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

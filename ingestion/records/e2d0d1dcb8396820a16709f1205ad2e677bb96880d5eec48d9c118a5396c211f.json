@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@floating-ui/react-dom",
+  "version": "2.1.9",
+  "sha256": "c60ae5915affc398222f7c24350069f2e4a3a18dd2ef641bc45ad6e0d4148739",
+  "filename": "react-dom-2.1.9.tgz",
+  "source": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

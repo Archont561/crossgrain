@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-icons",
+  "version": "66.14.0",
+  "sha256": "3611508ac947a4fddf9fc2745c9bdb300742108efad7a1987b1e1c24939113b8",
+  "filename": "preset-icons-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-icons/-/preset-icons-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

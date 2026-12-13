@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-visit",
+  "version": "2.0.0",
+  "sha256": "f90b917162557c516da75a1558df3097834342d3e9b11a248ade9faa9130a238",
+  "filename": "estree-util-visit-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/estree-util-visit/-/estree-util-visit-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "ofetch",
+  "version": "1.5.1",
+  "sha256": "0483ce6fbfce9f9d67eda8d2544bb8677737729b6a1b2fec7c3b8f290b4a51fa",
+  "filename": "ofetch-1.5.1.tgz",
+  "source": "https://registry.npmjs.org/ofetch/-/ofetch-1.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

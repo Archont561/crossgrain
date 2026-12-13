@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-core-commonmark",
+  "version": "2.0.4",
+  "sha256": "84979e673035ced9448b39f2c6eabc9d6d543b53ec211d1be77fedf72564a5eb",
+  "filename": "micromark-core-commonmark-2.0.4.tgz",
+  "source": "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

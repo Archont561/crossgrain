@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-direction",
+  "version": "1.2.2",
+  "sha256": "8789df499f4642ba6a42ecb1467d57870b8bd5f9ec968342d2ee37aa3d60d946",
+  "filename": "react-direction-1.2.2.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-direction/-/react-direction-1.2.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

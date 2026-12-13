@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "oniguruma-to-es",
+  "version": "4.3.6",
+  "sha256": "9a5cfbc395d460bb3fec9797c5f4d2dec88303f81f222c261f60422740f6058f",
+  "filename": "oniguruma-to-es-4.3.6.tgz",
+  "source": "https://registry.npmjs.org/oniguruma-to-es/-/oniguruma-to-es-4.3.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

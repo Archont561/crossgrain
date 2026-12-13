@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark",
+  "version": "4.0.3",
+  "sha256": "2f3f1e4dfc15279ffd246cb739200dd7ce823d047d9648938c3e3ee50be5ee02",
+  "filename": "micromark-4.0.3.tgz",
+  "source": "https://registry.npmjs.org/micromark/-/micromark-4.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

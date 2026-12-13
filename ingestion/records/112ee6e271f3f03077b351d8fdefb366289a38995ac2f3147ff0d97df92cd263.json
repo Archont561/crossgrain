@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "bail",
+  "version": "2.0.2",
+  "sha256": "11719f7e1f7a31432177dd0cd987e7c967a826426d281c39c0025b474056c88b",
+  "filename": "bail-2.0.2.tgz",
+  "source": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

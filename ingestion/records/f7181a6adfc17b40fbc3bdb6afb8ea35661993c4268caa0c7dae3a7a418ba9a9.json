@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/swc-linux-x64-musl",
+  "version": "16.5.1",
+  "sha256": "80902ffb8ce46adbc653690dc24a66d79aaec1302c019491dd855b5dd5608915",
+  "filename": "swc-linux-x64-musl-16.5.1.tgz",
+  "source": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

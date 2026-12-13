@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-linux-arm-gnueabihf",
+  "version": "1.4.0",
+  "sha256": "85f59fbeeb034d771fffca7f36b020c8c478b22a82375b04c76809a0c47f892c",
+  "filename": "binding-linux-arm-gnueabihf-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

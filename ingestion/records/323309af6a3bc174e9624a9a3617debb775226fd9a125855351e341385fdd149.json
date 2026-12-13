@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-decode-string",
+  "version": "2.0.1",
+  "sha256": "09ab2cda2d2f4fec4e3b829042866fa3d619d4c48c895233495a4ac49f325059",
+  "filename": "micromark-util-decode-string-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-decode-string/-/micromark-util-decode-string-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-linux-x64-musl",
+  "version": "1.4.0",
+  "sha256": "2bb40d00d51c18b65ba2243948c0aad21cb748793765040ae9a6a4c8a533a8f5",
+  "filename": "binding-linux-x64-musl-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

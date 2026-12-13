@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "recma-jsx",
+  "version": "1.0.1",
+  "sha256": "de0434907774a471503261c92856f5f15fe5e0d216b5ef02d4e5dec5c8582d11",
+  "filename": "recma-jsx-1.0.1.tgz",
+  "source": "https://registry.npmjs.org/recma-jsx/-/recma-jsx-1.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

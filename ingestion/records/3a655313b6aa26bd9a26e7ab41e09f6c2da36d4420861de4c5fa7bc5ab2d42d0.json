@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "destr",
+  "version": "2.0.5",
+  "sha256": "74e712f47d901d65965728643865cd47c85a59908f48de042deb96823bd20a64",
+  "filename": "destr-2.0.5.tgz",
+  "source": "https://registry.npmjs.org/destr/-/destr-2.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

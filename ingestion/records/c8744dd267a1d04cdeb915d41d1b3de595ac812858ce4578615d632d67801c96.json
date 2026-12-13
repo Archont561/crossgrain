@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "detect-node-es",
+  "version": "1.1.0",
+  "sha256": "bc0bc6ee6c25bfd3db4e44dbaa210011dc5a1937a381bbbd92ad857bf5183678",
+  "filename": "detect-node-es-1.1.0.tgz",
+  "source": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

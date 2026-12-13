@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "client-only",
+  "version": "0.0.1",
+  "sha256": "dcd7bc3868e2d3518d08944559952e4a68f581d89a84b6892de9fd8f40860b19",
+  "filename": "client-only-0.0.1.tgz",
+  "source": "https://registry.npmjs.org/client-only/-/client-only-0.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

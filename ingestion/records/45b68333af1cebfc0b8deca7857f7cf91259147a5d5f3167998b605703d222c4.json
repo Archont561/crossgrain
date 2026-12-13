@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "acorn",
+  "version": "8.19.0",
+  "sha256": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf",
+  "filename": "acorn-8.19.0.tgz",
+  "source": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

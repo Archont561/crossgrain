@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-slot",
+  "version": "1.5.3",
+  "sha256": "740bdebbd2754c0d633b0cbbeba244ba29ac28312eca08d59233ea56fb7c4da4",
+  "filename": "react-slot-1.5.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

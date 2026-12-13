@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "source-map-js",
+  "version": "1.3.0",
+  "sha256": "93b42c8ee33df072842141fa9218dbf264646db91290fba0cec6b4401aeee08d",
+  "filename": "source-map-js-1.3.0.tgz",
+  "source": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

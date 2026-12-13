@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-encode",
+  "version": "2.0.1",
+  "sha256": "c553824f256f5f99f8f8b172d25caa7b2270ece5a00774cd1dbbc8bf9cd9090a",
+  "filename": "micromark-util-encode-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-encode/-/micromark-util-encode-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/swc-win32-arm64-msvc",
+  "version": "16.5.1",
+  "sha256": "1f82eec65b41ac96f5b7ce644fe539f872d0f4d36f987f7bdf0270a26c1396f1",
+  "filename": "swc-win32-arm64-msvc-16.5.1.tgz",
+  "source": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

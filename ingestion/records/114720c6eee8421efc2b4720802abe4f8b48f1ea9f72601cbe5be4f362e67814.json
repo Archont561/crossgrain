@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "hast-util-to-html",
+  "version": "9.0.7",
+  "sha256": "82d358c1823dab9d58851112a1e87b740dd66d1932c306c80620ffc33303f404",
+  "filename": "hast-util-to-html-9.0.7.tgz",
+  "source": "https://registry.npmjs.org/hast-util-to-html/-/hast-util-to-html-9.0.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "regex-recursion",
+  "version": "6.0.2",
+  "sha256": "0099aee04c6e7f912ae29e2e900bc5b4c3f837836e632a9c358a7e714fca04e6",
+  "filename": "regex-recursion-6.0.2.tgz",
+  "source": "https://registry.npmjs.org/regex-recursion/-/regex-recursion-6.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

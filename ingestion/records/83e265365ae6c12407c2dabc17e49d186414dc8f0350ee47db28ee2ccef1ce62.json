@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "wrap-ansi",
+  "version": "9.0.2",
+  "sha256": "0a42a5c5cee0936544691a75aa7aef11620971c961988473f99b5a6540f78e7e",
+  "filename": "wrap-ansi-9.0.2.tgz",
+  "source": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

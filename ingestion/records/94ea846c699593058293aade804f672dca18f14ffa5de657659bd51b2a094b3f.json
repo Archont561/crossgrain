@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "crossws",
+  "version": "0.4.17",
+  "sha256": "380e5b836c5de04c04da711717a00be1e0c51c88bdb0ed9233e058c0e5ba2719",
+  "filename": "crossws-0.4.17.tgz",
+  "source": "https://registry.npmjs.org/crossws/-/crossws-0.4.17.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-find-and-replace",
+  "version": "3.0.5",
+  "sha256": "2679199747f8999b4fc68206848d692ebb5a02b4ad5ecd2421dffa2ddc26f061",
+  "filename": "mdast-util-find-and-replace-3.0.5.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

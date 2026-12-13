@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "devlop",
+  "version": "1.1.0",
+  "sha256": "aed0b5ba97cc3aba851946766b1e4804e92a0d3b2051e047eed4e8bf508ecd5f",
+  "filename": "devlop-1.1.0.tgz",
+  "source": "https://registry.npmjs.org/devlop/-/devlop-1.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "zbsearch",
+  "version": "4.0.4",
+  "sha256": "e39bdbe82676c8f7e0e18bc3dac6c10f71b2f8e637273eb0283abbf923471e55",
+  "filename": "zbsearch-4.0.4.tgz",
+  "source": "https://registry.npmjs.org/zbsearch/-/zbsearch-4.0.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

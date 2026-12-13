@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "fzf",
+  "version": "0.5.2",
+  "sha256": "177f1db37e2658b90df42923ba79f3b49b7e92330d60c80c85ef1348b38fb24e",
+  "filename": "fzf-0.5.2.tgz",
+  "source": "https://registry.npmjs.org/fzf/-/fzf-0.5.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

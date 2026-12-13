@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-linux-ppc64-gnu",
+  "version": "1.4.0",
+  "sha256": "2e66828f1792955b71df3953297cb5196c0c79932a6a8284d64b15aa2988ffcb",
+  "filename": "binding-linux-ppc64-gnu-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss",
+  "version": "1.33.0",
+  "sha256": "d492f4278bb7234ceaa3c2638ef944e108ea17a23db7c6a2367c14fa725598cf",
+  "filename": "lightningcss-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

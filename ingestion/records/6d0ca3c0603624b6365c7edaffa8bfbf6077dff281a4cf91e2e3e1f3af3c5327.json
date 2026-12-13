@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "node-fetch-native",
+  "version": "1.6.7",
+  "sha256": "f60116b7c99ef401e3c46ec7d3ad97d66f5ccf1fd45eee9a2d95136c981314a7",
+  "filename": "node-fetch-native-1.6.7.tgz",
+  "source": "https://registry.npmjs.org/node-fetch-native/-/node-fetch-native-1.6.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

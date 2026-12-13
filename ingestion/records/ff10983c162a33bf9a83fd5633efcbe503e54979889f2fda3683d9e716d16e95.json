@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/utils",
+  "version": "0.0.5",
+  "sha256": "6abc5ab6081f0662a88f6363fc2aac995a1e2362753ff3cc66f94e21094a8186",
+  "filename": "utils-0.0.5.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/utils/-/utils-0.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

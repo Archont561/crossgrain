@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "import-meta-resolve",
+  "version": "4.2.0",
+  "sha256": "89d5895c64d5b1099df79ba1f6cf3f054fd0265cb5e17acb94de84d46bc01085",
+  "filename": "import-meta-resolve-4.2.0.tgz",
+  "source": "https://registry.npmjs.org/import-meta-resolve/-/import-meta-resolve-4.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

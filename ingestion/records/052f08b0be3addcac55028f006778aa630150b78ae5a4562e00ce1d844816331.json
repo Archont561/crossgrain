@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/safe-image-optimization-win32-arm64-msvc",
+  "version": "0.0.5",
+  "sha256": "fdf32b41eee23d31306d83bc9742814368a90793a131f87b9b815a3a6a10a5f1",
+  "filename": "safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+  "source": "https://registry.npmjs.org/@next/safe-image-optimization-win32-arm64-msvc/-/safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

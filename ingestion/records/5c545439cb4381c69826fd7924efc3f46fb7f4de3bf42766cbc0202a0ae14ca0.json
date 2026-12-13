@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "react-dom",
+  "version": "19.3.1",
+  "sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+  "filename": "react-dom-19.3.1.tgz",
+  "source": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

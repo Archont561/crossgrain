@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-win32-x64-msvc",
+  "version": "0.153.0",
+  "sha256": "bb2481029de63375187c46a276f170fc7b9ef97dd1f993addcccfe673e63bb72",
+  "filename": "binding-win32-x64-msvc-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/safe-image-optimization-webcontainers-wasm",
+  "version": "0.0.5",
+  "sha256": "e8b412e973c53ccef1702998949d0d937404df332cb8368ebb59595df71d4b82",
+  "filename": "safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+  "source": "https://registry.npmjs.org/@next/safe-image-optimization-webcontainers-wasm/-/safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

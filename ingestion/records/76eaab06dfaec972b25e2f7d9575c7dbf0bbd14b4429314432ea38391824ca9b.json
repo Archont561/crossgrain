@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "is-plain-obj",
+  "version": "4.1.0",
+  "sha256": "c71d874f7ab7cd560329b080ce790f9768dea503337fe2e2719a18e28be621f7",
+  "filename": "is-plain-obj-4.1.0.tgz",
+  "source": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

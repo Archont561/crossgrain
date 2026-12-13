@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-linux-riscv64-gnu",
+  "version": "0.153.0",
+  "sha256": "7aece8fdafc471d6ad5d19e3ef7ec833805b875b373674414762efd379970d3a",
+  "filename": "binding-linux-riscv64-gnu-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

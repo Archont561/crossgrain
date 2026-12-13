@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-subtokenize",
+  "version": "2.1.0",
+  "sha256": "10aca3d9ae4d1776f029fa6dbf5d9706291cbafc55ff39ba88141e65b7c59a8b",
+  "filename": "micromark-util-subtokenize-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-subtokenize/-/micromark-util-subtokenize-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

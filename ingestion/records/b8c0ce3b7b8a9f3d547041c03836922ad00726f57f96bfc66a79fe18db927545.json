@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "cn",
+  "version": "0.5.2",
+  "sha256": "b7fefa571a2d3729ee3046ff9209e7ad2c72c66617aff02eee2b69b2730eb0c3",
+  "filename": "cn-0.5.2.tgz",
+  "source": "https://registry.npmjs.org/cn/-/cn-0.5.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-uno",
+  "version": "66.14.0",
+  "sha256": "2ad84b71ab2eea2f1f233b3f0563e599d93d03e9c4c75d6a648bd886dc68da3b",
+  "filename": "preset-uno-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-uno/-/preset-uno-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

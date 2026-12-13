@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "zod",
+  "version": "4.6.7",
+  "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+  "filename": "zod-4.6.7.tgz",
+  "source": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

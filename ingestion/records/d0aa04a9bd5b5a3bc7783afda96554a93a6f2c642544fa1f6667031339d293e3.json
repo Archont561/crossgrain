@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "consola",
+  "version": "3.4.2",
+  "sha256": "da9fde00a7cf8bc01706872b4b36e4791b6be5e5a3330b539c702aaf51fb0e71",
+  "filename": "consola-3.4.2.tgz",
+  "source": "https://registry.npmjs.org/consola/-/consola-3.4.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

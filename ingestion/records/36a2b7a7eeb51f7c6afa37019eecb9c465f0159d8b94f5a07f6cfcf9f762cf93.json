@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "nostics",
+  "version": "1.4.0",
+  "sha256": "5a7e03be5d4be0c979804173831b03a7a32f34b0e80d494cd3494976f5bb0eea",
+  "filename": "nostics-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/nostics/-/nostics-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

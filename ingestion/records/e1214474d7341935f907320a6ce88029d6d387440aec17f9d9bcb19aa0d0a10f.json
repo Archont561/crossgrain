@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-freebsd-x64",
+  "version": "0.153.0",
+  "sha256": "8fc6952e4a252e7fcad4bc52d8b325a35007ab89267dbaf5959e92a2a14d1f8c",
+  "filename": "binding-freebsd-x64-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-freebsd-x64/-/binding-freebsd-x64-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

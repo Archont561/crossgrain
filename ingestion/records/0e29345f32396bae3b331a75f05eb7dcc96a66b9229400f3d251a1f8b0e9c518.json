@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "get-east-asian-width",
+  "version": "1.7.0",
+  "sha256": "371c7b094731ec5848025a7139eb05facc23cf18bd56ed8f755364e4b90ebd35",
+  "filename": "get-east-asian-width-1.7.0.tgz",
+  "source": "https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.7.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

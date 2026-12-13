@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "rehype-recma",
+  "version": "1.0.0",
+  "sha256": "78094a93b225fd2acd46af9189a6c86e3acfc7a0537a8c949a2bb3737f8bcae0",
+  "filename": "rehype-recma-1.0.0.tgz",
+  "source": "https://registry.npmjs.org/rehype-recma/-/rehype-recma-1.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

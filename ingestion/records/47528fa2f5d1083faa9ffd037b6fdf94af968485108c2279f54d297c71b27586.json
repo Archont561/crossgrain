@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@floating-ui/core",
+  "version": "1.8.0",
+  "sha256": "c86371bdb19948a71591d36f23ec33d2b54e06503bd5c2e00a2dbbfa389622fd",
+  "filename": "core-1.8.0.tgz",
+  "source": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

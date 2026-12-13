@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "esast-util-from-estree",
+  "version": "2.0.0",
+  "sha256": "ad6f17323638f570c321758896ba3dd52f10532187c39d2ebf4c4198e13169b9",
+  "filename": "esast-util-from-estree-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/esast-util-from-estree/-/esast-util-from-estree-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

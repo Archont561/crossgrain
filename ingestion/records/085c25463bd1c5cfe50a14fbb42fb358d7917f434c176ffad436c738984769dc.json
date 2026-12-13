@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "npm-to-yarn",
+  "version": "3.2.0",
+  "sha256": "345479db9e306db9be2f06092c08b94e1c8f20b398830502d836b91207c1077f",
+  "filename": "npm-to-yarn-3.2.0.tgz",
+  "source": "https://registry.npmjs.org/npm-to-yarn/-/npm-to-yarn-3.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

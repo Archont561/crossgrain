@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "readdirp",
+  "version": "5.1.1",
+  "sha256": "935a688197715ea14c184e4a56542d6abe99a75b2c6d805d24a4cdf36514d5a5",
+  "filename": "readdirp-5.1.1.tgz",
+  "source": "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

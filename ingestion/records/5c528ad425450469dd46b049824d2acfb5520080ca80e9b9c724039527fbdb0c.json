@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-visually-hidden",
+  "version": "1.2.16",
+  "sha256": "a60b6432ca9dda5209bbb1761ffb82a17f324ef615dacd1845fd04a9d6ec38c1",
+  "filename": "react-visually-hidden-1.2.16.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.2.16.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

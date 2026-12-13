@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-collapsible",
+  "version": "1.2.4",
+  "sha256": "c6620a1863c3a2871af4026b1973a2edbf7e9769d767375b883e118df76fb081",
+  "filename": "react-collapsible-1.2.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-collapsible/-/react-collapsible-1.2.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

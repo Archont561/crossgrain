@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "remark-mdx",
+  "version": "3.1.1",
+  "sha256": "c6970770ff670b7684aa928a5dff0e71a071deb580282449b51b00c67893e085",
+  "filename": "remark-mdx-3.1.1.tgz",
+  "source": "https://registry.npmjs.org/remark-mdx/-/remark-mdx-3.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

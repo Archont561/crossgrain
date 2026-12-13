@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@iconify/utils",
+  "version": "3.1.8",
+  "sha256": "841576152ed8fa5f8cf89de22875c77a6dd3d1ebd0604ac5b46dff4e4c0fec20",
+  "filename": "utils-3.1.8.tgz",
+  "source": "https://registry.npmjs.org/@iconify/utils/-/utils-3.1.8.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

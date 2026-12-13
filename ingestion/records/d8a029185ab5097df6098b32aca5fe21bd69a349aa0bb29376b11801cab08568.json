@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@types/node",
+  "version": "22.15.32",
+  "sha256": "6d1dd221fa4ab5c370ac3fe9b8f90bdf471e9546852c7cacf2fb1214d7431c70",
+  "filename": "node-22.15.32.tgz",
+  "source": "https://registry.npmjs.org/@types/node/-/node-22.15.32.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

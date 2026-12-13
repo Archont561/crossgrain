@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "markdown-table",
+  "version": "3.1.0",
+  "sha256": "da4361f20f3d772e763bb38896e4d42b5e89c9aa1a75a490af30ef29a526e910",
+  "filename": "markdown-table-3.1.0.tgz",
+  "source": "https://registry.npmjs.org/markdown-table/-/markdown-table-3.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

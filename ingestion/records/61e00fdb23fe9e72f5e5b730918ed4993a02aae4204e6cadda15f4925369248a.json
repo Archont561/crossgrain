@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@mdx-js/mdx",
+  "version": "3.1.1",
+  "sha256": "e075dc0b89256c396a6862d67c77afb5d8d2e649fb0d7e076d56fefb69b5fae3",
+  "filename": "mdx-3.1.1.tgz",
+  "source": "https://registry.npmjs.org/@mdx-js/mdx/-/mdx-3.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

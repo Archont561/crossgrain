@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-wasm32-wasi",
+  "version": "1.4.0",
+  "sha256": "7cac3ebfe510e6380e37b991051f2e00ca40067a20c6861f6f5feffde7cc029a",
+  "filename": "binding-wasm32-wasi-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

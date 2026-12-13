@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-extension-mdxjs",
+  "version": "3.0.0",
+  "sha256": "bde1dd9bf5cd672596902ee91e4f095cba5ba9e94a47363ccd3864c398203e86",
+  "filename": "micromark-extension-mdxjs-3.0.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-extension-mdxjs/-/micromark-extension-mdxjs-3.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

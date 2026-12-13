@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/pluginutils",
+  "version": "1.1.2",
+  "sha256": "1705b7ef154c758e2251e74f38f38cc6f7537291014c12b059fdc7c3fc9b37f5",
+  "filename": "pluginutils-1.1.2.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "vfile",
+  "version": "6.0.3",
+  "sha256": "a0dbad2fd8dcc9ae9f652dee6ba49a1db5db2843a8ec2ceb9190ccdba0e0df0c",
+  "filename": "vfile-6.0.3.tgz",
+  "source": "https://registry.npmjs.org/vfile/-/vfile-6.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

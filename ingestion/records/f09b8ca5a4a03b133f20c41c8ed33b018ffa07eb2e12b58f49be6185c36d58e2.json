@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-wind4",
+  "version": "66.14.0",
+  "sha256": "dd25d883decbc7540e639d92a41e7c66e99a1bc1aebf30a0baba2b418e902407",
+  "filename": "preset-wind4-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-wind4/-/preset-wind4-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

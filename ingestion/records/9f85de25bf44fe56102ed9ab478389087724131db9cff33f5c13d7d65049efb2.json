@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-to-string",
+  "version": "4.0.0",
+  "sha256": "bbfe70a5652305df7e8e484f674975c69bddbbad048ced52dc71835e64bba37a",
+  "filename": "mdast-util-to-string-4.0.0.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-to-string/-/mdast-util-to-string-4.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

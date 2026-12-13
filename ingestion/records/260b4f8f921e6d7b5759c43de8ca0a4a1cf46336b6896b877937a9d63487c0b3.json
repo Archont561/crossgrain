@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-mdxjs-esm",
+  "version": "2.0.1",
+  "sha256": "f62f301b48a383c8b6ff03e2a7091cfa96925af18de733cd59c1dad124dc7606",
+  "filename": "mdast-util-mdxjs-esm-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-mdxjs-esm/-/mdast-util-mdxjs-esm-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "remark-parse",
+  "version": "11.0.0",
+  "sha256": "381d16667f0d394ac045dad61cea875d680a49eae0cbe88a87b0259dc4b2dd33",
+  "filename": "remark-parse-11.0.0.tgz",
+  "source": "https://registry.npmjs.org/remark-parse/-/remark-parse-11.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

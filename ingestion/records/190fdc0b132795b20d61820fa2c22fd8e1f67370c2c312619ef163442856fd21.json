@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "vite",
+  "version": "8.4.2",
+  "sha256": "b5b11206a57709faf460c32d1819f8fb9fe88dd4099d407720a9ee2d7e821dfc",
+  "filename": "vite-8.4.2.tgz",
+  "source": "https://registry.npmjs.org/vite/-/vite-8.4.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-sanitize-uri",
+  "version": "2.0.1",
+  "sha256": "8fcf4cf2900f807194fc89fb3e4dd5e5b28143cb44e55955a9f31d764264547e",
+  "filename": "micromark-util-sanitize-uri-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-sanitize-uri/-/micromark-util-sanitize-uri-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

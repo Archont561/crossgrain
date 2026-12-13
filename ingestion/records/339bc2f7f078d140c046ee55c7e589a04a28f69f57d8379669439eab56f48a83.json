@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@floating-ui/dom",
+  "version": "1.8.0",
+  "sha256": "b9511cc8fd8898c7c67143ff8dd93a3d427108632c801a546ae72ab1df3cd6a5",
+  "filename": "dom-1.8.0.tgz",
+  "source": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

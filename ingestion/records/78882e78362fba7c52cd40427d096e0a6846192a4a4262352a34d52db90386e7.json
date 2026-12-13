@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-win32-ia32-msvc",
+  "version": "0.153.0",
+  "sha256": "c852160a7fd440eb298f8bd385c168728e3b7ee932f02d289e11289ae1df3f61",
+  "filename": "binding-win32-ia32-msvc-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

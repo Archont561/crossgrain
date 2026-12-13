@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-linux-x64-musl",
+  "version": "0.153.0",
+  "sha256": "35daa4b0f4dd75f69b9e8918b8a2c6d77aca18befb733c514341a71de6ad7cb9",
+  "filename": "binding-linux-x64-musl-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-musl/-/binding-linux-x64-musl-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

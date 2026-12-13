@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "character-reference-invalid",
+  "version": "2.0.1",
+  "sha256": "1c7cf768d20811f2e6e72b441986814c0264c668a19c73dd38ca10d66f3ecf02",
+  "filename": "character-reference-invalid-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/character-reference-invalid/-/character-reference-invalid-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

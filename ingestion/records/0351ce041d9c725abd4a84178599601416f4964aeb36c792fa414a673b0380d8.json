@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/core",
+  "version": "4.6.1",
+  "sha256": "4e7491a8643b861dd1035f5693195fc8a0b63a6a24c6fdc4f9ff1f8fffd0ab4b",
+  "filename": "core-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/core/-/core-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

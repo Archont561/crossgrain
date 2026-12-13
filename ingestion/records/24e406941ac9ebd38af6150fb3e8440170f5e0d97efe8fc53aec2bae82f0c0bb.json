@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-resolve-all",
+  "version": "2.0.1",
+  "sha256": "f7c8f03bdbdb16113879dadabc7091aa4277a1c106f202e05af164a917964555",
+  "filename": "micromark-util-resolve-all-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-resolve-all/-/micromark-util-resolve-all-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

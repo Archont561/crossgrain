@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-to-markdown",
+  "version": "2.2.6",
+  "sha256": "66183b71494fb4ed6320a9e36d1f4a111a6f41028d0228f6e2ef99c4821ef7f2",
+  "filename": "mdast-util-to-markdown-2.2.6.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.2.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

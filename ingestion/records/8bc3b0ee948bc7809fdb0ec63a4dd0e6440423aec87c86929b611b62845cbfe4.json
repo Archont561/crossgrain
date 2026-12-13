@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/transformer-attributify-jsx",
+  "version": "66.14.0",
+  "sha256": "37d9bdaff3081a16799a899a0a19157ca8b3862e08c92c2797a247c7692b04bf",
+  "filename": "transformer-attributify-jsx-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/transformer-attributify-jsx/-/transformer-attributify-jsx-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "longest-streak",
+  "version": "3.1.0",
+  "sha256": "384446c12b28a0f29cd68b22871cff7c1001fdca5c173930e4eeb4811de210f6",
+  "filename": "longest-streak-3.1.0.tgz",
+  "source": "https://registry.npmjs.org/longest-streak/-/longest-streak-3.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

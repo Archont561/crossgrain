@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "html-void-elements",
+  "version": "3.0.0",
+  "sha256": "301b6ef51a58d296bb3f837c4840211025a7e541f304d4a379e6062e45373530",
+  "filename": "html-void-elements-3.0.0.tgz",
+  "source": "https://registry.npmjs.org/html-void-elements/-/html-void-elements-3.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

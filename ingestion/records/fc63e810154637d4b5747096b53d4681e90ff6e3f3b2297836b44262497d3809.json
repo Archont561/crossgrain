@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-darwin-arm64",
+  "version": "1.4.0",
+  "sha256": "48e29b2522669b159d0d92dc19bfbd10b98b06fcc99c3b998892c8bf1eb5d9a9",
+  "filename": "binding-darwin-arm64-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/transformer-directives",
+  "version": "66.14.0",
+  "sha256": "2a49c320740e32e86292f205109de3636768e59b40200217750d1ae97b4ffa43",
+  "filename": "transformer-directives-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/transformer-directives/-/transformer-directives-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

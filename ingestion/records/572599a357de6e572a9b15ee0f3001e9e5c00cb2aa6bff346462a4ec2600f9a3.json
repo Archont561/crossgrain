@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "fumadocs-ui",
+  "version": "16.20.1",
+  "sha256": "da469d380ea73cd13e2eb0961d24cf34dc538eb92c509080f736d7bec23ed975",
+  "filename": "fumadocs-ui-16.20.1.tgz",
+  "source": "https://registry.npmjs.org/fumadocs-ui/-/fumadocs-ui-16.20.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

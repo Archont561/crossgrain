@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "h3",
+  "version": "2.0.8",
+  "sha256": "c7057a8d25d926432810454476d37c9f0c9ad5da94d159965b150b600c746f56",
+  "filename": "h3-2.0.8.tgz",
+  "source": "https://registry.npmjs.org/h3/-/h3-2.0.8.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

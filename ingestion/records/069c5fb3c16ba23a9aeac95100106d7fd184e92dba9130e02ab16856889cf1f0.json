@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@jridgewell/resolve-uri",
+  "version": "3.1.3",
+  "sha256": "09e2fd7a6d33bac00b0f2d8a40701c941fcc25c968be108568650f6a06b8fb22",
+  "filename": "resolve-uri-3.1.3.tgz",
+  "source": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

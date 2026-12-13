@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/safe-image-optimization-linux-arm64-musl",
+  "version": "0.0.5",
+  "sha256": "719b3d5200b0db86be22a3884442e14d61ce135e8f67749bebf6e4a877cff822",
+  "filename": "safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+  "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-arm64-musl/-/safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

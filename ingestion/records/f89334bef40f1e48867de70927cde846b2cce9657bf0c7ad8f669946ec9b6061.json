@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-linux-s390x-gnu",
+  "version": "1.4.0",
+  "sha256": "79dc494711edaaac00936c49df2f04b337fd5eff7191ce4af484529a33c6e50d",
+  "filename": "binding-linux-s390x-gnu-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

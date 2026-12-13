@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-dismissable-layer",
+  "version": "1.2.4",
+  "sha256": "6d3bacd9c74fbb978db4a869f7936cd79e81e01ec94c10edaa242ee3e013a24a",
+  "filename": "react-dismissable-layer-1.2.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

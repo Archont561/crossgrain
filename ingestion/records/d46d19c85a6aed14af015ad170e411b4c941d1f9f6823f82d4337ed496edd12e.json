@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unist-util-visit-parents",
+  "version": "6.1.0",
+  "sha256": "8db8c8c35f8f786cc42e1c9b8934ef1cf32d1f38e8bc126e3ab71c91243d97f4",
+  "filename": "unist-util-visit-parents-6.1.0.tgz",
+  "source": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

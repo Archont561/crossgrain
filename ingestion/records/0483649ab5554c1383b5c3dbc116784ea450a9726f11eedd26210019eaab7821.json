@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-factory-label",
+  "version": "2.0.1",
+  "sha256": "c65fb436893844fb5be29814dc2528a596236423c4c7e5b1130cd49b5bae8c1d",
+  "filename": "micromark-factory-label-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-factory-label/-/micromark-factory-label-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

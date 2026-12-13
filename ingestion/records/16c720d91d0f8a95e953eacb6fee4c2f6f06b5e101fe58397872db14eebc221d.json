@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/autocomplete",
+  "version": "66.14.0",
+  "sha256": "128189eb2db6aaab2627d46d9bbccd2aaadce21a80631d4bf5beb297a395aedd",
+  "filename": "autocomplete-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/autocomplete/-/autocomplete-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

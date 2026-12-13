@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-freebsd-x64",
+  "version": "1.4.0",
+  "sha256": "81d708ab46cf4f935c1d22bb0b903eab081a77b45189863deddd94b721fbe596",
+  "filename": "binding-freebsd-x64-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

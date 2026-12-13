@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "stringify-entities",
+  "version": "4.0.5",
+  "sha256": "a46d9dc16e21dbdb1b7dcd7714d7cf240adb482ddf8bd864492b61b0fd6cc39b",
+  "filename": "stringify-entities-4.0.5.tgz",
+  "source": "https://registry.npmjs.org/stringify-entities/-/stringify-entities-4.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

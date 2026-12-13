@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "napi-windows-process-start-time",
+  "version": "0.1.0",
+  "sha256": "490f38df1e0897cd3f415681393bd598d4b66ffd03cb2e95ead23c6df73f782f",
+  "filename": "napi-windows-process-start-time-0.1.0.tgz",
+  "source": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

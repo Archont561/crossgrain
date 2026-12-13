@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-gfm-autolink-literal",
+  "version": "2.1.2",
+  "sha256": "7393e420e3785f9555c1a302a2d28ca65089e584abaef0b6fedf01c63cc04f48",
+  "filename": "mdast-util-gfm-autolink-literal-2.1.2.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.1.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@jridgewell/gen-mapping",
+  "version": "0.3.13",
+  "sha256": "bc16f658c1f6d63e0c8738ab881d03f49f1955d8f853cdcb8f7d315cf62f0082",
+  "filename": "gen-mapping-0.3.13.tgz",
+  "source": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

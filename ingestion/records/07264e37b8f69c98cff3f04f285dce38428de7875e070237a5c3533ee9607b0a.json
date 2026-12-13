@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "concurrently",
+  "version": "10.1.0",
+  "sha256": "2367ba70fe863aaecbb6d471ebf9b6f2105c26025eb7fa949e57b1408d16df50",
+  "filename": "concurrently-10.1.0.tgz",
+  "source": "https://registry.npmjs.org/concurrently/-/concurrently-10.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

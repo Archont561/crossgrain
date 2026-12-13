@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "ufo",
+  "version": "1.6.4",
+  "sha256": "b060e20d485ef8f6a8b9d58dc0fb28e8b9607dfeabf2b6007a73e60f012e6ab0",
+  "filename": "ufo-1.6.4.tgz",
+  "source": "https://registry.npmjs.org/ufo/-/ufo-1.6.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

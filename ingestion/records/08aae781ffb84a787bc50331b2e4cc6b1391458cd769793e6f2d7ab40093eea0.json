@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "hast-util-whitespace",
+  "version": "3.0.0",
+  "sha256": "673f97f5bba3cac0184726f519a5750273e4434b839a769f4fbf09e4b4da2ceb",
+  "filename": "hast-util-whitespace-3.0.0.tgz",
+  "source": "https://registry.npmjs.org/hast-util-whitespace/-/hast-util-whitespace-3.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

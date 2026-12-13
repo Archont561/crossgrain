@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "character-entities-legacy",
+  "version": "3.0.0",
+  "sha256": "f36404294f0713ab8e3a08f133195d3085d0367816fc6c74136babcf90fdc988",
+  "filename": "character-entities-legacy-3.0.0.tgz",
+  "source": "https://registry.npmjs.org/character-entities-legacy/-/character-entities-legacy-3.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

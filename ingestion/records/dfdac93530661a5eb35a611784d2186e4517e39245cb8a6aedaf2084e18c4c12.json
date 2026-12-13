@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@quansync/fs",
+  "version": "1.1.0",
+  "sha256": "b42e8610d6452858e02ed0a8cc625daad161d1d4af02441a93b9f6d421d7d74a",
+  "filename": "fs-1.1.0.tgz",
+  "source": "https://registry.npmjs.org/@quansync/fs/-/fs-1.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

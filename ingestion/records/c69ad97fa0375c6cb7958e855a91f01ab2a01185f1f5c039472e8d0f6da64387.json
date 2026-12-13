@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "tinyglobby",
+  "version": "0.2.17",
+  "sha256": "afb4afae9175f8b873ac13e1d21cea0997a0bcb40c3598613a834490058cb562",
+  "filename": "tinyglobby-0.2.17.tgz",
+  "source": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

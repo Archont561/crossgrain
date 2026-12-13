@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-android-arm-eabi",
+  "version": "0.153.0",
+  "sha256": "21a3c36e79ff323fff2e269566e34b5b2ba299432b865b527448723b3fb62fd0",
+  "filename": "binding-android-arm-eabi-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-android-arm-eabi/-/binding-android-arm-eabi-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

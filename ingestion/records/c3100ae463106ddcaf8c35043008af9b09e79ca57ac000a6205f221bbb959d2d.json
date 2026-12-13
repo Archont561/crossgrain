@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "parse-entities",
+  "version": "4.0.2",
+  "sha256": "2edcf2a9a2095627bad46b524ae17dff2c97ab4dd13fccc34e2dc407b2a87304",
+  "filename": "parse-entities-4.0.2.tgz",
+  "source": "https://registry.npmjs.org/parse-entities/-/parse-entities-4.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

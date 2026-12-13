@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/types",
+  "version": "4.6.1",
+  "sha256": "59851f36e37a86125aa73c086b20c8880a1fea910f3c05ae9f9faf0579f71e6c",
+  "filename": "types-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/types/-/types-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

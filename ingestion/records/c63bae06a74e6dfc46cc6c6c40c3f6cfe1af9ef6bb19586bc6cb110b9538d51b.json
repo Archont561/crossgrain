@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "colorette",
+  "version": "2.0.20",
+  "sha256": "3f7e2796633b00e3f05c5c19253afc38db5afb1c7a694bcd92bf4acb52264b62",
+  "filename": "colorette-2.0.20.tgz",
+  "source": "https://registry.npmjs.org/colorette/-/colorette-2.0.20.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

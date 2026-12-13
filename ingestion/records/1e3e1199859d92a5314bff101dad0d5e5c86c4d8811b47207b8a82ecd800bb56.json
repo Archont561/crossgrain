@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "y18n",
+  "version": "5.0.8",
+  "sha256": "d43743bad3a7cb3af5d3b6bf70fd32fe3923ea86e4148109c6dd0126deada769",
+  "filename": "y18n-5.0.8.tgz",
+  "source": "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

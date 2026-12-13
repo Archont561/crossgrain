@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unplugin-utils",
+  "version": "0.3.2",
+  "sha256": "36f1d0bbd3874ce03564d6453aefc87d9106ffd6c4a95ea40e339ac85877f1d8",
+  "filename": "unplugin-utils-0.3.2.tgz",
+  "source": "https://registry.npmjs.org/unplugin-utils/-/unplugin-utils-0.3.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

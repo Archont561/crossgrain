@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@types/ms",
+  "version": "2.1.0",
+  "sha256": "a07f7b4d84e44bd8c55e44ee084f3529d5b3bbb2f212ef1749aced718bcb6c09",
+  "filename": "ms-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@emnapi/runtime",
+  "version": "1.11.3",
+  "sha256": "e6eb8913a08b551436d65f9a5cfbdcc8006f58e6798226d24e695c25679b5e49",
+  "filename": "runtime-1.11.3.tgz",
+  "source": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

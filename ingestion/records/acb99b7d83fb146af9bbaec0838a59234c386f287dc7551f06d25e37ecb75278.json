@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "baseline-browser-mapping",
+  "version": "2.11.43",
+  "sha256": "1ca03a649fd5d28125be6e3dfc0806752741cecac4e2705170f288e23013cebb",
+  "filename": "baseline-browser-mapping-2.11.43.tgz",
+  "source": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.43.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

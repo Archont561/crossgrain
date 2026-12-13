@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "clsx",
+  "version": "2.1.1",
+  "sha256": "6320104b491ca645120e8f99589ce663ff1fb337ba80066719a011bd95320303",
+  "filename": "clsx-2.1.1.tgz",
+  "source": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

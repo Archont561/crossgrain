@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "decode-named-character-reference",
+  "version": "1.3.0",
+  "sha256": "b4399b50188513b31e4642b25437c9c309776aa34b6acb3eb18a0ee792e16f38",
+  "filename": "decode-named-character-reference-1.3.0.tgz",
+  "source": "https://registry.npmjs.org/decode-named-character-reference/-/decode-named-character-reference-1.3.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

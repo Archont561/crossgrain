@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "character-entities-html4",
+  "version": "2.1.0",
+  "sha256": "a1cdca963945f3fbb4ac4932d4b8e54ceb66aba5a9bfc7254fb87a1f17cd04e6",
+  "filename": "character-entities-html4-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/character-entities-html4/-/character-entities-html4-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

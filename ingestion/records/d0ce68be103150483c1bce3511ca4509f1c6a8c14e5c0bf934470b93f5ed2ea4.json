@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-id",
+  "version": "1.1.6",
+  "sha256": "a718da6a2dee0fd0eacea6d79ae2aca556b12b45c519a0d1c56ff9bfef1dadf9",
+  "filename": "react-id-1.1.6.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

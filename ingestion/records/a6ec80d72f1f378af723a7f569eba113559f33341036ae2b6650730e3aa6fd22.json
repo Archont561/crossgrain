@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "trim-lines",
+  "version": "3.0.1",
+  "sha256": "5880f0ef03e792c4705dc0789f2999671d4796d1d10a0110df059f25c565d63d",
+  "filename": "trim-lines-3.0.1.tgz",
+  "source": "https://registry.npmjs.org/trim-lines/-/trim-lines-3.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

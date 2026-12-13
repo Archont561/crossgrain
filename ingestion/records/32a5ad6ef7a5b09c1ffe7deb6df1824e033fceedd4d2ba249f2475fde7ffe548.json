@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-normalize-identifier",
+  "version": "2.0.1",
+  "sha256": "6687cbaaa6a420bad0e5ca2ea0dfaea409ba8dc9e13ca03059291da8b68ceb2d",
+  "filename": "micromark-util-normalize-identifier-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-normalize-identifier/-/micromark-util-normalize-identifier-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

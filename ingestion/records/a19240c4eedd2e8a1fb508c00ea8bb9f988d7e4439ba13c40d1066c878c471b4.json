@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "remark-rehype",
+  "version": "11.1.2",
+  "sha256": "7bb4ca02a6fe89bbfa5e56485bb5086e2cfa13bbbf7455cd29faac20a6eeaa82",
+  "filename": "remark-rehype-11.1.2.tgz",
+  "source": "https://registry.npmjs.org/remark-rehype/-/remark-rehype-11.1.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

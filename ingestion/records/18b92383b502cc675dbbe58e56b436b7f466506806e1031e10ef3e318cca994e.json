@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "rxjs",
+  "version": "7.8.2",
+  "sha256": "2312f8ffd9726ffd7bd53ea12c5f13663d09a3dc3326f448c70b88f5ef6fac82",
+  "filename": "rxjs-7.8.2.tgz",
+  "source": "https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

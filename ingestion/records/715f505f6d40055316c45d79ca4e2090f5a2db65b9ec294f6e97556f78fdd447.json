@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@types/unist",
+  "version": "3.0.3",
+  "sha256": "b50fd32f739207d1e8c96ef0b0c9dd003ef9cb0403c5b4eb71796b87332a2843",
+  "filename": "unist-3.0.3.tgz",
+  "source": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

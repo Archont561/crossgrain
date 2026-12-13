@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-mdx-expression",
+  "version": "2.0.1",
+  "sha256": "e63aaa9cf6caedaf03662caa66ac1d93943b9c6ff8b7484dcb0d1f03e8382d7b",
+  "filename": "mdast-util-mdx-expression-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-mdx-expression/-/mdast-util-mdx-expression-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

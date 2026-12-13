@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-dialog",
+  "version": "1.3.4",
+  "sha256": "acc4b45c50ff87fd5181d757b6e929d805f24e6b4586bfdc3b3fdffda92fe9d6",
+  "filename": "react-dialog-1.3.4.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

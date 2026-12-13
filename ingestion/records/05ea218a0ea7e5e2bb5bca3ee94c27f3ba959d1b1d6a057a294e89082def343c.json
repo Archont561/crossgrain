@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-factory-space",
+  "version": "2.1.0",
+  "sha256": "5218d07cfd00f867e94f4197c9aac409fb8ea17c26ab38a124f9dd79ba8b8a3d",
+  "filename": "micromark-factory-space-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-factory-space/-/micromark-factory-space-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

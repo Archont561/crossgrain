@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-phrasing",
+  "version": "4.1.0",
+  "sha256": "001c22ccbb8f66b889e468ba33c86df25aaf9e2cea1ee1d827fb172431f09835",
+  "filename": "mdast-util-phrasing-4.1.0.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-phrasing/-/mdast-util-phrasing-4.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

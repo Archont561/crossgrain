@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "supports-color",
+  "version": "11.0.0",
+  "sha256": "28446d11b34648b29c57775d983b7ae7e88e9070cfa9861e28305678cd6bb4a3",
+  "filename": "supports-color-11.0.0.tgz",
+  "source": "https://registry.npmjs.org/supports-color/-/supports-color-11.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

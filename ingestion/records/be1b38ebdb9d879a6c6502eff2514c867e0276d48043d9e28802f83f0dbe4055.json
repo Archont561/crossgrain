@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-decode-numeric-character-reference",
+  "version": "2.0.2",
+  "sha256": "cd26a08f068727f3cc892e8f2549b85065362bd920506649386c791fe349db98",
+  "filename": "micromark-util-decode-numeric-character-reference-2.0.2.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-decode-numeric-character-reference/-/micromark-util-decode-numeric-character-reference-2.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

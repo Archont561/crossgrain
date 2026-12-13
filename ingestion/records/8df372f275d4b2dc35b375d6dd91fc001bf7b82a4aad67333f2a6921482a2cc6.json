@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "is-decimal",
+  "version": "2.0.1",
+  "sha256": "62b6375ccb0869ca7c26ccb1e5049de4c4f272157894360b50cf8466fc4c1beb",
+  "filename": "is-decimal-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

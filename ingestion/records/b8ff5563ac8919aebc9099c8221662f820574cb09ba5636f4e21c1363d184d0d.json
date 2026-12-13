@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/preset-web-fonts",
+  "version": "66.14.0",
+  "sha256": "e5389edd7588d7d5fdc7363fcb01cfa400671b611fef735fd39e888e0598fcd6",
+  "filename": "preset-web-fonts-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/preset-web-fonts/-/preset-web-fonts-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

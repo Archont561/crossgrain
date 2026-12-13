@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-gfm",
+  "version": "3.1.0",
+  "sha256": "96204c6cdf253e43ee1431b88c7e46015a26d2b6d1d688a0153ce96eaecbe642",
+  "filename": "mdast-util-gfm-3.1.0.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-gfm/-/mdast-util-gfm-3.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

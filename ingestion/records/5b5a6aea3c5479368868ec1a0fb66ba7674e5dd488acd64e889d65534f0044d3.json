@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "is-alphabetical",
+  "version": "2.0.1",
+  "sha256": "85dddfd165e6ac37b3229c3b1c181b92d1fdde68fd5a46acf8b14696c9729f81",
+  "filename": "is-alphabetical-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

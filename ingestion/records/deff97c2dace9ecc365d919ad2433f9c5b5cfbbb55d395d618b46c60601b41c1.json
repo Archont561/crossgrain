@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "scroll-into-view-if-needed",
+  "version": "3.2.1",
+  "sha256": "ebf8ee4b3b0c746a15bdc35abdcdf043bdfbf8d0fdfb6b8cfd5ccbb2555fe108",
+  "filename": "scroll-into-view-if-needed-3.2.1.tgz",
+  "source": "https://registry.npmjs.org/scroll-into-view-if-needed/-/scroll-into-view-if-needed-3.2.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

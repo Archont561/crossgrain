@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/extractor-arbitrary-variants",
+  "version": "66.14.0",
+  "sha256": "ff8735c1ccca1fa4b7c66c5f6f247ca01680d5e72a1b5f0a65bc02d3c8fb3f98",
+  "filename": "extractor-arbitrary-variants-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/extractor-arbitrary-variants/-/extractor-arbitrary-variants-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

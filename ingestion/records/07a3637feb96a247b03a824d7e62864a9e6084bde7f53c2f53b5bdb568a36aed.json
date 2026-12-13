@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "typescript",
+  "version": "5.9.3",
+  "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+  "filename": "typescript-5.9.3.tgz",
+  "source": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

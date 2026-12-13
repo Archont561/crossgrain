@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "trough",
+  "version": "2.2.0",
+  "sha256": "0a357f8de5e3a6f69fa3672daf31a19a87fc153b21085790c78fa4097263ab58",
+  "filename": "trough-2.2.0.tgz",
+  "source": "https://registry.npmjs.org/trough/-/trough-2.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

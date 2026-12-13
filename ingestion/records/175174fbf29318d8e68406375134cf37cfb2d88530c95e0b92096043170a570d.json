@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-edit-map",
+  "version": "1.0.0",
+  "sha256": "da60526f11a9853fdc86c18ceaa8eb7b5058c2537433e66b6ba7cf9d24cac334",
+  "filename": "micromark-util-edit-map-1.0.0.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-edit-map/-/micromark-util-edit-map-1.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

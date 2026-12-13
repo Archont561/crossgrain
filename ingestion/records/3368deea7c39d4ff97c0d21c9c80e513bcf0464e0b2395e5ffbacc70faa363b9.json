@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "chalk",
+  "version": "6.0.1",
+  "sha256": "22a5b05d62a304c950f24dedb466ea07fb4b458e58bb37b2fe2c69ed2c9ba6c3",
+  "filename": "chalk-6.0.1.tgz",
+  "source": "https://registry.npmjs.org/chalk/-/chalk-6.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

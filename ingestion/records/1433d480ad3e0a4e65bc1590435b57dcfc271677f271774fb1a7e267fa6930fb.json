@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/vscode-textmate",
+  "version": "10.1.0",
+  "sha256": "2a2c14196cf3677469134bfab5fbaa73d1e7dcffba0a5c11321dc5448c873aff",
+  "filename": "vscode-textmate-10.1.0.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/vscode-textmate/-/vscode-textmate-10.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

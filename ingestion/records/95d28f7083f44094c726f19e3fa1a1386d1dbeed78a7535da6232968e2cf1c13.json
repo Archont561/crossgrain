@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "github-slugger",
+  "version": "2.0.0",
+  "sha256": "ddde66e96b7d722ff2c3d478e7595aeccae7e75dde798d405510d862f1367d0f",
+  "filename": "github-slugger-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/github-slugger/-/github-slugger-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/swc-darwin-arm64",
+  "version": "16.5.1",
+  "sha256": "9d6b1950e2c45cd02304e415ebf0742cd9338b7f0e53104c2aa27cd39034f25a",
+  "filename": "swc-darwin-arm64-16.5.1.tgz",
+  "source": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

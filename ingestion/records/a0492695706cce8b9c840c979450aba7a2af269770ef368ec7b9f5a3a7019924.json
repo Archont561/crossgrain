@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "devframe",
+  "version": "1.2.6",
+  "sha256": "dd601802b8cd6c8c0d1d29e0293e38f421e89f1cc5bfbb43f9c165b29da5362f",
+  "filename": "devframe-1.2.6.tgz",
+  "source": "https://registry.npmjs.org/devframe/-/devframe-1.2.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

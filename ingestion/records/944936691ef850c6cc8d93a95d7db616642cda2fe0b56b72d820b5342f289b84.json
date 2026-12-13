@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "yargs",
+  "version": "18.2.0",
+  "sha256": "44ddd9d39e41a7d73dd794b6d229f2b92fd655d394ef59e2ca34d31df6181d13",
+  "filename": "yargs-18.2.0.tgz",
+  "source": "https://registry.npmjs.org/yargs/-/yargs-18.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

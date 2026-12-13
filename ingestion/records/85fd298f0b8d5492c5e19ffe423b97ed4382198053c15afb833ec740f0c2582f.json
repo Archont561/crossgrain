@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-darwin-arm64",
+  "version": "0.35.6",
+  "sha256": "eced7e4ac797fbd5010a5f79f65db13baf4e0dc82815df63a2a17051667463aa",
+  "filename": "sharp-darwin-arm64-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

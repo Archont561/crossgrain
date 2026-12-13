@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "magic-string",
+  "version": "1.4.5",
+  "sha256": "2e945a13692fa8ad6bbfa159874fe4f7a12d7e04b7e5c0df5fd29c97fe7022e0",
+  "filename": "magic-string-1.4.5.tgz",
+  "source": "https://registry.npmjs.org/magic-string/-/magic-string-1.4.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

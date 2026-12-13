@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/rule-utils",
+  "version": "66.14.0",
+  "sha256": "2c4329ca1baafe79cb4ddbe0745291e7cbcd56c8707a0dfae0b04c58e3e74183",
+  "filename": "rule-utils-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/rule-utils/-/rule-utils-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

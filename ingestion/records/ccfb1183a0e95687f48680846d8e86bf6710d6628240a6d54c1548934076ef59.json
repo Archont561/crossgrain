@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@next/swc-darwin-x64",
+  "version": "16.5.1",
+  "sha256": "0672b9f3ada00cf14692be2462a4ace6bfdf2b522299c1d8f3c7b585aec9ab68",
+  "filename": "swc-darwin-x64-16.5.1.tgz",
+  "source": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.5.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

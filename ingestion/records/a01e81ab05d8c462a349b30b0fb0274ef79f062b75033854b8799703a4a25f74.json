@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "chokidar",
+  "version": "5.0.0",
+  "sha256": "45d07ea7d57ee482c733ab3c547cc49edc1423bc231507e41ff99d2711f7f5e3",
+  "filename": "chokidar-5.0.0.tgz",
+  "source": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

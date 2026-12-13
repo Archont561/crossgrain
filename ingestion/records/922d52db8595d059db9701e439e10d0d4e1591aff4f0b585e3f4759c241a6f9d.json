@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "hastscript",
+  "version": "9.0.3",
+  "sha256": "7b188413457d96f839985bc308522f0b22e4aefefb52c8e1d09f321ac4ef80f4",
+  "filename": "hastscript-9.0.3.tgz",
+  "source": "https://registry.npmjs.org/hastscript/-/hastscript-9.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

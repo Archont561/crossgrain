@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-to-js",
+  "version": "2.0.0",
+  "sha256": "33f88a0ddeac66d04e99272ade194170dff4373c0d3ccad3819a5b940fe4287e",
+  "filename": "estree-util-to-js-2.0.0.tgz",
+  "source": "https://registry.npmjs.org/estree-util-to-js/-/estree-util-to-js-2.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

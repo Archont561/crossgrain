@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "character-entities",
+  "version": "2.0.2",
+  "sha256": "0805c120e1147a250a87ed8752265b3bce7a76c44e9728dec1d11380e21fbc3d",
+  "filename": "character-entities-2.0.2.tgz",
+  "source": "https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

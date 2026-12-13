@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-darwin-x64",
+  "version": "0.35.6",
+  "sha256": "ade99fc9cd018cb229d2fbaf39b75ea8b3031ccea4a3cc69cdf45cdaad003c5e",
+  "filename": "sharp-darwin-x64-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

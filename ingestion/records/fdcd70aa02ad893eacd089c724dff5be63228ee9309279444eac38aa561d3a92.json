@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@standard-schema/spec",
+  "version": "1.1.0",
+  "sha256": "a7cb7268be280ab518d450f8c3b07c86f23417225c0ab53691ed59b3067cceaf",
+  "filename": "spec-1.1.0.tgz",
+  "source": "https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

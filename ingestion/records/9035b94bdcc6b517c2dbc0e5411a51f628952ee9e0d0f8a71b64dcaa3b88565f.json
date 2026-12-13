@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "inline-style-parser",
+  "version": "0.2.9",
+  "sha256": "f3b563be8b03ad2ab099d32ae18028f56555e2900263e0d2be2034df7c71d7ff",
+  "filename": "inline-style-parser-0.2.9.tgz",
+  "source": "https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.2.9.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

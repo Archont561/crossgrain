@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss-freebsd-x64",
+  "version": "1.33.0",
+  "sha256": "828e9a915d504a2796bdbe56643397d3ac639bf9abc629ba11163e7b7ef150a6",
+  "filename": "lightningcss-freebsd-x64-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-character",
+  "version": "2.1.1",
+  "sha256": "bacefea968d21cedf290ec319ec92e2bc20e4f7b02f62cb4ad1e7b07c5a45185",
+  "filename": "micromark-util-character-2.1.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-character/-/micromark-util-character-2.1.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

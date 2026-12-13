@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-linuxmusl-arm64",
+  "version": "0.35.6",
+  "sha256": "b73a3d8c93e984da914dfdc8ec442b4839e590f613ee4b9ac153d98847a04466",
+  "filename": "sharp-linuxmusl-arm64-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64/-/sharp-linuxmusl-arm64-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

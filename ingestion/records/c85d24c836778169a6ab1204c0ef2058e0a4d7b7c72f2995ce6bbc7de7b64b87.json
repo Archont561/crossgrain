@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-scroll-area",
+  "version": "1.4.3",
+  "sha256": "8afb6d0ce279195142938e9aa2b20c5ded8025cc1194649f4df720f9954ef9b5",
+  "filename": "react-scroll-area-1.4.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-scroll-area/-/react-scroll-area-1.4.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

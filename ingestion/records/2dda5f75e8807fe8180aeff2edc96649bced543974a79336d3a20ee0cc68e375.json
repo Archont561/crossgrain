@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "caniuse-lite",
+  "version": "1.0.30001832",
+  "sha256": "a2838068894ac39a4f011dda99a1be807dbcdd14e5af7b89a14653ef4161945b",
+  "filename": "caniuse-lite-1.0.30001832.tgz",
+  "source": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001832.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

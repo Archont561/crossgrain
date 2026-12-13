@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss-win32-x64-msvc",
+  "version": "1.33.0",
+  "sha256": "feb506faf3bdf4139826f521777c71b53c355f8eb6bcdd3220e16c5e131f1197",
+  "filename": "lightningcss-win32-x64-msvc-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

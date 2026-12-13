@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/inspector",
+  "version": "66.14.0",
+  "sha256": "c53c79d1323d69dfe906349ca9b112aaedfe03448c44f87796d9e17511a1174f",
+  "filename": "inspector-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/inspector/-/inspector-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-linux-arm-gnueabihf",
+  "version": "0.153.0",
+  "sha256": "ef29213743ac27137e8c56b3b8ad97da7bd954f61f3c2ff345f5e8c79c0471b7",
+  "filename": "binding-linux-arm-gnueabihf-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

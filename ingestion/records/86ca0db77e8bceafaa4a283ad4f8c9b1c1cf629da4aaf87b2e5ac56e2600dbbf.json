@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "hast-util-parse-selector",
+  "version": "4.0.0",
+  "sha256": "df79b69d2c5a494758576fe4016f1082aecb7ae1cde7cb908ad539ba4d8d8884",
+  "filename": "hast-util-parse-selector-4.0.0.tgz",
+  "source": "https://registry.npmjs.org/hast-util-parse-selector/-/hast-util-parse-selector-4.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

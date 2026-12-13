@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "emoji-regex",
+  "version": "10.6.0",
+  "sha256": "9f40e54c0586f30882ece0ee0d22654394b89321e89cb55e8faf12ed8ccff981",
+  "filename": "emoji-regex-10.6.0.tgz",
+  "source": "https://registry.npmjs.org/emoji-regex/-/emoji-regex-10.6.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "postcss",
+  "version": "8.5.23",
+  "sha256": "d2cf324ff10baf8c34e1c79309bf2bfe15ee9b6e957f665737b9a9604c0744f1",
+  "filename": "postcss-8.5.23.tgz",
+  "source": "https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-android-arm64",
+  "version": "1.4.0",
+  "sha256": "57be15bda1d85b85ce1ea511fd0b98b77f59108b77e9336179a3056d37460b3f",
+  "filename": "binding-android-arm64-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-use-layout-effect",
+  "version": "1.1.6",
+  "sha256": "e947a6505a97eb9614780116ca5c01c73120bb7ab8a9ef6111d73923381d8db5",
+  "filename": "react-use-layout-effect-1.1.6.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

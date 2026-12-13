@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@jridgewell/trace-mapping",
+  "version": "0.3.31",
+  "sha256": "c64c71a119630d5abe8246889edf334b2ca9ddad094e20d623332956b1453ccf",
+  "filename": "trace-mapping-0.3.31.tgz",
+  "source": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

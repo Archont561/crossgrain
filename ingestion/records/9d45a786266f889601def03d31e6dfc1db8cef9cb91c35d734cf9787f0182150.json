@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "property-information",
+  "version": "7.2.0",
+  "sha256": "22ab7ee8774c8c3c90086f2fec7d2d4cca7c16ac795596ae16cf326c763606c7",
+  "filename": "property-information-7.2.0.tgz",
+  "source": "https://registry.npmjs.org/property-information/-/property-information-7.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

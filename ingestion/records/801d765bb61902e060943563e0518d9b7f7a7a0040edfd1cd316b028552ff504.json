@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-linux-arm64-gnu",
+  "version": "1.4.0",
+  "sha256": "5a5c736953c11f1c5b6c5a9f726a710e01450d734b40dd79970a629c47130ace",
+  "filename": "binding-linux-arm64-gnu-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

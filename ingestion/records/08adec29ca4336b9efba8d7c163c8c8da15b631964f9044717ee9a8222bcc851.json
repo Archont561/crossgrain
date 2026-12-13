@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@types/debug",
+  "version": "4.1.13",
+  "sha256": "19bb8d72e15e4fd407fb1d416aba3c42dde61fc9d50cdfdd313b85d351e56388",
+  "filename": "debug-4.1.13.tgz",
+  "source": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

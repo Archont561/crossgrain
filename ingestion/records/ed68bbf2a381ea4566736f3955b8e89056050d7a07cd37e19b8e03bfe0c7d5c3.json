@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "hast-util-to-estree",
+  "version": "3.1.4",
+  "sha256": "853b99c1a55415527887f8b765c982670dd80d90a3cc432dca979f8197be1d09",
+  "filename": "hast-util-to-estree-3.1.4.tgz",
+  "source": "https://registry.npmjs.org/hast-util-to-estree/-/hast-util-to-estree-3.1.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

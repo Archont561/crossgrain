@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-gfm-task-list-item",
+  "version": "2.0.1",
+  "sha256": "fe233f6425828acfdde196d6ebb5ebe272e34bed5c95972226362824ba515ff7",
+  "filename": "mdast-util-gfm-task-list-item-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-gfm-task-list-item/-/mdast-util-gfm-task-list-item-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

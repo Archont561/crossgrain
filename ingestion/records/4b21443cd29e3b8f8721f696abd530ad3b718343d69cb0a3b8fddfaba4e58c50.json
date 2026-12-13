@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@oxc-parser/binding-darwin-x64",
+  "version": "0.153.0",
+  "sha256": "e1481df68febdbe5c1e61a40523e7d556d61c53d4794db3edb612a797d9db6e8",
+  "filename": "binding-darwin-x64-0.153.0.tgz",
+  "source": "https://registry.npmjs.org/@oxc-parser/binding-darwin-x64/-/binding-darwin-x64-0.153.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

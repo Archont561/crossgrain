@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "srvx",
+  "version": "1.0.9",
+  "sha256": "8ec8c9c638b907509ed46224bf868f1cfd7032c50d9dcf4de91ad5bc42068462",
+  "filename": "srvx-1.0.9.tgz",
+  "source": "https://registry.npmjs.org/srvx/-/srvx-1.0.9.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

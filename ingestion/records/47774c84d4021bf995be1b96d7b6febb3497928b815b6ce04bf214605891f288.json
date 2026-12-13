@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@jridgewell/remapping",
+  "version": "2.3.5",
+  "sha256": "70b16782a39ad16672e47c33473559a25bff9640214df91cb9dd153005d71a02",
+  "filename": "remapping-2.3.5.tgz",
+  "source": "https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

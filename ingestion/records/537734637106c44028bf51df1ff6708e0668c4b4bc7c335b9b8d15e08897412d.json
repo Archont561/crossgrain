@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-attach-comments",
+  "version": "3.0.0",
+  "sha256": "640efb9d1982192a15d350c2376601312b4b4a1c91bb2ad0048ff81395f3852c",
+  "filename": "estree-util-attach-comments-3.0.0.tgz",
+  "source": "https://registry.npmjs.org/estree-util-attach-comments/-/estree-util-attach-comments-3.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@types/estree",
+  "version": "1.0.11",
+  "sha256": "7a36d18f2a13dec9bf6b2f51ddfdefc9f7e11478a9d651f08149277f74b76850",
+  "filename": "estree-1.0.11.tgz",
+  "source": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

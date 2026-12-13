@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "hast-util-from-dom",
+  "version": "5.0.1",
+  "sha256": "2fafecd79507fdecc3c472c3c775a678e2aabb35c74aeb3e67bc3635679ca93d",
+  "filename": "hast-util-from-dom-5.0.1.tgz",
+  "source": "https://registry.npmjs.org/hast-util-from-dom/-/hast-util-from-dom-5.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

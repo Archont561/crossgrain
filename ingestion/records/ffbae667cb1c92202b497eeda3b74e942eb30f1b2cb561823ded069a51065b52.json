@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "tslib",
+  "version": "2.9.1",
+  "sha256": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+  "filename": "tslib-2.9.1.tgz",
+  "source": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@fumadocs/tailwind",
+  "version": "0.1.5",
+  "sha256": "32fb8099ca3ce63636092fa9f35473f984f01781b80352aa780383de104b73a3",
+  "filename": "tailwind-0.1.5.tgz",
+  "source": "https://registry.npmjs.org/@fumadocs/tailwind/-/tailwind-0.1.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

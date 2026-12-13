@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "fdir",
+  "version": "6.5.0",
+  "sha256": "241ddcd9f31e2a1fca405326017dbb8333ce174198e887f0f96387c29f0d365e",
+  "filename": "fdir-6.5.0.tgz",
+  "source": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

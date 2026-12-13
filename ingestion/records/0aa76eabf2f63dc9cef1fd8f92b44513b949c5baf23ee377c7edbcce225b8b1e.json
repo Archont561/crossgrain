@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lucide-react",
+  "version": "1.89.0",
+  "sha256": "9520d59643eaea466c461d4a125d1c2101aaaf64c1a8444bc59c0e8faa080205",
+  "filename": "lucide-react-1.89.0.tgz",
+  "source": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.89.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

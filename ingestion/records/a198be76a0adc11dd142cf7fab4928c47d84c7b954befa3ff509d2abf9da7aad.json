@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-win32-x64",
+  "version": "0.35.6",
+  "sha256": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37",
+  "filename": "sharp-win32-x64-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

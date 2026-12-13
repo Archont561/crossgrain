@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@radix-ui/react-portal",
+  "version": "1.2.3",
+  "sha256": "189e3809888df7d7a0647a221fd502c2fcebb4844786e4aa2cc5c7867e98a233",
+  "filename": "react-portal-1.2.3.tgz",
+  "source": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

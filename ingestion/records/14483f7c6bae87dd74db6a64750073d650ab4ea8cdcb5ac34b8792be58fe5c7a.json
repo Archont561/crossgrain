@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-value-to-estree",
+  "version": "3.5.0",
+  "sha256": "0eb02d7ba191b90c3e2a1685e961346cd223487070cd3c39ccb4332a09296459",
+  "filename": "estree-util-value-to-estree-3.5.0.tgz",
+  "source": "https://registry.npmjs.org/estree-util-value-to-estree/-/estree-util-value-to-estree-3.5.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

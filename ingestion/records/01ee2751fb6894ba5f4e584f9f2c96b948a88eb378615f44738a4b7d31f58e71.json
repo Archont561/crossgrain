@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unist-util-is",
+  "version": "6.0.1",
+  "sha256": "6d406238b6e281d38d30c30f77287ce8d70f6d9c4503612f979333865aaafff5",
+  "filename": "unist-util-is-6.0.1.tgz",
+  "source": "https://registry.npmjs.org/unist-util-is/-/unist-util-is-6.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

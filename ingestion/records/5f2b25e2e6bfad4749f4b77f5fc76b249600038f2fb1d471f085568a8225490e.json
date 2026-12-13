@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "collapse-white-space",
+  "version": "2.1.0",
+  "sha256": "7e2300655decce051cf4c8ece8cf997ed0c16ce6eb3cec975529d12cfa211d5e",
+  "filename": "collapse-white-space-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/collapse-white-space/-/collapse-white-space-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

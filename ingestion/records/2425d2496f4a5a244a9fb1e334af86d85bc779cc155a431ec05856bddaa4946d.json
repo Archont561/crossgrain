@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "css-tree",
+  "version": "3.2.1",
+  "sha256": "4c06bfe733d006103a4c070dcf8e0a3b2eb6b6a83e20e21c32d2d3b9c3ffae0a",
+  "filename": "css-tree-3.2.1.tgz",
+  "source": "https://registry.npmjs.org/css-tree/-/css-tree-3.2.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

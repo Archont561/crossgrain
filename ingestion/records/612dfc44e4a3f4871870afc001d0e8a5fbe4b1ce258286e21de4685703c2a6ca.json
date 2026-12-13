@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "strip-ansi",
+  "version": "7.2.0",
+  "sha256": "2fa01de86a5022ef32773abbc4e84a53a1c5d31f5a5cbf03ed2575f10408543f",
+  "filename": "strip-ansi-7.2.0.tgz",
+  "source": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-7.2.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

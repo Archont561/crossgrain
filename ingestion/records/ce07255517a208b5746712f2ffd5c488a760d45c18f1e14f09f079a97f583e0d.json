@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "lightningcss-linux-arm-gnueabihf",
+  "version": "1.33.0",
+  "sha256": "b2a0af78c27da36a2449c2fe71eb3730e6c40d7aaab20bdc3689282432bb3117",
+  "filename": "lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+  "source": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

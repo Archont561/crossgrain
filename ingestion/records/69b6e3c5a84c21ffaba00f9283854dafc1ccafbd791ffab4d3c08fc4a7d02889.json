@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "recma-parse",
+  "version": "1.0.0",
+  "sha256": "3bd60f2ad294e7d0b0900e61bc4e9e7e7815cefeab9da5093808dade49135fcd",
+  "filename": "recma-parse-1.0.0.tgz",
+  "source": "https://registry.npmjs.org/recma-parse/-/recma-parse-1.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

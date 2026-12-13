@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@rolldown/binding-openharmony-arm64",
+  "version": "1.4.0",
+  "sha256": "3f07c828d454ad0bb3d3b3cc69cfb1bf3b1762bcbae6ce2d0155967157994d99",
+  "filename": "binding-openharmony-arm64-1.4.0.tgz",
+  "source": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.4.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

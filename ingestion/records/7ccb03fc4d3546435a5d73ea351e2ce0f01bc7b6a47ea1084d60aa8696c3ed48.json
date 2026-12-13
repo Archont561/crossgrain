@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "mdast-util-to-hast",
+  "version": "13.2.2",
+  "sha256": "68c085b8ccaa82fd55898a7920ed168c991d4c75eeeb7313d43d57817867b956",
+  "filename": "mdast-util-to-hast-13.2.2.tgz",
+  "source": "https://registry.npmjs.org/mdast-util-to-hast/-/mdast-util-to-hast-13.2.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "unocss",
+  "version": "66.14.0",
+  "sha256": "fbb32684934b6ecfbb6bc05fb4cae21da0ef905a33318abbd6cf1e28e08e0073",
+  "filename": "unocss-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/unocss/-/unocss-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

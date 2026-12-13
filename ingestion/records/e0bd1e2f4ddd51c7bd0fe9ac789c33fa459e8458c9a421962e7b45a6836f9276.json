@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "csstype",
+  "version": "3.2.4",
+  "sha256": "398d2fefbbc0ccab66ae4d66b0398cc936f8c4647c06b7e6d423f0d2570e45fc",
+  "filename": "csstype-3.2.4.tgz",
+  "source": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-html-tag-name",
+  "version": "2.0.1",
+  "sha256": "9d56df2779bb23785d208136430484ccedca4378bd36976c4793ace4c1cae077",
+  "filename": "micromark-util-html-tag-name-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-html-tag-name/-/micromark-util-html-tag-name-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

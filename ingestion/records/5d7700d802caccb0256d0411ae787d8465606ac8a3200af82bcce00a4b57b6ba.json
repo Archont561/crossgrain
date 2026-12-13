@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "remark-stringify",
+  "version": "11.0.0",
+  "sha256": "b2190b6baf1b5e6e1b36f23c24c1658f2dab1a4315370435530cd8f78c390175",
+  "filename": "remark-stringify-11.0.0.tgz",
+  "source": "https://registry.npmjs.org/remark-stringify/-/remark-stringify-11.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

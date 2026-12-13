@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@img/sharp-linux-riscv64",
+  "version": "0.35.6",
+  "sha256": "90c333e5a2694d5a8702a4dc235f68e040bb2215333110c1c31b26bc63147782",
+  "filename": "sharp-linux-riscv64-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/@img/sharp-linux-riscv64/-/sharp-linux-riscv64-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

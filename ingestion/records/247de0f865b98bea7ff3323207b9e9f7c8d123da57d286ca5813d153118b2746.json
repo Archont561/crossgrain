@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "yargs-parser",
+  "version": "22.0.0",
+  "sha256": "2b640247b9ca6f540c708dfea99bafeae59a46db66f491fb5b6d55fce1614d65",
+  "filename": "yargs-parser-22.0.0.tgz",
+  "source": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-22.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

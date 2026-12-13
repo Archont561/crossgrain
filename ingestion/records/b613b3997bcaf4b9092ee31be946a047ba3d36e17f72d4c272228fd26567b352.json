@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@shikijs/primitive",
+  "version": "4.6.1",
+  "sha256": "af8647aa83e6cec3a298d1833a9b7610f92b50294bc962447d6465b7d2863904",
+  "filename": "primitive-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/@shikijs/primitive/-/primitive-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

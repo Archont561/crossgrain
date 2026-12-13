@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-factory-destination",
+  "version": "2.0.1",
+  "sha256": "b4acd1721e4756a61f2482c3424344b8b01bdbf79180cf6e411ed491887bd8db",
+  "filename": "micromark-factory-destination-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-factory-destination/-/micromark-factory-destination-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

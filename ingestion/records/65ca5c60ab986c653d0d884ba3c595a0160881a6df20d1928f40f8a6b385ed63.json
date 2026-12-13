@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "undici-types",
+  "version": "6.21.0",
+  "sha256": "cfa1a9a5e18988850e548f4f6b629c58da32dc32bebb116e58ea301e516fd16d",
+  "filename": "undici-types-6.21.0.tgz",
+  "source": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

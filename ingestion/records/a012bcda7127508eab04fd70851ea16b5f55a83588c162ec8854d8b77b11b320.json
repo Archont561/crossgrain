@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "compute-scroll-into-view",
+  "version": "3.2.2",
+  "sha256": "cbfc94cadffb3ab35d9d6d851fb411306a9aca41c0df48d3306c621f21f0a889",
+  "filename": "compute-scroll-into-view-3.2.2.tgz",
+  "source": "https://registry.npmjs.org/compute-scroll-into-view/-/compute-scroll-into-view-3.2.2.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

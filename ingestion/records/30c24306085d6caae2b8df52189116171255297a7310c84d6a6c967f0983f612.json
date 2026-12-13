@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "is-hexadecimal",
+  "version": "2.0.1",
+  "sha256": "6234c672b1134b6ebc8b162eb119a4b1beebc6cd9217bdc66b2b9822570f8d81",
+  "filename": "is-hexadecimal-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/is-hexadecimal/-/is-hexadecimal-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

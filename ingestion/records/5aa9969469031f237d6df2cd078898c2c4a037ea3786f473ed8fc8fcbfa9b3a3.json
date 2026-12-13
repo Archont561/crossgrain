@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "package-manager-detector",
+  "version": "1.10.0",
+  "sha256": "f3417257f7303af65c4c267f2ed3a08782ddb97a4a4d5d60998a5403ab4bfe18",
+  "filename": "package-manager-detector-1.10.0.tgz",
+  "source": "https://registry.npmjs.org/package-manager-detector/-/package-manager-detector-1.10.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

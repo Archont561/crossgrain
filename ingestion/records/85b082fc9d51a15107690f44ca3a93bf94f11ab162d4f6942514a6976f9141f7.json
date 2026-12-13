@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "fumadocs-core",
+  "version": "16.20.1",
+  "sha256": "6514996f36ee21722d7d88a8df0da3f0c17e0b1aee323ec598dd1e53166dd85a",
+  "filename": "fumadocs-core-16.20.1.tgz",
+  "source": "https://registry.npmjs.org/fumadocs-core/-/fumadocs-core-16.20.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

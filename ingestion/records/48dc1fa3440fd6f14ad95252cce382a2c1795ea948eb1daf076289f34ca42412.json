@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "micromark-util-symbol",
+  "version": "2.0.1",
+  "sha256": "d8d698fae34d4e5bcdc5caf552449dea8aa46709dc76caea815c931cbd61e222",
+  "filename": "micromark-util-symbol-2.0.1.tgz",
+  "source": "https://registry.npmjs.org/micromark-util-symbol/-/micromark-util-symbol-2.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

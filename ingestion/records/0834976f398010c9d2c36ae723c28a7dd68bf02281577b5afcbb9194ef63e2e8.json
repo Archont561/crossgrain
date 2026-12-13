@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "shiki",
+  "version": "4.6.1",
+  "sha256": "72a5b26ea6fc1fed09bd538bb6a404b79284df8a31ff30770660fa2a755c9879",
+  "filename": "shiki-4.6.1.tgz",
+  "source": "https://registry.npmjs.org/shiki/-/shiki-4.6.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

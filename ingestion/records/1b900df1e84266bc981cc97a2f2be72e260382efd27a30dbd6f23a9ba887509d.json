@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "rou3",
+  "version": "1.0.0",
+  "sha256": "25aec0fa32fbfbb2bbaf801c1db3886bd97389f59344cbcd798a73712cee28e1",
+  "filename": "rou3-1.0.0.tgz",
+  "source": "https://registry.npmjs.org/rou3/-/rou3-1.0.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

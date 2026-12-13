@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "@unocss/rollup",
+  "version": "66.14.0",
+  "sha256": "7c26f2ee7191c732c212c77e27e990676112f46e78aa33ebbd99acd85fca35da",
+  "filename": "rollup-66.14.0.tgz",
+  "source": "https://registry.npmjs.org/@unocss/rollup/-/rollup-66.14.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

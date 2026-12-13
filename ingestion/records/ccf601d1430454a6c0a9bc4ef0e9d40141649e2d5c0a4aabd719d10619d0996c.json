@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "cliui",
+  "version": "9.0.1",
+  "sha256": "26d72549682051eb3e6ae24514ab8d15d21e2d7a54f3a58b0ecb58fe4c5971cd",
+  "filename": "cliui-9.0.1.tgz",
+  "source": "https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

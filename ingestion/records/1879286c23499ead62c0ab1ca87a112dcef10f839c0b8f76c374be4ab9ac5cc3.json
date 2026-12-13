@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "estree-util-build-jsx",
+  "version": "3.0.1",
+  "sha256": "3ed8dcf3e41fe8cc2acfa00f3e62f027145de5b0313d808ffd052a31aaa9bafd",
+  "filename": "estree-util-build-jsx-3.0.1.tgz",
+  "source": "https://registry.npmjs.org/estree-util-build-jsx/-/estree-util-build-jsx-3.0.1.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "sharp",
+  "version": "0.35.6",
+  "sha256": "a25cc735c6353da86410bbdbd2d8de88d66f6bf392cb791f2a70c3b784df2022",
+  "filename": "sharp-0.35.6.tgz",
+  "source": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

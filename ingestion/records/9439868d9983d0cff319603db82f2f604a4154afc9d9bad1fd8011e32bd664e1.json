@@ -1,0 +1,14 @@
+{
+  "registry": "npm",
+  "name": "defu",
+  "version": "6.1.7",
+  "sha256": "c9a6777f6837633e4eba91ed78dbd0be2d27ab0d9c53948dac6b927c819fbcd3",
+  "filename": "defu-6.1.7.tgz",
+  "source": "https://registry.npmjs.org/defu/-/defu-6.1.7.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
