@@ -32,9 +32,9 @@ done
 
 cat <<'EOF'
 All five Pixi profiles were restored for linux-64. Isolock used the Git storage ref for
-transport; profile materialization ran offline. The docs profile currently restores its
-Pixi tool environment only: the repository's Bun lockfile is rejected by Isolock 0.2.2,
-so npm packages are not yet covered by this offline restore.
+transport; profile materialization ran offline. The docs profile restores Pixi tools and
+the reviewed npm closure (derived v1 bun lock + catalog). A small set of @types tarballs
+is root-normalized for isolock 0.2.2 JS materializer compatibility (see task-16 / #185).
 
 To run Crossgrain from this checkout without installing its editable package:
   . .isolock/activate/default-linux-64
