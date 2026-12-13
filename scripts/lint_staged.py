@@ -44,7 +44,13 @@ def run() -> int:
         with tempfile.TemporaryDirectory(prefix="crossgrain-index-") as directory:
             snapshot = Path(directory)
             subprocess.run(
-                ["git", "checkout-index", "--all", "--prefix", f"{snapshot}/"],
+                [
+                    "git",
+                    "checkout-index",
+                    "--all",
+                    "--prefix",
+                    snapshot.as_posix() + "/",
+                ],
                 cwd=root,
                 check=True,
             )
