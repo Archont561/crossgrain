@@ -195,6 +195,27 @@ inputs = ["scripts/release_ci.py", "scripts/_utils/**/*", "crossgrain/pyproject.
 cache = false
 tags = ["release", "ci"]
 
+[tasks.release-ci-conda-build]
+require-env = "release"
+command = "python scripts/release_ci.py conda-build"
+inputs = ["scripts/release_ci.py", "scripts/_utils/**/*", "recipe/recipe.yaml", "pixi.lock"]
+cache = false
+tags = ["release", "ci"]
+
+[tasks.release-ci-smoke]
+require-env = "release"
+command = "python scripts/release_ci.py smoke"
+inputs = ["scripts/release_ci.py", "scripts/_utils/**/*"]
+cache = false
+tags = ["release", "ci"]
+
+[tasks.release-ci-publish-prefix]
+require-env = "release"
+command = "python scripts/release_ci.py publish-prefix"
+inputs = ["scripts/release_ci.py", "scripts/_utils/**/*"]
+cache = false
+tags = ["release", "ci"]
+
 # The commit-msg hook feeds Git's message file through standard input.
 [tasks.lint-commit-message]
 command = "convco check --from-stdin --strip"
