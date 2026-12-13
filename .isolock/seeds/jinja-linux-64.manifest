@@ -1,0 +1,4 @@
+manifest jinja e725b399225fd4eae3b008b4e2a6fe889a6adef3e96c89f47293e4b576613c41 linux-64 7197db5990acf6df3ee7bf3666d0f77b3716165e9b46db1655476ba6f75b9119 -
+seed isolock 279312afa3cbbc0f820a5ffdf16428cdced79a018802ee0a1e0688e7298ccb19 isolock-linux-x86_64 - raw
+seed pixi 6d2a576bde0a7b26533a068fec0aea6e4ee21c36668efc1dc73fce90110906ae pixi-x86_64-unknown-linux-musl.tar.gz pixi tar-gz
+reference isolock/v1 -
