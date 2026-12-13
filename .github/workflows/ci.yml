@@ -34,13 +34,14 @@ jobs:
         run: pixi run --locked crossgrain check
       - name: Upload Python coverage to Codecov
         if: steps.changed.outputs.docs_only != 'true'
+        continue-on-error: true
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage/python.xml
           flags: python
           disable_search: true
-          fail_ci_if_error: false
+          fail_ci_if_error: true
           version: v11.3.2
 
   platform:

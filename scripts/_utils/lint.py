@@ -58,7 +58,7 @@ def shell_scripts(root: Path) -> list[str]:
                     raise ValueError(f"Refusing to lint possible shell symlink: {path}")
                 continue
             if is_shell_script(path):
-                found.append(str(path.relative_to(root)))
+                found.append(path.relative_to(root).as_posix())
     return sorted(found)
 
 
@@ -123,7 +123,7 @@ def markdown_files(root: Path) -> list[str]:
             bases.append(candidate)
             break
     paths = [
-        str(path.relative_to(root))
+        path.relative_to(root).as_posix()
         for base in bases
         for path in (root / base).rglob("*")
         if path.is_file()
@@ -209,7 +209,7 @@ def lint_paths(
 def repository_lint_commands(root: Path) -> list[list[str]]:
     """Discover maintained files and construct full-tree lint commands."""
     python = sorted(
-        str(p.relative_to(root))
+        p.relative_to(root).as_posix()
         for base in (
             "crossgrain/src",
             "crossgrain/tests",
@@ -223,7 +223,7 @@ def repository_lint_commands(root: Path) -> list[list[str]]:
     )
     markdown = markdown_files(root)
     workflows = sorted(
-        str(p.relative_to(root))
+        p.relative_to(root).as_posix()
         for p in (root / ".github/workflows").iterdir()
         if p.suffix in {".yml", ".yaml"}
     )

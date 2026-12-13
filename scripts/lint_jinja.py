@@ -40,7 +40,7 @@ def main() -> int:
     command = [
         "djlint",
         "--profile=jinja",
-        *[str(path.relative_to(ROOT)) for path in templates],
+        *[path.relative_to(ROOT).as_posix() for path in templates],
     ]
     return subprocess.run(command, cwd=ROOT, check=False).returncode
 
