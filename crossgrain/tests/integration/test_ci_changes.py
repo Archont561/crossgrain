@@ -37,6 +37,7 @@ def change_module(monkeypatch):
 @pytest.fixture
 def repository(tmp_path):
     git(tmp_path, "init", "-q")
+    git(tmp_path, "config", "core.autocrlf", "false")
     git(tmp_path, "config", "user.name", "Test")
     git(tmp_path, "config", "user.email", "test@example.invalid")
     (tmp_path / "initial.py").write_text("value = 1\n")

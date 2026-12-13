@@ -19,6 +19,7 @@ def test_impact_no_tasks_reverse_dependents_and_unknown(repo):
     with (repo / "packages/alpha/crossgrain.toml").open("a") as f:
         f.write('dependencies = ["beta"]\n')
     git(repo, "init", "-q")
+    git(repo, "config", "core.autocrlf", "false")
     git(repo, "config", "user.email", "crossgrain@example.invalid")
     git(repo, "config", "user.name", "Crossgrain Test")
     git(repo, "add", ".")
@@ -47,6 +48,7 @@ def test_impact_includes_cross_project_task_edges_and_inputs(repo):
         '[project]\nname="child"\ndependencies=["alpha"]\n'
     )
     git(repo, "init", "-q")
+    git(repo, "config", "core.autocrlf", "false")
     git(repo, "config", "user.email", "crossgrain@example.invalid")
     git(repo, "config", "user.name", "Crossgrain Test")
     git(repo, "add", ".")
@@ -65,6 +67,7 @@ def test_impact_includes_cross_project_task_edges_and_inputs(repo):
 
 def test_impact_git_ref_is_not_interpreted_as_option(repo):
     git(repo, "init", "-q")
+    git(repo, "config", "core.autocrlf", "false")
     git(repo, "config", "user.email", "crossgrain@example.invalid")
     git(repo, "config", "user.name", "Crossgrain Test")
     git(repo, "add", ".")

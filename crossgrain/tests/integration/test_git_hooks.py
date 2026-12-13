@@ -51,6 +51,9 @@ def hook_repo(tmp_path, monkeypatch):
     )
     shutil.copytree(ROOT / ".vale", root / ".vale")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(
+        ["git", "-C", str(root), "config", "core.autocrlf", "false"], check=True
+    )
     subprocess.run(["git", "-C", str(root), "config", "user.name", "Test"], check=True)
     subprocess.run(
         ["git", "-C", str(root), "config", "user.email", "test@example.invalid"],

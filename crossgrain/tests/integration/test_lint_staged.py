@@ -32,6 +32,7 @@ def lint(root):
 @pytest.fixture
 def repo(tmp_path):
     git(tmp_path, "init", "-q")
+    git(tmp_path, "config", "core.autocrlf", "false")
     git(tmp_path, "config", "user.name", "Test")
     git(tmp_path, "config", "user.email", "test@example.com")
     for name in ("rude.toml", ".rumdl.toml", ".vale.ini", "lychee.toml"):
