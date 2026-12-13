@@ -1,0 +1,16 @@
+from typer.testing import CliRunner
+from crossgrain.cli import app
+
+
+def test_report_fails_on_missing_artifact_then_summarizes(
+    sample_workspace, monkeypatch
+):
+    monkeypatch.chdir(sample_workspace)
+    runner = CliRunner()
+    missing = runner.invoke(app, ["report", "build", "--role", "tests"])
+    assert missing.exit_code == 1 and "missing" in missing.stdout
+    (sample_workspace / "results.xml").write_text(
+        '<testsuite tests="2" failures="0" errors="0" skipped="0"/>'
+    )
+    result = runner.invoke(app, ["report", "build", "--role", "tests"])
+    assert result.exit_code == 0 and "tests=2" in result.stdout

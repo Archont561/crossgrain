@@ -1,0 +1,21 @@
+[project]
+name = "core"
+tags = ["library"]
+
+[tasks.build]
+command = "python scripts/build.py"
+inputs = ["scripts/*.py", "src.txt"]
+tags = ["build"]
+[tasks.build.outputs.core_bundle]
+path = "generated/core.txt"
+role = "bundle"
+format = "text"
+
+[tasks.test]
+command = "python scripts/test.py"
+inputs = ["scripts/*.py", "src.txt"]
+tags = ["check"]
+[tasks.test.outputs.core_tests]
+path = "generated/tests.xml"
+role = "tests"
+format = "junit"

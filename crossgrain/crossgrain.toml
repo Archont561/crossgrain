@@ -1,0 +1,63 @@
+# Crossgrain's implementation remains in this source-tree project; pyproject.toml owns package metadata.
+[project]
+name = "crossgrain"
+description = "Workspace-aware task runner prototype"
+kind = "application"
+languages = ["python"]
+tags = ["python", "cli"]
+sources = ["src/**/*", "tests/**/*", "features/**/*", "examples/**/*", "scripts/**/*", ".importlinter", "pyproject.toml"]
+
+[tasks.check-boundaries]
+command = "lint-imports .importlinter"
+inputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "../pixi.lock"]
+cache = false
+tags = ["check", "architecture"]
+
+[tasks.test]
+command = "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
+depends = ["check-boundaries"]
+inputs = [
+  "src/**/*.py",
+  "src/**/*.j2",
+  "tests/**/*.py",
+  "scripts/**/*.py",
+  "examples/**/*",
+  "features/**/*.feature",
+  ".importlinter",
+  "pyproject.toml",
+  "crossgrain.toml",
+  "../pixi.toml",
+  "../pixi.lock",
+  "../scripts/**/*",
+  "../.github/**/*",
+  "../.alint/**/*",
+  "../.alint.yml",
+  "../lefthook.yml",
+  "../crossgrain.toml",
+]
+cache = false
+tags = ["test", "ci"]
+[tasks.test.outputs.coverage]
+path = "../coverage/python.xml"
+role = "coverage"
+format = "cobertura"
+
+# Push-time tests omit only tests explicitly marked slow.
+[tasks.test-fast]
+depends = ["check-boundaries"]
+command = "python -m pytest -q -m 'not slow'"
+inputs = ["src/**/*.py", "src/**/*.j2", "tests/**/*.py", "features/**/*.feature", "scripts/**/*.py", "examples/**/*", ".importlinter", "pyproject.toml", "crossgrain.toml", "../pixi.toml", "../pixi.lock", "../scripts/**/*", "../.github/**/*", "../.alint/**/*", "../.alint.yml", "../lefthook.yml", "../crossgrain.toml"]
+cache = false
+tags = ["test", "non-slow"]
+
+[tasks.build]
+require-env = "release"
+command = "python scripts/build.py"
+depends = ["test"]
+inputs = ["src/**/*", "scripts/build.py", "scripts/_utils/**/*", "pyproject.toml", "../pixi.lock"]
+cache = false
+tags = ["build", "release"]
+[tasks.build.outputs.distributions]
+path = "../release-artifacts/dist"
+role = "package"
+format = "python-distributions"

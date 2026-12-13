@@ -1,0 +1,38 @@
+"""Project-level conservative impact explanation."""
+
+import json
+import typer
+from ._app import app
+from .common import checked, workspace
+from ..services.impact import ImpactService
+from ..services.changes import git_changes
+
+
+@app.command()
+@checked
+def impact(
+    base: str = typer.Option(
+        ..., "--base", help="Git revision compared to working tree."
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Output JSON."),
+):
+    """Explain affected projects, including project and task dependencies."""
+    ws = workspace()
+    changes = git_changes(ws.root, base)
+    reasons = ImpactService(ws).project_reasons(changes)
+    result = [
+        {"project": name, "reasons": reasons[name]}
+        for name in sorted(reasons)
+        if reasons[name]
+    ]
+    if as_json:
+        typer.echo(
+            json.dumps({"base": base, "changes": changes, "projects": result}, indent=2)
+        )
+    elif not result:
+        typer.echo("No projects affected.")
+    else:
+        for project in result:
+            typer.echo(f"{project['project']}:")
+            for reason in project["reasons"]:
+                typer.echo(f"  - {reason}")

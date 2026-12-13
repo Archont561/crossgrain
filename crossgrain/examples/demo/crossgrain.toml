@@ -1,0 +1,8 @@
+[workspace]
+projects = ["packages/*"]
+
+[tasks.release]
+command = "python scripts/release.py"
+depends = ["core:test", "core:build", "app:test", "app:build"]
+inputs = ["scripts/release.py"]
+tags = ["release"]

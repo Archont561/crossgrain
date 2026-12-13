@@ -1,0 +1,29 @@
+"""CLI inspection and fail-safe scaffolds against the real Crossgrain workspace."""
+
+import json
+from typer.testing import CliRunner
+from crossgrain.cli import app
+
+
+def invoke(args):
+    return CliRunner().invoke(app, args)
+
+
+def test_project_list_show_json(repo):
+    result = invoke(["project", "list", "--json"])
+    assert result.exit_code == 0, result.output
+    projects = {p["metadata"]["name"]: p for p in json.loads(result.stdout)}
+    assert (
+        set(projects) == {"crossgrain", "docs"}
+        and projects["crossgrain"]["root"] == "crossgrain"
+    )
+    result = invoke(["project", "show", "crossgrain", "--json"])
+    assert result.exit_code == 0, result.output
+    assert set(json.loads(result.stdout)["tasks"]) == {
+        "build",
+        "check-boundaries",
+        "test",
+        "test-fast",
+    }
+    assert invoke(["project", "show", "missing"]).exit_code == 1
+    assert "Languages: python" in invoke(["project", "show", "crossgrain"]).stdout
