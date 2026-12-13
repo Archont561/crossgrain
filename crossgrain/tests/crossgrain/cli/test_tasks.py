@@ -8,6 +8,7 @@ def test_cli_affected_git(demo, monkeypatch):
         subprocess.run(["git", "-C", str(demo), *args], check=True, capture_output=True)
 
     git("init")
+    git("config", "core.autocrlf", "false")
     git("config", "user.email", "test@example.com")
     git("config", "user.name", "Test")
     git("add", ".")

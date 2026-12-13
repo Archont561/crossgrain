@@ -33,6 +33,9 @@ def release_ci(tmp_path, monkeypatch):
     )
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     subprocess.run(
+        ["git", "-C", str(tmp_path), "config", "core.autocrlf", "false"], check=True
+    )
+    subprocess.run(
         ["git", "-C", str(tmp_path), "config", "user.name", "Test"], check=True
     )
     subprocess.run(

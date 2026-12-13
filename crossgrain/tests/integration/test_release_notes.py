@@ -41,6 +41,7 @@ def release_repo(tmp_path, monkeypatch):
         ).stdout.strip()
 
     git("init", "-q")
+    git("config", "core.autocrlf", "false")
     git("config", "user.email", "crossgrain@example.invalid")
     git("config", "user.name", "Crossgrain Test")
     git("add", ".")

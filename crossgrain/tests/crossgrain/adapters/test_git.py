@@ -7,6 +7,7 @@ def test_git_changed_staged_deleted_untracked(demo):
         subprocess.run(["git", "-C", str(demo), *args], check=True, capture_output=True)
 
     git("init")
+    git("config", "core.autocrlf", "false")
     git("config", "user.email", "test@example.com")
     git("config", "user.name", "Test")
     git("add", ".")
@@ -25,6 +26,7 @@ def test_git_with_nested_workspace(demo):
         subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
 
     git("init")
+    git("config", "core.autocrlf", "false")
     git("config", "user.email", "test@example.com")
     git("config", "user.name", "Test")
     git("add", ".")
