@@ -1,0 +1,33 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "generic",
+      "name": "isolock",
+      "version": "0.2.2",
+      "sha256": "279312afa3cbbc0f820a5ffdf16428cdced79a018802ee0a1e0688e7298ccb19",
+      "filename": "isolock-linux-x86_64",
+      "source": "https://github.com/Archont561/isolock/releases/download/v0.2.2/isolock-linux-x86_64",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "pixi",
+      "version": "0.84.2",
+      "sha256": "6d2a576bde0a7b26533a068fec0aea6e4ee21c36668efc1dc73fce90110906ae",
+      "filename": "pixi-x86_64-unknown-linux-musl.tar.gz",
+      "source": "https://github.com/prefix-dev/pixi/releases/download/v0.84.2/pixi-x86_64-unknown-linux-musl.tar.gz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}
