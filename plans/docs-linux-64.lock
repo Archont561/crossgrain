@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "docs",
   "platform": "linux-64",
-  "configuration-digest": "622db89749081ae01090f7d1645201a59270f1a282c2efeb53c70dc97830b66f",
+  "configuration-digest": "9bd47dfba33883e0826679e240442fb07dcbd4700a40e36631e616da7ca0a130",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -53,12 +53,12 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "760a8127727fc42b14bf1a0d42ee9d48318adc8a"
+    "commit": "1f6803f77e86e8b8b797bf04e0d566db2975f5e3"
   },
   "inputs": {
-    ".isolock/npm/docs/bun.lock": "f4a6b1c1768c79db3abe8fccc810e4406f7764a9ca677ea8739159e05a6827fa",
+    ".isolock/npm/docs/bun.lock": "caec44fd9c6f3e3474e2cb358c7afd9c3d880a8a34508d76316e85e83d34d930",
     ".isolock/npm/docs/package.json": "155d95df97a66f9cefd6f771c7b394761f8e892587c579db6a2bf39ee5a8fe31",
-    "isolock.catalog.json": "ee8903cebbb23bcae2e678b9c8c27958d39fb599632e8b8b0d1f3c8238beea93",
+    "isolock.catalog.json": "e96f89e55d4e6e1f15b9f6b4933b828e371f0c893ec1694b6f680e829959df0a",
     "pixi.lock": "6ba58b7d28b998c254b447c06121d9604a7b576dbb21e12accbd9d5fcf3e2651",
     "pixi.toml": "cebab88f49bfd224e36ace0f8ae2152445ac3312c0d0c420bd611df35e252a78"
   },
@@ -6958,11 +6958,11 @@
       "name": "@types/debug",
       "version": "4.1.13",
       "platform": "linux-64",
-      "digest": "19bb8d72e15e4fd407fb1d416aba3c42dde61fc9d50cdfdd313b85d351e56388",
+      "digest": "2a8c44c29358bf43363280512ab2eddf6472977428902bf3862f7921f719833f",
       "filename": "debug-4.1.13.tgz",
       "source": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz",
       "metadata": null,
-      "integrity": "sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==",
+      "integrity": "sha512-8N59K+9otgVRaWbDhzjA0ZpAMFrUdLG8abOktxVo2jJIEXFHWaZ8i6rI1T5wY3pLTPBLLvJBEcqnJ+A6rLy9Nw==",
       "destinations": [
         "node_modules/@types/debug"
       ]
@@ -6972,11 +6972,11 @@
       "name": "@types/estree",
       "version": "1.0.11",
       "platform": "linux-64",
-      "digest": "7a36d18f2a13dec9bf6b2f51ddfdefc9f7e11478a9d651f08149277f74b76850",
+      "digest": "da1daa21b9ac1b2c2ef3d7aa5b039c407c4223533b7aa3e92d89e294063fc88c",
       "filename": "estree-1.0.11.tgz",
       "source": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
       "metadata": null,
-      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
+      "integrity": "sha512-nTz0sYtU1TyYBl76G/wYjwiBzxptsrtJtkRVgBjg/D0KfFNTpoKPr8xHV95rD3cDzteKDFLJhs8EiwdspjNYEQ==",
       "destinations": [
         "node_modules/@types/estree"
       ]
@@ -6986,11 +6986,11 @@
       "name": "@types/estree-jsx",
       "version": "1.0.5",
       "platform": "linux-64",
-      "digest": "51e4a90e34bab73ec7c2ab32d2a0f166e3a1675559d5e7200575317b7db8883f",
+      "digest": "6f1a155b064602d16608e3a6b81b15e7cdb4685e8ed2213262ce5cef20f19355",
       "filename": "estree-jsx-1.0.5.tgz",
       "source": "https://registry.npmjs.org/@types/estree-jsx/-/estree-jsx-1.0.5.tgz",
       "metadata": null,
-      "integrity": "sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg==",
+      "integrity": "sha512-paGQWrd6bNag34ezCiQyfpOKtUc1tgpHozrA1h9+DUztkpMuX0lvUAqTIvNbbI0wR6fY1Zt0hxBvJVlfvkBBEA==",
       "destinations": [
         "node_modules/@types/estree-jsx"
       ]
@@ -7000,11 +7000,11 @@
       "name": "@types/hast",
       "version": "3.0.5",
       "platform": "linux-64",
-      "digest": "a9b9ae07cbef416c00a5f1d7149ca03c5e20e7f5addb67203b7849ac80f1f761",
+      "digest": "63515c3b2ebe20a0b4a97f176084101bb46f846d21a0add8df7d1f6eb3fa5a2e",
       "filename": "hast-3.0.5.tgz",
       "source": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz",
       "metadata": null,
-      "integrity": "sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==",
+      "integrity": "sha512-SoQYps8p9qXzpV+aGO5pTQeAF6/Qlr/PBa2uLFr1M+JIKZb1QFlOme51iaugTkCvnEerUda+G/d/3bnoCyN61A==",
       "destinations": [
         "node_modules/@types/hast"
       ]
@@ -7014,11 +7014,11 @@
       "name": "@types/mdast",
       "version": "4.0.4",
       "platform": "linux-64",
-      "digest": "ca9d3f571a96c57b9412fa9ccc009a356990e5334ce2c56587218a2fa2d57ef3",
+      "digest": "499e7453f48701f6091ec6fac36090995d52a11823b137b6d8c99f939e15be0c",
       "filename": "mdast-4.0.4.tgz",
       "source": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz",
       "metadata": null,
-      "integrity": "sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==",
+      "integrity": "sha512-cSN8b2jXLhhC2s2mss3c/yhqpmfsgX1Xd4bJTxYNTg1/KTgJMnNShPUhBKsXVun2MZbfqVHilTsJT9ysGxWmXg==",
       "destinations": [
         "node_modules/@types/mdast"
       ]
@@ -7028,11 +7028,11 @@
       "name": "@types/mdx",
       "version": "2.0.14",
       "platform": "linux-64",
-      "digest": "20c26e1c168ee8e2e6e09b6c7d20c0b020edfa46c9c4e846075d07f5115a3c96",
+      "digest": "b19d0d5c0b8b948a564c93691e2bee2b3c933738369f9ed6f5d4e05d11880f0a",
       "filename": "mdx-2.0.14.tgz",
       "source": "https://registry.npmjs.org/@types/mdx/-/mdx-2.0.14.tgz",
       "metadata": null,
-      "integrity": "sha512-T48PeuJtvLosNTPVhfnIp3i/n3a4g4Bad7YCq5k64D4u7NwDrAotikQ+5+sjtUvBmxCMlbo3dVL+C2dP0rWHzg==",
+      "integrity": "sha512-/rWQZrqGBprfJTwPSM5TDaSrFO3AijgqN2nB0bn4AmOESE8FJ/jxxn30KA4EP7N55sM7IUulr+3zYFCmFquvag==",
       "destinations": [
         "node_modules/@types/mdx"
       ]
@@ -7042,11 +7042,11 @@
       "name": "@types/ms",
       "version": "2.1.0",
       "platform": "linux-64",
-      "digest": "a07f7b4d84e44bd8c55e44ee084f3529d5b3bbb2f212ef1749aced718bcb6c09",
+      "digest": "3a43385c3f5dd103703f37f839c689f4e11941a34ebb0e594464d94cb6eb8f41",
       "filename": "ms-2.1.0.tgz",
       "source": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
       "metadata": null,
-      "integrity": "sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==",
+      "integrity": "sha512-fYeWgtYa1Foeobb9daSDiBWCIT1ge0hHiIc2A1oUy6EppMTQ1+IIhxE4pcfwS5tpojfKI6M6jtUhZBW7hAtlbA==",
       "destinations": [
         "node_modules/@types/ms"
       ]
@@ -7056,11 +7056,11 @@
       "name": "@types/node",
       "version": "22.15.32",
       "platform": "linux-64",
-      "digest": "6d1dd221fa4ab5c370ac3fe9b8f90bdf471e9546852c7cacf2fb1214d7431c70",
+      "digest": "74968e03115c8d6e280e15980872087eb0a19cc599d36ffc341f01700441547f",
       "filename": "node-22.15.32.tgz",
       "source": "https://registry.npmjs.org/@types/node/-/node-22.15.32.tgz",
       "metadata": null,
-      "integrity": "sha512-3jigKqgSjsH6gYZv2nEsqdXfZqIFGAV36XYYjf9KGZ3PSG+IhLecqPnI310RvjutyMwifE2hhhNEklOUrvx/wA==",
+      "integrity": "sha512-ACYaQv+JDLPcTnO2NB2XtZAt5C12R6zqwlmV/sU8AGV+0BCyfTb4VyH578BeahK2jVuO0EMzqt+bFPOh6l3Yug==",
       "destinations": [
         "node_modules/@types/node"
       ]
@@ -7070,11 +7070,11 @@
       "name": "@types/react",
       "version": "19.3.3",
       "platform": "linux-64",
-      "digest": "1d6df62163586f9794cfc73513343eed23ecf1b4267fd1d3e2e29bbf29234a5e",
+      "digest": "c4c3dfea8f68535cac1b001b4bc0c5603a85097fa76e3fd447edced3021b9ab2",
       "filename": "react-19.3.3.tgz",
       "source": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
       "metadata": null,
-      "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==",
+      "integrity": "sha512-5yg5+EQQG9pbELeLQp7YfOFGFlK0Nx30keDK1dBVDxNTeP/rGJdDeOBfKFed2Cc5Qp9m8vSMAF68s9hDN4hofg==",
       "destinations": [
         "node_modules/@types/react"
       ]
@@ -7084,11 +7084,11 @@
       "name": "@types/react-dom",
       "version": "19.3.0",
       "platform": "linux-64",
-      "digest": "0782e1cd4af4a6a030843235a48e55dc690c36f9428b0b672dc53350806dcf21",
+      "digest": "bf96bd82affa09c9a765de3e51092f1cb0caef0246f1767b1e0213c80564d305",
       "filename": "react-dom-19.3.0.tgz",
       "source": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
       "metadata": null,
-      "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+      "integrity": "sha512-JSdA+3+3Y1m4Ai01k81nEZbd1/1RPGlv/J81MG7LPa4gxcDiwrJuXQlImDA6U3Nlbi2WzehL2cGirAaLtuSmDw==",
       "destinations": [
         "node_modules/@types/react-dom"
       ]
@@ -7098,11 +7098,11 @@
       "name": "@types/unist",
       "version": "2.0.11",
       "platform": "linux-64",
-      "digest": "367d955567082f39480be382e2d649ff65ab7ab8377e240841bade2df4dd123a",
+      "digest": "f1d3e8796e4433ceac7164cf200ed39c0854505317e21730320262227df4b931",
       "filename": "unist-2.0.11.tgz",
       "source": "https://registry.npmjs.org/@types/unist/-/unist-2.0.11.tgz",
       "metadata": null,
-      "integrity": "sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==",
+      "integrity": "sha512-4SL67PKS3bPmZBgZiL98cN6y8nynwTuTmLtHQX+0nTbmijWqUYj2d1AM/Ahd09Gh8XgcGgvNNiKBDVgHBo5uDQ==",
       "destinations": [
         "node_modules/parse-entities/node_modules/@types/unist"
       ]
@@ -7112,11 +7112,11 @@
       "name": "@types/unist",
       "version": "3.0.3",
       "platform": "linux-64",
-      "digest": "b50fd32f739207d1e8c96ef0b0c9dd003ef9cb0403c5b4eb71796b87332a2843",
+      "digest": "b8d56d3230eff09a10ce7b36a4f7d93fc157cf2a15e0e366a3bf58336110ce3d",
       "filename": "unist-3.0.3.tgz",
       "source": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
       "metadata": null,
-      "integrity": "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==",
+      "integrity": "sha512-Eq1rieit1lgnMWhhXuKgPOzZiJEACT0MaWyHSQRYy+0jZbJWE8b4jAxo9Akl3s4nPtPNCwHn03E8sywoNTzz2Q==",
       "destinations": [
         "node_modules/@types/unist"
       ]
