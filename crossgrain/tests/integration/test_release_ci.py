@@ -133,6 +133,8 @@ def test_invalid_artifacts_or_changed_tag_never_publish(
     elif damage == "wrong-name":
         wheel.rename(dist / "other-0.1.0-py3-none-any.whl")
     elif damage == "symlink":
+        if sys.platform == "win32":
+            pytest.skip("symlink creation is not universally permitted on Windows")
         wheel.unlink()
         wheel.symlink_to(dist / "crossgrain-0.1.0.tar.gz")
     else:

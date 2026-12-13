@@ -431,7 +431,10 @@ def test_workspace_docs_custom_templates_and_root_task_context(repo):
 
 
 def test_workspace_docs_reject_unsafe_destinations_and_templates(repo, tmp_path):
-    (repo / "AGENTS.md").symlink_to(repo / "crossgrain.toml")
+    try:
+        (repo / "AGENTS.md").symlink_to(repo / "crossgrain.toml")
+    except OSError:
+        pytest.skip("symlinks not supported")
     result = run("workspace-docs", "--document", "agents", "--force")
     assert result.exit_code == 1 and "unsafe output" in result.output
     (repo / "AGENTS.md").unlink()
