@@ -2,9 +2,12 @@ import path from 'node:path';
 import { createMDX } from 'fumadocs-mdx/next';
 
 const withMDX = createMDX();
+const basePath = process.env.NEXT_BASE_PATH ?? '';
+
 export default withMDX({
   output: 'export',
   trailingSlash: true,
+  ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   images: { unoptimized: true },
   reactStrictMode: true,
   agentRules: false,
