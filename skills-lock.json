@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "bdd-scenarios": {
+      "commit": "162b86b81857c0acca9fdccfcf499120e9c6d85c",
+      "computedHash": "ae50d92af92f77e74a4b366580b139137963d31d8d39da8fc6bd00fa88d658ae",
+      "installMode": "copy",
+      "skillPath": "plugins/patterns/bdd/skills/bdd-scenarios/SKILL.md",
+      "source": "TheBushidoCollective/han",
+      "sourceType": "github"
+    },
+    "clean-code-principles": {
+      "commit": "6c9bfb8899adc4c00dd9fc37fcd7952079a944ee",
+      "computedHash": "87cd96cf3a1e5bdc8e34df085538c83d53fcd6248c525ac6e71468e1af9a9b66",
+      "installMode": "copy",
+      "skillPath": "skills/clean-code-principles/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

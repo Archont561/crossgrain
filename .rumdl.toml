@@ -1,0 +1,9 @@
+[global]
+# Technical Markdown and MDX contain deliberately long code and link lines.
+disable = ["MD013"]
+flavor = "mdx"
+respect-gitignore = true
+
+# Preserve the upstream license notice verbatim rather than rewriting it.
+[per-file-ignores]
+".vale/styles/write-good/README.md" = ["MD040", "MD041"]

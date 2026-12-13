@@ -1,0 +1,5 @@
+# Rude is a linter, not a formatter. Formatting is handled by Ruff.
+[tool.rude]
+select = ["F", "CC0", "CC1", "CC2", "CC3", "CC4", "CC5", "CC6", "CC9"]
+# Rude 0.1a4 incorrectly reports closure variables as F823 in this codebase.
+ignore = ["F823"]
