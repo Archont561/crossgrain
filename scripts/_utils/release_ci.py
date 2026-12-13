@@ -1,7 +1,11 @@
 """Verify and publish repository release artifacts."""
 
+import os
 import re
+import shutil
 import subprocess
+import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -143,6 +147,83 @@ def publish_github(root: Path) -> None:
             tag,
             "--notes-file",
             str(files[2]),
+        ],
+        cwd=root,
+        check=True,
+    )
+
+
+def conda_build(root: Path) -> None:
+    conda_dir = root / "release-artifacts" / "conda"
+    conda_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["pixi", "global", "install", "rattler-build"], cwd=root, check=True)
+    subprocess.run(
+        [
+            "rattler-build",
+            "build",
+            "--recipe",
+            "recipe/recipe.yaml",
+            "--output-dir",
+            str(conda_dir),
+            "-c",
+            "conda-forge",
+        ],
+        cwd=root,
+        check=True,
+    )
+    packages = sorted(conda_dir.rglob("*.conda"))
+    if len(packages) != 1:
+        raise SystemExit(f"expected exactly one conda package, found {len(packages)}")
+    checksums = []
+    for p in packages:
+        digest = __import__("hashlib").sha256(p.read_bytes()).hexdigest()
+        rel = p.relative_to(conda_dir).as_posix()
+        checksums.append(f"{digest}  {rel}\n")
+    (conda_dir / "SHA256SUMS").write_text("".join(sorted(checksums)), encoding="utf-8")
+    print((conda_dir / "SHA256SUMS").read_text(encoding="utf-8"), end="")
+
+
+def smoke(root: Path) -> None:
+    dist = root / "release-artifacts" / "dist"
+    wheels = sorted(dist.glob("crossgrain-*.whl"))
+    if len(wheels) != 1:
+        raise SystemExit(f"expected exactly one wheel, found {len(wheels)}")
+    wheel = wheels[0]
+    with tempfile.TemporaryDirectory() as tmp:
+        venv_dir = Path(tmp) / "venv"
+        subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+        if os.name == "nt":
+            python = venv_dir / "Scripts" / "python.exe"
+            crossgrain = venv_dir / "Scripts" / "crossgrain.exe"
+        else:
+            python = venv_dir / "bin" / "python"
+            crossgrain = venv_dir / "bin" / "crossgrain"
+        subprocess.run([str(python), "-m", "pip", "install", "--upgrade", "pip"], check=True)
+        subprocess.run([str(python), "-m", "pip", "install", str(wheel)], check=True)
+        subprocess.run([str(crossgrain), "--help"], check=True)
+        subprocess.run(
+            [str(python), "-c", "import crossgrain; print('crossgrain ' + crossgrain.__version__)"],
+            check=True,
+        )
+
+
+def publish_prefix(root: Path) -> None:
+    conda_dir = root / "release-artifacts" / "conda"
+    packages = sorted(p for p in conda_dir.rglob("*.conda") if p.is_file())
+    if len(packages) != 1:
+        raise SystemExit(f"expected exactly one conda package, found {len(packages)}")
+    subprocess.run(["pixi", "global", "install", "rattler-build"], cwd=root, check=True)
+    subprocess.run(
+        [
+            "rattler-build",
+            "upload",
+            "prefix",
+            "-c",
+            "archont561",
+            str(packages[0]),
+            "--generate-attestation",
+            "--attestation-file-name",
+            "attestation.json",
         ],
         cwd=root,
         check=True,
