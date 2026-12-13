@@ -1,0 +1,131 @@
+name: Release
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: Build and save artifacts without publishing
+        type: boolean
+        required: true
+        default: true
+permissions: {}
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Build release artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      commit: ${{ steps.build.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.84.2
+          environments: release
+          locked: true
+      - name: Build and generate release notes via Crossgrain
+        id: build
+        env:
+          CROSSGRAIN_REHEARSAL: ${{ github.event_name == 'workflow_dispatch' && inputs.rehearsal || false }}
+          CROSSGRAIN_RELEASE_REF: ${{ github.ref }}
+          CROSSGRAIN_RELEASE_SHA: ${{ github.sha }}
+        run: pixi run --locked -e release crossgrain run release-ci-build
+      - name: Save verified distribution and changelog artifacts
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: crossgrain-release-${{ github.run_attempt }}
+          path: |
+            release-artifacts/dist/*.whl
+            release-artifacts/dist/*.tar.gz
+            release-artifacts/CHANGELOG.md
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: build
+    if: >-
+      needs.build.outputs.artifact_id != '' &&
+      needs.build.outputs.commit != '' &&
+      startsWith(github.ref, 'refs/tags/') &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.rehearsal == false))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # Run the exact scripts from the verified build commit, never a moving tag.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.84.2
+          environments: release
+          locked: true
+      - name: Download this build's artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: release-artifacts
+          merge-multiple: true
+      - name: Verify tag and distribution files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
+        run: pixi run --locked -e release crossgrain run release-ci-verify
+      - name: Publish distributions using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          packages-dir: release-artifacts/dist/
+
+  publish-github:
+    name: Publish GitHub release
+    needs: build
+    if: >-
+      needs.build.outputs.artifact_id != '' &&
+      needs.build.outputs.commit != '' &&
+      startsWith(github.ref, 'refs/tags/') &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.rehearsal == false))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      # Run the exact scripts from the verified build commit, never a moving tag.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.84.2
+          environments: release
+          locked: true
+      - name: Download this build's artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: release-artifacts
+          merge-multiple: true
+      - name: Verify artifacts and create release for existing tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
+        run: pixi run --locked -e release crossgrain run release-ci-publish-github
