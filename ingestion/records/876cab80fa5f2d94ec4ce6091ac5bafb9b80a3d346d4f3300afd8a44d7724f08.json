@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "docs-isolock-catalog",
+  "version": "1",
+  "sha256": "ee8903cebbb23bcae2e678b9c8c27958d39fb599632e8b8b0d1f3c8238beea93",
+  "filename": "isolock.catalog.json",
+  "source": "file:///home/user/crossgrain/isolock.catalog.json",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

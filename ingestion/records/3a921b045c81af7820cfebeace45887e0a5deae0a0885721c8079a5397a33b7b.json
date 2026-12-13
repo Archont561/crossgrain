@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "docs-package-json",
+  "version": "1",
+  "sha256": "155d95df97a66f9cefd6f771c7b394761f8e892587c579db6a2bf39ee5a8fe31",
+  "filename": "package.json",
+  "source": "file:///home/user/crossgrain/.isolock/npm/docs/package.json",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

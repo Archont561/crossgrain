@@ -1,0 +1,3935 @@
+[
+  {
+    "name": "@antfu/install-pkg",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "aca612ba75936c58179a6c7c89fc5e4b71a7b53f26dfc4bd3d3709b3c51b21f4",
+    "filename": "install-pkg-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/@antfu/install-pkg/-/install-pkg-2.1.0.tgz",
+    "integrity": "sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw=="
+  },
+  {
+    "name": "@emnapi/runtime",
+    "version": "1.11.3",
+    "platform": "linux-64",
+    "digest": "e6eb8913a08b551436d65f9a5cfbdcc8006f58e6798226d24e695c25679b5e49",
+    "filename": "runtime-1.11.3.tgz",
+    "source": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+    "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="
+  },
+  {
+    "name": "@floating-ui/core",
+    "version": "1.8.0",
+    "platform": "linux-64",
+    "digest": "c86371bdb19948a71591d36f23ec33d2b54e06503bd5c2e00a2dbbfa389622fd",
+    "filename": "core-1.8.0.tgz",
+    "source": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+    "integrity": "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ=="
+  },
+  {
+    "name": "@floating-ui/dom",
+    "version": "1.8.0",
+    "platform": "linux-64",
+    "digest": "b9511cc8fd8898c7c67143ff8dd93a3d427108632c801a546ae72ab1df3cd6a5",
+    "filename": "dom-1.8.0.tgz",
+    "source": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+    "integrity": "sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg=="
+  },
+  {
+    "name": "@floating-ui/react-dom",
+    "version": "2.1.9",
+    "platform": "linux-64",
+    "digest": "c60ae5915affc398222f7c24350069f2e4a3a18dd2ef641bc45ad6e0d4148739",
+    "filename": "react-dom-2.1.9.tgz",
+    "source": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+    "integrity": "sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg=="
+  },
+  {
+    "name": "@floating-ui/utils",
+    "version": "0.2.12",
+    "platform": "linux-64",
+    "digest": "fe0800a3de3d9c819bf63e525bf26080ce692969dda400c715780141a187928f",
+    "filename": "utils-0.2.12.tgz",
+    "source": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz",
+    "integrity": "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="
+  },
+  {
+    "name": "@fuma-translate/react",
+    "version": "1.0.2",
+    "platform": "linux-64",
+    "digest": "8b00f1e24e2bc03216f1f868d417db358b2cb5000a2a3c2435c086fa3a72ac38",
+    "filename": "react-1.0.2.tgz",
+    "source": "https://registry.npmjs.org/@fuma-translate/react/-/react-1.0.2.tgz",
+    "integrity": "sha512-uOiOtBx3nRXR8Nu1GzBf1tApgF1FErDBTHxRIAQeyQdyOoZbrNRN6H4kDCWObY4qyGeGbHydG0DHzgeUgFDMIw=="
+  },
+  {
+    "name": "@fumadocs/tailwind",
+    "version": "0.1.5",
+    "platform": "linux-64",
+    "digest": "32fb8099ca3ce63636092fa9f35473f984f01781b80352aa780383de104b73a3",
+    "filename": "tailwind-0.1.5.tgz",
+    "source": "https://registry.npmjs.org/@fumadocs/tailwind/-/tailwind-0.1.5.tgz",
+    "integrity": "sha512-ohzmuLTfNNRvP6B/Xx31lWJ58xu40NcmI+6mc/jivYeOoofnmdxBKu5gCErTgOE/mUqyVv4GvYeqd9FhoLHphg=="
+  },
+  {
+    "name": "@fumari/image-size",
+    "version": "0.1.1",
+    "platform": "linux-64",
+    "digest": "fdb7d642f5b3aec21518b7bb9044629a4c8af93886ed32a7265b910c94e95368",
+    "filename": "image-size-0.1.1.tgz",
+    "source": "https://registry.npmjs.org/@fumari/image-size/-/image-size-0.1.1.tgz",
+    "integrity": "sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw=="
+  },
+  {
+    "name": "@fumari/oxc-wasm",
+    "version": "0.1.0",
+    "platform": "linux-64",
+    "digest": "30023faa597c140838f15e6e8f8e4486541c0a8ccd6832e9bb59ca8dec37b98a",
+    "filename": "oxc-wasm-0.1.0.tgz",
+    "source": "https://registry.npmjs.org/@fumari/oxc-wasm/-/oxc-wasm-0.1.0.tgz",
+    "integrity": "sha512-ypWHoj4HlBPUtWHVbNTGJq05ttLuVhDg2CXOu3qeO7KLzFJLvbK6PLFrdvWdk7n0LO9cL50U7hd6gIGmbx0klg=="
+  },
+  {
+    "name": "@iconify/types",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "5f7e04471bc860469083c4678e531de379a74dcf569c2715052e40cc8b25fce4",
+    "filename": "types-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/@iconify/types/-/types-2.0.0.tgz",
+    "integrity": "sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg=="
+  },
+  {
+    "name": "@iconify/utils",
+    "version": "3.1.8",
+    "platform": "linux-64",
+    "digest": "841576152ed8fa5f8cf89de22875c77a6dd3d1ebd0604ac5b46dff4e4c0fec20",
+    "filename": "utils-3.1.8.tgz",
+    "source": "https://registry.npmjs.org/@iconify/utils/-/utils-3.1.8.tgz",
+    "integrity": "sha512-+O6OVI44LJv3GEgH9SLfRiT0lII6WQtIaoUDj3/likUG8+Dc9DR6Q9UXs3d63wi7bYi+ogAlqZ/L2EhDeebHTA=="
+  },
+  {
+    "name": "@img/colour",
+    "version": "1.1.0",
+    "platform": "linux-64",
+    "digest": "6c2df3ac33d4b8647191ad8942a579e6004be00c25846677eab85f04702d85b1",
+    "filename": "colour-1.1.0.tgz",
+    "source": "https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz",
+    "integrity": "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="
+  },
+  {
+    "name": "@img/sharp-darwin-arm64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "eced7e4ac797fbd5010a5f79f65db13baf4e0dc82815df63a2a17051667463aa",
+    "filename": "sharp-darwin-arm64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
+    "integrity": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A=="
+  },
+  {
+    "name": "@img/sharp-darwin-x64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "ade99fc9cd018cb229d2fbaf39b75ea8b3031ccea4a3cc69cdf45cdaad003c5e",
+    "filename": "sharp-darwin-x64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
+    "integrity": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA=="
+  },
+  {
+    "name": "@img/sharp-freebsd-wasm32",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "78bdb0bf89937cc6b97ee9ab98157f47d077702fead38ee598296716cc83f5b1",
+    "filename": "sharp-freebsd-wasm32-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
+    "integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw=="
+  },
+  {
+    "name": "@img/sharp-libvips-darwin-arm64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "621dcd7e48eabaa250f822f6cba9aabc77fc1349c448e1c2e46837c9049f4e70",
+    "filename": "sharp-libvips-darwin-arm64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz",
+    "integrity": "sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A=="
+  },
+  {
+    "name": "@img/sharp-libvips-darwin-x64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "7738f7ad3b97c4ff5bbb9ccc272e71717ba7b55c224fdd30fedfbf5a3ede20d4",
+    "filename": "sharp-libvips-darwin-x64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.3.5.tgz",
+    "integrity": "sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw=="
+  },
+  {
+    "name": "@img/sharp-libvips-linux-arm",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "c91d56b600270fc6d8e04d9f48ace7c19f396223c51701a6b6f14637df585219",
+    "filename": "sharp-libvips-linux-arm-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm/-/sharp-libvips-linux-arm-1.3.5.tgz",
+    "integrity": "sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ=="
+  },
+  {
+    "name": "@img/sharp-libvips-linux-arm64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "f84ec2e063e030d8aaa223f6461b01788544a8aac4b989d7e33b0c6e3797bc1b",
+    "filename": "sharp-libvips-linux-arm64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.5.tgz",
+    "integrity": "sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA=="
+  },
+  {
+    "name": "@img/sharp-libvips-linux-ppc64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "29baae2bbcfc9925479c78c217d6b627d35abcf616d414193712d97c3865abce",
+    "filename": "sharp-libvips-linux-ppc64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64/-/sharp-libvips-linux-ppc64-1.3.5.tgz",
+    "integrity": "sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g=="
+  },
+  {
+    "name": "@img/sharp-libvips-linux-riscv64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "48cad5a9fe74f8c42e34d450046f8590054065e5a9e15938351c3b681845c055",
+    "filename": "sharp-libvips-linux-riscv64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.3.5.tgz",
+    "integrity": "sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g=="
+  },
+  {
+    "name": "@img/sharp-libvips-linux-s390x",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "7a54b969b7566cbf453f55197b590be66815a4f535647cda22442cfd461fd8ca",
+    "filename": "sharp-libvips-linux-s390x-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x/-/sharp-libvips-linux-s390x-1.3.5.tgz",
+    "integrity": "sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ=="
+  },
+  {
+    "name": "@img/sharp-libvips-linux-x64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "608d489355053a22215a3f6cf0f5741f907c3b5ff38b7fb5c9f4e84e8298e008",
+    "filename": "sharp-libvips-linux-x64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz",
+    "integrity": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg=="
+  },
+  {
+    "name": "@img/sharp-libvips-linuxmusl-arm64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "25dcf22711d68d794b89a424e5c9e765527ed5bc8d641ba45d3868c6a84026f7",
+    "filename": "sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64/-/sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+    "integrity": "sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA=="
+  },
+  {
+    "name": "@img/sharp-libvips-linuxmusl-x64",
+    "version": "1.3.5",
+    "platform": "linux-64",
+    "digest": "477d52ada4f4eb410c65d38c4593c998c0f85d3433d574ae55d0d9130cb1649e",
+    "filename": "sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+    "integrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg=="
+  },
+  {
+    "name": "@img/sharp-linux-arm",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "e35509949b7258f221a2138533666276164a6b6bba9d7dc32325424ca05e2595",
+    "filename": "sharp-linux-arm-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linux-arm/-/sharp-linux-arm-0.35.6.tgz",
+    "integrity": "sha512-Bt+upJ9wz8U77LRFAX+Js8m4YV77rSJzQaproiujWp+iuGixrb5K7fiB45r4z6Ggr2bNKtwOTAAYz/QwfLtGjw=="
+  },
+  {
+    "name": "@img/sharp-linux-arm64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "5e0db562d3aa96cabed71d41bf9b527f60140923096b91014565e298e34c1493",
+    "filename": "sharp-linux-arm64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.35.6.tgz",
+    "integrity": "sha512-XcdFuf3VFqBnbe6GzK2HJVrm4qxZFjvVt7MUO3+kIY2vVVt92/6RgnFlyYPr2jIMMYh2L0u3y6Cu51W+vlDeXg=="
+  },
+  {
+    "name": "@img/sharp-linux-ppc64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "290fe3c6b6615fa5d1ac60f977306e4b47570b85f1a245c3c2a4afeda4df4915",
+    "filename": "sharp-linux-ppc64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linux-ppc64/-/sharp-linux-ppc64-0.35.6.tgz",
+    "integrity": "sha512-kjOL3DyNNtMZp/yMMNjak5F0LrAB0tdkI23mq5vLBqKBbT/z4+Xm3BIt588j/1OIuj2/zT37B6HuuL65KLDUJQ=="
+  },
+  {
+    "name": "@img/sharp-linux-riscv64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "90c333e5a2694d5a8702a4dc235f68e040bb2215333110c1c31b26bc63147782",
+    "filename": "sharp-linux-riscv64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linux-riscv64/-/sharp-linux-riscv64-0.35.6.tgz",
+    "integrity": "sha512-Py3xmzx9Kdfon125Y8mhUxty+8HT002EZvXpO/5ChlBUssL7/wTsdioqe90ssgcKUacBIY6XPWDCNy3ga3vO7g=="
+  },
+  {
+    "name": "@img/sharp-linux-s390x",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "9fb27c5aa0132217475840c5b6379536ff45d4d43f9c5421e7151bd3881512c7",
+    "filename": "sharp-linux-s390x-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linux-s390x/-/sharp-linux-s390x-0.35.6.tgz",
+    "integrity": "sha512-zaUowlVkx7BNhLh4FwTiR3rPK24BzgdS31V2FBdYZPVPqCjevlWj+UyoEvAjUEsaVAIBBWvJ3ykExLgMAIz/rQ=="
+  },
+  {
+    "name": "@img/sharp-linux-x64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "30e90ad87be175bfa95d0b4ad0fc787967d0636724a8fec12d99254fadf3ccd5",
+    "filename": "sharp-linux-x64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.6.tgz",
+    "integrity": "sha512-z3/TzV7HWy04uyYKJwZPoUIbiKeFhDZCfDbnSs8QidcXNT+EIWm5TqveYCRqcpN3prdZsG4rp58ImdPZXmeKQQ=="
+  },
+  {
+    "name": "@img/sharp-linuxmusl-arm64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "b73a3d8c93e984da914dfdc8ec442b4839e590f613ee4b9ac153d98847a04466",
+    "filename": "sharp-linuxmusl-arm64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64/-/sharp-linuxmusl-arm64-0.35.6.tgz",
+    "integrity": "sha512-1Zm1Fls7MArY5PYUDb9NXjm12oKCmhMoT0gd2u+gIzzXURtEe00Z7iBOYmgHmeSOk2vnQt1mQ73wvnRoWLT5Ag=="
+  },
+  {
+    "name": "@img/sharp-linuxmusl-x64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "f2eec07c3ae0d9f3b12ee16bb62a62e7fb439d8c1ce4d14e48614201356c5adf",
+    "filename": "sharp-linuxmusl-x64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.6.tgz",
+    "integrity": "sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg=="
+  },
+  {
+    "name": "@img/sharp-wasm32",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "011130ad2328435c4bedb619466518ea5429150b5ae20eed9db8d5a40d65d5d9",
+    "filename": "sharp-wasm32-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz",
+    "integrity": "sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg=="
+  },
+  {
+    "name": "@img/sharp-webcontainers-wasm32",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "8cc67371999100aa3505c4e5bbac7bfd3a475dbc7aec57d9290f98e52bd28ccc",
+    "filename": "sharp-webcontainers-wasm32-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-webcontainers-wasm32/-/sharp-webcontainers-wasm32-0.35.6.tgz",
+    "integrity": "sha512-N7Bw58M1wpNGLdW7i0PQ79Mrp9btFePJEee68kD1ucxBcMbEwbQHGrzClqDZ1S7eNDK5LuSqs661VwW9LilAlA=="
+  },
+  {
+    "name": "@img/sharp-win32-arm64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "50ea8a6132c239ca0d5a86649a8bd6882ad5bc148eeda91db8e5eb17253aac16",
+    "filename": "sharp-win32-arm64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-win32-arm64/-/sharp-win32-arm64-0.35.6.tgz",
+    "integrity": "sha512-KpzGhqW+gri4DQI2qWNSWFluXyX6Ads+9I+zAvfTzBJGPV77M8fx7pNSrt/U9LiYpgQwLFxINl0QpKckYD5h3A=="
+  },
+  {
+    "name": "@img/sharp-win32-ia32",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "701cabe127252cefabef259ab0438aa5f8e61ade231f8202b671bdb81a528b06",
+    "filename": "sharp-win32-ia32-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-win32-ia32/-/sharp-win32-ia32-0.35.6.tgz",
+    "integrity": "sha512-c/6yly6sQDY0C4f95WJ798K6pkzVETMrxCoWeaZAS7G/GKdQAgJXZZ410KhTle0xsmVYn1APJgiuSERRIgX4FQ=="
+  },
+  {
+    "name": "@img/sharp-win32-x64",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37",
+    "filename": "sharp-win32-x64-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz",
+    "integrity": "sha512-EUgDbmorr4LYwGXHxhioVad3HkCu3kFVuuDzIQqEKrk6XwOCxXEIgqQchMdZpzfb1rnWLa/jDlC2ZLU5hz6zNQ=="
+  },
+  {
+    "name": "@jridgewell/gen-mapping",
+    "version": "0.3.13",
+    "platform": "linux-64",
+    "digest": "bc16f658c1f6d63e0c8738ab881d03f49f1955d8f853cdcb8f7d315cf62f0082",
+    "filename": "gen-mapping-0.3.13.tgz",
+    "source": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+    "integrity": "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="
+  },
+  {
+    "name": "@jridgewell/remapping",
+    "version": "2.3.5",
+    "platform": "linux-64",
+    "digest": "70b16782a39ad16672e47c33473559a25bff9640214df91cb9dd153005d71a02",
+    "filename": "remapping-2.3.5.tgz",
+    "source": "https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz",
+    "integrity": "sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ=="
+  },
+  {
+    "name": "@jridgewell/resolve-uri",
+    "version": "3.1.3",
+    "platform": "linux-64",
+    "digest": "09e2fd7a6d33bac00b0f2d8a40701c941fcc25c968be108568650f6a06b8fb22",
+    "filename": "resolve-uri-3.1.3.tgz",
+    "source": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz",
+    "integrity": "sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g=="
+  },
+  {
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.6.0",
+    "platform": "linux-64",
+    "digest": "f30a35f6af8c347d01b8ff2f8662272f7d986cf21b916704d86c249a90b97e25",
+    "filename": "sourcemap-codec-1.6.0.tgz",
+    "source": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+    "integrity": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="
+  },
+  {
+    "name": "@jridgewell/trace-mapping",
+    "version": "0.3.31",
+    "platform": "linux-64",
+    "digest": "c64c71a119630d5abe8246889edf334b2ca9ddad094e20d623332956b1453ccf",
+    "filename": "trace-mapping-0.3.31.tgz",
+    "source": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz",
+    "integrity": "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="
+  },
+  {
+    "name": "@mdx-js/mdx",
+    "version": "3.1.1",
+    "platform": "linux-64",
+    "digest": "e075dc0b89256c396a6862d67c77afb5d8d2e649fb0d7e076d56fefb69b5fae3",
+    "filename": "mdx-3.1.1.tgz",
+    "source": "https://registry.npmjs.org/@mdx-js/mdx/-/mdx-3.1.1.tgz",
+    "integrity": "sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ=="
+  },
+  {
+    "name": "@next/env",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "27e7eb955a08dce98f1c881b4adf9afc1afa2f015c409a49707659fbbc3a2364",
+    "filename": "env-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/env/-/env-16.5.1.tgz",
+    "integrity": "sha512-D1m3eyvnEKz7i2HtYrcghprEvR5WGLI1AfVaWRmJzdWy2glqibp9r03UGhdqyR5XVKmLVvn7eABIvDDe622CgA=="
+  },
+  {
+    "name": "@next/safe-image-optimization",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "b03d388cd15ef80ae29f56bb427e6466eab565f0131bfb31c26d03617fdc566a",
+    "filename": "safe-image-optimization-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization/-/safe-image-optimization-0.0.5.tgz",
+    "integrity": "sha512-KlYlGEYo8Jc80n00QN9d2UALO5V92sk8/b7iR1/AFgVEtmU+gXK5OWCSBIt+a3+jUPe4clOXEi8LaQuXVKEbLw=="
+  },
+  {
+    "name": "@next/safe-image-optimization-darwin-arm64",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "0670b50812febdbcf44090bc3202894d8caaa84fa3b348ce4b5eef6ab4ce9036",
+    "filename": "safe-image-optimization-darwin-arm64-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-arm64/-/safe-image-optimization-darwin-arm64-0.0.5.tgz",
+    "integrity": "sha512-eLmNqQUXb15/Rxdax/VJAgumutFqlSs5pcWYFYv/34UXaI9uTaguhBcPCkSlJWzrpmtLhDWR/iF86efmmcglJA=="
+  },
+  {
+    "name": "@next/safe-image-optimization-darwin-x64",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "923263fb731cc752670fa2f7d5a169f0dda8f867429ee29784115f9c45e9939b",
+    "filename": "safe-image-optimization-darwin-x64-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-x64/-/safe-image-optimization-darwin-x64-0.0.5.tgz",
+    "integrity": "sha512-SpqHyvCK+jtk3M+59OVW03TMhBzTiCIUBsXyRljwywbY55TaihFHeh0LbIxEx4jICQ/bSP/WtaD4CzBjYqU8Jg=="
+  },
+  {
+    "name": "@next/safe-image-optimization-freebsd-wasm",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "be9cf385d85c543b004e4236b25ca72ef4f925f479416dc860afd77004551a1a",
+    "filename": "safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-freebsd-wasm/-/safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+    "integrity": "sha512-S/xpJgpT896h4810OAeeuktMUvpYZkufyZNmtJt1IqJ//0a/nRrDjS8gN2UZZqkdiZ26mGYQCxBj8TpObcDzHg=="
+  },
+  {
+    "name": "@next/safe-image-optimization-linux-arm64-gnu",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "6edb3c9686a4256d13f928e1fe1f44168c4a418d962fd6904d76942eb0f03ef9",
+    "filename": "safe-image-optimization-linux-arm64-gnu-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-arm64-gnu/-/safe-image-optimization-linux-arm64-gnu-0.0.5.tgz",
+    "integrity": "sha512-pZYheG6IhQq12VBIdLtUAtbq1yPNzNQEYfqZJXqtQ1+P19rejv44Wxrtfe3JaAciOo+UTXeM+rS9FICrwWJ7/w=="
+  },
+  {
+    "name": "@next/safe-image-optimization-linux-arm64-musl",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "719b3d5200b0db86be22a3884442e14d61ce135e8f67749bebf6e4a877cff822",
+    "filename": "safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-arm64-musl/-/safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+    "integrity": "sha512-g2lSdTmpnU2ULugbJtNhzhV669YSpPY6byzu7YV/7qV03jbqagfH8P4YimUAsh19WXNqggSYbdR1UlQ//z1n1Q=="
+  },
+  {
+    "name": "@next/safe-image-optimization-linux-riscv64-gnu",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "0b429007fda7e9934df8b43578b0ba4393e167c9ca9fc9cb4e0d13d4b433997b",
+    "filename": "safe-image-optimization-linux-riscv64-gnu-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-riscv64-gnu/-/safe-image-optimization-linux-riscv64-gnu-0.0.5.tgz",
+    "integrity": "sha512-N1R6Dznkh17P0YMNCBQ51L92wEsiDP9aN8XyscAl0oCV7wUopTKLK48FY7WQRNh24jwmOOUDW7IN+QL5ULN8TA=="
+  },
+  {
+    "name": "@next/safe-image-optimization-linux-x64-gnu",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "c9bc974b0e3140ce54c33b88555ef94c440837f11f8c225ef89d6b2fe770bafb",
+    "filename": "safe-image-optimization-linux-x64-gnu-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-x64-gnu/-/safe-image-optimization-linux-x64-gnu-0.0.5.tgz",
+    "integrity": "sha512-rxBGESBTQdfisRmo+FgeQCVlPW5MQNLG3A6SSRsXNvQKO7K94jeVcauKNC/q1XVLbLxESBIyCEl8Gn766IqZiw=="
+  },
+  {
+    "name": "@next/safe-image-optimization-linux-x64-musl",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "1c5e32513794468d6a530c06d72b0c4ab0cebb84d58c50891909ebbcd27f9bed",
+    "filename": "safe-image-optimization-linux-x64-musl-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-x64-musl/-/safe-image-optimization-linux-x64-musl-0.0.5.tgz",
+    "integrity": "sha512-KEi4amkdIZWcjhs8p1oadtcyYMJFczwgmv3yuwoCFevOf1X2Xz0nkM1zu6HFnwOUQMqnzpMaDccxBkGovbPqtg=="
+  },
+  {
+    "name": "@next/safe-image-optimization-webcontainers-wasm",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "e8b412e973c53ccef1702998949d0d937404df332cb8368ebb59595df71d4b82",
+    "filename": "safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-webcontainers-wasm/-/safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+    "integrity": "sha512-IhmSJ+5fTIVQW8bWqtviIQo43RZuiVmoJaCOB86Bi2tRrov1GdrFOvA9dboUJXy4sgCy38wxt2Ea0aLWLhG1+w=="
+  },
+  {
+    "name": "@next/safe-image-optimization-win32-arm64-msvc",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "fdf32b41eee23d31306d83bc9742814368a90793a131f87b9b815a3a6a10a5f1",
+    "filename": "safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-win32-arm64-msvc/-/safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+    "integrity": "sha512-P1NN2LzIXhZ79/F5VP+BURACSoqF7UnGT9Xm8fGFg4SHFRjxA3kT0czdEPkSkYOnNtpcUc5G4gkONBV9nTT4kQ=="
+  },
+  {
+    "name": "@next/safe-image-optimization-win32-x64-msvc",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "0eaaeb9a0a181cd66ca19b665f800d09abaaec4cc53e367ae7f52c8ec4b2c422",
+    "filename": "safe-image-optimization-win32-x64-msvc-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@next/safe-image-optimization-win32-x64-msvc/-/safe-image-optimization-win32-x64-msvc-0.0.5.tgz",
+    "integrity": "sha512-TgGf3u/dnGZnnHd+BPBnZC80Uj7qt5ZGVF8sH2yc5+qTPZZERnqAhLW2/r6KTCdf/E0dIJWmka7KYOtyF5zqjw=="
+  },
+  {
+    "name": "@next/swc-darwin-arm64",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "9d6b1950e2c45cd02304e415ebf0742cd9338b7f0e53104c2aa27cd39034f25a",
+    "filename": "swc-darwin-arm64-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.1.tgz",
+    "integrity": "sha512-6FqbasT2/e2spNL/4aBe9OkeKTry6CMqHQ6IFpOLNP6tZCxYoppAIQpXaKb2z35to+JotXh312OG6RGtp0KWXw=="
+  },
+  {
+    "name": "@next/swc-darwin-x64",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "0672b9f3ada00cf14692be2462a4ace6bfdf2b522299c1d8f3c7b585aec9ab68",
+    "filename": "swc-darwin-x64-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.5.1.tgz",
+    "integrity": "sha512-Oo4Opvz+vVZEtIa8aMd8VngQswuCv+9T/erwkWQk503qTTv+x0e7X+JOF7/JeQRLiDM8W/MlWlKkr0BcsN9Y1Q=="
+  },
+  {
+    "name": "@next/swc-linux-arm64-gnu",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "8b4948756a1c2db3b538c6c8e949ad83a2adf4a88f78f58a127baa9dbba5d5fb",
+    "filename": "swc-linux-arm64-gnu-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.5.1.tgz",
+    "integrity": "sha512-HwPS+z+G1hHtme6dZoFRGRc6ftYWKUE0vTUKw4UOAB3eZwQ7xDG07nqpe9r77CC3VCCE44/D6zKT+EUS5/M9VA=="
+  },
+  {
+    "name": "@next/swc-linux-arm64-musl",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "9bb8296c6ad7e2471d6755e4534fc18bdc9edbdad52d355d86c1ed56a9bbb3e4",
+    "filename": "swc-linux-arm64-musl-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.5.1.tgz",
+    "integrity": "sha512-EUDi0kB0vikVzg7u9ptYnhcNIn5k3EkmsAr1VB5TTLoXNoKukzPClFQpZo+l6sSUj1PYUFbeq98mci46LC94tQ=="
+  },
+  {
+    "name": "@next/swc-linux-x64-gnu",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "e9ac880ec97d743f592dd6d8d0b05463e5a2a051f17cce99cc86c49113f86e92",
+    "filename": "swc-linux-x64-gnu-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.5.1.tgz",
+    "integrity": "sha512-YmxdXdsqOhG78kaoU4XWi5nIurt3QMEr4W1lK/e3NSnDVkfN8V7HZezk61omXtB1D4nxrfVv9l39Zd2L+kkzXQ=="
+  },
+  {
+    "name": "@next/swc-linux-x64-musl",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "80902ffb8ce46adbc653690dc24a66d79aaec1302c019491dd855b5dd5608915",
+    "filename": "swc-linux-x64-musl-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.5.1.tgz",
+    "integrity": "sha512-2d8Sa5sZDOBtsPFZs4PonzFU6Od5uVLWofba7ZbUVVIBk6mDnimAtyYoU8RK9JfgUJYolBRJWRaAL7lmATh8xA=="
+  },
+  {
+    "name": "@next/swc-win32-arm64-msvc",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "1f82eec65b41ac96f5b7ce644fe539f872d0f4d36f987f7bdf0270a26c1396f1",
+    "filename": "swc-win32-arm64-msvc-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.5.1.tgz",
+    "integrity": "sha512-e1WqZja1QchFf4U25ltA8gSWzhkd7TVRHfd3K4QMTo9iOG0zWKI5Pz/2dp+ENabh5JtE+uv7XQNfWu9AenDXTw=="
+  },
+  {
+    "name": "@next/swc-win32-x64-msvc",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "c20fe26643867a54cf8708ea52e7ce24c839d1a1fcb5e3982c0ccbd46fdb94a3",
+    "filename": "swc-win32-x64-msvc-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.5.1.tgz",
+    "integrity": "sha512-xWyqkDtS21d3PyKdQSHb6EqLAeCePWSADum3rbkEuYsY/ZYoJtS0dJ+qLum4Z8CAMrGRUvDKru+/+5LOH8BC+A=="
+  },
+  {
+    "name": "@oxc-parser/binding-android-arm-eabi",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "21a3c36e79ff323fff2e269566e34b5b2ba299432b865b527448723b3fb62fd0",
+    "filename": "binding-android-arm-eabi-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-android-arm-eabi/-/binding-android-arm-eabi-0.153.0.tgz",
+    "integrity": "sha512-BcWu25dMwMjHpaDCEidmpAi7rGg1qZoihJeUUH9bD55pVZ0z4Wa5CQgqSTo0R41H81oozisQKW3WqvAN2m77IQ=="
+  },
+  {
+    "name": "@oxc-parser/binding-android-arm64",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "a26ddbf85d9b646bb02ad68b88b7b44ad565fa9943f59a006d75ef391445bbed",
+    "filename": "binding-android-arm64-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-android-arm64/-/binding-android-arm64-0.153.0.tgz",
+    "integrity": "sha512-9l5rdp2DhRqVriBHsNpu5cEf+hizZ4B58rt93HzyQEBUgZiC6qe2oFpaAAnXGCxHGnQExI1s7S2G0QhFacUZ6w=="
+  },
+  {
+    "name": "@oxc-parser/binding-darwin-arm64",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "418e21dde37a8bf915be358be2f383da07498ebe0b498e4b243f5b71cc28ad4c",
+    "filename": "binding-darwin-arm64-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-darwin-arm64/-/binding-darwin-arm64-0.153.0.tgz",
+    "integrity": "sha512-EcpsyRXHhENDpekpG4QNaSZj2F/BAz4Gh4o89zZwNss86R8KyRSQ6sXbAj74Xyeb4z3j/yBZZ6joQZhraIWyfw=="
+  },
+  {
+    "name": "@oxc-parser/binding-darwin-x64",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "e1481df68febdbe5c1e61a40523e7d556d61c53d4794db3edb612a797d9db6e8",
+    "filename": "binding-darwin-x64-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-darwin-x64/-/binding-darwin-x64-0.153.0.tgz",
+    "integrity": "sha512-hlj80HUQy07/2lYp6rmxH+3u+H2ik3rjLR52CUdPApxmZCNxASDUf/+ykTzAHS/fehftmVMATKvPaWmuLHuasg=="
+  },
+  {
+    "name": "@oxc-parser/binding-freebsd-x64",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "8fc6952e4a252e7fcad4bc52d8b325a35007ab89267dbaf5959e92a2a14d1f8c",
+    "filename": "binding-freebsd-x64-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-freebsd-x64/-/binding-freebsd-x64-0.153.0.tgz",
+    "integrity": "sha512-fWRcv2pMSh1qtez46MOu8vuUJ5fiaQZPHSphbWulbL7SHBMKfRgZl2PzjXZYQJbq7NEXyXbgIuIuUm+/Rmkv8w=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-arm-gnueabihf",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "ef29213743ac27137e8c56b3b8ad97da7bd954f61f3c2ff345f5e8c79c0471b7",
+    "filename": "binding-linux-arm-gnueabihf-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-0.153.0.tgz",
+    "integrity": "sha512-paZeUK1GXShl/bOJQET1/8AQxayFeuN4SIWAkgTRxE7ZQwv9uYSB2n0648smygP22N7jcI3zxAm0Z+ALNiIKxg=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-arm-musleabihf",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "dea7ac9bf6649fe144dd122a977e0fcbb680eec6f271c187f8ebce056f91c20f",
+    "filename": "binding-linux-arm-musleabihf-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-0.153.0.tgz",
+    "integrity": "sha512-qFPp5NwMf4K1C0O+DCVGmcbOaYyYAq98Rvv9p4VSfb777iUwlJCqMUxf6QG9N5f5ls4TEX6LitOZHi+6GL6rYQ=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-arm64-gnu",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "9f1794ffcc56cdbb34fdf0af18d66146a806a0c557fadcd73d334cf5719e9dd5",
+    "filename": "binding-linux-arm64-gnu-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-0.153.0.tgz",
+    "integrity": "sha512-oufEhZCX7saeo27Logra8cvBR1jQ/yw2zUI2hHmWw3qA/XYqEW31FOvLQBv7DWN32NjVdlcaP11WBBZTJo4k9g=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-arm64-musl",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "ed7eb64270124cb763de5b7d67c910e73ce7b4b7e9b5533bae15b69c9fb777af",
+    "filename": "binding-linux-arm64-musl-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm64-musl/-/binding-linux-arm64-musl-0.153.0.tgz",
+    "integrity": "sha512-zXYzuAqng85h6+LI3iRm0zeMLX1/K2z41ZAMWxVRgt0D10VvZUaV5q+TEB46KDhoKBpdexoTLC6QoB/EiP2oqQ=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-ppc64-gnu",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "80bb5bff91410ae12dbc91d75194ef430ec55f52e05eb2d4720bb08dc84416e6",
+    "filename": "binding-linux-ppc64-gnu-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-0.153.0.tgz",
+    "integrity": "sha512-J7+NLwLEzdkKM9cKyPHH/AjXXstWOs98KYgLrPPnO4N9MO8EZRBfPNnBcS3S67uMOBkRpUmCl2FhRnWdQ5CbBA=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-riscv64-gnu",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "7aece8fdafc471d6ad5d19e3ef7ec833805b875b373674414762efd379970d3a",
+    "filename": "binding-linux-riscv64-gnu-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-0.153.0.tgz",
+    "integrity": "sha512-sD0K11GQTLWylln54nPMMTtgmBbQrR5It/vMpZpy/fogiw8O2AvIE+9LuWUXddrWk9zvFIHGRcSgFn4IHOfoYg=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-riscv64-musl",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "f8f2704010be8a969f36dfaf63ef238dbd934c30463afdb3b76cde33812f5cd5",
+    "filename": "binding-linux-riscv64-musl-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-musl/-/binding-linux-riscv64-musl-0.153.0.tgz",
+    "integrity": "sha512-7L66uql2BhvSz51LwfExjOdn6et/ydTiQxl23VApdKzJhTc3TczA1Qt6VR/UcvlQrL2ZbytIJb447vh7p5wmUw=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-s390x-gnu",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "82c0243b9edc3443bfb7f87da0c54b90d04f4856ecf0040aa84b38abdb7606f3",
+    "filename": "binding-linux-s390x-gnu-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-0.153.0.tgz",
+    "integrity": "sha512-hXV3T7mNyrPR19rbPYkglkQJtoM/UNo/xwbZeeqdAxEg8PXgb4LXXuxPpGgI4bzRRCWwLUxdDSS58xIyC2u1TA=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-x64-gnu",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "3c06cd85252c41dd02db33aa65878f8a3385d16794f78383335c1a4fc31eb019",
+    "filename": "binding-linux-x64-gnu-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.153.0.tgz",
+    "integrity": "sha512-Da8Vqs1xdtoDYtEjmozD7wGgJeLBQkMbR0WUBECOSxodyX5DXy8ySlvJWbukyO2Q0+TM9EK+4LT6tbq0jCg4hQ=="
+  },
+  {
+    "name": "@oxc-parser/binding-linux-x64-musl",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "35daa4b0f4dd75f69b9e8918b8a2c6d77aca18befb733c514341a71de6ad7cb9",
+    "filename": "binding-linux-x64-musl-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-musl/-/binding-linux-x64-musl-0.153.0.tgz",
+    "integrity": "sha512-zGAPxNTIIw6X5WyTRscIFE/oDjpdNtrrl32ing6NOXdGjzRucadnxBilexLdeYQ9YxixF93GujpXyQ0jw7ddSg=="
+  },
+  {
+    "name": "@oxc-parser/binding-openharmony-arm64",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "ef58caa845cee4b0a41520d86acf21ba2e4b0694ba22d2f9f3f89d3b24bc5d4f",
+    "filename": "binding-openharmony-arm64-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-openharmony-arm64/-/binding-openharmony-arm64-0.153.0.tgz",
+    "integrity": "sha512-GoHzpqP5XyPIp9DHokoEdCp+K4UPl/h1neFj1uXnUB3pJYyOQ7NOhFVOttNUgCGcj2eywAvu5cRivTOSq4S10g=="
+  },
+  {
+    "name": "@oxc-parser/binding-win32-arm64-msvc",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "77beb17a9b8b500114ad75f21dea98a8b43b3bb83fca8537e4bbd608c89881cf",
+    "filename": "binding-win32-arm64-msvc-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-0.153.0.tgz",
+    "integrity": "sha512-xGcy12tO9k7zFbeyQzEuilfWfQpyRq23/fLPfN3wjSWuWv58k46fQT1hsO1KFNykZuVGW9xSJE/z592TmAoSDA=="
+  },
+  {
+    "name": "@oxc-parser/binding-win32-ia32-msvc",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "c852160a7fd440eb298f8bd385c168728e3b7ee932f02d289e11289ae1df3f61",
+    "filename": "binding-win32-ia32-msvc-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-0.153.0.tgz",
+    "integrity": "sha512-o1ykUjWncvXX6N5a4KebgLjtD8zRui+f1llMhSGoSC9oP2KOqapRpdwmZ3NcNG0axFouwVKmhGBjd+IhA8BksA=="
+  },
+  {
+    "name": "@oxc-parser/binding-win32-x64-msvc",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "bb2481029de63375187c46a276f170fc7b9ef97dd1f993addcccfe673e63bb72",
+    "filename": "binding-win32-x64-msvc-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.153.0.tgz",
+    "integrity": "sha512-gxQz7G96Up136fd+2zWrP+o6FYGs9NO4Dyv55IoeJFJUDwLFHcLYY11hhA5wQKs0HoM57Q8esQ3nEVhnCdsjAQ=="
+  },
+  {
+    "name": "@oxc-project/types",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "7e1105c4141537ea62f08aafb0aa108f8f0626868a9ffdc8087cdb9b29b4d389",
+    "filename": "types-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-project/types/-/types-0.153.0.tgz",
+    "integrity": "sha512-jSNrRIyvPVLL5E1z/tS5zLAprosGz/FuI1PWwEOz59j3E4TTTzSpqKb/RDGqJhhW0QHYISGXxq582wGx6T11Tw=="
+  },
+  {
+    "name": "@oxc-project/types",
+    "version": "0.161.0",
+    "platform": "linux-64",
+    "digest": "87367a71ea639bb1a55dd16f4a1c94c83ec4e08ec0b45c024a114e783a929350",
+    "filename": "types-0.161.0.tgz",
+    "source": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+    "integrity": "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="
+  },
+  {
+    "name": "@quansync/fs",
+    "version": "1.1.0",
+    "platform": "linux-64",
+    "digest": "b42e8610d6452858e02ed0a8cc625daad161d1d4af02441a93b9f6d421d7d74a",
+    "filename": "fs-1.1.0.tgz",
+    "source": "https://registry.npmjs.org/@quansync/fs/-/fs-1.1.0.tgz",
+    "integrity": "sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg=="
+  },
+  {
+    "name": "@radix-ui/react-accordion",
+    "version": "1.3.4",
+    "platform": "linux-64",
+    "digest": "64bb010c2cee3f5cc4d125759bf302fd9fe35cda01c73a6f4898428a39a6d08c",
+    "filename": "react-accordion-1.3.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-accordion/-/react-accordion-1.3.4.tgz",
+    "integrity": "sha512-vTIcgelV8+t+Y52l/uJ9bwxaatOK3HYXfFvqNWMXA4Q8O5tLCozLXGTI0T8wv1dvoURireu1Vxro8ufE7t6tPw=="
+  },
+  {
+    "name": "@radix-ui/react-arrow",
+    "version": "1.1.20",
+    "platform": "linux-64",
+    "digest": "749c0e9901fa923f38a084b212feeabbfbf25c0488a050c31b99122859c15ffa",
+    "filename": "react-arrow-1.1.20.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.20.tgz",
+    "integrity": "sha512-hRuxpiY9akpOFe1LBzSXvST2/qzor5POE2cTyWMcvmCrIp+EZhSnQu11ml9+5gS0A0j7OQ0m0uH/v2N3VGDUPw=="
+  },
+  {
+    "name": "@radix-ui/react-collapsible",
+    "version": "1.2.4",
+    "platform": "linux-64",
+    "digest": "c6620a1863c3a2871af4026b1973a2edbf7e9769d767375b883e118df76fb081",
+    "filename": "react-collapsible-1.2.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-collapsible/-/react-collapsible-1.2.4.tgz",
+    "integrity": "sha512-t5orG1woB8B4XgR1lTEmcSFE4L5jHQ5bWuqeVlC7P4U3ZwHIQYyJ/d4EAb6G4RKPRzcuuAHYlKxXPl8DwefSow=="
+  },
+  {
+    "name": "@radix-ui/react-collection",
+    "version": "1.2.3",
+    "platform": "linux-64",
+    "digest": "25c8a1880131654f904084649f9c0fe260bbf579e5437c404300127a01211836",
+    "filename": "react-collection-1.2.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-collection/-/react-collection-1.2.3.tgz",
+    "integrity": "sha512-ByuDXrnXmEkaOj+eKZ5BnABpbedXP8Vr5fqjaOxqqWJjyDL/3/aI+tXldG56M3xYgW2rwDYryFlVLOG5c31NQA=="
+  },
+  {
+    "name": "@radix-ui/react-compose-refs",
+    "version": "1.1.7",
+    "platform": "linux-64",
+    "digest": "214d68ac137488746e25b05c43874bded7c2ac0df160b362333c8e8c34817039",
+    "filename": "react-compose-refs-1.1.7.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz",
+    "integrity": "sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q=="
+  },
+  {
+    "name": "@radix-ui/react-context",
+    "version": "1.3.2",
+    "platform": "linux-64",
+    "digest": "cf1be4991c7aa464d87e72c72151192ea56469e65d9922aaba2348d10390b1f7",
+    "filename": "react-context-1.3.2.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.2.tgz",
+    "integrity": "sha512-phE60tbercHmwN6uy8iREpTCVcIRJc3eihj3NlwbVPOL4cdO0zWlgAu5Cl9trFz2lmRhXGW2ar1IPyvkNc832w=="
+  },
+  {
+    "name": "@radix-ui/react-dialog",
+    "version": "1.3.4",
+    "platform": "linux-64",
+    "digest": "acc4b45c50ff87fd5181d757b6e929d805f24e6b4586bfdc3b3fdffda92fe9d6",
+    "filename": "react-dialog-1.3.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.4.tgz",
+    "integrity": "sha512-Fr9dJRSQRE/gz1v3z54V0IaUMumfkAPfK/fMuhMyp7/xIuhZHWuTKZg+8km2wb69OtsjRnkCoPRai59fe9gaSQ=="
+  },
+  {
+    "name": "@radix-ui/react-direction",
+    "version": "1.2.2",
+    "platform": "linux-64",
+    "digest": "8789df499f4642ba6a42ecb1467d57870b8bd5f9ec968342d2ee37aa3d60d946",
+    "filename": "react-direction-1.2.2.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-direction/-/react-direction-1.2.2.tgz",
+    "integrity": "sha512-dNiNHNfvt2T3yr5qONBNi2a9KBuYohbW3ReM8F10VnOYhl4mDFa2qWuUUWI70ebr4yevCTaB+787GCxd+Sb0WA=="
+  },
+  {
+    "name": "@radix-ui/react-dismissable-layer",
+    "version": "1.2.4",
+    "platform": "linux-64",
+    "digest": "6d3bacd9c74fbb978db4a869f7936cd79e81e01ec94c10edaa242ee3e013a24a",
+    "filename": "react-dismissable-layer-1.2.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz",
+    "integrity": "sha512-DphCV/FMD1DPI9+iG/dH3o7XPgTXB6hEl1UETcDrGP2Jt5DXEPArKMC9hsST2TQp2QD4U+cNdQBWU0uZ5vx5RA=="
+  },
+  {
+    "name": "@radix-ui/react-focus-guards",
+    "version": "1.2.2",
+    "platform": "linux-64",
+    "digest": "3083bd28832815638e368b0d402a584a68c5b411965df0936bf7187933d10ece",
+    "filename": "react-focus-guards-1.2.2.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz",
+    "integrity": "sha512-/OofybH0EeMGXMFMOF1dElj0SRIbCJjq54MsGXSAIjDjvUWoLbdlK6bCu4CtXeNlDvOgEoyfY13FskmyQBS3mQ=="
+  },
+  {
+    "name": "@radix-ui/react-focus-scope",
+    "version": "1.3.4",
+    "platform": "linux-64",
+    "digest": "417c55a36af453b7ad3cc67c6e3870ccd746e44e6bb361780b847d43e6b78f4b",
+    "filename": "react-focus-scope-1.3.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz",
+    "integrity": "sha512-dIPLYWS/3xXyI4ps4gDjKDVvJyrohS0jLNqV+QCZTl7ZwSWvKYI+fq11WTCJvwFCvu7zgI3Zi5k5s36Ay2l1+A=="
+  },
+  {
+    "name": "@radix-ui/react-id",
+    "version": "1.1.6",
+    "platform": "linux-64",
+    "digest": "a718da6a2dee0fd0eacea6d79ae2aca556b12b45c519a0d1c56ff9bfef1dadf9",
+    "filename": "react-id-1.1.6.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.6.tgz",
+    "integrity": "sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw=="
+  },
+  {
+    "name": "@radix-ui/react-navigation-menu",
+    "version": "1.4.4",
+    "platform": "linux-64",
+    "digest": "af272a1dc97d8b9d06e96012fb674729a01b4c88ca5471ba582ccff712f36d6c",
+    "filename": "react-navigation-menu-1.4.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-navigation-menu/-/react-navigation-menu-1.4.4.tgz",
+    "integrity": "sha512-/Z2uNhYYudbA7uER9137fx9Wz2ipb3V6+f+fLMW324VUtpznvGFBKlhi5EE+cKBsEuZYpwM9YkwABDVoVzo6IQ=="
+  },
+  {
+    "name": "@radix-ui/react-popover",
+    "version": "1.3.4",
+    "platform": "linux-64",
+    "digest": "f47742719d0a1378992d9cc9deaf4f24f080a67090943995525b15a92321b1f4",
+    "filename": "react-popover-1.3.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-popover/-/react-popover-1.3.4.tgz",
+    "integrity": "sha512-CatPkTTKHcP594AIOZbnZlNItvsCJNpunlF5pJkywZ7LIpkX7cRbBMoaZHBMnHLTsjdGf4hzfKzq2TZBDwFGpA=="
+  },
+  {
+    "name": "@radix-ui/react-popper",
+    "version": "1.4.3",
+    "platform": "linux-64",
+    "digest": "0eb09e165121f67f2bae402b56e11958d193eeac864d9304626920c588f9c32b",
+    "filename": "react-popper-1.4.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.4.3.tgz",
+    "integrity": "sha512-cI8RKE4rWhxpix1T9Tc6lIHoSi4kGkFsLCtSsEXm4sXZQ1de7q9MfpYEXYeGaZh6X2qImQva8pvK+YLyHD3Bag=="
+  },
+  {
+    "name": "@radix-ui/react-portal",
+    "version": "1.2.3",
+    "platform": "linux-64",
+    "digest": "189e3809888df7d7a0647a221fd502c2fcebb4844786e4aa2cc5c7867e98a233",
+    "filename": "react-portal-1.2.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.3.tgz",
+    "integrity": "sha512-PB+XSGO/f6/Mcp4rNBLUVGwciOr7GsCyC3oM37Kdgd6dv1LmQLm4nk+HqkzaRCxF7oKMU0goyvVLF14TshnNcw=="
+  },
+  {
+    "name": "@radix-ui/react-presence",
+    "version": "1.1.13",
+    "platform": "linux-64",
+    "digest": "b136ba9b713de138395afe59e7b1b23b7d8ee4b4cdf63e538c7cad540f0c5175",
+    "filename": "react-presence-1.1.13.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.13.tgz",
+    "integrity": "sha512-+a0yHItzfR+mFM/N1G1LYyEXajSVL2g7tRXkhsITErBOQlvy+ggor3bT7NEBywnXtPTI23ifPmrpvzavV2BAxg=="
+  },
+  {
+    "name": "@radix-ui/react-primitive",
+    "version": "2.2.3",
+    "platform": "linux-64",
+    "digest": "9764917261c4545679b8e77fb377578d07c8eb30511f305d8b3b63d68498f94d",
+    "filename": "react-primitive-2.2.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.3.tgz",
+    "integrity": "sha512-ZjzQ6DzzYzcdRDYq9IuA5sjee7PN+a0/WvFzfTuhrWk8KVSZzheX+9FKi5gytinF0WDf72LLP5xlyDg6dlduIg=="
+  },
+  {
+    "name": "@radix-ui/react-roving-focus",
+    "version": "1.2.4",
+    "platform": "linux-64",
+    "digest": "f143a4e6a69aca7420cc22d22daaf8f5e401bb4851b0c6034e00f710dea830bc",
+    "filename": "react-roving-focus-1.2.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-roving-focus/-/react-roving-focus-1.2.4.tgz",
+    "integrity": "sha512-cTpX2Jn+4yZGh6fzwkylUbufCDiGVYPbnyT/fF6EnK0+LAnJWgn+J1tzDSfi9jP9chqpmRmrpLVo1HbYiWV8Uw=="
+  },
+  {
+    "name": "@radix-ui/react-scroll-area",
+    "version": "1.4.3",
+    "platform": "linux-64",
+    "digest": "8afb6d0ce279195142938e9aa2b20c5ded8025cc1194649f4df720f9954ef9b5",
+    "filename": "react-scroll-area-1.4.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-scroll-area/-/react-scroll-area-1.4.3.tgz",
+    "integrity": "sha512-A9+guyTaMA/O0MEoduiiI8SsvQMMSDRqdq5868HA6PINP/Rwaq/vNqP9qGOwAHW8SkvUKeFrC4WD+fGRULJARA=="
+  },
+  {
+    "name": "@radix-ui/react-slot",
+    "version": "1.5.3",
+    "platform": "linux-64",
+    "digest": "740bdebbd2754c0d633b0cbbeba244ba29ac28312eca08d59233ea56fb7c4da4",
+    "filename": "react-slot-1.5.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.3.tgz",
+    "integrity": "sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q=="
+  },
+  {
+    "name": "@radix-ui/react-tabs",
+    "version": "1.2.4",
+    "platform": "linux-64",
+    "digest": "2d9be5da400e885620dbb971d00c87ddcd5ea1ab14d72326b2406c500651164e",
+    "filename": "react-tabs-1.2.4.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.2.4.tgz",
+    "integrity": "sha512-1L51LJC48PLr4B31EUrdAIW0DeR1zsCujrpLzgJFai2OePAd+kflwiHgLB+2f71By87Y7B67BxK6ImFv3C/VkA=="
+  },
+  {
+    "name": "@radix-ui/react-use-callback-ref",
+    "version": "1.1.7",
+    "platform": "linux-64",
+    "digest": "0e04e5b02fde3fc3d5a027d6679bc34c881ef4deb72c6746c920febe80bdfed4",
+    "filename": "react-use-callback-ref-1.1.7.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.7.tgz",
+    "integrity": "sha512-wu6l4yZ2EFm4UVmBs0yD2yYsvT1n/cOV2t3RBO72qO76DsQOJFobsAGA1yocMN4dYPTvm6Qr6FR2aiu+uxl4Tg=="
+  },
+  {
+    "name": "@radix-ui/react-use-controllable-state",
+    "version": "1.3.3",
+    "platform": "linux-64",
+    "digest": "9f6ab963610549f2ab9e20d717f3eec8659629539adec89d8a20633fe35e7015",
+    "filename": "react-use-controllable-state-1.3.3.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.3.tgz",
+    "integrity": "sha512-7fhMFU/cH0C/37Uxa5uXQ7OBy/Je7qDEcDI/gjldG9fasI/hDZp/tpXdY9LVLrUh41WFpT6UvbcjnAdoClDTAA=="
+  },
+  {
+    "name": "@radix-ui/react-use-effect-event",
+    "version": "0.0.7",
+    "platform": "linux-64",
+    "digest": "7ee5322d1e21786295d3ef6d7537f275ecaf54ddf413f9c6e590f56ffe071ca2",
+    "filename": "react-use-effect-event-0.0.7.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.7.tgz",
+    "integrity": "sha512-ucPbzze8BOWZrh+N1HvqRcBpW5YfL3msKyiySJErjAhPV1AwjyxTDlK27TymXoiSDlQ/AoHGUmDwMTjo6gGQdw=="
+  },
+  {
+    "name": "@radix-ui/react-use-is-hydrated",
+    "version": "0.1.5",
+    "platform": "linux-64",
+    "digest": "855bc5fd2359fc67721fc42ab965650e47f6f830279f9bf3b571ce61b569e03d",
+    "filename": "react-use-is-hydrated-0.1.5.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-is-hydrated/-/react-use-is-hydrated-0.1.5.tgz",
+    "integrity": "sha512-SWifunAVx+RtHiFet4LMu37B6JTH4nAFxOLsw0P7ne/o/O0Xm17jFxjnnjjKxt8Fw9K2Sc55jSyxux/aVzRPXQ=="
+  },
+  {
+    "name": "@radix-ui/react-use-layout-effect",
+    "version": "1.1.6",
+    "platform": "linux-64",
+    "digest": "e947a6505a97eb9614780116ca5c01c73120bb7ab8a9ef6111d73923381d8db5",
+    "filename": "react-use-layout-effect-1.1.6.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.6.tgz",
+    "integrity": "sha512-mnR6QNdzRgmbQdGUqsX87EfKC+4xYwrOJcRNAJB8P4GrNOPBovLC+0RNqYCsKY9wVy2UklIL+dnqR9g3WBEMDQ=="
+  },
+  {
+    "name": "@radix-ui/react-use-previous",
+    "version": "1.1.6",
+    "platform": "linux-64",
+    "digest": "27205d247645c262e37c0bb07b4ccb2fb85a6f8d6dc035d659777e0b28ea7e2f",
+    "filename": "react-use-previous-1.1.6.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-previous/-/react-use-previous-1.1.6.tgz",
+    "integrity": "sha512-LoLPzrWMPvXVyQdWDmpNjUbJvmf80dh+rZJD8xL1rUXIojq3e6QfHfZIjEZwJJr1hPBmaTjpLvizhsOxhv2acA=="
+  },
+  {
+    "name": "@radix-ui/react-use-size",
+    "version": "1.1.7",
+    "platform": "linux-64",
+    "digest": "e769394d5ddd57d753d0c787b1ce091341324cf33d9c957f916fcf2ad45d19df",
+    "filename": "react-use-size-1.1.7.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.7.tgz",
+    "integrity": "sha512-SVU8lpdEaNRFgItlPb+/jP5EJ9+bFGGlntsHEPipVa2eDWX2am1SFBBJz0gC6ICEApimGOwdgQAPNngPae9/KA=="
+  },
+  {
+    "name": "@radix-ui/react-visually-hidden",
+    "version": "1.2.16",
+    "platform": "linux-64",
+    "digest": "a60b6432ca9dda5209bbb1761ffb82a17f324ef615dacd1845fd04a9d6ec38c1",
+    "filename": "react-visually-hidden-1.2.16.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.2.16.tgz",
+    "integrity": "sha512-PHKm/BT45rQgY9w0uCYXO9uny09+ofowxhBUU1h4Kj6IcGfqXH/0Ppb4dVdOvzmJe5Gl7NzrofAsEzaHJVIDhg=="
+  },
+  {
+    "name": "@radix-ui/utils",
+    "version": "0.0.5",
+    "platform": "linux-64",
+    "digest": "6abc5ab6081f0662a88f6363fc2aac995a1e2362753ff3cc66f94e21094a8186",
+    "filename": "utils-0.0.5.tgz",
+    "source": "https://registry.npmjs.org/@radix-ui/utils/-/utils-0.0.5.tgz",
+    "integrity": "sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA=="
+  },
+  {
+    "name": "@ramka/react",
+    "version": "0.1.1",
+    "platform": "linux-64",
+    "digest": "95ccc7a31b7cb1bfdd69e5d8bc5d9b7d8779d890add47975f7f540d2e2dfd050",
+    "filename": "react-0.1.1.tgz",
+    "source": "https://registry.npmjs.org/@ramka/react/-/react-0.1.1.tgz",
+    "integrity": "sha512-cGeVquJ5BkY1Mr01uDps9ZiwobLrV3CYNhK6erWJFYLNmxLp/jz8bPtoS+yohmLPpKe6w9H9kSWVLdzAAhCpJQ=="
+  },
+  {
+    "name": "@rolldown/binding-android-arm-eabi",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "e4a24ae966dfe5eabce23281be428eda710502fda1fbe1610962e2cd9461962f",
+    "filename": "binding-android-arm-eabi-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.4.0.tgz",
+    "integrity": "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="
+  },
+  {
+    "name": "@rolldown/binding-android-arm64",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "57be15bda1d85b85ce1ea511fd0b98b77f59108b77e9336179a3056d37460b3f",
+    "filename": "binding-android-arm64-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.4.0.tgz",
+    "integrity": "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA=="
+  },
+  {
+    "name": "@rolldown/binding-darwin-arm64",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "48e29b2522669b159d0d92dc19bfbd10b98b06fcc99c3b998892c8bf1eb5d9a9",
+    "filename": "binding-darwin-arm64-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz",
+    "integrity": "sha512-vROGxLbehwpEJznzoVmAt6unArrRCBVTXAaBnldxHCASDhenMULoPjqZzkWwnQ3/20C/pERj/adTTr9PQynl6w=="
+  },
+  {
+    "name": "@rolldown/binding-darwin-x64",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "3a49a336b2878e5a5b9d6539a65372c6548717b276347a5dd7f57522fdc1f6bd",
+    "filename": "binding-darwin-x64-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.4.0.tgz",
+    "integrity": "sha512-A12NhHpNYUBQn6zyQ3Di58VvGdcJID2Knd0+fjOiEA9AnOYl/A4D61skc/J/2DNU4XUB6v59ALhuJQwPUFxXXw=="
+  },
+  {
+    "name": "@rolldown/binding-freebsd-x64",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "81d708ab46cf4f935c1d22bb0b903eab081a77b45189863deddd94b721fbe596",
+    "filename": "binding-freebsd-x64-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.4.0.tgz",
+    "integrity": "sha512-JQEGbCIyh3JiOZwWd4R4AJUSo0g6f4jdsJIkgFizVqw/57rc8j4a3VAw8gJUehSXTH0ZDPSUJWTvuexqZj63lQ=="
+  },
+  {
+    "name": "@rolldown/binding-linux-arm-gnueabihf",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "85f59fbeeb034d771fffca7f36b020c8c478b22a82375b04c76809a0c47f892c",
+    "filename": "binding-linux-arm-gnueabihf-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.4.0.tgz",
+    "integrity": "sha512-uIqIOaVL+fXepn9456vCfc6kd1Vej9juCiQHP55tifjtKOvl6k4zVTeEUNcJUHXCSSmDgcTuvMtQU8o9SaDQrQ=="
+  },
+  {
+    "name": "@rolldown/binding-linux-arm64-gnu",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "5a5c736953c11f1c5b6c5a9f726a710e01450d734b40dd79970a629c47130ace",
+    "filename": "binding-linux-arm64-gnu-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.4.0.tgz",
+    "integrity": "sha512-OLLIjbthXdV25tvt0t/Jg1lOQb3BIIBRd3FwBpIR8w5pLJW5RkWwEEU6izcmh8kTBFOz79MKukqNrt5BNuYLCw=="
+  },
+  {
+    "name": "@rolldown/binding-linux-arm64-musl",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "8b13bfe390e75b63f3e0f265feea857cef60fcf38d708b51e7ac8e68aaaffb85",
+    "filename": "binding-linux-arm64-musl-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.4.0.tgz",
+    "integrity": "sha512-m82cq/8eVjEwNHiqY50PWlMUH7H41PJVuj4B5i6oHjRLvst5uelqfE4ssd+pOcRW0bFn4cyzZ50gXimZghlwSg=="
+  },
+  {
+    "name": "@rolldown/binding-linux-ppc64-gnu",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "2e66828f1792955b71df3953297cb5196c0c79932a6a8284d64b15aa2988ffcb",
+    "filename": "binding-linux-ppc64-gnu-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.4.0.tgz",
+    "integrity": "sha512-PE0c4F0YSFEu8Ce0QnCoI63gtFQqT2WrJM2PGN3lcR0iXL6CNLMx9h2NrGf4nOWurIvjKBUx8SJ0ol11jNvj+Q=="
+  },
+  {
+    "name": "@rolldown/binding-linux-s390x-gnu",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "79dc494711edaaac00936c49df2f04b337fd5eff7191ce4af484529a33c6e50d",
+    "filename": "binding-linux-s390x-gnu-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.4.0.tgz",
+    "integrity": "sha512-dZdyz6Jopus+HPoGUnFu+y2zJoBdueWw+WV1B3nOaKi//sUnxp6gjLNYlb/srfPnFR/aSX4n3JbdhclzZgDRDA=="
+  },
+  {
+    "name": "@rolldown/binding-linux-x64-gnu",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "14cfdd6598724575571af8bc4a5c7a0caeb29376b90e294af45ca1989bd0b6ba",
+    "filename": "binding-linux-x64-gnu-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.4.0.tgz",
+    "integrity": "sha512-ORhO42q6+vHmpu9jns2WB3WoBYGLJLJYqtFJLRow0J+WqdGls0W6WTfYIPS6U0/j4JRzkcdH/KEAi1Pa83mcjQ=="
+  },
+  {
+    "name": "@rolldown/binding-linux-x64-musl",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "2bb40d00d51c18b65ba2243948c0aad21cb748793765040ae9a6a4c8a533a8f5",
+    "filename": "binding-linux-x64-musl-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.4.0.tgz",
+    "integrity": "sha512-7vfFdVAExGFf2Kh9RDJKtID/M/p/BDohXjWXHonANmFu+cPgYqpTFjsm7KgBkKnBo1LYcz4yTn1QISl+W9GGzw=="
+  },
+  {
+    "name": "@rolldown/binding-openharmony-arm64",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "3f07c828d454ad0bb3d3b3cc69cfb1bf3b1762bcbae6ce2d0155967157994d99",
+    "filename": "binding-openharmony-arm64-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.4.0.tgz",
+    "integrity": "sha512-xR9cPk5OrPYlvVfbnI9VdomeeGweeuVAlcZ+KepplkhRkmG3+ySWW7tAvdPCfH0qXprZUSYUrK5zeGH8/YsyEw=="
+  },
+  {
+    "name": "@rolldown/binding-wasm32-wasi",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "7cac3ebfe510e6380e37b991051f2e00ca40067a20c6861f6f5feffde7cc029a",
+    "filename": "binding-wasm32-wasi-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.4.0.tgz",
+    "integrity": "sha512-Bi7qc/VJz4duyeXTJ1nI0HO/D+maonNcInrCFx3llXWWVJvZWRWpWUPNnGcdmf9X+cZtX0vJaFWC7dVUKFGpvw=="
+  },
+  {
+    "name": "@rolldown/binding-win32-arm64-msvc",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "0466b35b3bf0ba7eaa90548c1c42dbd06bedc3364c7c23a477ccc772c02179ec",
+    "filename": "binding-win32-arm64-msvc-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.4.0.tgz",
+    "integrity": "sha512-/MMbq8Mi+juPmbS28EBuGF9ehP3iN2ExyxuZFae8msWHV0bOsxGD4/9GS/awOTy351CakTPUMBWRHFXdKYjFgw=="
+  },
+  {
+    "name": "@rolldown/binding-win32-x64-msvc",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "9bbe8aedc80a2d9307443292115e11bcb42508671198a58f22c2b88f09246e21",
+    "filename": "binding-win32-x64-msvc-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.4.0.tgz",
+    "integrity": "sha512-5o9rlhYacTJjg6lmW/FxDNzVUhXja0OIsEZ0eexT5aauCaFlWu4bv5zCt2ZcXq3Wq2C6RWSEHjBemldmwIOj4A=="
+  },
+  {
+    "name": "@rolldown/pluginutils",
+    "version": "1.1.2",
+    "platform": "linux-64",
+    "digest": "1705b7ef154c758e2251e74f38f38cc6f7537291014c12b059fdc7c3fc9b37f5",
+    "filename": "pluginutils-1.1.2.tgz",
+    "source": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
+    "integrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA=="
+  },
+  {
+    "name": "@shikijs/core",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "4e7491a8643b861dd1035f5693195fc8a0b63a6a24c6fdc4f9ff1f8fffd0ab4b",
+    "filename": "core-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/core/-/core-4.6.1.tgz",
+    "integrity": "sha512-uYEPnOiM5pR40dS6J1GpG3iL36M3VW884FTArGwI9rDqo9rYcEVyHhNHxiXVh/z0K3kcUC/m3cBVlQtzGCO/Ig=="
+  },
+  {
+    "name": "@shikijs/engine-javascript",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "02c76acc3251c9381ca5f62108434e2dca5824c88f689f8d30608d6cb51dd202",
+    "filename": "engine-javascript-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/engine-javascript/-/engine-javascript-4.6.1.tgz",
+    "integrity": "sha512-d7Vncc6tOchNie/VwtPpGZwQkG3JObZssJW0Hx9/0aPYYxmYCHznV5nwr8UkYOIDqBcPgAluLQyVlvPnJCSpaQ=="
+  },
+  {
+    "name": "@shikijs/engine-oniguruma",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "3fdbe55cacc04f8af828e488df5791a5a9a5e4e1dea8777f9f1a6fb439ae7c7a",
+    "filename": "engine-oniguruma-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/engine-oniguruma/-/engine-oniguruma-4.6.1.tgz",
+    "integrity": "sha512-wunjYWBE9BPCWoGzS/kKFBJ9u0sX1a9nnxngZVXqvkF4/VwYwNmeBGxGKh329jNW6Y1U1B5mNyySedWVMPIPbA=="
+  },
+  {
+    "name": "@shikijs/langs",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "35be32fe65a4c82ff7ba1f2aaf2ef1fc81e72db8cdc1de022805b5c11a948506",
+    "filename": "langs-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/langs/-/langs-4.6.1.tgz",
+    "integrity": "sha512-i03/MF+GCF4BlafJuojpJEcq6oDXNSRJ3BECJbts/C+s/EZG7m/T76RVxzOZloiKgxLyEt4pmfOvXgl2fJno7Q=="
+  },
+  {
+    "name": "@shikijs/primitive",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "af8647aa83e6cec3a298d1833a9b7610f92b50294bc962447d6465b7d2863904",
+    "filename": "primitive-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/primitive/-/primitive-4.6.1.tgz",
+    "integrity": "sha512-iOKuil68JfiDNmdbPojpOCv0tuznlJVy2vQJv5RBrREw7mpQIedcvzMLjk+kWoHzIor80Xqq2BEv30QFnhc4fQ=="
+  },
+  {
+    "name": "@shikijs/themes",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "dbc29e7a6a9b1594ae1d83e0599617b42ca54d55672bbcf900672e9d08611e68",
+    "filename": "themes-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/themes/-/themes-4.6.1.tgz",
+    "integrity": "sha512-o2HwYlLvvxmVug8UGrCTrMhgRhNSya393fgH5gZR2KKthhAUCmTHmUdME/qIGtSKlmWCtyoi8CCTjtpFEdTJJA=="
+  },
+  {
+    "name": "@shikijs/types",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "59851f36e37a86125aa73c086b20c8880a1fea910f3c05ae9f9faf0579f71e6c",
+    "filename": "types-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/types/-/types-4.6.1.tgz",
+    "integrity": "sha512-0YTw9HSOBrPd+z8JzPr/z5HUWd8MqDDnud3zPtovcjtn+qxdEr03eWNRIN63PFDPZHfWeDEsi1J8r15LuENaPA=="
+  },
+  {
+    "name": "@shikijs/vscode-textmate",
+    "version": "10.1.0",
+    "platform": "linux-64",
+    "digest": "2a2c14196cf3677469134bfab5fbaa73d1e7dcffba0a5c11321dc5448c873aff",
+    "filename": "vscode-textmate-10.1.0.tgz",
+    "source": "https://registry.npmjs.org/@shikijs/vscode-textmate/-/vscode-textmate-10.1.0.tgz",
+    "integrity": "sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ=="
+  },
+  {
+    "name": "@standard-schema/spec",
+    "version": "1.1.0",
+    "platform": "linux-64",
+    "digest": "a7cb7268be280ab518d450f8c3b07c86f23417225c0ab53691ed59b3067cceaf",
+    "filename": "spec-1.1.0.tgz",
+    "source": "https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz",
+    "integrity": "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="
+  },
+  {
+    "name": "@swc/helpers",
+    "version": "0.5.24",
+    "platform": "linux-64",
+    "digest": "2b71d8e442125cbbd03acde46127674fbe36a22358440f96181e2c8213e50e32",
+    "filename": "helpers-0.5.24.tgz",
+    "source": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.24.tgz",
+    "integrity": "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="
+  },
+  {
+    "name": "@types/debug",
+    "version": "4.1.13",
+    "platform": "linux-64",
+    "digest": "19bb8d72e15e4fd407fb1d416aba3c42dde61fc9d50cdfdd313b85d351e56388",
+    "filename": "debug-4.1.13.tgz",
+    "source": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz",
+    "integrity": "sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw=="
+  },
+  {
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "platform": "linux-64",
+    "digest": "7a36d18f2a13dec9bf6b2f51ddfdefc9f7e11478a9d651f08149277f74b76850",
+    "filename": "estree-1.0.11.tgz",
+    "source": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+    "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="
+  },
+  {
+    "name": "@types/estree-jsx",
+    "version": "1.0.5",
+    "platform": "linux-64",
+    "digest": "51e4a90e34bab73ec7c2ab32d2a0f166e3a1675559d5e7200575317b7db8883f",
+    "filename": "estree-jsx-1.0.5.tgz",
+    "source": "https://registry.npmjs.org/@types/estree-jsx/-/estree-jsx-1.0.5.tgz",
+    "integrity": "sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg=="
+  },
+  {
+    "name": "@types/hast",
+    "version": "3.0.5",
+    "platform": "linux-64",
+    "digest": "a9b9ae07cbef416c00a5f1d7149ca03c5e20e7f5addb67203b7849ac80f1f761",
+    "filename": "hast-3.0.5.tgz",
+    "source": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz",
+    "integrity": "sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g=="
+  },
+  {
+    "name": "@types/mdast",
+    "version": "4.0.4",
+    "platform": "linux-64",
+    "digest": "ca9d3f571a96c57b9412fa9ccc009a356990e5334ce2c56587218a2fa2d57ef3",
+    "filename": "mdast-4.0.4.tgz",
+    "source": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz",
+    "integrity": "sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA=="
+  },
+  {
+    "name": "@types/mdx",
+    "version": "2.0.14",
+    "platform": "linux-64",
+    "digest": "20c26e1c168ee8e2e6e09b6c7d20c0b020edfa46c9c4e846075d07f5115a3c96",
+    "filename": "mdx-2.0.14.tgz",
+    "source": "https://registry.npmjs.org/@types/mdx/-/mdx-2.0.14.tgz",
+    "integrity": "sha512-T48PeuJtvLosNTPVhfnIp3i/n3a4g4Bad7YCq5k64D4u7NwDrAotikQ+5+sjtUvBmxCMlbo3dVL+C2dP0rWHzg=="
+  },
+  {
+    "name": "@types/ms",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "a07f7b4d84e44bd8c55e44ee084f3529d5b3bbb2f212ef1749aced718bcb6c09",
+    "filename": "ms-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
+    "integrity": "sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA=="
+  },
+  {
+    "name": "@types/node",
+    "version": "22.15.32",
+    "platform": "linux-64",
+    "digest": "6d1dd221fa4ab5c370ac3fe9b8f90bdf471e9546852c7cacf2fb1214d7431c70",
+    "filename": "node-22.15.32.tgz",
+    "source": "https://registry.npmjs.org/@types/node/-/node-22.15.32.tgz",
+    "integrity": "sha512-3jigKqgSjsH6gYZv2nEsqdXfZqIFGAV36XYYjf9KGZ3PSG+IhLecqPnI310RvjutyMwifE2hhhNEklOUrvx/wA=="
+  },
+  {
+    "name": "@types/react",
+    "version": "19.3.3",
+    "platform": "linux-64",
+    "digest": "1d6df62163586f9794cfc73513343eed23ecf1b4267fd1d3e2e29bbf29234a5e",
+    "filename": "react-19.3.3.tgz",
+    "source": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+    "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="
+  },
+  {
+    "name": "@types/react-dom",
+    "version": "19.3.0",
+    "platform": "linux-64",
+    "digest": "0782e1cd4af4a6a030843235a48e55dc690c36f9428b0b672dc53350806dcf21",
+    "filename": "react-dom-19.3.0.tgz",
+    "source": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+    "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="
+  },
+  {
+    "name": "@types/unist",
+    "version": "2.0.11",
+    "platform": "linux-64",
+    "digest": "367d955567082f39480be382e2d649ff65ab7ab8377e240841bade2df4dd123a",
+    "filename": "unist-2.0.11.tgz",
+    "source": "https://registry.npmjs.org/@types/unist/-/unist-2.0.11.tgz",
+    "integrity": "sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA=="
+  },
+  {
+    "name": "@types/unist",
+    "version": "3.0.3",
+    "platform": "linux-64",
+    "digest": "b50fd32f739207d1e8c96ef0b0c9dd003ef9cb0403c5b4eb71796b87332a2843",
+    "filename": "unist-3.0.3.tgz",
+    "source": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
+    "integrity": "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q=="
+  },
+  {
+    "name": "@ungap/structured-clone",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "f481575dc2f23f404e3eec77eb6726bdf9c7d130f1b43f214291e601acf50996",
+    "filename": "structured-clone-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.4.0.tgz",
+    "integrity": "sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ=="
+  },
+  {
+    "name": "@unocss/autocomplete",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "128189eb2db6aaab2627d46d9bbccd2aaadce21a80631d4bf5beb297a395aedd",
+    "filename": "autocomplete-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/autocomplete/-/autocomplete-66.14.0.tgz",
+    "integrity": "sha512-hGDeMgcORsZSv1s0YEt+oIP7fmsC3rQZdZjNdiBwgNwH3bZ/Y5fHLobu49UbKsF6JdYaBl2nWJ5L8sJ735Ffrg=="
+  },
+  {
+    "name": "@unocss/cli",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "65c4cdb15226273f73f4499360c5703ce7baa94a15269779c1af649bed2cf626",
+    "filename": "cli-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/cli/-/cli-66.14.0.tgz",
+    "integrity": "sha512-PHOo28XZHW5EAFzqc6Km+yb9P4qTVwoJrzlW5wolJxKLd3zpdTcNirse3QADipWA5V50ptG27ayW7j5dvb1EDw=="
+  },
+  {
+    "name": "@unocss/config",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "f5e2245517b162833221cdad263e2d0d12b9110ae26517c504dc3aba1b52519a",
+    "filename": "config-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/config/-/config-66.14.0.tgz",
+    "integrity": "sha512-fiK7+Rl44FyGlBb1/pmmrZqIsLljZuXSnYasCs8HKESGV+OAIpXHlhohoP4K5Tev1jjRpSsaTA70hWkhrKwhnQ=="
+  },
+  {
+    "name": "@unocss/core",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "7b98ee7e288b5a6d2197ca31c2d2f23b079defd526b1f245cc929401d7935c65",
+    "filename": "core-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/core/-/core-66.14.0.tgz",
+    "integrity": "sha512-Lz0Th62QoE3GXBpiMQ2j4IibHFA+OIFkVkiuib4PXCQ2koYjspNXANYEBoCBgSHj321TTn41dd51ck3MwLPMaA=="
+  },
+  {
+    "name": "@unocss/extractor-arbitrary-variants",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "ff8735c1ccca1fa4b7c66c5f6f247ca01680d5e72a1b5f0a65bc02d3c8fb3f98",
+    "filename": "extractor-arbitrary-variants-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/extractor-arbitrary-variants/-/extractor-arbitrary-variants-66.14.0.tgz",
+    "integrity": "sha512-wDmTMdg84zeTOnKLguo7t65OBEhV4yPeytd5mBjrOItGrkBloeWUs1OsuQ+PopbVIUr1tHGaPF2W6WixAnR6iA=="
+  },
+  {
+    "name": "@unocss/inspector",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "c53c79d1323d69dfe906349ca9b112aaedfe03448c44f87796d9e17511a1174f",
+    "filename": "inspector-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/inspector/-/inspector-66.14.0.tgz",
+    "integrity": "sha512-Y/9UhAkTrfxY2h8L5MU4Ttz0Emn5OoI7vBIkkJl+WJMp94jaO3GzLTdnXgh1oKLI+GmG6MQ1Ms/jL+Q9xKBdDQ=="
+  },
+  {
+    "name": "@unocss/preset-attributify",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "e94745a0f71ef8c953c852c742ba9c8e126851254bf336bc2b882a7232c4738b",
+    "filename": "preset-attributify-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-attributify/-/preset-attributify-66.14.0.tgz",
+    "integrity": "sha512-7S9CwxOCLjyOSaeyfAN7SOlZT4HRIVWXlAa/VeaOLGSzagvQTxq5Tah4l2y/2C+/VzLesW+9gUIOcb1WJet2EA=="
+  },
+  {
+    "name": "@unocss/preset-icons",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "3611508ac947a4fddf9fc2745c9bdb300742108efad7a1987b1e1c24939113b8",
+    "filename": "preset-icons-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-icons/-/preset-icons-66.14.0.tgz",
+    "integrity": "sha512-/1ipLgV1tOuD40Um4ValP36A0Rk45GlIeGrE35w50kf2O4thWEVH+daUkZ/JHuxEVoBuzV9Wmg32X7GMZNruWw=="
+  },
+  {
+    "name": "@unocss/preset-mini",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "85b6f8b250a78ebb77f8eb5d82350da3837aec435c111d504a1034e24b1b5ea7",
+    "filename": "preset-mini-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-mini/-/preset-mini-66.14.0.tgz",
+    "integrity": "sha512-dT8lgApJq7bdpwomDAEN9jyGHR8CtVM70yjdPTiEbHn6NuUCOU2vmnAHjBY+V7jKy/CgNq8vPMyWQXICgRzzFQ=="
+  },
+  {
+    "name": "@unocss/preset-tagify",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "16b30ddfab77a10bf133038a59a46c4a64c4d98de9fa0ebca2d9b34271a0b719",
+    "filename": "preset-tagify-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-tagify/-/preset-tagify-66.14.0.tgz",
+    "integrity": "sha512-mEflFPjsd+xxS4dokdNUaaz8SwxMSiv4cOVm7gFPnSua+keywGcfSbBHZjHthGvmYOznQBymEBYh8mqYK4gAbg=="
+  },
+  {
+    "name": "@unocss/preset-typography",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "f0b8657910abfa27a6c70a66d38892822713fb299bae18d256f5d1e95105a178",
+    "filename": "preset-typography-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-typography/-/preset-typography-66.14.0.tgz",
+    "integrity": "sha512-8rk7dNhKjxwCfUNmAUPTQOzKj2P36OyaFOGSlowRWcGIBmntr5xnBtPw555F5vpY3aiIVDKr0yjiThD7bPvUOw=="
+  },
+  {
+    "name": "@unocss/preset-uno",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "2ad84b71ab2eea2f1f233b3f0563e599d93d03e9c4c75d6a648bd886dc68da3b",
+    "filename": "preset-uno-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-uno/-/preset-uno-66.14.0.tgz",
+    "integrity": "sha512-KTAPZjB7a7zzkjNS23RSYJ7VsWKzouQyFGx/5cPkmXFZUEBl/gnHLIGRGEYMIh+1/HFLce+aVZu85Ue7sJsMgA=="
+  },
+  {
+    "name": "@unocss/preset-web-fonts",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "e5389edd7588d7d5fdc7363fcb01cfa400671b611fef735fd39e888e0598fcd6",
+    "filename": "preset-web-fonts-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-web-fonts/-/preset-web-fonts-66.14.0.tgz",
+    "integrity": "sha512-1j7FQtFLrXD7CrRezu8mtXgG/bNVAic7xjbqu/3fppDVpG7tpczX+/EjboOgiUPHs9uSEi4XHo9Aj/sBLDkRpQ=="
+  },
+  {
+    "name": "@unocss/preset-wind",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "5b65a98ef3fd3722bb7aae1273bee9a18a746592e79556eedf67b27bff536de6",
+    "filename": "preset-wind-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-wind/-/preset-wind-66.14.0.tgz",
+    "integrity": "sha512-6n35WyIYV2XaBC721rgSvrou92NBNvMp7hT7W3CBM4am5yg3C3J+LesQsZkdHpaM22jJ9bMgm/f9wXsJXSN3QQ=="
+  },
+  {
+    "name": "@unocss/preset-wind3",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "709c57f4634472f3ad69efc016feed0e91cc77c675927e899f1862911ddfabf1",
+    "filename": "preset-wind3-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-wind3/-/preset-wind3-66.14.0.tgz",
+    "integrity": "sha512-oNa8ZnPOEeX07PSRGuJt+kZ2p8gzQnT9/PhMCOET0TF0KGq+TeFJ+AywbeioujCeuXN4GR4k6XXRdYwzqxGyZA=="
+  },
+  {
+    "name": "@unocss/preset-wind4",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "dd25d883decbc7540e639d92a41e7c66e99a1bc1aebf30a0baba2b418e902407",
+    "filename": "preset-wind4-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/preset-wind4/-/preset-wind4-66.14.0.tgz",
+    "integrity": "sha512-M3flwRlS2w76ZJenn3XyP9eQhXMrl6mkmUgcDqFO6jwPBOKYrLvHRDymDa48MvMaGtYUNa+hpQsJQs4l+hvkYQ=="
+  },
+  {
+    "name": "@unocss/rollup",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "7c26f2ee7191c732c212c77e27e990676112f46e78aa33ebbd99acd85fca35da",
+    "filename": "rollup-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/rollup/-/rollup-66.14.0.tgz",
+    "integrity": "sha512-JxvIKx2QqFFzEhONcpsVH4c9YHYb6l6SY4Zo6fva3mBDPBukc39z5dltOCxPcNE+cVpZPso/wzI4ammOmtM3dQ=="
+  },
+  {
+    "name": "@unocss/rule-utils",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "2c4329ca1baafe79cb4ddbe0745291e7cbcd56c8707a0dfae0b04c58e3e74183",
+    "filename": "rule-utils-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/rule-utils/-/rule-utils-66.14.0.tgz",
+    "integrity": "sha512-cGbMuN9pAPCS77Hd4R9HOhPOaVaZspMC2rMTWiPaiO79oFVINdOS50JOkCie94tbIhWXb+cLH9CXr+LfGsCEqQ=="
+  },
+  {
+    "name": "@unocss/transformer-attributify-jsx",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "37d9bdaff3081a16799a899a0a19157ca8b3862e08c92c2797a247c7692b04bf",
+    "filename": "transformer-attributify-jsx-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/transformer-attributify-jsx/-/transformer-attributify-jsx-66.14.0.tgz",
+    "integrity": "sha512-QyLu31JE2ByfpuQ4+myDSYlf6XBZl2N5xf9OperSnQi6/QS07VCb3r7ufOQmidKakPV1RBuXpUq4IjZU1SkH7g=="
+  },
+  {
+    "name": "@unocss/transformer-compile-class",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "c14ba19129d86c0a94c8efe98d9cb71037107ea56daca44f5de7ee6761f6e736",
+    "filename": "transformer-compile-class-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/transformer-compile-class/-/transformer-compile-class-66.14.0.tgz",
+    "integrity": "sha512-2+y+TUCyPkSxqGuLwa5DGwexpEHaKJ55dWlfbdRzWwYfIP2PbHW2d9T052F110drdPZsyoyjJUkXTSE+OiYsSw=="
+  },
+  {
+    "name": "@unocss/transformer-directives",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "2a49c320740e32e86292f205109de3636768e59b40200217750d1ae97b4ffa43",
+    "filename": "transformer-directives-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/transformer-directives/-/transformer-directives-66.14.0.tgz",
+    "integrity": "sha512-WkGEV0MECQh9552bT7qgkBfuglU9+hTlM+hgBx0xwkk8Y/e/6bb1KJMe+XCUUJQV3kzWkYGn2BKIMd2cinjcZQ=="
+  },
+  {
+    "name": "@unocss/transformer-variant-group",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "3385628817def6bf60eed013299a6e9d82834b2eb69d1cc472619874c48290b2",
+    "filename": "transformer-variant-group-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/transformer-variant-group/-/transformer-variant-group-66.14.0.tgz",
+    "integrity": "sha512-FkcuBlk4uEqfuEy753OVARY9P0tR8v7O87hyQU7CzpAJA5hhAFpJs18FuVUe/2GCmOXmWHNmzP2+boriT0CsPA=="
+  },
+  {
+    "name": "@unocss/vite",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "0d3b81b6c11dd754263353306ee27d6a318731615b022bad698721f83943a4cd",
+    "filename": "vite-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/@unocss/vite/-/vite-66.14.0.tgz",
+    "integrity": "sha512-Vf0pD/jHb5JWpOMX4BNlNcofs83S28VE6ZhxZrvddwZUBkFnngfRodEuKAKIgGp14vWD16S6wCdlHyI0HWf6XA=="
+  },
+  {
+    "name": "acorn",
+    "version": "8.19.0",
+    "platform": "linux-64",
+    "digest": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf",
+    "filename": "acorn-8.19.0.tgz",
+    "source": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz",
+    "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="
+  },
+  {
+    "name": "acorn-jsx",
+    "version": "5.3.2",
+    "platform": "linux-64",
+    "digest": "d967b05e40c5396a56d70e0d3150477b969cb6cc1058d68bc2b95ab0159158cc",
+    "filename": "acorn-jsx-5.3.2.tgz",
+    "source": "https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz",
+    "integrity": "sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ=="
+  },
+  {
+    "name": "ansi-regex",
+    "version": "6.6.0",
+    "platform": "linux-64",
+    "digest": "dfb386fd02161f963368be90e9c6616277a66442ce186dd8b953799a91d30c3b",
+    "filename": "ansi-regex-6.6.0.tgz",
+    "source": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
+    "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g=="
+  },
+  {
+    "name": "ansi-styles",
+    "version": "6.2.3",
+    "platform": "linux-64",
+    "digest": "e939cf5138d7a5d4e34100acd0153577b2953305931157a1cfe9faa56383911b",
+    "filename": "ansi-styles-6.2.3.tgz",
+    "source": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
+    "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg=="
+  },
+  {
+    "name": "astring",
+    "version": "1.9.0",
+    "platform": "linux-64",
+    "digest": "422cca9707aca293e85eb54fdbbc5a0a167ad415236a325ff342e720e67afb49",
+    "filename": "astring-1.9.0.tgz",
+    "source": "https://registry.npmjs.org/astring/-/astring-1.9.0.tgz",
+    "integrity": "sha512-LElXdjswlqjWrPpJFg1Fx4wpkOCxj1TDHlSV4PlaRxHGWko024xICaa97ZkMfs6DRKlCguiAI+rbXv5GWwXIkg=="
+  },
+  {
+    "name": "backlog.md",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "d6dcc140e4e312780fb763a3c073c4a3e5d2885e9003eedb67bce22efbcb8b26",
+    "filename": "backlog.md-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md/-/backlog.md-1.55.3.tgz",
+    "integrity": "sha512-HN37ifPKQR28QAEdKO9g9sF/DjmTaVkBSfMK2BleNrbIShe8evFqoPpGlyvQtAQM1XKW+5guPW3+c5Tt8Mrpew=="
+  },
+  {
+    "name": "backlog.md-darwin-arm64",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "d54363649669b6f3cfca17bcbceb982881ea36de0bb35cc04ed74be02ea2c757",
+    "filename": "backlog.md-darwin-arm64-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md-darwin-arm64/-/backlog.md-darwin-arm64-1.55.3.tgz",
+    "integrity": "sha512-DTNxLl2FUu7k+F9XngvhNFWdQgcKbZwzlJrseBLc6S4Hs2zeh4BNQrMvSwE30Ei8Ic8FyfezikMljr7jjjGjOg=="
+  },
+  {
+    "name": "backlog.md-darwin-x64",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "97f653eabd30081f9369f2f126e06c63882d1516b9b41713a30a5fa241a03e5a",
+    "filename": "backlog.md-darwin-x64-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md-darwin-x64/-/backlog.md-darwin-x64-1.55.3.tgz",
+    "integrity": "sha512-2b6vBrxexCQ0nzMS6BgLeHUROiP3iHitzJgo4pZFqbljECE00d7nhw1C77v4/LNt8hUdSzu+xcofDvoNhQs8ZA=="
+  },
+  {
+    "name": "backlog.md-linux-arm64",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "cf12790033b633a4fb177393fed21d26fb0fec3080f359ee1d9beb333a6297d3",
+    "filename": "backlog.md-linux-arm64-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md-linux-arm64/-/backlog.md-linux-arm64-1.55.3.tgz",
+    "integrity": "sha512-EoHqKYU80UNyCa7l/nhuEyztW1GCxG9O9S6wm167Vxf6ZRD8fwWrTgqGnvWbesbUrgOshw3OShAbGYRHyWie/g=="
+  },
+  {
+    "name": "backlog.md-linux-x64",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "b54b2d74a3671d1eb0da9e67acc9bc12bfe7d6cf78bfb62e137bea645675c3e2",
+    "filename": "backlog.md-linux-x64-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md-linux-x64/-/backlog.md-linux-x64-1.55.3.tgz",
+    "integrity": "sha512-UBBNFDWmiJhkAqKy0jE39meVTF587EA8hh2qLk9Ag/mGosMpK5QdFqPqRafCIaowgxZCp0y++Vy5ZID2zoMpZg=="
+  },
+  {
+    "name": "backlog.md-windows-arm64",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "fa2753e347e36ced25ac386489bdbcbaea39a9d41784fc9797b891d908e34a37",
+    "filename": "backlog.md-windows-arm64-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md-windows-arm64/-/backlog.md-windows-arm64-1.55.3.tgz",
+    "integrity": "sha512-gVAV63W+BpXQg0A5IEawLAM6GKbMsakNnFr/X20OWjxqURgiOAP6n6nA8OszzABFqaH2r5V+dQq9qE1yMGZh0Q=="
+  },
+  {
+    "name": "backlog.md-windows-x64",
+    "version": "1.55.3",
+    "platform": "linux-64",
+    "digest": "30673f626451fe8dc6eadbc5e03d5de6cbcf3ca535f664d3d8aa7705e541b386",
+    "filename": "backlog.md-windows-x64-1.55.3.tgz",
+    "source": "https://registry.npmjs.org/backlog.md-windows-x64/-/backlog.md-windows-x64-1.55.3.tgz",
+    "integrity": "sha512-aChbRaLGYyuRM3HDYQsU5CeylwyqyhpqYLPa2Q88YTDvjHqcjTFG8yHPTENP6JMjfqq0MyxMBuTN/rrriF9C7w=="
+  },
+  {
+    "name": "bail",
+    "version": "2.0.2",
+    "platform": "linux-64",
+    "digest": "11719f7e1f7a31432177dd0cd987e7c967a826426d281c39c0025b474056c88b",
+    "filename": "bail-2.0.2.tgz",
+    "source": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz",
+    "integrity": "sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw=="
+  },
+  {
+    "name": "baseline-browser-mapping",
+    "version": "2.11.43",
+    "platform": "linux-64",
+    "digest": "1ca03a649fd5d28125be6e3dfc0806752741cecac4e2705170f288e23013cebb",
+    "filename": "baseline-browser-mapping-2.11.43.tgz",
+    "source": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.43.tgz",
+    "integrity": "sha512-eIcauK+vxL4+QPckplIkzxBlJtVec3UlcoOQJIDr43rq+SmUTdfw/qzGx7MqjBYoE5VbwyZU4QYP7qlm9wI+9w=="
+  },
+  {
+    "name": "cac",
+    "version": "7.1.1",
+    "platform": "linux-64",
+    "digest": "c52908e4e79383130af27ee2932cfde45d8bd82e5a5f5a62929752bb1b8ebc1b",
+    "filename": "cac-7.1.1.tgz",
+    "source": "https://registry.npmjs.org/cac/-/cac-7.1.1.tgz",
+    "integrity": "sha512-8zc+h51HxpodKsA7L4PpBNd+9qlrfuUcyUDE5a793BJfN4NZgwk7v9NmrY3ptZ+Sk0+ToigxSzkb47AsEgyizw=="
+  },
+  {
+    "name": "caniuse-lite",
+    "version": "1.0.30001832",
+    "platform": "linux-64",
+    "digest": "a2838068894ac39a4f011dda99a1be807dbcdd14e5af7b89a14653ef4161945b",
+    "filename": "caniuse-lite-1.0.30001832.tgz",
+    "source": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001832.tgz",
+    "integrity": "sha512-0KbDOsXFf/+Ix/qEevRwpAiXFlsOzDcLU0dJsM9uc8G4q+6lzuJ60mz0qZoRPmdXD4lrd6Vl5iC1fn1zw8Qgvw=="
+  },
+  {
+    "name": "ccount",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "bdda8b4b3c7c3049bb118a9a01e3638033473b90c09f58eee1e9f2dda27984ca",
+    "filename": "ccount-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz",
+    "integrity": "sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg=="
+  },
+  {
+    "name": "chalk",
+    "version": "6.0.1",
+    "platform": "linux-64",
+    "digest": "22a5b05d62a304c950f24dedb466ea07fb4b458e58bb37b2fe2c69ed2c9ba6c3",
+    "filename": "chalk-6.0.1.tgz",
+    "source": "https://registry.npmjs.org/chalk/-/chalk-6.0.1.tgz",
+    "integrity": "sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA=="
+  },
+  {
+    "name": "character-entities",
+    "version": "2.0.2",
+    "platform": "linux-64",
+    "digest": "0805c120e1147a250a87ed8752265b3bce7a76c44e9728dec1d11380e21fbc3d",
+    "filename": "character-entities-2.0.2.tgz",
+    "source": "https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz",
+    "integrity": "sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ=="
+  },
+  {
+    "name": "character-entities-html4",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "a1cdca963945f3fbb4ac4932d4b8e54ceb66aba5a9bfc7254fb87a1f17cd04e6",
+    "filename": "character-entities-html4-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/character-entities-html4/-/character-entities-html4-2.1.0.tgz",
+    "integrity": "sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA=="
+  },
+  {
+    "name": "character-entities-legacy",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "f36404294f0713ab8e3a08f133195d3085d0367816fc6c74136babcf90fdc988",
+    "filename": "character-entities-legacy-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/character-entities-legacy/-/character-entities-legacy-3.0.0.tgz",
+    "integrity": "sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ=="
+  },
+  {
+    "name": "character-reference-invalid",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "1c7cf768d20811f2e6e72b441986814c0264c668a19c73dd38ca10d66f3ecf02",
+    "filename": "character-reference-invalid-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/character-reference-invalid/-/character-reference-invalid-2.0.1.tgz",
+    "integrity": "sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw=="
+  },
+  {
+    "name": "chokidar",
+    "version": "5.0.0",
+    "platform": "linux-64",
+    "digest": "45d07ea7d57ee482c733ab3c547cc49edc1423bc231507e41ff99d2711f7f5e3",
+    "filename": "chokidar-5.0.0.tgz",
+    "source": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz",
+    "integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="
+  },
+  {
+    "name": "class-variance-authority",
+    "version": "0.7.1",
+    "platform": "linux-64",
+    "digest": "a8bcf3309162b18c914f4f2440d0a5b176e3735e0787108b3be2d4ae7f470611",
+    "filename": "class-variance-authority-0.7.1.tgz",
+    "source": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+    "integrity": "sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg=="
+  },
+  {
+    "name": "client-only",
+    "version": "0.0.1",
+    "platform": "linux-64",
+    "digest": "dcd7bc3868e2d3518d08944559952e4a68f581d89a84b6892de9fd8f40860b19",
+    "filename": "client-only-0.0.1.tgz",
+    "source": "https://registry.npmjs.org/client-only/-/client-only-0.0.1.tgz",
+    "integrity": "sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA=="
+  },
+  {
+    "name": "cliui",
+    "version": "9.0.1",
+    "platform": "linux-64",
+    "digest": "26d72549682051eb3e6ae24514ab8d15d21e2d7a54f3a58b0ecb58fe4c5971cd",
+    "filename": "cliui-9.0.1.tgz",
+    "source": "https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz",
+    "integrity": "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w=="
+  },
+  {
+    "name": "clsx",
+    "version": "2.1.1",
+    "platform": "linux-64",
+    "digest": "6320104b491ca645120e8f99589ce663ff1fb337ba80066719a011bd95320303",
+    "filename": "clsx-2.1.1.tgz",
+    "source": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+    "integrity": "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA=="
+  },
+  {
+    "name": "cn",
+    "version": "0.5.2",
+    "platform": "linux-64",
+    "digest": "b7fefa571a2d3729ee3046ff9209e7ad2c72c66617aff02eee2b69b2730eb0c3",
+    "filename": "cn-0.5.2.tgz",
+    "source": "https://registry.npmjs.org/cn/-/cn-0.5.2.tgz",
+    "integrity": "sha512-wm10E6iuJ37rALOw3D+3cfaXXZSLNMh2uxpQn3dNICqfJM59yXqgbA9/9Iiz155j5kYNLdK6WreNdW3NQtx3OQ=="
+  },
+  {
+    "name": "collapse-white-space",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "7e2300655decce051cf4c8ece8cf997ed0c16ce6eb3cec975529d12cfa211d5e",
+    "filename": "collapse-white-space-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/collapse-white-space/-/collapse-white-space-2.1.0.tgz",
+    "integrity": "sha512-loKTxY1zCOuG4j9f6EPnuyyYkf58RnhhWTvRoZEokgB+WbdXehfjFviyOVYkqzEWz1Q5kRiZdBYS5SwxbQYwzw=="
+  },
+  {
+    "name": "colorette",
+    "version": "2.0.20",
+    "platform": "linux-64",
+    "digest": "3f7e2796633b00e3f05c5c19253afc38db5afb1c7a694bcd92bf4acb52264b62",
+    "filename": "colorette-2.0.20.tgz",
+    "source": "https://registry.npmjs.org/colorette/-/colorette-2.0.20.tgz",
+    "integrity": "sha512-IfEDxwoWIjkeXL1eXcDiow4UbKjhLdq6/EuSVR9GMN7KVH3r9gQ83e73hsz1Nd1T3ijd5xv1wcWRYO+D6kCI2w=="
+  },
+  {
+    "name": "comma-separated-tokens",
+    "version": "2.0.3",
+    "platform": "linux-64",
+    "digest": "88123eefbb07a6048efa112653c80f4a0ac2e993bd1388c00273e14de29ec886",
+    "filename": "comma-separated-tokens-2.0.3.tgz",
+    "source": "https://registry.npmjs.org/comma-separated-tokens/-/comma-separated-tokens-2.0.3.tgz",
+    "integrity": "sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg=="
+  },
+  {
+    "name": "compute-scroll-into-view",
+    "version": "3.2.2",
+    "platform": "linux-64",
+    "digest": "cbfc94cadffb3ab35d9d6d851fb411306a9aca41c0df48d3306c621f21f0a889",
+    "filename": "compute-scroll-into-view-3.2.2.tgz",
+    "source": "https://registry.npmjs.org/compute-scroll-into-view/-/compute-scroll-into-view-3.2.2.tgz",
+    "integrity": "sha512-X+jf3y2j3TbtxA3fq3/kBNiSnD1QlIChiIQdAc2Yo1LtOc0yjO1TzgxWJf8PwtKPGgSvSfWUlVvrb7vGx1eYWA=="
+  },
+  {
+    "name": "concurrently",
+    "version": "10.1.0",
+    "platform": "linux-64",
+    "digest": "2367ba70fe863aaecbb6d471ebf9b6f2105c26025eb7fa949e57b1408d16df50",
+    "filename": "concurrently-10.1.0.tgz",
+    "source": "https://registry.npmjs.org/concurrently/-/concurrently-10.1.0.tgz",
+    "integrity": "sha512-Zg+cmqvXKtvYnrticZHTusSBbkerXjBJUjvta/ujFIskBX3luCQrKIX/yTuFC42XS/6x6Voe/NeAjwsfrdFz0g=="
+  },
+  {
+    "name": "consola",
+    "version": "3.4.2",
+    "platform": "linux-64",
+    "digest": "da9fde00a7cf8bc01706872b4b36e4791b6be5e5a3330b539c702aaf51fb0e71",
+    "filename": "consola-3.4.2.tgz",
+    "source": "https://registry.npmjs.org/consola/-/consola-3.4.2.tgz",
+    "integrity": "sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA=="
+  },
+  {
+    "name": "crossws",
+    "version": "0.4.17",
+    "platform": "linux-64",
+    "digest": "380e5b836c5de04c04da711717a00be1e0c51c88bdb0ed9233e058c0e5ba2719",
+    "filename": "crossws-0.4.17.tgz",
+    "source": "https://registry.npmjs.org/crossws/-/crossws-0.4.17.tgz",
+    "integrity": "sha512-YG2kyfafNXKmu7e6k64yrj6whrw7m5sBIsOSXOlJ/72X3TQWRQuw8DhvXFDcBk8HF77PnTSygnm7xpYCTnFpow=="
+  },
+  {
+    "name": "css-tree",
+    "version": "3.2.1",
+    "platform": "linux-64",
+    "digest": "4c06bfe733d006103a4c070dcf8e0a3b2eb6b6a83e20e21c32d2d3b9c3ffae0a",
+    "filename": "css-tree-3.2.1.tgz",
+    "source": "https://registry.npmjs.org/css-tree/-/css-tree-3.2.1.tgz",
+    "integrity": "sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA=="
+  },
+  {
+    "name": "csstype",
+    "version": "3.2.4",
+    "platform": "linux-64",
+    "digest": "398d2fefbbc0ccab66ae4d66b0398cc936f8c4647c06b7e6d423f0d2570e45fc",
+    "filename": "csstype-3.2.4.tgz",
+    "source": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+    "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="
+  },
+  {
+    "name": "debug",
+    "version": "4.4.3",
+    "platform": "linux-64",
+    "digest": "89c1ac9c946ee8905a875837114528e97eeae35e03be3190584b2216af43e4a7",
+    "filename": "debug-4.4.3.tgz",
+    "source": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+    "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="
+  },
+  {
+    "name": "decode-named-character-reference",
+    "version": "1.3.0",
+    "platform": "linux-64",
+    "digest": "b4399b50188513b31e4642b25437c9c309776aa34b6acb3eb18a0ee792e16f38",
+    "filename": "decode-named-character-reference-1.3.0.tgz",
+    "source": "https://registry.npmjs.org/decode-named-character-reference/-/decode-named-character-reference-1.3.0.tgz",
+    "integrity": "sha512-GtpQYB283KrPp6nRw50q3U9/VfOutZOe103qlN7BPP6Ad27xYnOIWv4lPzo8HCAL+mMZofJ9KEy30fq6MfaK6Q=="
+  },
+  {
+    "name": "defu",
+    "version": "6.1.7",
+    "platform": "linux-64",
+    "digest": "c9a6777f6837633e4eba91ed78dbd0be2d27ab0d9c53948dac6b927c819fbcd3",
+    "filename": "defu-6.1.7.tgz",
+    "source": "https://registry.npmjs.org/defu/-/defu-6.1.7.tgz",
+    "integrity": "sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ=="
+  },
+  {
+    "name": "dequal",
+    "version": "2.0.3",
+    "platform": "linux-64",
+    "digest": "941d90d6629878167d10d2a05d8c6df8f8fa13acc826616abb49db63ac6a5c35",
+    "filename": "dequal-2.0.3.tgz",
+    "source": "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz",
+    "integrity": "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA=="
+  },
+  {
+    "name": "destr",
+    "version": "2.0.5",
+    "platform": "linux-64",
+    "digest": "74e712f47d901d65965728643865cd47c85a59908f48de042deb96823bd20a64",
+    "filename": "destr-2.0.5.tgz",
+    "source": "https://registry.npmjs.org/destr/-/destr-2.0.5.tgz",
+    "integrity": "sha512-ugFTXCtDZunbzasqBxrK93Ik/DRYsO6S/fedkWEMKqt04xZ4csmnmwGDBAb07QWNaGMAmnTIemsYZCksjATwsA=="
+  },
+  {
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "platform": "linux-64",
+    "digest": "270dec0fc06cff86481da8af2dd8f18dee6b602790b14ef0e1c2c18d7da39427",
+    "filename": "detect-libc-2.1.2.tgz",
+    "source": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+    "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="
+  },
+  {
+    "name": "detect-node-es",
+    "version": "1.1.0",
+    "platform": "linux-64",
+    "digest": "bc0bc6ee6c25bfd3db4e44dbaa210011dc5a1937a381bbbd92ad857bf5183678",
+    "filename": "detect-node-es-1.1.0.tgz",
+    "source": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+    "integrity": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ=="
+  },
+  {
+    "name": "devframe",
+    "version": "1.2.6",
+    "platform": "linux-64",
+    "digest": "dd601802b8cd6c8c0d1d29e0293e38f421e89f1cc5bfbb43f9c165b29da5362f",
+    "filename": "devframe-1.2.6.tgz",
+    "source": "https://registry.npmjs.org/devframe/-/devframe-1.2.6.tgz",
+    "integrity": "sha512-mHzcm6ADzXgRMWdoSX+5PjwhmwAuC3SpDPi3+URznlpzxJF6tXwy5h1xr82zPKju38EVtdnYRnnP4hZwLK01vA=="
+  },
+  {
+    "name": "devlop",
+    "version": "1.1.0",
+    "platform": "linux-64",
+    "digest": "aed0b5ba97cc3aba851946766b1e4804e92a0d3b2051e047eed4e8bf508ecd5f",
+    "filename": "devlop-1.1.0.tgz",
+    "source": "https://registry.npmjs.org/devlop/-/devlop-1.1.0.tgz",
+    "integrity": "sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA=="
+  },
+  {
+    "name": "emoji-regex",
+    "version": "10.6.0",
+    "platform": "linux-64",
+    "digest": "9f40e54c0586f30882ece0ee0d22654394b89321e89cb55e8faf12ed8ccff981",
+    "filename": "emoji-regex-10.6.0.tgz",
+    "source": "https://registry.npmjs.org/emoji-regex/-/emoji-regex-10.6.0.tgz",
+    "integrity": "sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A=="
+  },
+  {
+    "name": "esast-util-from-estree",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "ad6f17323638f570c321758896ba3dd52f10532187c39d2ebf4c4198e13169b9",
+    "filename": "esast-util-from-estree-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/esast-util-from-estree/-/esast-util-from-estree-2.0.0.tgz",
+    "integrity": "sha512-4CyanoAudUSBAn5K13H4JhsMH6L9ZP7XbLVe/dKybkxMO7eDyLsT8UHl9TRNrU2Gr9nz+FovfSIjuXWJ81uVwQ=="
+  },
+  {
+    "name": "esast-util-from-js",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "6ee67b533393858541b9eb7c925ee471c5482710481f91dfbd5b83cf57c078f3",
+    "filename": "esast-util-from-js-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/esast-util-from-js/-/esast-util-from-js-2.0.1.tgz",
+    "integrity": "sha512-8Ja+rNJ0Lt56Pcf3TAmpBZjmx8ZcK5Ts4cAzIOjsjevg9oSXJnl6SUQ2EevU8tv3h6ZLWmoKL5H4fgWvdvfETw=="
+  },
+  {
+    "name": "escalade",
+    "version": "3.2.0",
+    "platform": "linux-64",
+    "digest": "ba2755afc0e6c6705326711fd218ebe107a527eccbd6485155fde98ed000bee7",
+    "filename": "escalade-3.2.0.tgz",
+    "source": "https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz",
+    "integrity": "sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA=="
+  },
+  {
+    "name": "escape-string-regexp",
+    "version": "5.0.0",
+    "platform": "linux-64",
+    "digest": "c8b662afe8aa2b852ecc27d766e584a502f8351fbbd890611f2509bf083d28e6",
+    "filename": "escape-string-regexp-5.0.0.tgz",
+    "source": "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-5.0.0.tgz",
+    "integrity": "sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw=="
+  },
+  {
+    "name": "estree-util-attach-comments",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "640efb9d1982192a15d350c2376601312b4b4a1c91bb2ad0048ff81395f3852c",
+    "filename": "estree-util-attach-comments-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/estree-util-attach-comments/-/estree-util-attach-comments-3.0.0.tgz",
+    "integrity": "sha512-cKUwm/HUcTDsYh/9FgnuFqpfquUbwIqwKM26BVCGDPVgvaCl/nDCCjUfiLlx6lsEZ3Z4RFxNbOQ60pkaEwFxGw=="
+  },
+  {
+    "name": "estree-util-build-jsx",
+    "version": "3.0.1",
+    "platform": "linux-64",
+    "digest": "3ed8dcf3e41fe8cc2acfa00f3e62f027145de5b0313d808ffd052a31aaa9bafd",
+    "filename": "estree-util-build-jsx-3.0.1.tgz",
+    "source": "https://registry.npmjs.org/estree-util-build-jsx/-/estree-util-build-jsx-3.0.1.tgz",
+    "integrity": "sha512-8U5eiL6BTrPxp/CHbs2yMgP8ftMhR5ww1eIKoWRMlqvltHF8fZn5LRDvTKuxD3DUn+shRbLGqXemcP51oFCsGQ=="
+  },
+  {
+    "name": "estree-util-is-identifier-name",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "fa9ffe7f957ff44a54894dd01e96851824e2f008181921585d69947a60eb702b",
+    "filename": "estree-util-is-identifier-name-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/estree-util-is-identifier-name/-/estree-util-is-identifier-name-3.0.0.tgz",
+    "integrity": "sha512-hFtqIDZTIUZ9BXLb8y4pYGyk6+wekIivNVTcmvk8NoOh+VeRn5y6cEHzbURrWbfp1fIqdVipilzj+lfaadNZmg=="
+  },
+  {
+    "name": "estree-util-scope",
+    "version": "1.0.1",
+    "platform": "linux-64",
+    "digest": "ca532af47c8cacda22a4751d07885aff0cda1f18a5617df6fa643846f08cef29",
+    "filename": "estree-util-scope-1.0.1.tgz",
+    "source": "https://registry.npmjs.org/estree-util-scope/-/estree-util-scope-1.0.1.tgz",
+    "integrity": "sha512-B0np3dcdxqILX5e9nEi5/Fr4K7gL4oYFVPV1zRa2e9wRCbQoZZNWOZFYyoInvXUPJXBXjss+QXlWLJChDEHDkA=="
+  },
+  {
+    "name": "estree-util-to-js",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "33f88a0ddeac66d04e99272ade194170dff4373c0d3ccad3819a5b940fe4287e",
+    "filename": "estree-util-to-js-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/estree-util-to-js/-/estree-util-to-js-2.0.0.tgz",
+    "integrity": "sha512-WDF+xj5rRWmD5tj6bIqRi6CkLIXbbNQUcxQHzGysQzvHmdYG2G7p/Tf0J0gpxGgkeMZNTIjT/AoSvC9Xehcgdg=="
+  },
+  {
+    "name": "estree-util-value-to-estree",
+    "version": "3.5.0",
+    "platform": "linux-64",
+    "digest": "0eb02d7ba191b90c3e2a1685e961346cd223487070cd3c39ccb4332a09296459",
+    "filename": "estree-util-value-to-estree-3.5.0.tgz",
+    "source": "https://registry.npmjs.org/estree-util-value-to-estree/-/estree-util-value-to-estree-3.5.0.tgz",
+    "integrity": "sha512-aMV56R27Gv3QmfmF1MY12GWkGzzeAezAX+UplqHVASfjc9wNzI/X6hC0S9oxq61WT4aQesLGslWP9tKk6ghRZQ=="
+  },
+  {
+    "name": "estree-util-visit",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "f90b917162557c516da75a1558df3097834342d3e9b11a248ade9faa9130a238",
+    "filename": "estree-util-visit-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/estree-util-visit/-/estree-util-visit-2.0.0.tgz",
+    "integrity": "sha512-m5KgiH85xAhhW8Wta0vShLcUvOsh3LLPI2YVwcbio1l7E09NTLL1EyMZFM1OyWowoH0skScNbhOPl4kcBgzTww=="
+  },
+  {
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "platform": "linux-64",
+    "digest": "bbbdfdc16cd9ef099e474f55a4aa344103c01853727136a76ee165fa9d1c72b3",
+    "filename": "estree-walker-3.0.3.tgz",
+    "source": "https://registry.npmjs.org/estree-walker/-/estree-walker-3.0.3.tgz",
+    "integrity": "sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g=="
+  },
+  {
+    "name": "extend",
+    "version": "3.0.2",
+    "platform": "linux-64",
+    "digest": "1d91d0b0faa50cba223fa937c7b5a4a662968b1d78b3e59dca5c917dd5cf72b2",
+    "filename": "extend-3.0.2.tgz",
+    "source": "https://registry.npmjs.org/extend/-/extend-3.0.2.tgz",
+    "integrity": "sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g=="
+  },
+  {
+    "name": "fdir",
+    "version": "6.5.0",
+    "platform": "linux-64",
+    "digest": "241ddcd9f31e2a1fca405326017dbb8333ce174198e887f0f96387c29f0d365e",
+    "filename": "fdir-6.5.0.tgz",
+    "source": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+    "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="
+  },
+  {
+    "name": "fsevents",
+    "version": "2.3.3",
+    "platform": "linux-64",
+    "digest": "c77e7a5d5ff31dd7acea7c44d4a0455e0528cdacbd24a8cb6c82b66d239b587e",
+    "filename": "fsevents-2.3.3.tgz",
+    "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+    "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="
+  },
+  {
+    "name": "fumadocs-core",
+    "version": "16.20.1",
+    "platform": "linux-64",
+    "digest": "6514996f36ee21722d7d88a8df0da3f0c17e0b1aee323ec598dd1e53166dd85a",
+    "filename": "fumadocs-core-16.20.1.tgz",
+    "source": "https://registry.npmjs.org/fumadocs-core/-/fumadocs-core-16.20.1.tgz",
+    "integrity": "sha512-BadTc55jsFhJmXnXougaYAEIK2C0AwvBX9jF8iCwJwozO6uBVaC4+9R+dfY0IJ+AC8ThTUmkBV2oc2xmLVcwWw=="
+  },
+  {
+    "name": "fumadocs-mdx",
+    "version": "16.0.1",
+    "platform": "linux-64",
+    "digest": "6f01121693328bfd30ed30b9b3e357af03b47b148195777c3ff471bf7ac5416f",
+    "filename": "fumadocs-mdx-16.0.1.tgz",
+    "source": "https://registry.npmjs.org/fumadocs-mdx/-/fumadocs-mdx-16.0.1.tgz",
+    "integrity": "sha512-7l4ekh8Eb2h0WOegSfMBFE/mdVME3Q6TIOBfLkypBndzpXmCg8Q0O8B8EFJsT9RFZwOaEr6ys2H3M9AZ0ErVzQ=="
+  },
+  {
+    "name": "fumadocs-ui",
+    "version": "16.20.1",
+    "platform": "linux-64",
+    "digest": "da469d380ea73cd13e2eb0961d24cf34dc538eb92c509080f736d7bec23ed975",
+    "filename": "fumadocs-ui-16.20.1.tgz",
+    "source": "https://registry.npmjs.org/fumadocs-ui/-/fumadocs-ui-16.20.1.tgz",
+    "integrity": "sha512-OzObOFv5k81z/IeXc5tAme2Ssht5m7bi5FP6t5r6nuc+Hdh5cB3RuFIpWfn8wu9NTCYE/FXFXLWDkHXE0XOb/w=="
+  },
+  {
+    "name": "fzf",
+    "version": "0.5.2",
+    "platform": "linux-64",
+    "digest": "177f1db37e2658b90df42923ba79f3b49b7e92330d60c80c85ef1348b38fb24e",
+    "filename": "fzf-0.5.2.tgz",
+    "source": "https://registry.npmjs.org/fzf/-/fzf-0.5.2.tgz",
+    "integrity": "sha512-Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q=="
+  },
+  {
+    "name": "get-caller-file",
+    "version": "2.0.5",
+    "platform": "linux-64",
+    "digest": "7b13e1c81949ff4c1baae4ac4e34990492d5e8a86dab7e3b90027b1f5126935f",
+    "filename": "get-caller-file-2.0.5.tgz",
+    "source": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz",
+    "integrity": "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="
+  },
+  {
+    "name": "get-east-asian-width",
+    "version": "1.7.0",
+    "platform": "linux-64",
+    "digest": "371c7b094731ec5848025a7139eb05facc23cf18bd56ed8f755364e4b90ebd35",
+    "filename": "get-east-asian-width-1.7.0.tgz",
+    "source": "https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.7.0.tgz",
+    "integrity": "sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q=="
+  },
+  {
+    "name": "get-nonce",
+    "version": "1.0.1",
+    "platform": "linux-64",
+    "digest": "943112eb62102f2ef56bad6eb50a3fe12bc0b386da0893614d81c735baa05897",
+    "filename": "get-nonce-1.0.1.tgz",
+    "source": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+    "integrity": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q=="
+  },
+  {
+    "name": "github-slugger",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "ddde66e96b7d722ff2c3d478e7595aeccae7e75dde798d405510d862f1367d0f",
+    "filename": "github-slugger-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/github-slugger/-/github-slugger-2.0.0.tgz",
+    "integrity": "sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw=="
+  },
+  {
+    "name": "h3",
+    "version": "2.0.8",
+    "platform": "linux-64",
+    "digest": "c7057a8d25d926432810454476d37c9f0c9ad5da94d159965b150b600c746f56",
+    "filename": "h3-2.0.8.tgz",
+    "source": "https://registry.npmjs.org/h3/-/h3-2.0.8.tgz",
+    "integrity": "sha512-ENuKlF9kC6E6PrvY1PUyE0qkrnnPTIt2/v48uyEEfTVfgoiqBCE0uwwf++2XrWwT1gxjQBDLQ8PAsmZVniKvTw=="
+  },
+  {
+    "name": "hast-util-from-dom",
+    "version": "5.0.1",
+    "platform": "linux-64",
+    "digest": "2fafecd79507fdecc3c472c3c775a678e2aabb35c74aeb3e67bc3635679ca93d",
+    "filename": "hast-util-from-dom-5.0.1.tgz",
+    "source": "https://registry.npmjs.org/hast-util-from-dom/-/hast-util-from-dom-5.0.1.tgz",
+    "integrity": "sha512-N+LqofjR2zuzTjCPzyDUdSshy4Ma6li7p/c3pA78uTwzFgENbgbUrm2ugwsOdcjI1muO+o6Dgzp9p8WHtn/39Q=="
+  },
+  {
+    "name": "hast-util-parse-selector",
+    "version": "4.0.0",
+    "platform": "linux-64",
+    "digest": "df79b69d2c5a494758576fe4016f1082aecb7ae1cde7cb908ad539ba4d8d8884",
+    "filename": "hast-util-parse-selector-4.0.0.tgz",
+    "source": "https://registry.npmjs.org/hast-util-parse-selector/-/hast-util-parse-selector-4.0.0.tgz",
+    "integrity": "sha512-wkQCkSYoOGCRKERFWcxMVMOcYE2K1AaNLU8DXS9arxnLOUEWbOXKXiJUNzEpqZ3JOKpnha3jkFrumEjVliDe7A=="
+  },
+  {
+    "name": "hast-util-to-estree",
+    "version": "3.1.4",
+    "platform": "linux-64",
+    "digest": "853b99c1a55415527887f8b765c982670dd80d90a3cc432dca979f8197be1d09",
+    "filename": "hast-util-to-estree-3.1.4.tgz",
+    "source": "https://registry.npmjs.org/hast-util-to-estree/-/hast-util-to-estree-3.1.4.tgz",
+    "integrity": "sha512-b080gf38/moeormLjEvc4NrFU1al+QR5U52YSKIVT0ETpTGNtt3gYeUNnOILZtoFtXG7DnzKFAaUAd3bQNc4HA=="
+  },
+  {
+    "name": "hast-util-to-html",
+    "version": "9.0.7",
+    "platform": "linux-64",
+    "digest": "82d358c1823dab9d58851112a1e87b740dd66d1932c306c80620ffc33303f404",
+    "filename": "hast-util-to-html-9.0.7.tgz",
+    "source": "https://registry.npmjs.org/hast-util-to-html/-/hast-util-to-html-9.0.7.tgz",
+    "integrity": "sha512-HYNDA3qdnzUPitY/LcQm1nWs8z0cWFNH1Nz09jdI/tXifAqF7h3+jrLl4S/b9Mi4VSjn0Dsn54ctuTV6zhBthA=="
+  },
+  {
+    "name": "hast-util-to-jsx-runtime",
+    "version": "2.3.7",
+    "platform": "linux-64",
+    "digest": "8ad3f8b27948a58878e2a7798159d57cf91f7630ed933aafd4602b65b1ce5da3",
+    "filename": "hast-util-to-jsx-runtime-2.3.7.tgz",
+    "source": "https://registry.npmjs.org/hast-util-to-jsx-runtime/-/hast-util-to-jsx-runtime-2.3.7.tgz",
+    "integrity": "sha512-F7DNV2NMcTxA4GqPVHnXzX+mpoPHAIY9rJAVH3CZ1FdBZOcBUEjUuvMkMpHVs/sicEtznh9tMGj5WUR9S4E2rg=="
+  },
+  {
+    "name": "hast-util-whitespace",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "673f97f5bba3cac0184726f519a5750273e4434b839a769f4fbf09e4b4da2ceb",
+    "filename": "hast-util-whitespace-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/hast-util-whitespace/-/hast-util-whitespace-3.0.0.tgz",
+    "integrity": "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="
+  },
+  {
+    "name": "hastscript",
+    "version": "9.0.3",
+    "platform": "linux-64",
+    "digest": "7b188413457d96f839985bc308522f0b22e4aefefb52c8e1d09f321ac4ef80f4",
+    "filename": "hastscript-9.0.3.tgz",
+    "source": "https://registry.npmjs.org/hastscript/-/hastscript-9.0.3.tgz",
+    "integrity": "sha512-1ALZXSmCGmW3h8AMz4R4+QKSKFi7sNgXLVwmwB8FYVtl1CwQ3WDkSAEY/d5tp1g/vbQgq2s1WlHgfO3jbw1TsA=="
+  },
+  {
+    "name": "html-void-elements",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "301b6ef51a58d296bb3f837c4840211025a7e541f304d4a379e6062e45373530",
+    "filename": "html-void-elements-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/html-void-elements/-/html-void-elements-3.0.0.tgz",
+    "integrity": "sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg=="
+  },
+  {
+    "name": "import-meta-resolve",
+    "version": "4.2.0",
+    "platform": "linux-64",
+    "digest": "89d5895c64d5b1099df79ba1f6cf3f054fd0265cb5e17acb94de84d46bc01085",
+    "filename": "import-meta-resolve-4.2.0.tgz",
+    "source": "https://registry.npmjs.org/import-meta-resolve/-/import-meta-resolve-4.2.0.tgz",
+    "integrity": "sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg=="
+  },
+  {
+    "name": "inline-style-parser",
+    "version": "0.2.9",
+    "platform": "linux-64",
+    "digest": "f3b563be8b03ad2ab099d32ae18028f56555e2900263e0d2be2034df7c71d7ff",
+    "filename": "inline-style-parser-0.2.9.tgz",
+    "source": "https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.2.9.tgz",
+    "integrity": "sha512-IttN8BqKLxzUrnTqHI+/hwAJQItBAUjdoHERCDv+oOuX48VP6bzW8+QjOXSfoevzq3YrYAwX1uLHp8TqO9yIeg=="
+  },
+  {
+    "name": "is-alphabetical",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "85dddfd165e6ac37b3229c3b1c181b92d1fdde68fd5a46acf8b14696c9729f81",
+    "filename": "is-alphabetical-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz",
+    "integrity": "sha512-FWyyY60MeTNyeSRpkM2Iry0G9hpr7/9kD40mD/cGQEuilcZYS4okz8SN2Q6rLCJ8gbCt6fN+rC+6tMGS99LaxQ=="
+  },
+  {
+    "name": "is-alphanumerical",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "b6f98de1bfab7ed76025357018b57593bacd2d177985cd04bbd2a5059d3ea92b",
+    "filename": "is-alphanumerical-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/is-alphanumerical/-/is-alphanumerical-2.0.1.tgz",
+    "integrity": "sha512-hmbYhX/9MUMF5uh7tOXyK/n0ZvWpad5caBA17GsC6vyuCqaWliRG5K1qS9inmUhEMaOBIW7/whAnSwveW/LtZw=="
+  },
+  {
+    "name": "is-decimal",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "62b6375ccb0869ca7c26ccb1e5049de4c4f272157894360b50cf8466fc4c1beb",
+    "filename": "is-decimal-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz",
+    "integrity": "sha512-AAB9hiomQs5DXWcRB1rqsxGUstbRroFOPPVAomNk/3XHR5JyEZChOyTWe2oayKnsSsr/kcGqF+z6yuH6HHpN0A=="
+  },
+  {
+    "name": "is-hexadecimal",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "6234c672b1134b6ebc8b162eb119a4b1beebc6cd9217bdc66b2b9822570f8d81",
+    "filename": "is-hexadecimal-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/is-hexadecimal/-/is-hexadecimal-2.0.1.tgz",
+    "integrity": "sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg=="
+  },
+  {
+    "name": "is-plain-obj",
+    "version": "4.1.0",
+    "platform": "linux-64",
+    "digest": "c71d874f7ab7cd560329b080ce790f9768dea503337fe2e2719a18e28be621f7",
+    "filename": "is-plain-obj-4.1.0.tgz",
+    "source": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz",
+    "integrity": "sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg=="
+  },
+  {
+    "name": "jiti",
+    "version": "2.7.0",
+    "platform": "linux-64",
+    "digest": "8dd0d365fb49c0e7cc42d6a00df6fb2da9056fc24492094346fc34ecdbcf28ca",
+    "filename": "jiti-2.7.0.tgz",
+    "source": "https://registry.npmjs.org/jiti/-/jiti-2.7.0.tgz",
+    "integrity": "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ=="
+  },
+  {
+    "name": "lightningcss",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "d492f4278bb7234ceaa3c2638ef944e108ea17a23db7c6a2367c14fa725598cf",
+    "filename": "lightningcss-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz",
+    "integrity": "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA=="
+  },
+  {
+    "name": "lightningcss-android-arm64",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "e6fd2befa439a4934dd50a9283820a7b95725246a3251c60588f074aff20509a",
+    "filename": "lightningcss-android-arm64-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz",
+    "integrity": "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg=="
+  },
+  {
+    "name": "lightningcss-darwin-arm64",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "06e9d271513d7e3f08e680d5e48bb70543c13161ff41bc5b56934726d9a2e913",
+    "filename": "lightningcss-darwin-arm64-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz",
+    "integrity": "sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg=="
+  },
+  {
+    "name": "lightningcss-darwin-x64",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "c0b555fe6ec4c5c660503b1e87aad7ac90ba5af1e2cb1742155d485a39d5b973",
+    "filename": "lightningcss-darwin-x64-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz",
+    "integrity": "sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ=="
+  },
+  {
+    "name": "lightningcss-freebsd-x64",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "828e9a915d504a2796bdbe56643397d3ac639bf9abc629ba11163e7b7ef150a6",
+    "filename": "lightningcss-freebsd-x64-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz",
+    "integrity": "sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg=="
+  },
+  {
+    "name": "lightningcss-linux-arm-gnueabihf",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "b2a0af78c27da36a2449c2fe71eb3730e6c40d7aaab20bdc3689282432bb3117",
+    "filename": "lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+    "integrity": "sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ=="
+  },
+  {
+    "name": "lightningcss-linux-arm64-gnu",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "257b51498dfd90fc99b87afd28408ff9b53162e521db4e06a493e356b8536711",
+    "filename": "lightningcss-linux-arm64-gnu-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz",
+    "integrity": "sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg=="
+  },
+  {
+    "name": "lightningcss-linux-arm64-musl",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "048a00d8ef519a413e01907a5a50e01d7c4e86ddcde49a5020eed7747196b9f6",
+    "filename": "lightningcss-linux-arm64-musl-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz",
+    "integrity": "sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ=="
+  },
+  {
+    "name": "lightningcss-linux-x64-gnu",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "fd485dfd57082c4ef864dd867fa87fd8e1a9b5d58ee85c2b76e28e42c8f3e1d3",
+    "filename": "lightningcss-linux-x64-gnu-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz",
+    "integrity": "sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg=="
+  },
+  {
+    "name": "lightningcss-linux-x64-musl",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "f3a1a10f3c393db5ce03438035b94fcd48bc7b7b52bb97f76a3ed52784624441",
+    "filename": "lightningcss-linux-x64-musl-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
+    "integrity": "sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw=="
+  },
+  {
+    "name": "lightningcss-win32-arm64-msvc",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "9c211ef0a63a92626091f7c0a97b0ddb39b4278da5b11d13512b7eed9680bd7d",
+    "filename": "lightningcss-win32-arm64-msvc-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz",
+    "integrity": "sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA=="
+  },
+  {
+    "name": "lightningcss-win32-x64-msvc",
+    "version": "1.33.0",
+    "platform": "linux-64",
+    "digest": "feb506faf3bdf4139826f521777c71b53c355f8eb6bcdd3220e16c5e131f1197",
+    "filename": "lightningcss-win32-x64-msvc-1.33.0.tgz",
+    "source": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz",
+    "integrity": "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA=="
+  },
+  {
+    "name": "longest-streak",
+    "version": "3.1.0",
+    "platform": "linux-64",
+    "digest": "384446c12b28a0f29cd68b22871cff7c1001fdca5c173930e4eeb4811de210f6",
+    "filename": "longest-streak-3.1.0.tgz",
+    "source": "https://registry.npmjs.org/longest-streak/-/longest-streak-3.1.0.tgz",
+    "integrity": "sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g=="
+  },
+  {
+    "name": "lucide-react",
+    "version": "1.89.0",
+    "platform": "linux-64",
+    "digest": "9520d59643eaea466c461d4a125d1c2101aaaf64c1a8444bc59c0e8faa080205",
+    "filename": "lucide-react-1.89.0.tgz",
+    "source": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.89.0.tgz",
+    "integrity": "sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A=="
+  },
+  {
+    "name": "magic-string",
+    "version": "1.4.5",
+    "platform": "linux-64",
+    "digest": "2e945a13692fa8ad6bbfa159874fe4f7a12d7e04b7e5c0df5fd29c97fe7022e0",
+    "filename": "magic-string-1.4.5.tgz",
+    "source": "https://registry.npmjs.org/magic-string/-/magic-string-1.4.5.tgz",
+    "integrity": "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="
+  },
+  {
+    "name": "markdown-extensions",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "9f1edb0a3630aab51c113d9bb8ba4f1fe6310c1d6b7812dc1dbf88cef228b9b0",
+    "filename": "markdown-extensions-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/markdown-extensions/-/markdown-extensions-2.0.0.tgz",
+    "integrity": "sha512-o5vL7aDWatOTX8LzaS1WMoaoxIiLRQJuIKKe2wAw6IeULDHaqbiqiggmx+pKvZDb1Sj+pE46Sn1T7lCqfFtg1Q=="
+  },
+  {
+    "name": "markdown-table",
+    "version": "3.1.0",
+    "platform": "linux-64",
+    "digest": "da4361f20f3d772e763bb38896e4d42b5e89c9aa1a75a490af30ef29a526e910",
+    "filename": "markdown-table-3.1.0.tgz",
+    "source": "https://registry.npmjs.org/markdown-table/-/markdown-table-3.1.0.tgz",
+    "integrity": "sha512-xpeSCdM+B+6P3ncfgaB7FoDbtJ30xAe6Z18TGT7AgXJsHqCElCICZovQqdRMm7kHgpTyYv36EupqewoFFSB8vw=="
+  },
+  {
+    "name": "mdast-util-find-and-replace",
+    "version": "3.0.5",
+    "platform": "linux-64",
+    "digest": "2679199747f8999b4fc68206848d692ebb5a02b4ad5ecd2421dffa2ddc26f061",
+    "filename": "mdast-util-find-and-replace-3.0.5.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.5.tgz",
+    "integrity": "sha512-of3wZLEBWpK8mSYy8wmKnwyxfUKjhCkXxGLz45DVBqfcahTP37LscCK+0oAZh+ReZ5OunPDkB2zdGMIxrojLhw=="
+  },
+  {
+    "name": "mdast-util-from-markdown",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "cd8c31a2d16c256c340322f19ad6673353ef2cd498ba0fca6dead0a310e90ced",
+    "filename": "mdast-util-from-markdown-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-from-markdown/-/mdast-util-from-markdown-2.1.0.tgz",
+    "integrity": "sha512-KRLgmPaP2H1ul2bpoJkOS+9pAcDAAj9Nu1mqLnh8NLeJG5tlvj42TH80PIGBpROWlRXLk0lDrWNuZCFy/tsB4A=="
+  },
+  {
+    "name": "mdast-util-gfm",
+    "version": "3.1.0",
+    "platform": "linux-64",
+    "digest": "96204c6cdf253e43ee1431b88c7e46015a26d2b6d1d688a0153ce96eaecbe642",
+    "filename": "mdast-util-gfm-3.1.0.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-gfm/-/mdast-util-gfm-3.1.0.tgz",
+    "integrity": "sha512-0ulfdQOM3ysHhCJ1p06l0b0VKlhU0wuQs3thxZQagjcjPrlFRqY215uZGHHJan9GEAXd9MbfPjFJz+qMkVR6zQ=="
+  },
+  {
+    "name": "mdast-util-gfm-autolink-literal",
+    "version": "2.1.2",
+    "platform": "linux-64",
+    "digest": "7393e420e3785f9555c1a302a2d28ca65089e584abaef0b6fedf01c63cc04f48",
+    "filename": "mdast-util-gfm-autolink-literal-2.1.2.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.1.2.tgz",
+    "integrity": "sha512-rAlbZBGZfv2YRr6lSFGHTN305KkNawOYRRlbldFyPHnTlHJZwlGdzVwyIDvr3fxbhRbmJOSZc06c8H5Fgfu8Ng=="
+  },
+  {
+    "name": "mdast-util-gfm-footnote",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "d4d26b4257e56dffa0499654e3e812bee7490c71422ddfc0972e1b30930f117b",
+    "filename": "mdast-util-gfm-footnote-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-gfm-footnote/-/mdast-util-gfm-footnote-2.1.0.tgz",
+    "integrity": "sha512-sqpDWlsHn7Ac9GNZQMeUzPQSMzR6Wv0WKRNvQRg0KqHh02fpTz69Qc1QSseNX29bhz1ROIyNyxExfawVKTm1GQ=="
+  },
+  {
+    "name": "mdast-util-gfm-strikethrough",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "624f42cf32ab405c198e77b889ec4c8269d93d6ed8f4d9a47356c78e5fb50a46",
+    "filename": "mdast-util-gfm-strikethrough-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-gfm-strikethrough/-/mdast-util-gfm-strikethrough-2.0.1.tgz",
+    "integrity": "sha512-OuJHqvr455pwu2OaOrir7dbzqs4jlWKOtlu9L6GjcIjjQwNyw02VntQsr/Ek6/A13vgnXfUhBekWRUP1OkNivw=="
+  },
+  {
+    "name": "mdast-util-gfm-table",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "23942e7674e325858e90928d2e6c1c84f7b6fac3d4d1accd682af8542a5b7f9f",
+    "filename": "mdast-util-gfm-table-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-gfm-table/-/mdast-util-gfm-table-2.0.1.tgz",
+    "integrity": "sha512-fiIjPrAy4kz68/eFbPHhsiWDGHhqUSVoU1XsfLM5DsEPXw7MxgiVVyulUggFRckVWeT1KXQXkg5vm3kv4oMSOA=="
+  },
+  {
+    "name": "mdast-util-gfm-task-list-item",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "fe233f6425828acfdde196d6ebb5ebe272e34bed5c95972226362824ba515ff7",
+    "filename": "mdast-util-gfm-task-list-item-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-gfm-task-list-item/-/mdast-util-gfm-task-list-item-2.0.1.tgz",
+    "integrity": "sha512-jXVO1hvB2hs82g1esi7I9nIJDqiijbQLIyH2jDUb5s7jIAZMr/79h0VHSq7XHKTqpLARRm+DDNjduB7S9+6XZA=="
+  },
+  {
+    "name": "mdast-util-mdx",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "4809428758bf3ed9e87c869786c216717e23df4242ad19d11f54bd12c0466941",
+    "filename": "mdast-util-mdx-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-mdx/-/mdast-util-mdx-3.0.0.tgz",
+    "integrity": "sha512-JfbYLAW7XnYTTbUsmpu0kdBUVe+yKVJZBItEjwyYJiDJuZ9w4eeaqks4HQO+R7objWgS2ymV60GYpI14Ug554w=="
+  },
+  {
+    "name": "mdast-util-mdx-expression",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "e63aaa9cf6caedaf03662caa66ac1d93943b9c6ff8b7484dcb0d1f03e8382d7b",
+    "filename": "mdast-util-mdx-expression-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-mdx-expression/-/mdast-util-mdx-expression-2.0.1.tgz",
+    "integrity": "sha512-J6f+9hUp+ldTZqKRSg7Vw5V6MqjATc+3E4gf3CFNcuZNWD8XdyI6zQ8GqH7f8169MM6P7hMBRDVGnn7oHB9kXQ=="
+  },
+  {
+    "name": "mdast-util-mdx-jsx",
+    "version": "3.2.2",
+    "platform": "linux-64",
+    "digest": "9482d9ac74fdabf555cdecfb05bddf765bafdfe3e6e15fdfa6c597961bb49e99",
+    "filename": "mdast-util-mdx-jsx-3.2.2.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-mdx-jsx/-/mdast-util-mdx-jsx-3.2.2.tgz",
+    "integrity": "sha512-/0FHaZMv2fSjIL3z/NYmXnQTSdzYyamPpI1BXpSCngTUqpSvMNIlERa26ABz+Z6UFQbrh3I5Yhzp448WZsPfMA=="
+  },
+  {
+    "name": "mdast-util-mdxjs-esm",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "f62f301b48a383c8b6ff03e2a7091cfa96925af18de733cd59c1dad124dc7606",
+    "filename": "mdast-util-mdxjs-esm-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-mdxjs-esm/-/mdast-util-mdxjs-esm-2.0.1.tgz",
+    "integrity": "sha512-EcmOpxsZ96CvlP03NghtH1EsLtr0n9Tm4lPUJUBccV9RwUOneqSycg19n5HGzCf+10LozMRSObtVr3ee1WoHtg=="
+  },
+  {
+    "name": "mdast-util-phrasing",
+    "version": "4.1.0",
+    "platform": "linux-64",
+    "digest": "001c22ccbb8f66b889e468ba33c86df25aaf9e2cea1ee1d827fb172431f09835",
+    "filename": "mdast-util-phrasing-4.1.0.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-phrasing/-/mdast-util-phrasing-4.1.0.tgz",
+    "integrity": "sha512-TqICwyvJJpBwvGAMZjj4J2n0X8QWp21b9l0o7eXyVJ25YNWYbJDVIyD1bZXE6WtV6RmKJVYmQAKWa0zWOABz2w=="
+  },
+  {
+    "name": "mdast-util-to-hast",
+    "version": "13.2.2",
+    "platform": "linux-64",
+    "digest": "68c085b8ccaa82fd55898a7920ed168c991d4c75eeeb7313d43d57817867b956",
+    "filename": "mdast-util-to-hast-13.2.2.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-to-hast/-/mdast-util-to-hast-13.2.2.tgz",
+    "integrity": "sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg=="
+  },
+  {
+    "name": "mdast-util-to-markdown",
+    "version": "2.2.6",
+    "platform": "linux-64",
+    "digest": "66183b71494fb4ed6320a9e36d1f4a111a6f41028d0228f6e2ef99c4821ef7f2",
+    "filename": "mdast-util-to-markdown-2.2.6.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.2.6.tgz",
+    "integrity": "sha512-GDbyC4afP2aT/HEji0xCZw2EC3rx38tYMXPPM9nMPEVd9VF1876GjqxxIgne6IwrmywDRbMv4p1+uBNrmmAROA=="
+  },
+  {
+    "name": "mdast-util-to-string",
+    "version": "4.0.0",
+    "platform": "linux-64",
+    "digest": "bbfe70a5652305df7e8e484f674975c69bddbbad048ced52dc71835e64bba37a",
+    "filename": "mdast-util-to-string-4.0.0.tgz",
+    "source": "https://registry.npmjs.org/mdast-util-to-string/-/mdast-util-to-string-4.0.0.tgz",
+    "integrity": "sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg=="
+  },
+  {
+    "name": "mdn-data",
+    "version": "2.27.1",
+    "platform": "linux-64",
+    "digest": "63985bd4ce64e9a0142d70465c3a7f54c488f3ef6da3f9512d54a728cde46870",
+    "filename": "mdn-data-2.27.1.tgz",
+    "source": "https://registry.npmjs.org/mdn-data/-/mdn-data-2.27.1.tgz",
+    "integrity": "sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ=="
+  },
+  {
+    "name": "micromark",
+    "version": "4.0.3",
+    "platform": "linux-64",
+    "digest": "2f3f1e4dfc15279ffd246cb739200dd7ce823d047d9648938c3e3ee50be5ee02",
+    "filename": "micromark-4.0.3.tgz",
+    "source": "https://registry.npmjs.org/micromark/-/micromark-4.0.3.tgz",
+    "integrity": "sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw=="
+  },
+  {
+    "name": "micromark-core-commonmark",
+    "version": "2.0.4",
+    "platform": "linux-64",
+    "digest": "84979e673035ced9448b39f2c6eabc9d6d543b53ec211d1be77fedf72564a5eb",
+    "filename": "micromark-core-commonmark-2.0.4.tgz",
+    "source": "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.4.tgz",
+    "integrity": "sha512-wxEeE8v8XVvOrxn1TZj74qYhAtTQsSqufHVS3uNVyT1MupXxhyaHk8/9xDNPh9BmL77QNDgWTkZ3RsYHB2ry7w=="
+  },
+  {
+    "name": "micromark-extension-gfm",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "35f3336120e336f7bf4737a93ca90b5549a353efc9496a31feec97215b756cf1",
+    "filename": "micromark-extension-gfm-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm/-/micromark-extension-gfm-3.0.0.tgz",
+    "integrity": "sha512-vsKArQsicm7t0z2GugkCKtZehqUm31oeGBV/KVSorWSy8ZlNAv7ytjFhvaryUiCUJYqs+NoE6AFhpQvBTM6Q4w=="
+  },
+  {
+    "name": "micromark-extension-gfm-autolink-literal",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "c26bf2024d0741030b554cd784413776291ab4904c1ab45a55fb98e66e5cc3bf",
+    "filename": "micromark-extension-gfm-autolink-literal-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/-/micromark-extension-gfm-autolink-literal-2.1.0.tgz",
+    "integrity": "sha512-oOg7knzhicgQ3t4QCjCWgTmfNhvQbDDnJeVu9v81r7NltNCVmhPy1fJRX27pISafdjL+SVc4d3l48Gb6pbRypw=="
+  },
+  {
+    "name": "micromark-extension-gfm-footnote",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "a1b9858641efe4ddabf48062397663f9de3fdea1fb43b4c34faa9987eb6f2f8a",
+    "filename": "micromark-extension-gfm-footnote-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm-footnote/-/micromark-extension-gfm-footnote-2.1.0.tgz",
+    "integrity": "sha512-/yPhxI1ntnDNsiHtzLKYnE3vf9JZ6cAisqVDauhp4CEHxlb4uoOTxOCJ+9s51bIB8U1N1FJ1RXOKTIlD5B/gqw=="
+  },
+  {
+    "name": "micromark-extension-gfm-strikethrough",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "e3d9e7b8ee5d45c4c49835d2172492a5bb34f304dc5efbb68294f69a16d1c762",
+    "filename": "micromark-extension-gfm-strikethrough-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm-strikethrough/-/micromark-extension-gfm-strikethrough-2.1.0.tgz",
+    "integrity": "sha512-ADVjpOOkjz1hhkZLlBiYA9cR2Anf8F4HqZUO6e5eDcPQd0Txw5fxLzzxnEkSkfnD0wziSGiv7sYhk/ktvbf1uw=="
+  },
+  {
+    "name": "micromark-extension-gfm-table",
+    "version": "2.1.2",
+    "platform": "linux-64",
+    "digest": "8398e26854cb955c07dfe6394203b9a491d4b77d0a23166102b7acd6030a63e1",
+    "filename": "micromark-extension-gfm-table-2.1.2.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm-table/-/micromark-extension-gfm-table-2.1.2.tgz",
+    "integrity": "sha512-pRzm4kDTu0MjlmBkxmS9yYhw60nncfcEwu9NNdPFSQEFXS95ZKyIIyTSHu/o3ReBUrLKYEq+7YaXCRn/bPB4MA=="
+  },
+  {
+    "name": "micromark-extension-gfm-tagfilter",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "576e1be7c054b25c378e084482bc7fdd05c1a213b544866220b27fed82784128",
+    "filename": "micromark-extension-gfm-tagfilter-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm-tagfilter/-/micromark-extension-gfm-tagfilter-2.0.0.tgz",
+    "integrity": "sha512-xHlTOmuCSotIA8TW1mDIM6X2O1SiX5P9IuDtqGonFhEK0qgRI4yeC6vMxEV2dgyr2TiD+2PQ10o+cOhdVAcwfg=="
+  },
+  {
+    "name": "micromark-extension-gfm-task-list-item",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "2af93a84aca7141d88f8967be748a2f84d5ac6dc7cdb14a62edcbbd8a27b11af",
+    "filename": "micromark-extension-gfm-task-list-item-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-gfm-task-list-item/-/micromark-extension-gfm-task-list-item-2.1.0.tgz",
+    "integrity": "sha512-qIBZhqxqI6fjLDYFTBIa4eivDMnP+OZqsNwmQ3xNLE4Cxwc+zfQEfbs6tzAo2Hjq+bh6q5F+Z8/cksrLFYWQQw=="
+  },
+  {
+    "name": "micromark-extension-mdx-expression",
+    "version": "3.0.1",
+    "platform": "linux-64",
+    "digest": "389dbd68db8764cbb075ea499112ff641aa47038554276091145879d0ab2650a",
+    "filename": "micromark-extension-mdx-expression-3.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-mdx-expression/-/micromark-extension-mdx-expression-3.0.1.tgz",
+    "integrity": "sha512-dD/ADLJ1AeMvSAKBwO22zG22N4ybhe7kFIZ3LsDI0GlsNr2A3KYxb0LdC1u5rj4Nw+CHKY0RVdnHX8vj8ejm4Q=="
+  },
+  {
+    "name": "micromark-extension-mdx-jsx",
+    "version": "3.0.2",
+    "platform": "linux-64",
+    "digest": "1f9912c1b090ea4919e443f3bf82de8bc15ff77060d01686ab437dc2951f9f44",
+    "filename": "micromark-extension-mdx-jsx-3.0.2.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-mdx-jsx/-/micromark-extension-mdx-jsx-3.0.2.tgz",
+    "integrity": "sha512-e5+q1DjMh62LZAJOnDraSSbDMvGJ8x3cbjygy2qFEi7HCeUT4BDKCvMozPozcD6WmOt6sVvYDNBKhFSz3kjOVQ=="
+  },
+  {
+    "name": "micromark-extension-mdx-md",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "11c153f75cc8d3b1ef38593112d06a188493e3b6db33e2a69d04d98900361c87",
+    "filename": "micromark-extension-mdx-md-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-mdx-md/-/micromark-extension-mdx-md-2.0.0.tgz",
+    "integrity": "sha512-EpAiszsB3blw4Rpba7xTOUptcFeBFi+6PY8VnJ2hhimH+vCQDirWgsMpz7w1XcZE7LVrSAUGb9VJpG9ghlYvYQ=="
+  },
+  {
+    "name": "micromark-extension-mdxjs",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "bde1dd9bf5cd672596902ee91e4f095cba5ba9e94a47363ccd3864c398203e86",
+    "filename": "micromark-extension-mdxjs-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-mdxjs/-/micromark-extension-mdxjs-3.0.0.tgz",
+    "integrity": "sha512-A873fJfhnJ2siZyUrJ31l34Uqwy4xIFmvPY1oj+Ean5PHcPBYzEsvqvWGaWcfEIr11O5Dlw3p2y0tZWpKHDejQ=="
+  },
+  {
+    "name": "micromark-extension-mdxjs-esm",
+    "version": "3.0.0",
+    "platform": "linux-64",
+    "digest": "75e9a0e6e0dcdcd315ddfcc373ad51e33181ba3b4f9e81f5b5b26c809b06d5a0",
+    "filename": "micromark-extension-mdxjs-esm-3.0.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-extension-mdxjs-esm/-/micromark-extension-mdxjs-esm-3.0.0.tgz",
+    "integrity": "sha512-DJFl4ZqkErRpq/dAPyeWp15tGrcrrJho1hKK5uBS70BCtfrIFg81sqcTVu3Ta+KD1Tk5vAtBNElWxtAa+m8K9A=="
+  },
+  {
+    "name": "micromark-factory-destination",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "b4acd1721e4756a61f2482c3424344b8b01bdbf79180cf6e411ed491887bd8db",
+    "filename": "micromark-factory-destination-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-factory-destination/-/micromark-factory-destination-2.0.1.tgz",
+    "integrity": "sha512-Xe6rDdJlkmbFRExpTOmRj9N3MaWmbAgdpSrBQvCFqhezUn4AHqJHbaEnfbVYYiexVSs//tqOdY/DxhjdCiJnIA=="
+  },
+  {
+    "name": "micromark-factory-label",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "c65fb436893844fb5be29814dc2528a596236423c4c7e5b1130cd49b5bae8c1d",
+    "filename": "micromark-factory-label-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-factory-label/-/micromark-factory-label-2.0.1.tgz",
+    "integrity": "sha512-VFMekyQExqIW7xIChcXn4ok29YE3rnuyveW3wZQWWqF4Nv9Wk5rgJ99KzPvHjkmPXF93FXIbBp6YdW3t71/7Vg=="
+  },
+  {
+    "name": "micromark-factory-mdx-expression",
+    "version": "2.0.3",
+    "platform": "linux-64",
+    "digest": "0da4ea8778e8366209ba0c8ea48fe498366fccebc95462feca809b860da498dc",
+    "filename": "micromark-factory-mdx-expression-2.0.3.tgz",
+    "source": "https://registry.npmjs.org/micromark-factory-mdx-expression/-/micromark-factory-mdx-expression-2.0.3.tgz",
+    "integrity": "sha512-kQnEtA3vzucU2BkrIa8/VaSAsP+EJ3CKOvhMuJgOEGg9KDC6OAY6nSnNDVRiVNRqj7Y4SlSzcStaH/5jge8JdQ=="
+  },
+  {
+    "name": "micromark-factory-space",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "5218d07cfd00f867e94f4197c9aac409fb8ea17c26ab38a124f9dd79ba8b8a3d",
+    "filename": "micromark-factory-space-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-factory-space/-/micromark-factory-space-2.1.0.tgz",
+    "integrity": "sha512-fS8hnLIjnjvdQIj39Geug8wWsR0HrYZ43KShKxNfwT7t2LOHo/LbWZEzEaSOjwtjdCsjoE6syHhonEzW0zv0+Q=="
+  },
+  {
+    "name": "micromark-factory-title",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "2e247f3d7ddef39cde036ee828a66ec410059b3963ce3e376160e48011f257b0",
+    "filename": "micromark-factory-title-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-factory-title/-/micromark-factory-title-2.0.1.tgz",
+    "integrity": "sha512-5bZ+3CjhAd9eChYTHsjy6TGxpOFSKgKKJPJxr293jTbfry2KDoWkhBb6TcPVB4NmzaPhMs1Frm9AZH7OD4Cjzw=="
+  },
+  {
+    "name": "micromark-factory-whitespace",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "57dc50841f76fac5cf46e093b8325397079e10406febebb6c58a58e1528a4fec",
+    "filename": "micromark-factory-whitespace-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-factory-whitespace/-/micromark-factory-whitespace-2.0.1.tgz",
+    "integrity": "sha512-Ob0nuZ3PKt/n0hORHyvoD9uZhr+Za8sFoP+OnMcnWK5lngSzALgQYKMr9RJVOWLqQYuyn6ulqGWSXdwf6F80lQ=="
+  },
+  {
+    "name": "micromark-util-character",
+    "version": "2.1.1",
+    "platform": "linux-64",
+    "digest": "bacefea968d21cedf290ec319ec92e2bc20e4f7b02f62cb4ad1e7b07c5a45185",
+    "filename": "micromark-util-character-2.1.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-character/-/micromark-util-character-2.1.1.tgz",
+    "integrity": "sha512-wv8tdUTJ3thSFFFJKtpYKOYiGP2+v96Hvk4Tu8KpCAsTMs6yi+nVmGh1syvSCsaxz45J6Jbw+9DD6g97+NV67Q=="
+  },
+  {
+    "name": "micromark-util-chunked",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "a7b753059876eda10e9e14c024d1cf6eb3a2eb2021c79ef59fb483d72cda754a",
+    "filename": "micromark-util-chunked-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-chunked/-/micromark-util-chunked-2.0.1.tgz",
+    "integrity": "sha512-QUNFEOPELfmvv+4xiNg2sRYeS/P84pTW0TCgP5zc9FpXetHY0ab7SxKyAQCNCc1eK0459uoLI1y5oO5Vc1dbhA=="
+  },
+  {
+    "name": "micromark-util-classify-character",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "ae1040e3100c019e183e474cb7f174eb436d856013169a0c8783a52519bacced",
+    "filename": "micromark-util-classify-character-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-classify-character/-/micromark-util-classify-character-2.0.1.tgz",
+    "integrity": "sha512-K0kHzM6afW/MbeWYWLjoHQv1sgg2Q9EccHEDzSkxiP/EaagNzCm7T/WMKZ3rjMbvIpvBiZgwR3dKMygtA4mG1Q=="
+  },
+  {
+    "name": "micromark-util-combine-extensions",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "717cb91921ff540a2c776317f31ad005c3c45ec0ae1c188f1b99de621521b4b5",
+    "filename": "micromark-util-combine-extensions-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-combine-extensions/-/micromark-util-combine-extensions-2.0.1.tgz",
+    "integrity": "sha512-OnAnH8Ujmy59JcyZw8JSbK9cGpdVY44NKgSM7E9Eh7DiLS2E9RNQf0dONaGDzEG9yjEl5hcqeIsj4hfRkLH/Bg=="
+  },
+  {
+    "name": "micromark-util-decode-numeric-character-reference",
+    "version": "2.0.2",
+    "platform": "linux-64",
+    "digest": "cd26a08f068727f3cc892e8f2549b85065362bd920506649386c791fe349db98",
+    "filename": "micromark-util-decode-numeric-character-reference-2.0.2.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-decode-numeric-character-reference/-/micromark-util-decode-numeric-character-reference-2.0.2.tgz",
+    "integrity": "sha512-ccUbYk6CwVdkmCQMyr64dXz42EfHGkPQlBj5p7YVGzq8I7CtjXZJrubAYezf7Rp+bjPseiROqe7G6foFd+lEuw=="
+  },
+  {
+    "name": "micromark-util-decode-string",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "09ab2cda2d2f4fec4e3b829042866fa3d619d4c48c895233495a4ac49f325059",
+    "filename": "micromark-util-decode-string-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-decode-string/-/micromark-util-decode-string-2.0.1.tgz",
+    "integrity": "sha512-nDV/77Fj6eH1ynwscYTOsbK7rR//Uj0bZXBwJZRfaLEJ1iGBR6kIfNmlNqaqJf649EP0F3NWNdeJi03elllNUQ=="
+  },
+  {
+    "name": "micromark-util-edit-map",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "da60526f11a9853fdc86c18ceaa8eb7b5058c2537433e66b6ba7cf9d24cac334",
+    "filename": "micromark-util-edit-map-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-edit-map/-/micromark-util-edit-map-1.0.0.tgz",
+    "integrity": "sha512-Pa2ljlsEL6sVwFaYeyrOLSYbQt73JvGbPOYFq+9AElXiSnfI5Q4465RRZ1sHv7lDjDOnGRDDaqPXqClqWK/q1Q=="
+  },
+  {
+    "name": "micromark-util-encode",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "c553824f256f5f99f8f8b172d25caa7b2270ece5a00774cd1dbbc8bf9cd9090a",
+    "filename": "micromark-util-encode-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-encode/-/micromark-util-encode-2.0.1.tgz",
+    "integrity": "sha512-c3cVx2y4KqUnwopcO9b/SCdo2O67LwJJ/UyqGfbigahfegL9myoEFoDYZgkT7f36T0bLrM9hZTAaAyH+PCAXjw=="
+  },
+  {
+    "name": "micromark-util-events-to-acorn",
+    "version": "2.0.3",
+    "platform": "linux-64",
+    "digest": "4eb181e24aa4e9552862215c0dc9b512da2a7bd61b5b46864904dc94a6f3ded4",
+    "filename": "micromark-util-events-to-acorn-2.0.3.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-events-to-acorn/-/micromark-util-events-to-acorn-2.0.3.tgz",
+    "integrity": "sha512-jmsiEIiZ1n7X1Rr5k8wVExBQCg5jy4UXVADItHmNk1zkwEVhBuIUKRu3fqv+hs4nxLISi2DQGlqIOGiFxgbfHg=="
+  },
+  {
+    "name": "micromark-util-html-tag-name",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "9d56df2779bb23785d208136430484ccedca4378bd36976c4793ace4c1cae077",
+    "filename": "micromark-util-html-tag-name-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-html-tag-name/-/micromark-util-html-tag-name-2.0.1.tgz",
+    "integrity": "sha512-2cNEiYDhCWKI+Gs9T0Tiysk136SnR13hhO8yW6BGNyhOC4qYFnwF1nKfD3HFAIXA5c45RrIG1ub11GiXeYd1xA=="
+  },
+  {
+    "name": "micromark-util-normalize-identifier",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "6687cbaaa6a420bad0e5ca2ea0dfaea409ba8dc9e13ca03059291da8b68ceb2d",
+    "filename": "micromark-util-normalize-identifier-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-normalize-identifier/-/micromark-util-normalize-identifier-2.0.1.tgz",
+    "integrity": "sha512-sxPqmo70LyARJs0w2UclACPUUEqltCkJ6PhKdMIDuJ3gSf/Q+/GIe3WKl0Ijb/GyH9lOpUkRAO2wp0GVkLvS9Q=="
+  },
+  {
+    "name": "micromark-util-resolve-all",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "f7c8f03bdbdb16113879dadabc7091aa4277a1c106f202e05af164a917964555",
+    "filename": "micromark-util-resolve-all-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-resolve-all/-/micromark-util-resolve-all-2.0.1.tgz",
+    "integrity": "sha512-VdQyxFWFT2/FGJgwQnJYbe1jjQoNTS4RjglmSjTUlpUMa95Htx9NHeYW4rGDJzbjvCsl9eLjMQwGeElsqmzcHg=="
+  },
+  {
+    "name": "micromark-util-sanitize-uri",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "8fcf4cf2900f807194fc89fb3e4dd5e5b28143cb44e55955a9f31d764264547e",
+    "filename": "micromark-util-sanitize-uri-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-sanitize-uri/-/micromark-util-sanitize-uri-2.0.1.tgz",
+    "integrity": "sha512-9N9IomZ/YuGGZZmQec1MbgxtlgougxTodVwDzzEouPKo3qFWvymFHWcnDi2vzV1ff6kas9ucW+o3yzJK9YB1AQ=="
+  },
+  {
+    "name": "micromark-util-subtokenize",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "10aca3d9ae4d1776f029fa6dbf5d9706291cbafc55ff39ba88141e65b7c59a8b",
+    "filename": "micromark-util-subtokenize-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-subtokenize/-/micromark-util-subtokenize-2.1.0.tgz",
+    "integrity": "sha512-XQLu552iSctvnEcgXw6+Sx75GflAPNED1qx7eBJ+wydBb2KCbRZe+NwvIEEMM83uml1+2WSXpBAcp9IUCgCYWA=="
+  },
+  {
+    "name": "micromark-util-symbol",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "d8d698fae34d4e5bcdc5caf552449dea8aa46709dc76caea815c931cbd61e222",
+    "filename": "micromark-util-symbol-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-symbol/-/micromark-util-symbol-2.0.1.tgz",
+    "integrity": "sha512-vs5t8Apaud9N28kgCrRUdEed4UJ+wWNvicHLPxCa9ENlYuAY31M0ETy5y1vA33YoNPDFTghEbnh6efaE8h4x0Q=="
+  },
+  {
+    "name": "micromark-util-types",
+    "version": "2.0.3",
+    "platform": "linux-64",
+    "digest": "766abb7b986c167f5d00feb235344b491241bb6299a04fe83f027e13239862f9",
+    "filename": "micromark-util-types-2.0.3.tgz",
+    "source": "https://registry.npmjs.org/micromark-util-types/-/micromark-util-types-2.0.3.tgz",
+    "integrity": "sha512-oxB2Ik03hI0gv+VNn9tnh1t1YEe9MDPptViAEgfdf3YQHsn0pzGTgCdlSCJXcwhqm8phaEuM7zeEu3QQzVBrPg=="
+  },
+  {
+    "name": "ms",
+    "version": "2.1.3",
+    "platform": "linux-64",
+    "digest": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6",
+    "filename": "ms-2.1.3.tgz",
+    "source": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+    "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="
+  },
+  {
+    "name": "nanoid",
+    "version": "3.3.20",
+    "platform": "linux-64",
+    "digest": "5ae134779aa22c2c04b691d361bc1f3c004c354e81c7ee166ea1c6e848eedc4f",
+    "filename": "nanoid-3.3.20.tgz",
+    "source": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+    "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ=="
+  },
+  {
+    "name": "napi-windows-process-start-time",
+    "version": "0.1.0",
+    "platform": "linux-64",
+    "digest": "490f38df1e0897cd3f415681393bd598d4b66ffd03cb2e95ead23c6df73f782f",
+    "filename": "napi-windows-process-start-time-0.1.0.tgz",
+    "source": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz",
+    "integrity": "sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw=="
+  },
+  {
+    "name": "next",
+    "version": "16.5.1",
+    "platform": "linux-64",
+    "digest": "35c0fe8dd2536f7347d4b1c75a963db54204cab397977242e6eba3b31b7ce5b1",
+    "filename": "next-16.5.1.tgz",
+    "source": "https://registry.npmjs.org/next/-/next-16.5.1.tgz",
+    "integrity": "sha512-xGxfPz9+YECp/Cc9ayKaIYvAJ9QvsHIcI3EI2dffX0f4XRN6JJTOGuys7zZVvQPfYCC5turaww9qfpUjrhGCHw=="
+  },
+  {
+    "name": "next-themes",
+    "version": "0.4.6",
+    "platform": "linux-64",
+    "digest": "07e1be7d92087c76ac3cfc7b1ecc46cc42963678a48b5d7908f7b64b5db80bb3",
+    "filename": "next-themes-0.4.6.tgz",
+    "source": "https://registry.npmjs.org/next-themes/-/next-themes-0.4.6.tgz",
+    "integrity": "sha512-pZvgD5L0IEvX5/9GWyHMf3m8BKiVQwsCMHfoFosXtXBMnaS0ZnIJ9ST4b4NqLVKDEm8QBxoNNGNaBv2JNF6XNA=="
+  },
+  {
+    "name": "node-fetch-native",
+    "version": "1.6.7",
+    "platform": "linux-64",
+    "digest": "f60116b7c99ef401e3c46ec7d3ad97d66f5ccf1fd45eee9a2d95136c981314a7",
+    "filename": "node-fetch-native-1.6.7.tgz",
+    "source": "https://registry.npmjs.org/node-fetch-native/-/node-fetch-native-1.6.7.tgz",
+    "integrity": "sha512-g9yhqoedzIUm0nTnTqAQvueMPVOuIY16bqgAJJC8XOOubYFNwz6IER9qs0Gq2Xd0+CecCKFjtdDTMA4u4xG06Q=="
+  },
+  {
+    "name": "nostics",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "5a7e03be5d4be0c979804173831b03a7a32f34b0e80d494cd3494976f5bb0eea",
+    "filename": "nostics-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/nostics/-/nostics-1.4.0.tgz",
+    "integrity": "sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA=="
+  },
+  {
+    "name": "npm-to-yarn",
+    "version": "3.2.0",
+    "platform": "linux-64",
+    "digest": "345479db9e306db9be2f06092c08b94e1c8f20b398830502d836b91207c1077f",
+    "filename": "npm-to-yarn-3.2.0.tgz",
+    "source": "https://registry.npmjs.org/npm-to-yarn/-/npm-to-yarn-3.2.0.tgz",
+    "integrity": "sha512-K1HmQeZT2HrjpsR6KgqbN2FAXL2NrJJmNUSD9ck7HGTVu1JKXox8n9SB+tjbU8m8JGLF4OscrroPepew/L7/Xw=="
+  },
+  {
+    "name": "ofetch",
+    "version": "1.5.1",
+    "platform": "linux-64",
+    "digest": "0483ce6fbfce9f9d67eda8d2544bb8677737729b6a1b2fec7c3b8f290b4a51fa",
+    "filename": "ofetch-1.5.1.tgz",
+    "source": "https://registry.npmjs.org/ofetch/-/ofetch-1.5.1.tgz",
+    "integrity": "sha512-2W4oUZlVaqAPAil6FUg/difl6YhqhUR7x2eZY4bQCko22UXg3hptq9KLQdqFClV+Wu85UX7hNtdGTngi/1BxcA=="
+  },
+  {
+    "name": "oniguruma-parser",
+    "version": "0.12.2",
+    "platform": "linux-64",
+    "digest": "c36b254375a4b8c306d72bf3191cd5bff7a6b46d75d0fe4775f48eb68460d6b4",
+    "filename": "oniguruma-parser-0.12.2.tgz",
+    "source": "https://registry.npmjs.org/oniguruma-parser/-/oniguruma-parser-0.12.2.tgz",
+    "integrity": "sha512-6HVa5oIrgMC6aA6WF6XyyqbhRPJrKR02L20+2+zpDtO5QAzGHAUGw5TKQvwi5vctNnRHkJYmjAhRVQF2EKdTQw=="
+  },
+  {
+    "name": "oniguruma-to-es",
+    "version": "4.3.6",
+    "platform": "linux-64",
+    "digest": "9a5cfbc395d460bb3fec9797c5f4d2dec88303f81f222c261f60422740f6058f",
+    "filename": "oniguruma-to-es-4.3.6.tgz",
+    "source": "https://registry.npmjs.org/oniguruma-to-es/-/oniguruma-to-es-4.3.6.tgz",
+    "integrity": "sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA=="
+  },
+  {
+    "name": "oxc-parser",
+    "version": "0.153.0",
+    "platform": "linux-64",
+    "digest": "91a2fb84710292affc43469ebf55b0d3259851b9af050f090d4e397b1a92aefb",
+    "filename": "oxc-parser-0.153.0.tgz",
+    "source": "https://registry.npmjs.org/oxc-parser/-/oxc-parser-0.153.0.tgz",
+    "integrity": "sha512-cEnpyyV1OJRXv++SFNw0z8i+2o/cr88rVLaOYJafELDoHM5yHvCAbwGRLvxuany6SNLcbblSMUyZaGzH+quSYg=="
+  },
+  {
+    "name": "oxc-walker",
+    "version": "1.1.1",
+    "platform": "linux-64",
+    "digest": "6714367964b67166c15df73d59971be4248d4c3c1c10cbd0e72568eaf6d70056",
+    "filename": "oxc-walker-1.1.1.tgz",
+    "source": "https://registry.npmjs.org/oxc-walker/-/oxc-walker-1.1.1.tgz",
+    "integrity": "sha512-Hwd7dq28zu/Er99+bpWp16CGwFrhyalJh0W3JOB7XpPvgWo3MqMi2ksWGKuzzA9zt50mJ2pIUwR5lpAdZ9ACNQ=="
+  },
+  {
+    "name": "package-manager-detector",
+    "version": "1.10.0",
+    "platform": "linux-64",
+    "digest": "f3417257f7303af65c4c267f2ed3a08782ddb97a4a4d5d60998a5403ab4bfe18",
+    "filename": "package-manager-detector-1.10.0.tgz",
+    "source": "https://registry.npmjs.org/package-manager-detector/-/package-manager-detector-1.10.0.tgz",
+    "integrity": "sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ=="
+  },
+  {
+    "name": "parse-entities",
+    "version": "4.0.2",
+    "platform": "linux-64",
+    "digest": "2edcf2a9a2095627bad46b524ae17dff2c97ab4dd13fccc34e2dc407b2a87304",
+    "filename": "parse-entities-4.0.2.tgz",
+    "source": "https://registry.npmjs.org/parse-entities/-/parse-entities-4.0.2.tgz",
+    "integrity": "sha512-GG2AQYWoLgL877gQIKeRPGO1xF9+eG1ujIb5soS5gPvLQ1y2o8FL90w2QWNdf9I361Mpp7726c+lj3U0qK1uGw=="
+  },
+  {
+    "name": "pathe",
+    "version": "2.0.3",
+    "platform": "linux-64",
+    "digest": "6e3b73bc5dbb7f8a108ff5d8459b07da04062e822c662339416525510696df36",
+    "filename": "pathe-2.0.3.tgz",
+    "source": "https://registry.npmjs.org/pathe/-/pathe-2.0.3.tgz",
+    "integrity": "sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w=="
+  },
+  {
+    "name": "perfect-debounce",
+    "version": "2.1.0",
+    "platform": "linux-64",
+    "digest": "2728cf47733e777bcb5c45c643832e8c7aa5185cb61403ea14cbeaa71673d156",
+    "filename": "perfect-debounce-2.1.0.tgz",
+    "source": "https://registry.npmjs.org/perfect-debounce/-/perfect-debounce-2.1.0.tgz",
+    "integrity": "sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g=="
+  },
+  {
+    "name": "picocolors",
+    "version": "1.1.1",
+    "platform": "linux-64",
+    "digest": "d3aedb2807967b7eb37fd11b03b7e3701e725af79c650d0812ff7213f8f882d9",
+    "filename": "picocolors-1.1.1.tgz",
+    "source": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+    "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA=="
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "platform": "linux-64",
+    "digest": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8",
+    "filename": "picomatch-4.0.7.tgz",
+    "source": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+    "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.23",
+    "platform": "linux-64",
+    "digest": "d2cf324ff10baf8c34e1c79309bf2bfe15ee9b6e957f665737b9a9604c0744f1",
+    "filename": "postcss-8.5.23.tgz",
+    "source": "https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz",
+    "integrity": "sha512-g50586zr4bZmwFiTlflMu8E0bDTb5I5gertgwAKmsdUlTQIhZtunzUlD1WSzwcVWPoAVpsrA6vlfCD7oXvRwgg=="
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.34",
+    "platform": "linux-64",
+    "digest": "524cdd605965ab2d602c9b1bc9387a2747b84a6f7ca6bb7dd6462e86168aada8",
+    "filename": "postcss-8.5.34.tgz",
+    "source": "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz",
+    "integrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw=="
+  },
+  {
+    "name": "property-information",
+    "version": "7.2.0",
+    "platform": "linux-64",
+    "digest": "22ab7ee8774c8c3c90086f2fec7d2d4cca7c16ac795596ae16cf326c763606c7",
+    "filename": "property-information-7.2.0.tgz",
+    "source": "https://registry.npmjs.org/property-information/-/property-information-7.2.0.tgz",
+    "integrity": "sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg=="
+  },
+  {
+    "name": "quansync",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "79ff9faf2d1e62ce5fe30b70cbe5718e1bd6a69777f10d0a65a0d209c6da201a",
+    "filename": "quansync-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/quansync/-/quansync-1.0.0.tgz",
+    "integrity": "sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA=="
+  },
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "platform": "linux-64",
+    "digest": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+    "filename": "react-19.3.1.tgz",
+    "source": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+    "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "platform": "linux-64",
+    "digest": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+    "filename": "react-dom-19.3.1.tgz",
+    "source": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+    "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+  },
+  {
+    "name": "react-remove-scroll",
+    "version": "2.7.2",
+    "platform": "linux-64",
+    "digest": "b9c7cc76fbd5cfb209e03b668228d56e14a76afc922434e5964f2d2f36ccf1cc",
+    "filename": "react-remove-scroll-2.7.2.tgz",
+    "source": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+    "integrity": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q=="
+  },
+  {
+    "name": "react-remove-scroll-bar",
+    "version": "2.3.9",
+    "platform": "linux-64",
+    "digest": "56a9b273c9217491f8426cf61c5a67cf03b1e76a56481f90e520429f6832d1f9",
+    "filename": "react-remove-scroll-bar-2.3.9.tgz",
+    "source": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz",
+    "integrity": "sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg=="
+  },
+  {
+    "name": "react-style-singleton",
+    "version": "2.2.3",
+    "platform": "linux-64",
+    "digest": "8cd3380ee25e0ac80060dcee138c61433862a992fc21d665da823efbfe43ff0f",
+    "filename": "react-style-singleton-2.2.3.tgz",
+    "source": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+    "integrity": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ=="
+  },
+  {
+    "name": "readdirp",
+    "version": "5.1.1",
+    "platform": "linux-64",
+    "digest": "935a688197715ea14c184e4a56542d6abe99a75b2c6d805d24a4cdf36514d5a5",
+    "filename": "readdirp-5.1.1.tgz",
+    "source": "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz",
+    "integrity": "sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA=="
+  },
+  {
+    "name": "recma-build-jsx",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "45a55b0633ae903ec5411fcefe2b74842b90ab7e4b1ac95194a92388b0275cb9",
+    "filename": "recma-build-jsx-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/recma-build-jsx/-/recma-build-jsx-1.0.0.tgz",
+    "integrity": "sha512-8GtdyqaBcDfva+GUKDr3nev3VpKAhup1+RvkMvUxURHpW7QyIvk9F5wz7Vzo06CEMSilw6uArgRqhpiUcWp8ew=="
+  },
+  {
+    "name": "recma-jsx",
+    "version": "1.0.1",
+    "platform": "linux-64",
+    "digest": "de0434907774a471503261c92856f5f15fe5e0d216b5ef02d4e5dec5c8582d11",
+    "filename": "recma-jsx-1.0.1.tgz",
+    "source": "https://registry.npmjs.org/recma-jsx/-/recma-jsx-1.0.1.tgz",
+    "integrity": "sha512-huSIy7VU2Z5OLv6oFLosQGGDqPqdO1iq6bWNAdhzMxSJP7RAso4fCZ1cKu8j9YHCZf3TPrq4dw3okhrylgcd7w=="
+  },
+  {
+    "name": "recma-parse",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "3bd60f2ad294e7d0b0900e61bc4e9e7e7815cefeab9da5093808dade49135fcd",
+    "filename": "recma-parse-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/recma-parse/-/recma-parse-1.0.0.tgz",
+    "integrity": "sha512-OYLsIGBB5Y5wjnSnQW6t3Xg7q3fQ7FWbw/vcXtORTnyaSFscOtABg+7Pnz6YZ6c27fG1/aN8CjfwoUEUIdwqWQ=="
+  },
+  {
+    "name": "recma-stringify",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "ed5b3fabc716dea652de84017cca9564c7ae1f1070f41f3cc8f7a9f6a0d8629f",
+    "filename": "recma-stringify-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/recma-stringify/-/recma-stringify-1.0.0.tgz",
+    "integrity": "sha512-cjwII1MdIIVloKvC9ErQ+OgAtwHBmcZ0Bg4ciz78FtbT8In39aAYbaA7zvxQ61xVMSPE8WxhLwLbhif4Js2C+g=="
+  },
+  {
+    "name": "regex",
+    "version": "6.1.0",
+    "platform": "linux-64",
+    "digest": "0ae0b62eb4001fe41323c68de5b817bcaa6a8f4121303c3a642adc05b46dba91",
+    "filename": "regex-6.1.0.tgz",
+    "source": "https://registry.npmjs.org/regex/-/regex-6.1.0.tgz",
+    "integrity": "sha512-6VwtthbV4o/7+OaAF9I5L5V3llLEsoPyq9P1JVXkedTP33c7MfCG0/5NOPcSJn0TzXcG9YUrR0gQSWioew3LDg=="
+  },
+  {
+    "name": "regex-recursion",
+    "version": "6.0.2",
+    "platform": "linux-64",
+    "digest": "0099aee04c6e7f912ae29e2e900bc5b4c3f837836e632a9c358a7e714fca04e6",
+    "filename": "regex-recursion-6.0.2.tgz",
+    "source": "https://registry.npmjs.org/regex-recursion/-/regex-recursion-6.0.2.tgz",
+    "integrity": "sha512-0YCaSCq2VRIebiaUviZNs0cBz1kg5kVS2UKUfNIx8YVs1cN3AV7NTctO5FOKBA+UT2BPJIWZauYHPqJODG50cg=="
+  },
+  {
+    "name": "regex-utilities",
+    "version": "2.3.0",
+    "platform": "linux-64",
+    "digest": "b952edd3197f36694e1e3b72a0f3131c515b256789f98d13d193ee03b2f3ecf5",
+    "filename": "regex-utilities-2.3.0.tgz",
+    "source": "https://registry.npmjs.org/regex-utilities/-/regex-utilities-2.3.0.tgz",
+    "integrity": "sha512-8VhliFJAWRaUiVvREIiW2NXXTmHs4vMNnSzuJVhscgmGav3g9VDxLrQndI3dZZVVdp0ZO/5v0xmX516/7M9cng=="
+  },
+  {
+    "name": "rehype-recma",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "78094a93b225fd2acd46af9189a6c86e3acfc7a0537a8c949a2bb3737f8bcae0",
+    "filename": "rehype-recma-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/rehype-recma/-/rehype-recma-1.0.0.tgz",
+    "integrity": "sha512-lqA4rGUf1JmacCNWWZx0Wv1dHqMwxzsDWYMTowuplHF3xH0N/MmrZ/G3BDZnzAkRmxDadujCjaKM2hqYdCBOGw=="
+  },
+  {
+    "name": "remark",
+    "version": "15.0.1",
+    "platform": "linux-64",
+    "digest": "803cf4fdbae094322ea37b7286294307f0cc72e99ce6b7e2de984027cf3dead9",
+    "filename": "remark-15.0.1.tgz",
+    "source": "https://registry.npmjs.org/remark/-/remark-15.0.1.tgz",
+    "integrity": "sha512-Eht5w30ruCXgFmxVUSlNWQ9iiimq07URKeFS3hNc8cUWy1llX4KDWfyEDZRycMc+znsN9Ux5/tJ/BFdgdOwA3A=="
+  },
+  {
+    "name": "remark-gfm",
+    "version": "4.0.1",
+    "platform": "linux-64",
+    "digest": "a5c7441a02eb0c5f5b0a15b23f04c2a00b9faf698dc3dfb4e5c1a1d0991d4259",
+    "filename": "remark-gfm-4.0.1.tgz",
+    "source": "https://registry.npmjs.org/remark-gfm/-/remark-gfm-4.0.1.tgz",
+    "integrity": "sha512-1quofZ2RQ9EWdeN34S79+KExV1764+wCUGop5CPL1WGdD0ocPpu91lzPGbwWMECpEpd42kJGQwzRfyov9j4yNg=="
+  },
+  {
+    "name": "remark-mdx",
+    "version": "3.1.1",
+    "platform": "linux-64",
+    "digest": "c6970770ff670b7684aa928a5dff0e71a071deb580282449b51b00c67893e085",
+    "filename": "remark-mdx-3.1.1.tgz",
+    "source": "https://registry.npmjs.org/remark-mdx/-/remark-mdx-3.1.1.tgz",
+    "integrity": "sha512-Pjj2IYlUY3+D8x00UJsIOg5BEvfMyeI+2uLPn9VO9Wg4MEtN/VTIq2NEJQfde9PnX15KgtHyl9S0BcTnWrIuWg=="
+  },
+  {
+    "name": "remark-parse",
+    "version": "11.0.0",
+    "platform": "linux-64",
+    "digest": "381d16667f0d394ac045dad61cea875d680a49eae0cbe88a87b0259dc4b2dd33",
+    "filename": "remark-parse-11.0.0.tgz",
+    "source": "https://registry.npmjs.org/remark-parse/-/remark-parse-11.0.0.tgz",
+    "integrity": "sha512-FCxlKLNGknS5ba/1lmpYijMUzX2esxW5xQqjWxw2eHFfS2MSdaHVINFmhjo+qN1WhZhNimq0dZATN9pH0IDrpA=="
+  },
+  {
+    "name": "remark-rehype",
+    "version": "11.1.2",
+    "platform": "linux-64",
+    "digest": "7bb4ca02a6fe89bbfa5e56485bb5086e2cfa13bbbf7455cd29faac20a6eeaa82",
+    "filename": "remark-rehype-11.1.2.tgz",
+    "source": "https://registry.npmjs.org/remark-rehype/-/remark-rehype-11.1.2.tgz",
+    "integrity": "sha512-Dh7l57ianaEoIpzbp0PC9UKAdCSVklD8E5Rpw7ETfbTl3FqcOOgq5q2LVDhgGCkaBv7p24JXikPdvhhmHvKMsw=="
+  },
+  {
+    "name": "remark-stringify",
+    "version": "11.0.0",
+    "platform": "linux-64",
+    "digest": "b2190b6baf1b5e6e1b36f23c24c1658f2dab1a4315370435530cd8f78c390175",
+    "filename": "remark-stringify-11.0.0.tgz",
+    "source": "https://registry.npmjs.org/remark-stringify/-/remark-stringify-11.0.0.tgz",
+    "integrity": "sha512-1OSmLd3awB/t8qdoEOMazZkNsfVTeY4fTsgzcQFdXNq8ToTN4ZGwrMnlda4K6smTFKD+GRV6O48i6Z4iKgPPpw=="
+  },
+  {
+    "name": "rolldown",
+    "version": "1.4.0",
+    "platform": "linux-64",
+    "digest": "319e0723f9e524361b84823a726ffc8922ea7ff3605b6037a47651c0fe9c5253",
+    "filename": "rolldown-1.4.0.tgz",
+    "source": "https://registry.npmjs.org/rolldown/-/rolldown-1.4.0.tgz",
+    "integrity": "sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ=="
+  },
+  {
+    "name": "rou3",
+    "version": "1.0.0",
+    "platform": "linux-64",
+    "digest": "25aec0fa32fbfbb2bbaf801c1db3886bd97389f59344cbcd798a73712cee28e1",
+    "filename": "rou3-1.0.0.tgz",
+    "source": "https://registry.npmjs.org/rou3/-/rou3-1.0.0.tgz",
+    "integrity": "sha512-ySeaQkSrua+ut9g+65I7FHqOFBaY8tV0FmccXItoq0q21se32Q3u4YiW7/RqXSosWgYJaaKwRHXy3BST9PeCNQ=="
+  },
+  {
+    "name": "rxjs",
+    "version": "7.8.2",
+    "platform": "linux-64",
+    "digest": "2312f8ffd9726ffd7bd53ea12c5f13663d09a3dc3326f448c70b88f5ef6fac82",
+    "filename": "rxjs-7.8.2.tgz",
+    "source": "https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz",
+    "integrity": "sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA=="
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "platform": "linux-64",
+    "digest": "302995d590e3c0a11eeb40d1d0f299c1df1800135d599d85cdd5faeb614f32d6",
+    "filename": "scheduler-0.28.0.tgz",
+    "source": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+    "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw=="
+  },
+  {
+    "name": "scroll-into-view-if-needed",
+    "version": "3.2.1",
+    "platform": "linux-64",
+    "digest": "ebf8ee4b3b0c746a15bdc35abdcdf043bdfbf8d0fdfb6b8cfd5ccbb2555fe108",
+    "filename": "scroll-into-view-if-needed-3.2.1.tgz",
+    "source": "https://registry.npmjs.org/scroll-into-view-if-needed/-/scroll-into-view-if-needed-3.2.1.tgz",
+    "integrity": "sha512-dgeJvJhSV9MY6hyhtsivbSxHoZVm+lumsWTObtUdAchJflwOGmKKHNkEpU8pVYMomZ8h/yrfzVQkcPlObQNDWQ=="
+  },
+  {
+    "name": "semver",
+    "version": "7.8.6",
+    "platform": "linux-64",
+    "digest": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+    "filename": "semver-7.8.6.tgz",
+    "source": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
+  },
+  {
+    "name": "sharp",
+    "version": "0.35.6",
+    "platform": "linux-64",
+    "digest": "a25cc735c6353da86410bbdbd2d8de88d66f6bf392cb791f2a70c3b784df2022",
+    "filename": "sharp-0.35.6.tgz",
+    "source": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz",
+    "integrity": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA=="
+  },
+  {
+    "name": "shell-quote",
+    "version": "1.12.0",
+    "platform": "linux-64",
+    "digest": "3cdb295c8aa0565ff782e8e3e482a83caba67110857ac3b74aad4312407898a6",
+    "filename": "shell-quote-1.12.0.tgz",
+    "source": "https://registry.npmjs.org/shell-quote/-/shell-quote-1.12.0.tgz",
+    "integrity": "sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q=="
+  },
+  {
+    "name": "shiki",
+    "version": "4.6.1",
+    "platform": "linux-64",
+    "digest": "72a5b26ea6fc1fed09bd538bb6a404b79284df8a31ff30770660fa2a755c9879",
+    "filename": "shiki-4.6.1.tgz",
+    "source": "https://registry.npmjs.org/shiki/-/shiki-4.6.1.tgz",
+    "integrity": "sha512-5DTMpgkOtBExDcBueXJZ/KcJ9CJtmrlg43cRn/5NMpAHqVfArgwFWatKpG4aJw48t3lv+/8edZ/i/ieYpzaIRA=="
+  },
+  {
+    "name": "source-map",
+    "version": "0.7.6",
+    "platform": "linux-64",
+    "digest": "a846beb72106a0aff68f93e5850e54523d90328d5a57ac93cb8c9f63cbebc16b",
+    "filename": "source-map-0.7.6.tgz",
+    "source": "https://registry.npmjs.org/source-map/-/source-map-0.7.6.tgz",
+    "integrity": "sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ=="
+  },
+  {
+    "name": "source-map-js",
+    "version": "1.3.0",
+    "platform": "linux-64",
+    "digest": "93b42c8ee33df072842141fa9218dbf264646db91290fba0cec6b4401aeee08d",
+    "filename": "source-map-js-1.3.0.tgz",
+    "source": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+    "integrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q=="
+  },
+  {
+    "name": "space-separated-tokens",
+    "version": "2.0.2",
+    "platform": "linux-64",
+    "digest": "b386cce96593975cebbb054a8e287eb15c2e004cd6ef416f7a26b5c265930b67",
+    "filename": "space-separated-tokens-2.0.2.tgz",
+    "source": "https://registry.npmjs.org/space-separated-tokens/-/space-separated-tokens-2.0.2.tgz",
+    "integrity": "sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q=="
+  },
+  {
+    "name": "srvx",
+    "version": "1.0.9",
+    "platform": "linux-64",
+    "digest": "8ec8c9c638b907509ed46224bf868f1cfd7032c50d9dcf4de91ad5bc42068462",
+    "filename": "srvx-1.0.9.tgz",
+    "source": "https://registry.npmjs.org/srvx/-/srvx-1.0.9.tgz",
+    "integrity": "sha512-F3Wi32GRJltb2BV7lhLlja8ppkQAFjFLWDCyDvQsRv2kmirPZv92Zju5llHtpN8hroj+9DFkY+5vyHc6lnHMDQ=="
+  },
+  {
+    "name": "string-width",
+    "version": "7.2.0",
+    "platform": "linux-64",
+    "digest": "3e90901a98cadef6986fe2953e6d181f49730d81c7855776a6337fef93bbf1f3",
+    "filename": "string-width-7.2.0.tgz",
+    "source": "https://registry.npmjs.org/string-width/-/string-width-7.2.0.tgz",
+    "integrity": "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ=="
+  },
+  {
+    "name": "string-width",
+    "version": "8.3.0",
+    "platform": "linux-64",
+    "digest": "b9332abee5a45017221999b9133d77f092b81d0b1d747fc030abe1119a148339",
+    "filename": "string-width-8.3.0.tgz",
+    "source": "https://registry.npmjs.org/string-width/-/string-width-8.3.0.tgz",
+    "integrity": "sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ=="
+  },
+  {
+    "name": "stringify-entities",
+    "version": "4.0.5",
+    "platform": "linux-64",
+    "digest": "a46d9dc16e21dbdb1b7dcd7714d7cf240adb482ddf8bd864492b61b0fd6cc39b",
+    "filename": "stringify-entities-4.0.5.tgz",
+    "source": "https://registry.npmjs.org/stringify-entities/-/stringify-entities-4.0.5.tgz",
+    "integrity": "sha512-jNuI2fNNw5ecxrWmgm90R3iH0Kc/94AQwoQWoSUYphWzvmUA2pjFG34H56Z7Z3FkvH3FpYwwewKAa97oQnPFhw=="
+  },
+  {
+    "name": "strip-ansi",
+    "version": "7.2.0",
+    "platform": "linux-64",
+    "digest": "2fa01de86a5022ef32773abbc4e84a53a1c5d31f5a5cbf03ed2575f10408543f",
+    "filename": "strip-ansi-7.2.0.tgz",
+    "source": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-7.2.0.tgz",
+    "integrity": "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w=="
+  },
+  {
+    "name": "style-to-object",
+    "version": "2.0.2",
+    "platform": "linux-64",
+    "digest": "3eb7982199dfa6922d06274cfe46d4ec52329b3c3af706be316829f8595c98f2",
+    "filename": "style-to-object-2.0.2.tgz",
+    "source": "https://registry.npmjs.org/style-to-object/-/style-to-object-2.0.2.tgz",
+    "integrity": "sha512-QmbXPUylqU80HAgTOJeEOdbA40W9KtxmjMhQy+tq+b8F2aoh3aQLuy82hh2jm2qsC9hR9eI0+eQidTMydKcqRA=="
+  },
+  {
+    "name": "styled-jsx",
+    "version": "5.1.6",
+    "platform": "linux-64",
+    "digest": "42484b6c98ce658ee672927a3f7b9ac8920dfff3e406c01fbd62e2a8761bb7f9",
+    "filename": "styled-jsx-5.1.6.tgz",
+    "source": "https://registry.npmjs.org/styled-jsx/-/styled-jsx-5.1.6.tgz",
+    "integrity": "sha512-qSVyDTeMotdvQYoHWLNGwRFJHC+i+ZvdBRYosOFgC+Wg1vx4frN2/RG/NA7SYqqvKNLf39P2LSRA2pu6n0XYZA=="
+  },
+  {
+    "name": "supports-color",
+    "version": "11.0.0",
+    "platform": "linux-64",
+    "digest": "28446d11b34648b29c57775d983b7ae7e88e9070cfa9861e28305678cd6bb4a3",
+    "filename": "supports-color-11.0.0.tgz",
+    "source": "https://registry.npmjs.org/supports-color/-/supports-color-11.0.0.tgz",
+    "integrity": "sha512-/zyImLdxhdygBIaVX0xTlQhKaCDLCrm665aqHk8xqK/Pa6k61fL6gwQGQq1k31yNyz6x55PppQgF2DMyPQa5xw=="
+  },
+  {
+    "name": "tinyexec",
+    "version": "1.5.1",
+    "platform": "linux-64",
+    "digest": "214122762a519f65d8ded4fcfc8d4284ae04b8f2b3038cda8e2ecc2c73cac747",
+    "filename": "tinyexec-1.5.1.tgz",
+    "source": "https://registry.npmjs.org/tinyexec/-/tinyexec-1.5.1.tgz",
+    "integrity": "sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw=="
+  },
+  {
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "platform": "linux-64",
+    "digest": "afb4afae9175f8b873ac13e1d21cea0997a0bcb40c3598613a834490058cb562",
+    "filename": "tinyglobby-0.2.17.tgz",
+    "source": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+    "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="
+  },
+  {
+    "name": "tree-kill",
+    "version": "1.2.2",
+    "platform": "linux-64",
+    "digest": "4a188633a6c3f39f12dca8b38bd682081e499459f6f07f362996d3e860e66061",
+    "filename": "tree-kill-1.2.2.tgz",
+    "source": "https://registry.npmjs.org/tree-kill/-/tree-kill-1.2.2.tgz",
+    "integrity": "sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A=="
+  },
+  {
+    "name": "trim-lines",
+    "version": "3.0.1",
+    "platform": "linux-64",
+    "digest": "5880f0ef03e792c4705dc0789f2999671d4796d1d10a0110df059f25c565d63d",
+    "filename": "trim-lines-3.0.1.tgz",
+    "source": "https://registry.npmjs.org/trim-lines/-/trim-lines-3.0.1.tgz",
+    "integrity": "sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg=="
+  },
+  {
+    "name": "trough",
+    "version": "2.2.0",
+    "platform": "linux-64",
+    "digest": "0a357f8de5e3a6f69fa3672daf31a19a87fc153b21085790c78fa4097263ab58",
+    "filename": "trough-2.2.0.tgz",
+    "source": "https://registry.npmjs.org/trough/-/trough-2.2.0.tgz",
+    "integrity": "sha512-tmMpK00BjZiUyVyvrBK7knerNgmgvcV/KLVyuma/SC+TQN167GrMRciANTz09+k3zW8L8t60jWO1GpfkZdjTaw=="
+  },
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "platform": "linux-64",
+    "digest": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+    "filename": "tslib-2.9.1.tgz",
+    "source": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+    "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="
+  },
+  {
+    "name": "typescript",
+    "version": "5.9.3",
+    "platform": "linux-64",
+    "digest": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+    "filename": "typescript-5.9.3.tgz",
+    "source": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+    "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="
+  },
+  {
+    "name": "ufo",
+    "version": "1.6.4",
+    "platform": "linux-64",
+    "digest": "b060e20d485ef8f6a8b9d58dc0fb28e8b9607dfeabf2b6007a73e60f012e6ab0",
+    "filename": "ufo-1.6.4.tgz",
+    "source": "https://registry.npmjs.org/ufo/-/ufo-1.6.4.tgz",
+    "integrity": "sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA=="
+  },
+  {
+    "name": "unconfig",
+    "version": "7.5.0",
+    "platform": "linux-64",
+    "digest": "d6525d8b0b3a93f276490b369b7abc0c62664def964c3a6a058cf9a95edc6dfc",
+    "filename": "unconfig-7.5.0.tgz",
+    "source": "https://registry.npmjs.org/unconfig/-/unconfig-7.5.0.tgz",
+    "integrity": "sha512-oi8Qy2JV4D3UQ0PsopR28CzdQ3S/5A1zwsUwp/rosSbfhJ5z7b90bIyTwi/F7hCLD4SGcZVjDzd4XoUQcEanvA=="
+  },
+  {
+    "name": "unconfig-core",
+    "version": "7.5.0",
+    "platform": "linux-64",
+    "digest": "94d4ba5f47188808fa160eede68e0b39deb0fa82bd40db9fd2bdc233f915eed8",
+    "filename": "unconfig-core-7.5.0.tgz",
+    "source": "https://registry.npmjs.org/unconfig-core/-/unconfig-core-7.5.0.tgz",
+    "integrity": "sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w=="
+  },
+  {
+    "name": "undici-types",
+    "version": "6.21.0",
+    "platform": "linux-64",
+    "digest": "cfa1a9a5e18988850e548f4f6b629c58da32dc32bebb116e58ea301e516fd16d",
+    "filename": "undici-types-6.21.0.tgz",
+    "source": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+    "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="
+  },
+  {
+    "name": "unified",
+    "version": "11.0.5",
+    "platform": "linux-64",
+    "digest": "bc6d6d9e336d7d775f3c369f0a29462523ae75254d4a6e4888b95eba44c4aa78",
+    "filename": "unified-11.0.5.tgz",
+    "source": "https://registry.npmjs.org/unified/-/unified-11.0.5.tgz",
+    "integrity": "sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA=="
+  },
+  {
+    "name": "unist-util-is",
+    "version": "6.0.1",
+    "platform": "linux-64",
+    "digest": "6d406238b6e281d38d30c30f77287ce8d70f6d9c4503612f979333865aaafff5",
+    "filename": "unist-util-is-6.0.1.tgz",
+    "source": "https://registry.npmjs.org/unist-util-is/-/unist-util-is-6.0.1.tgz",
+    "integrity": "sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g=="
+  },
+  {
+    "name": "unist-util-position",
+    "version": "5.0.0",
+    "platform": "linux-64",
+    "digest": "248cefc2080c0a78817b20e88da7324e7dee7175c5df8ac0e6d193d2d381c200",
+    "filename": "unist-util-position-5.0.0.tgz",
+    "source": "https://registry.npmjs.org/unist-util-position/-/unist-util-position-5.0.0.tgz",
+    "integrity": "sha512-fucsC7HjXvkB5R3kTCO7kUjRdrS0BJt3M/FPxmHMBOm8JQi2BsHAHFsy27E0EolP8rp0NzXsJ+jNPyDWvOJZPA=="
+  },
+  {
+    "name": "unist-util-position-from-estree",
+    "version": "2.0.0",
+    "platform": "linux-64",
+    "digest": "0f9407e73353e6efff5e3073f7ce4a1e13159b85903204cd1719287ee6f0b1b0",
+    "filename": "unist-util-position-from-estree-2.0.0.tgz",
+    "source": "https://registry.npmjs.org/unist-util-position-from-estree/-/unist-util-position-from-estree-2.0.0.tgz",
+    "integrity": "sha512-KaFVRjoqLyF6YXCbVLNad/eS4+OfPQQn2yOd7zF/h5T/CSL2v8NpN6a5TPvtbXthAGw5nG+PuTtq+DdIZr+cRQ=="
+  },
+  {
+    "name": "unist-util-stringify-position",
+    "version": "4.0.0",
+    "platform": "linux-64",
+    "digest": "8692d2396f091680fe342c344acc4594534a9a811b0a9cbcfae7d71c694168b4",
+    "filename": "unist-util-stringify-position-4.0.0.tgz",
+    "source": "https://registry.npmjs.org/unist-util-stringify-position/-/unist-util-stringify-position-4.0.0.tgz",
+    "integrity": "sha512-0ASV06AAoKCDkS2+xw5RXJywruurpbC4JZSm7nr7MOt1ojAzvyyaO+UxZf18j8FCF6kmzCZKcAgN/yu2gm2XgQ=="
+  },
+  {
+    "name": "unist-util-visit",
+    "version": "5.2.0",
+    "platform": "linux-64",
+    "digest": "d11174ce27d62827bd8e1f573756ff4e8b601d466041ddaa693755a37ac917fc",
+    "filename": "unist-util-visit-5.2.0.tgz",
+    "source": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz",
+    "integrity": "sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ=="
+  },
+  {
+    "name": "unist-util-visit-parents",
+    "version": "6.1.0",
+    "platform": "linux-64",
+    "digest": "8db8c8c35f8f786cc42e1c9b8934ef1cf32d1f38e8bc126e3ab71c91243d97f4",
+    "filename": "unist-util-visit-parents-6.1.0.tgz",
+    "source": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz",
+    "integrity": "sha512-vKXxz6O38sKDj1mtx/k2cWvkkFBuYGx6uGrlzBkVeWCRF/F8sdI0j3Wbkz/5rVNRRuVc8UrgRdbCxNhmYXgP3w=="
+  },
+  {
+    "name": "unocss",
+    "version": "66.14.0",
+    "platform": "linux-64",
+    "digest": "fbb32684934b6ecfbb6bc05fb4cae21da0ef905a33318abbd6cf1e28e08e0073",
+    "filename": "unocss-66.14.0.tgz",
+    "source": "https://registry.npmjs.org/unocss/-/unocss-66.14.0.tgz",
+    "integrity": "sha512-WH6VjgqScGTR5efQGoQgn266XrVeQJjl2T3GslwDKsYUoYauZbHkmmD4DYbKDRtc/GtroyJy06ziIAUunG//pQ=="
+  },
+  {
+    "name": "unplugin-utils",
+    "version": "0.3.2",
+    "platform": "linux-64",
+    "digest": "36f1d0bbd3874ce03564d6453aefc87d9106ffd6c4a95ea40e339ac85877f1d8",
+    "filename": "unplugin-utils-0.3.2.tgz",
+    "source": "https://registry.npmjs.org/unplugin-utils/-/unplugin-utils-0.3.2.tgz",
+    "integrity": "sha512-xVToRh2CTmLk2HnEG7ac4rl1MJTT3RFkpS8B++/SnB0kXvuaavD+n3m/vrzyWQOdJNSZQACnbz01pnppbwV5BA=="
+  },
+  {
+    "name": "use-callback-ref",
+    "version": "1.3.3",
+    "platform": "linux-64",
+    "digest": "f1c0efff7a48011a8ad317c555fd043ef6e427c78b00ca2d438682958d880600",
+    "filename": "use-callback-ref-1.3.3.tgz",
+    "source": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+    "integrity": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg=="
+  },
+  {
+    "name": "use-sidecar",
+    "version": "1.1.3",
+    "platform": "linux-64",
+    "digest": "06e3040fe38ac958402bbda2cd640b556786048b6bd3d97900eec1d80702c0f8",
+    "filename": "use-sidecar-1.1.3.tgz",
+    "source": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+    "integrity": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ=="
+  },
+  {
+    "name": "vfile",
+    "version": "6.0.3",
+    "platform": "linux-64",
+    "digest": "a0dbad2fd8dcc9ae9f652dee6ba49a1db5db2843a8ec2ceb9190ccdba0e0df0c",
+    "filename": "vfile-6.0.3.tgz",
+    "source": "https://registry.npmjs.org/vfile/-/vfile-6.0.3.tgz",
+    "integrity": "sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q=="
+  },
+  {
+    "name": "vfile-message",
+    "version": "4.0.4",
+    "platform": "linux-64",
+    "digest": "f4a82ce6b4d2b70b26e69b5e3e63ddec1944fbee25c505229884a06eca6c5311",
+    "filename": "vfile-message-4.0.4.tgz",
+    "source": "https://registry.npmjs.org/vfile-message/-/vfile-message-4.0.4.tgz",
+    "integrity": "sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg=="
+  },
+  {
+    "name": "vite",
+    "version": "8.4.2",
+    "platform": "linux-64",
+    "digest": "b5b11206a57709faf460c32d1819f8fb9fe88dd4099d407720a9ee2d7e821dfc",
+    "filename": "vite-8.4.2.tgz",
+    "source": "https://registry.npmjs.org/vite/-/vite-8.4.2.tgz",
+    "integrity": "sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw=="
+  },
+  {
+    "name": "web-namespaces",
+    "version": "2.0.1",
+    "platform": "linux-64",
+    "digest": "df250d9dc73331f79700486335f046bdebb09158d172754220cc546fb5149a84",
+    "filename": "web-namespaces-2.0.1.tgz",
+    "source": "https://registry.npmjs.org/web-namespaces/-/web-namespaces-2.0.1.tgz",
+    "integrity": "sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ=="
+  },
+  {
+    "name": "wrap-ansi",
+    "version": "9.0.2",
+    "platform": "linux-64",
+    "digest": "0a42a5c5cee0936544691a75aa7aef11620971c961988473f99b5a6540f78e7e",
+    "filename": "wrap-ansi-9.0.2.tgz",
+    "source": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.2.tgz",
+    "integrity": "sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww=="
+  },
+  {
+    "name": "y18n",
+    "version": "5.0.8",
+    "platform": "linux-64",
+    "digest": "d43743bad3a7cb3af5d3b6bf70fd32fe3923ea86e4148109c6dd0126deada769",
+    "filename": "y18n-5.0.8.tgz",
+    "source": "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz",
+    "integrity": "sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA=="
+  },
+  {
+    "name": "yaml",
+    "version": "2.9.1",
+    "platform": "linux-64",
+    "digest": "4ef6c54cf559b8a207b7b518378230805a1c84af239b14960e8c67c7d59de5d3",
+    "filename": "yaml-2.9.1.tgz",
+    "source": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+    "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="
+  },
+  {
+    "name": "yargs",
+    "version": "18.2.0",
+    "platform": "linux-64",
+    "digest": "44ddd9d39e41a7d73dd794b6d229f2b92fd655d394ef59e2ca34d31df6181d13",
+    "filename": "yargs-18.2.0.tgz",
+    "source": "https://registry.npmjs.org/yargs/-/yargs-18.2.0.tgz",
+    "integrity": "sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w=="
+  },
+  {
+    "name": "yargs-parser",
+    "version": "22.0.0",
+    "platform": "linux-64",
+    "digest": "2b640247b9ca6f540c708dfea99bafeae59a46db66f491fb5b6d55fce1614d65",
+    "filename": "yargs-parser-22.0.0.tgz",
+    "source": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-22.0.0.tgz",
+    "integrity": "sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw=="
+  },
+  {
+    "name": "zbsearch",
+    "version": "4.0.4",
+    "platform": "linux-64",
+    "digest": "e39bdbe82676c8f7e0e18bc3dac6c10f71b2f8e637273eb0283abbf923471e55",
+    "filename": "zbsearch-4.0.4.tgz",
+    "source": "https://registry.npmjs.org/zbsearch/-/zbsearch-4.0.4.tgz",
+    "integrity": "sha512-uajYItKQcOP6f1z+XqzJSIx1jQPe7PbXajElh7r60KGc1MoSIn/hH9d++SvtkT78GXrZB4fah/e8Ts8jFh2CGw=="
+  },
+  {
+    "name": "zod",
+    "version": "4.6.7",
+    "platform": "linux-64",
+    "digest": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+    "filename": "zod-4.6.7.tgz",
+    "source": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+    "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
+  },
+  {
+    "name": "zwitch",
+    "version": "2.0.4",
+    "platform": "linux-64",
+    "digest": "2c162e000f5fb5a816987d6f8ad7aad295203f777a5992d514ae4660778a51a4",
+    "filename": "zwitch-2.0.4.tgz",
+    "source": "https://registry.npmjs.org/zwitch/-/zwitch-2.0.4.tgz",
+    "integrity": "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="
+  }
+]
