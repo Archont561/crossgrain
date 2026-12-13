@@ -20,6 +20,8 @@ def test_watch_reruns_on_source_change(demo):
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     try:
         deadline = time.monotonic() + 10
@@ -39,6 +41,9 @@ def test_watch_reruns_on_source_change(demo):
             time.sleep(0.1)
         assert "watch-update" in (demo / "packages/app/generated/app.txt").read_text()
     finally:
-        p.send_signal(signal.SIGINT)
+        if sys.platform == "win32":
+            p.terminate()
+        else:
+            p.send_signal(signal.SIGINT)
         output, _ = p.communicate(timeout=5)
     assert "Change detected; rerunning." in output

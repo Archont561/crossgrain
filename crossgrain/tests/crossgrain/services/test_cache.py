@@ -109,6 +109,8 @@ def test_cache_lock_is_held_until_process_exit_and_second_run_hits_cache(tmp_pat
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         for _ in range(2)
     ]

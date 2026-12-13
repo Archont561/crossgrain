@@ -29,6 +29,8 @@ def vale(root, path, *args):
         cwd=root,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
 
 
@@ -97,6 +99,8 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
         cwd=vale_tree,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "write-good.Weasel" in result.stdout
@@ -106,6 +110,8 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
         cwd=vale_tree,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert failed.returncode != 0
     assert "Google.Exclamation" in failed.stdout

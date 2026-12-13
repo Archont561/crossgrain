@@ -37,6 +37,8 @@ def release_repo(tmp_path, monkeypatch):
             ["git", "-C", str(tmp_path), *args],
             check=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             capture_output=True,
         ).stdout.strip()
 
@@ -121,6 +123,8 @@ def test_annotated_tag_object_sha_is_peeled_to_commit(release_repo, monkeypatch)
         ["git", "-C", str(release_repo), "rev-parse", "refs/tags/v0.1.0"],
         check=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         capture_output=True,
     ).stdout.strip()
     monkeypatch.setenv("CROSSGRAIN_RELEASE_SHA", tag_object)
@@ -166,6 +170,8 @@ def test_copied_release_notes_entry_point_loads_utilities(release_repo):
         cwd=release_repo,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr

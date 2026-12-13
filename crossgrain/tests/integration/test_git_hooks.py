@@ -74,7 +74,12 @@ def hook_repo(tmp_path, monkeypatch):
     shim.chmod(0o755)
     monkeypatch.setenv("PATH", str(bin_dir) + os.pathsep + os.environ["PATH"])
     result = subprocess.run(
-        ["lefthook", "install"], cwd=root, capture_output=True, text=True
+        ["lefthook", "install"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode == 0, result.stdout + result.stderr
     return root
@@ -89,12 +94,22 @@ def test_commit_message_hook_checks_original_argument_without_shell_expansion(
     message.write_text("feat: valid subject\n\n# Git comment\n", newline="\n")
     hook = hook_repo / ".git/hooks/commit-msg"
     valid = subprocess.run(
-        [str(hook), str(message)], cwd=hook_repo, capture_output=True, text=True
+        [str(hook), str(message)],
+        cwd=hook_repo,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert valid.returncode == 0, valid.stdout + valid.stderr
     message.write_text("a bad commit message\n", newline="\n")
     invalid = subprocess.run(
-        [str(hook), str(message)], cwd=hook_repo, capture_output=True, text=True
+        [str(hook), str(message)],
+        cwd=hook_repo,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert invalid.returncode != 0, invalid.stdout + invalid.stderr
     assert not sentinel.exists()
@@ -105,7 +120,12 @@ def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo)
     subprocess.run([*git, "add", "-A"], check=True)
     env = os.environ.copy()
     invalid = subprocess.run(
-        [*git, "commit", "-qm", "bad subject"], env=env, capture_output=True, text=True
+        [*git, "commit", "-qm", "bad subject"],
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert invalid.returncode != 0, invalid.stdout + invalid.stderr
     valid = subprocess.run(
@@ -113,10 +133,17 @@ def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo)
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert valid.returncode == 0, valid.stdout + valid.stderr
     log = subprocess.run(
-        [*git, "log", "-1", "--format=%s"], check=True, capture_output=True, text=True
+        [*git, "log", "-1", "--format=%s"],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert log.stdout.strip() == "feat: valid subject"
 
@@ -134,7 +161,14 @@ def test_non_slow_task_excludes_only_slow_tests(tmp_path):
     )
     command = shlex.split(task["command"])
     command[0] = sys.executable
-    result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+    result = subprocess.run(
+        command,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "1 passed" in result.stdout and "1 deselected" in result.stdout
 
@@ -145,7 +179,11 @@ def test_pre_commit_blocks_staged_bad_markdown(hook_repo):
     bad.write_text("# Missing separation\n##Missing space\n", newline="\n")
     subprocess.run([*git, "add", "-A"], check=True)
     result = subprocess.run(
-        [*git, "commit", "-qm", "docs: add note"], capture_output=True, text=True
+        [*git, "commit", "-qm", "docs: add note"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode != 0
     assert "rumdl" in result.stdout + result.stderr
@@ -159,6 +197,8 @@ def test_commit_message_hook_fails_when_file_is_missing(hook_repo):
         cwd=hook_repo,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode != 0
 
@@ -170,7 +210,11 @@ def test_pre_commit_blocks_bad_shell_script(hook_repo):
     )
     subprocess.run([*git, "add", "-A"], check=True)
     result = subprocess.run(
-        [*git, "commit", "-qm", "fix: check shell"], capture_output=True, text=True
+        [*git, "commit", "-qm", "fix: check shell"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert result.returncode != 0
     assert "shellcheck" in result.stdout + result.stderr

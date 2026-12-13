@@ -43,7 +43,13 @@ def test_entrypoints_work(repo):
         [sys.executable, "-m", "crossgrain.cli", "graph", "projects", "--json"],
     ):
         result = subprocess.run(
-            args, cwd=repo, text=True, capture_output=True, timeout=30
+            args,
+            cwd=repo,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            capture_output=True,
+            timeout=30,
         )
         assert result.returncode == 0, result.stderr
         assert json.loads(result.stdout)

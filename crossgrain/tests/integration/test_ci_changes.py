@@ -19,7 +19,13 @@ ROOT = next(
 
 def git(root, *args):
     return subprocess.run(
-        ["git", *args], cwd=root, check=True, capture_output=True, text=True
+        ["git", *args],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     ).stdout.strip()
 
 
@@ -208,6 +214,8 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60,
     )
     assert result.returncode == 0, result.stdout + result.stderr
@@ -226,6 +234,8 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60,
     )
     assert failed.returncode != 0, failed.stdout + failed.stderr

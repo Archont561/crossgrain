@@ -202,7 +202,7 @@ class ProjectMutationService:
             for path, text in manifests.items():
                 target = shadow / path.relative_to(self.root)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(text, encoding="utf-8")
+                target.write_text(text, encoding="utf-8", newline="")
             try:
                 Workspace(shadow)
             except CrossgrainError as exc:

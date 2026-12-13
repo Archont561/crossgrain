@@ -49,6 +49,8 @@ def release_ci(tmp_path, monkeypatch):
         check=True,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     ).stdout.strip()
     dist = tmp_path / "release-artifacts/dist"
     dist.mkdir(parents=True)
@@ -188,6 +190,8 @@ def test_copied_release_entry_point_loads_utilities(release_ci, monkeypatch):
         cwd=root,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     assert result.returncode == 0, result.stderr

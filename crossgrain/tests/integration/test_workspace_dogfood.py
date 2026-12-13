@@ -124,6 +124,8 @@ def test_dogfood_module_entrypoint():
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
     assert process.returncode == 0, process.stderr
