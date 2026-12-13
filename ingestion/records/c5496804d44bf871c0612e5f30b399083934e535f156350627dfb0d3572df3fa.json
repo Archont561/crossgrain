@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-hast-repack",
+  "version": "3.0.5",
+  "sha256": "63515c3b2ebe20a0b4a97f176084101bb46f846d21a0add8df7d1f6eb3fa5a2e",
+  "filename": "hast-3.0.5.tgz",
+  "source": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

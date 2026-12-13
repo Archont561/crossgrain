@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-node-repack",
+  "version": "22.15.32",
+  "sha256": "74968e03115c8d6e280e15980872087eb0a19cc599d36ffc341f01700441547f",
+  "filename": "node-22.15.32.tgz",
+  "source": "https://registry.npmjs.org/@types/node/-/node-22.15.32.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

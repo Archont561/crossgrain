@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-mdx-repack",
+  "version": "2.0.14",
+  "sha256": "b19d0d5c0b8b948a564c93691e2bee2b3c933738369f9ed6f5d4e05d11880f0a",
+  "filename": "mdx-2.0.14.tgz",
+  "source": "https://registry.npmjs.org/@types/mdx/-/mdx-2.0.14.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

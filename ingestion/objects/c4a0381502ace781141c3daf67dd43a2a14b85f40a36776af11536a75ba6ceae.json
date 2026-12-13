@@ -1,0 +1,173 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "generic",
+      "name": "types-debug-repack",
+      "version": "4.1.13",
+      "sha256": "2a8c44c29358bf43363280512ab2eddf6472977428902bf3862f7921f719833f",
+      "filename": "debug-4.1.13.tgz",
+      "source": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-estree-repack",
+      "version": "1.0.11",
+      "sha256": "da1daa21b9ac1b2c2ef3d7aa5b039c407c4223533b7aa3e92d89e294063fc88c",
+      "filename": "estree-1.0.11.tgz",
+      "source": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-estree-jsx-repack",
+      "version": "1.0.5",
+      "sha256": "6f1a155b064602d16608e3a6b81b15e7cdb4685e8ed2213262ce5cef20f19355",
+      "filename": "estree-jsx-1.0.5.tgz",
+      "source": "https://registry.npmjs.org/@types/estree-jsx/-/estree-jsx-1.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-hast-repack",
+      "version": "3.0.5",
+      "sha256": "63515c3b2ebe20a0b4a97f176084101bb46f846d21a0add8df7d1f6eb3fa5a2e",
+      "filename": "hast-3.0.5.tgz",
+      "source": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-mdast-repack",
+      "version": "4.0.4",
+      "sha256": "499e7453f48701f6091ec6fac36090995d52a11823b137b6d8c99f939e15be0c",
+      "filename": "mdast-4.0.4.tgz",
+      "source": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-mdx-repack",
+      "version": "2.0.14",
+      "sha256": "b19d0d5c0b8b948a564c93691e2bee2b3c933738369f9ed6f5d4e05d11880f0a",
+      "filename": "mdx-2.0.14.tgz",
+      "source": "https://registry.npmjs.org/@types/mdx/-/mdx-2.0.14.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-ms-repack",
+      "version": "2.1.0",
+      "sha256": "3a43385c3f5dd103703f37f839c689f4e11941a34ebb0e594464d94cb6eb8f41",
+      "filename": "ms-2.1.0.tgz",
+      "source": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-node-repack",
+      "version": "22.15.32",
+      "sha256": "74968e03115c8d6e280e15980872087eb0a19cc599d36ffc341f01700441547f",
+      "filename": "node-22.15.32.tgz",
+      "source": "https://registry.npmjs.org/@types/node/-/node-22.15.32.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-react-repack",
+      "version": "19.3.3",
+      "sha256": "c4c3dfea8f68535cac1b001b4bc0c5603a85097fa76e3fd447edced3021b9ab2",
+      "filename": "react-19.3.3.tgz",
+      "source": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-react-dom-repack",
+      "version": "19.3.0",
+      "sha256": "bf96bd82affa09c9a765de3e51092f1cb0caef0246f1767b1e0213c80564d305",
+      "filename": "react-dom-19.3.0.tgz",
+      "source": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-unist-repack",
+      "version": "2.0.11",
+      "sha256": "f1d3e8796e4433ceac7164cf200ed39c0854505317e21730320262227df4b931",
+      "filename": "unist-2.0.11.tgz",
+      "source": "https://registry.npmjs.org/@types/unist/-/unist-2.0.11.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "types-unist-repack",
+      "version": "3.0.3",
+      "sha256": "b8d56d3230eff09a10ce7b36a4f7d93fc157cf2a15e0e366a3bf58336110ce3d",
+      "filename": "unist-3.0.3.tgz",
+      "source": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}

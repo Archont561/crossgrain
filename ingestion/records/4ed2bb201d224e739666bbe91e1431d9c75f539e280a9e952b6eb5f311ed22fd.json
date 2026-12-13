@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-mdast-repack",
+  "version": "4.0.4",
+  "sha256": "499e7453f48701f6091ec6fac36090995d52a11823b137b6d8c99f939e15be0c",
+  "filename": "mdast-4.0.4.tgz",
+  "source": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-unist-repack",
+  "version": "3.0.3",
+  "sha256": "b8d56d3230eff09a10ce7b36a4f7d93fc157cf2a15e0e366a3bf58336110ce3d",
+  "filename": "unist-3.0.3.tgz",
+  "source": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

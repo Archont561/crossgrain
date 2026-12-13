@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-debug-repack",
+  "version": "4.1.13",
+  "sha256": "2a8c44c29358bf43363280512ab2eddf6472977428902bf3862f7921f719833f",
+  "filename": "debug-4.1.13.tgz",
+  "source": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

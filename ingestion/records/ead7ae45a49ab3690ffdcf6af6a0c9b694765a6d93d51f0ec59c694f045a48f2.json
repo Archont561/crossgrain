@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-estree-repack",
+  "version": "1.0.11",
+  "sha256": "da1daa21b9ac1b2c2ef3d7aa5b039c407c4223533b7aa3e92d89e294063fc88c",
+  "filename": "estree-1.0.11.tgz",
+  "source": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

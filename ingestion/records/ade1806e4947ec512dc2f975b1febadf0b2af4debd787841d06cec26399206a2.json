@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-react-dom-repack",
+  "version": "19.3.0",
+  "sha256": "bf96bd82affa09c9a765de3e51092f1cb0caef0246f1767b1e0213c80564d305",
+  "filename": "react-dom-19.3.0.tgz",
+  "source": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

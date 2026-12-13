@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-react-repack",
+  "version": "19.3.3",
+  "sha256": "c4c3dfea8f68535cac1b001b4bc0c5603a85097fa76e3fd447edced3021b9ab2",
+  "filename": "react-19.3.3.tgz",
+  "source": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

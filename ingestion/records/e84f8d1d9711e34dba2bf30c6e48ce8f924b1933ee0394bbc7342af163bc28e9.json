@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "types-ms-repack",
+  "version": "2.1.0",
+  "sha256": "3a43385c3f5dd103703f37f839c689f4e11941a34ebb0e594464d94cb6eb8f41",
+  "filename": "ms-2.1.0.tgz",
+  "source": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
