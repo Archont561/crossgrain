@@ -149,6 +149,7 @@ def test_unknown_event_falls_back_to_full_lint(
     assert output.read_text() == "docs_only=false\n"
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX shell shim")
 def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
     if os.name == "nt":
         pytest.skip("the Pixi shim uses a POSIX shell")

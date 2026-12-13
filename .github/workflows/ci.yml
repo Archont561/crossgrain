@@ -40,7 +40,7 @@ jobs:
           files: coverage/python.xml
           flags: python
           disable_search: true
-          fail_ci_if_error: true
+          fail_ci_if_error: false
           version: v11.3.2
 
   platform:

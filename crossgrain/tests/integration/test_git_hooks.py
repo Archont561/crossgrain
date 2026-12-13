@@ -10,6 +10,10 @@ import tomllib
 
 import pytest
 
+pytestmark = pytest.mark.skipif(
+    sys.platform == "win32", reason="POSIX shell hooks require a Unix shell"
+)
+
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
