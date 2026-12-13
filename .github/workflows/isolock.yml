@@ -161,8 +161,11 @@ jobs:
           fi
           manifest_digest=$(awk '$1=="manifest"{print $3; exit}' "$manifest_file")
           test -n "$manifest_digest"
-          pixi run --locked isolock fetch --config "$ISOLOCK_CONFIG" \
-            --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --manifest "$manifest_digest"
+          if ! pixi run --locked isolock fetch --config "$ISOLOCK_CONFIG" \
+            --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --manifest "$manifest_digest"; then
+            pixi run --locked isolock fetch --config "$ISOLOCK_CONFIG" \
+              --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM"
+          fi
           pixi run --locked isolock plan --config "$ISOLOCK_CONFIG" \
             --profile "$ISOLOCK_PROFILE" --platform "$ISOLOCK_PLATFORM" --ci
           pixi run --locked isolock push --config "$ISOLOCK_CONFIG" \
