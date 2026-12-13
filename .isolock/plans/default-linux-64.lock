@@ -56,7 +56,7 @@
     "commit": "9edb686171b3f01e1ed65079a3b2fdf7d890f8d9"
   },
   "inputs": {
-    "pixi.lock": "04e3c70b864788b9ba091e891a0b1414d30a46af6d1f82b80bda35d72ee67499",
+    "pixi.lock": "6ba58b7d28b998c254b447c06121d9604a7b576dbb21e12accbd9d5fcf3e2651",
     "pixi.toml": "cebab88f49bfd224e36ace0f8ae2152445ac3312c0d0c420bd611df35e252a78"
   },
   "artifacts": [

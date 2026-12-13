@@ -1,14 +1,14 @@
 {
   "schema-version": 1,
-  "profile": "default",
+  "profile": "release",
   "platform": "linux-64",
-  "configuration-digest": "22be9e0a211f90069fc8651076ed3c7c296890280cc936f2c70694693d8f59ac",
+  "configuration-digest": "fa092ba2a5e15794093a1d1cb128024f074bf2e599fb90b9f5e7ebc4f669a994",
   "specification": {
     "provider": "pixi",
     "platforms": [
       "linux-64"
     ],
-    "environment": "default",
+    "environment": "release",
     "pixi-lock": "pixi.lock",
     "pixi-manifest": "pixi.toml",
     "cargo-lock": null,
@@ -56,7 +56,7 @@
     "commit": "9edb686171b3f01e1ed65079a3b2fdf7d890f8d9"
   },
   "inputs": {
-    "pixi.lock": "04e3c70b864788b9ba091e891a0b1414d30a46af6d1f82b80bda35d72ee67499",
+    "pixi.lock": "6ba58b7d28b998c254b447c06121d9604a7b576dbb21e12accbd9d5fcf3e2651",
     "pixi.toml": "cebab88f49bfd224e36ace0f8ae2152445ac3312c0d0c420bd611df35e252a78"
   },
   "artifacts": [
@@ -401,6 +401,38 @@
     },
     {
       "kind": "conda",
+      "name": "cachetools",
+      "version": "8.0.5",
+      "platform": "linux-64",
+      "digest": "9da07ebca57d5c133a070d2d458690558bcc1c80567ab09a4a7c227fa7b509b7",
+      "filename": "cachetools-8.0.5-pyhd8ed1ab_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/cachetools-8.0.5-pyhd8ed1ab_0.conda",
+      "metadata": {
+        "build": "pyhd8ed1ab_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "52442af4f43a3103f94c6ec9086e192c",
+        "name": "cachetools",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/cachetools?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "9da07ebca57d5c133a070d2d458690558bcc1c80567ab09a4a7c227fa7b509b7",
+        "size": 24041,
+        "subdir": "noarch",
+        "timestamp": 1796180174219,
+        "version": "8.0.5"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
       "name": "certifi",
       "version": "2026.11.20",
       "platform": "linux-64",
@@ -705,6 +737,39 @@
     },
     {
       "kind": "conda",
+      "name": "distlib",
+      "version": "0.4.4",
+      "platform": "linux-64",
+      "digest": "9e40a7782d340ef20e0ead6d7ecc9c19f5db8a1a8b8fe9de66c2ab404fc20004",
+      "filename": "distlib-0.4.4-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/distlib-0.4.4-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "python"
+        ],
+        "license": "Apache-2.0",
+        "license_family": "APACHE",
+        "md5": "555ccc837a00fc22c21e233009f65ce8",
+        "name": "distlib",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/distlib?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "9e40a7782d340ef20e0ead6d7ecc9c19f5db8a1a8b8fe9de66c2ab404fc20004",
+        "size": 305245,
+        "subdir": "noarch",
+        "timestamp": 1792175759072,
+        "version": "0.4.4"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
       "name": "dnspython",
       "version": "2.9.2",
       "platform": "linux-64",
@@ -731,6 +796,39 @@
         "subdir": "noarch",
         "timestamp": 1794637411608,
         "version": "2.9.2"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "editables",
+      "version": "0.6",
+      "platform": "linux-64",
+      "digest": "bb826ff403b8195467e7cd5f504bc14767b424dac27bb225508ca2c1852554b2",
+      "filename": "editables-0.6-pyhcf101f3_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda",
+      "metadata": {
+        "build": "pyhcf101f3_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.10",
+          "python"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "86b177231eecb011fe00e2117dbc3348",
+        "name": "editables",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/editables?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "bb826ff403b8195467e7cd5f504bc14767b424dac27bb225508ca2c1852554b2",
+        "size": 13160,
+        "subdir": "noarch",
+        "timestamp": 1776172429816,
+        "version": "0.6"
       },
       "integrity": null,
       "destinations": []
@@ -834,16 +932,16 @@
     {
       "kind": "conda",
       "name": "fastapi",
-      "version": "0.165.2",
+      "version": "0.166.0",
       "platform": "linux-64",
-      "digest": "70eddd5aa6cbd8dd760d25eda17d5a406852764a0d524f1bef1793630688465f",
-      "filename": "fastapi-0.165.2-hfb54c0b_0.conda",
-      "source": "https://conda.anaconda.org/conda-forge/noarch/fastapi-0.165.2-hfb54c0b_0.conda",
+      "digest": "b9b64d4e8a5a113163d2337cd74a1d263012ff7bac3c5ecda87d2dada00ae584",
+      "filename": "fastapi-0.166.0-h9f0b7d5_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/fastapi-0.166.0-h9f0b7d5_0.conda",
       "metadata": {
-        "build": "hfb54c0b_0",
+        "build": "h9f0b7d5_0",
         "build_number": 0,
         "depends": [
-          "fastapi-core ==0.165.2 pyh5ded981_0",
+          "fastapi-core ==0.166.0 pyh5ded981_0",
           "email_validator",
           "fastapi-cli",
           "fastar",
@@ -858,16 +956,16 @@
           "uvicorn-standard"
         ],
         "license": "MIT",
-        "md5": "33398dd49f547a0b3b3ec4308f7e1d06",
+        "md5": "a44a4e5ac21212037f15764c3ee2e686",
         "name": "fastapi",
         "noarch": "generic",
         "purls": [],
         "run_exports": {},
-        "sha256": "70eddd5aa6cbd8dd760d25eda17d5a406852764a0d524f1bef1793630688465f",
-        "size": 4967,
+        "sha256": "b9b64d4e8a5a113163d2337cd74a1d263012ff7bac3c5ecda87d2dada00ae584",
+        "size": 4965,
         "subdir": "noarch",
-        "timestamp": 1796522179529,
-        "version": "0.165.2"
+        "timestamp": 1796825172264,
+        "version": "0.166.0"
       },
       "integrity": null,
       "destinations": []
@@ -912,11 +1010,11 @@
     {
       "kind": "conda",
       "name": "fastapi-core",
-      "version": "0.165.2",
+      "version": "0.166.0",
       "platform": "linux-64",
-      "digest": "d68d6a3c76809bea19a7be7d9888a6d2c8fe6baa5bc89c6e427a7ba801e1f4f3",
-      "filename": "fastapi-core-0.165.2-pyh5ded981_0.conda",
-      "source": "https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.165.2-pyh5ded981_0.conda",
+      "digest": "a978e33f19406d5ab48143dacce5feff47e974730a0cc17d3f7387b0c3d73003",
+      "filename": "fastapi-core-0.166.0-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.166.0-pyh5ded981_0.conda",
       "metadata": {
         "build": "pyh5ded981_0",
         "build_number": 0,
@@ -946,18 +1044,18 @@
           "python"
         ],
         "license": "MIT",
-        "md5": "2e5f23283b0f738f6cb1396f5064578d",
+        "md5": "2fc17bec66fcb00b93fc4e133cb54b18",
         "name": "fastapi-core",
         "noarch": "python",
         "purls": [
           "pkg:pypi/fastapi?source=hash-mapping"
         ],
         "run_exports": {},
-        "sha256": "d68d6a3c76809bea19a7be7d9888a6d2c8fe6baa5bc89c6e427a7ba801e1f4f3",
-        "size": 125973,
+        "sha256": "a978e33f19406d5ab48143dacce5feff47e974730a0cc17d3f7387b0c3d73003",
+        "size": 126647,
         "subdir": "noarch",
-        "timestamp": 1796522179529,
-        "version": "0.165.2"
+        "timestamp": 1796825172264,
+        "version": "0.166.0"
       },
       "integrity": null,
       "destinations": []
@@ -998,6 +1096,38 @@
         "subdir": "linux-64",
         "timestamp": 1794955785333,
         "version": "0.12.0"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "filelock",
+      "version": "4.4.2",
+      "platform": "linux-64",
+      "digest": "0d38f564f90d56de7d862a4a0f04d516fa8296b283df2e094f56a3077fcdb040",
+      "filename": "filelock-4.4.2-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/filelock-4.4.2-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "709ae6577b54265ac4fe09030697c708",
+        "name": "filelock",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/filelock?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "0d38f564f90d56de7d862a4a0f04d516fa8296b283df2e094f56a3077fcdb040",
+        "size": 190086,
+        "subdir": "noarch",
+        "timestamp": 1796878765842,
+        "version": "4.4.2"
       },
       "integrity": null,
       "destinations": []
@@ -1170,6 +1300,45 @@
         "subdir": "noarch",
         "timestamp": 1785796355216,
         "version": "4.4.1"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "hatchling",
+      "version": "1.33.0",
+      "platform": "linux-64",
+      "digest": "c8d6e3b4fe83dbe1a78396bbb29bd6e982504f03c42994680d5d45f166a73d80",
+      "filename": "hatchling-1.33.0-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/hatchling-1.33.0-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "packaging >=24.2",
+          "pathspec >=0.10.1",
+          "pluggy >=1.0.0",
+          "python >=3.11",
+          "tomlkit >=0.11.1",
+          "trove-classifiers",
+          "editables >=0.3",
+          "python"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "a1d32b260d637aeb2c237a47ee732944",
+        "name": "hatchling",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/hatchling?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "c8d6e3b4fe83dbe1a78396bbb29bd6e982504f03c42994680d5d45f166a73d80",
+        "size": 62916,
+        "subdir": "noarch",
+        "timestamp": 1793191159729,
+        "version": "1.33.0"
       },
       "integrity": null,
       "destinations": []
@@ -1544,6 +1713,40 @@
         "subdir": "noarch",
         "timestamp": 1795045467955,
         "version": "2.17"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "importlib-metadata",
+      "version": "10.0.0",
+      "platform": "linux-64",
+      "digest": "43151c94c02fa67e8105cfe64c8c27a1b260b22bae6ddbe9c33b56a9c302e459",
+      "filename": "importlib-metadata-10.0.0-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-10.0.0-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "zipp >=3.20",
+          "python"
+        ],
+        "license": "Apache-2.0",
+        "license_family": "APACHE",
+        "md5": "8401f0ee3de84b5a549c47cf3038909b",
+        "name": "importlib-metadata",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/importlib-metadata?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "43151c94c02fa67e8105cfe64c8c27a1b260b22bae6ddbe9c33b56a9c302e459",
+        "size": 37627,
+        "subdir": "noarch",
+        "timestamp": 1792795043391,
+        "version": "10.0.0"
       },
       "integrity": null,
       "destinations": []
@@ -2784,6 +2987,70 @@
     },
     {
       "kind": "conda",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "platform": "linux-64",
+      "digest": "6eaee417d33f298db79bc7185ab1208604c0e6cf51dade34cd513c6f9db9c6f3",
+      "filename": "pathspec-1.1.1-pyhd8ed1ab_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda",
+      "metadata": {
+        "build": "pyhd8ed1ab_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.10"
+        ],
+        "license": "MPL-2.0",
+        "license_family": "MOZILLA",
+        "md5": "11adc78451c998c0fd162584abfa3559",
+        "name": "pathspec",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/pathspec?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "6eaee417d33f298db79bc7185ab1208604c0e6cf51dade34cd513c6f9db9c6f3",
+        "size": 56559,
+        "subdir": "noarch",
+        "timestamp": 1777271601895,
+        "version": "1.1.1"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "platformdirs",
+      "version": "4.14.10",
+      "platform": "linux-64",
+      "digest": "916d3612f71cef3b40ae0892c8c7c56188e404905e94cc61a36bd20cb43d6946",
+      "filename": "platformdirs-4.14.10-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/platformdirs-4.14.10-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "b8012307ec769bf10a186700717ffcc7",
+        "name": "platformdirs",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/platformdirs?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "916d3612f71cef3b40ae0892c8c7c56188e404905e94cc61a36bd20cb43d6946",
+        "size": 95718,
+        "subdir": "noarch",
+        "timestamp": 1796825229857,
+        "version": "4.14.10"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
       "name": "pluggy",
       "version": "1.7.0",
       "platform": "linux-64",
@@ -3050,6 +3317,72 @@
     },
     {
       "kind": "conda",
+      "name": "pyproject-api",
+      "version": "1.13.0",
+      "platform": "linux-64",
+      "digest": "afaf4954aa19818b5eac2ca3e3d80f1680f0b294ce3d94e952e42b1785e9ff14",
+      "filename": "pyproject-api-1.13.0-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/pyproject-api-1.13.0-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "packaging >=26.3",
+          "python >=3.11",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "c70c4ddd9a59e329d6e4db2eaddc9d7a",
+        "name": "pyproject-api",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/pyproject-api?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "afaf4954aa19818b5eac2ca3e3d80f1680f0b294ce3d94e952e42b1785e9ff14",
+        "size": 90650,
+        "subdir": "noarch",
+        "timestamp": 1796825117529,
+        "version": "1.13.0"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "pyproject_hooks",
+      "version": "1.3.3",
+      "platform": "linux-64",
+      "digest": "bb2aebd9f3f3f67c8389fdb5a94e3e8c9325803e00e3b1baaeef22da86e4fe2f",
+      "filename": "pyproject_hooks-1.3.3-pyhd8ed1ab_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/pyproject_hooks-1.3.3-pyhd8ed1ab_0.conda",
+      "metadata": {
+        "build": "pyhd8ed1ab_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "tomli >=1.1.0"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "a18cc8ad3e5d2635fbc0d9f0c4370559",
+        "name": "pyproject_hooks",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/pyproject-hooks?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "bb2aebd9f3f3f67c8389fdb5a94e3e8c9325803e00e3b1baaeef22da86e4fe2f",
+        "size": 17061,
+        "subdir": "noarch",
+        "timestamp": 1791576869230,
+        "version": "1.3.3"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
       "name": "pytest",
       "version": "8.4.2",
       "platform": "linux-64",
@@ -3215,6 +3548,80 @@
         "subdir": "noarch",
         "timestamp": 1784221500718,
         "version": "3.13"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "python-build",
+      "version": "1.6.1",
+      "platform": "linux-64",
+      "digest": "28100eda1e92e786c25753d0ea9def9375d692726d2c76444a040be686b4dd9a",
+      "filename": "python-build-1.6.1-pyhc364b38_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/python-build-1.6.1-pyhc364b38_0.conda",
+      "metadata": {
+        "build": "pyhc364b38_0",
+        "build_number": 0,
+        "constrains": [
+          "build <0"
+        ],
+        "depends": [
+          "python >=3.10",
+          "colorama",
+          "importlib-metadata >=4.6",
+          "packaging >=24.0",
+          "pyproject_hooks",
+          "tomli >=1.1.0",
+          "python"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "3d3aeaee9182433cb5d4a433c1e94f58",
+        "name": "python-build",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/build?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "28100eda1e92e786c25753d0ea9def9375d692726d2c76444a040be686b4dd9a",
+        "size": 33470,
+        "subdir": "noarch",
+        "timestamp": 1790158724551,
+        "version": "1.6.1"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "python-discovery",
+      "version": "1.9.11",
+      "platform": "linux-64",
+      "digest": "5b752bb2adf2f56b0c88460ad3e9464113c9be4abc6e378b93634ddd4559c8bd",
+      "filename": "python-discovery-1.9.11-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/python-discovery-1.9.11-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "filelock >=3.16.1",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "143e9102596720cccca9a4adfb3179cd",
+        "name": "python-discovery",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/python-discovery?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "5b752bb2adf2f56b0c88460ad3e9464113c9be4abc6e378b93634ddd4559c8bd",
+        "size": 103284,
+        "subdir": "noarch",
+        "timestamp": 1796808511909,
+        "version": "1.9.11"
       },
       "integrity": null,
       "destinations": []
@@ -3879,6 +4286,149 @@
     },
     {
       "kind": "conda",
+      "name": "tomli-w",
+      "version": "1.2.0",
+      "platform": "linux-64",
+      "digest": "304834f2438017921d69f05b3f5a6394b42dc89a90a6128a46acbf8160d377f6",
+      "filename": "tomli-w-1.2.0-pyhd8ed1ab_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/tomli-w-1.2.0-pyhd8ed1ab_0.conda",
+      "metadata": {
+        "build": "pyhd8ed1ab_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.9"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "32e37e8fe9ef45c637ee38ad51377769",
+        "name": "tomli-w",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/tomli-w?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "304834f2438017921d69f05b3f5a6394b42dc89a90a6128a46acbf8160d377f6",
+        "size": 12680,
+        "subdir": "noarch",
+        "timestamp": 1736962345843,
+        "version": "1.2.0"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "platform": "linux-64",
+      "digest": "7471ddcf2008624d98f6b82461fef84612486dca90160b15064f82f3621b0de2",
+      "filename": "tomlkit-0.15.3-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.3-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "a8941b136180f047c47461f72541ecf2",
+        "name": "tomlkit",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/tomlkit?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "7471ddcf2008624d98f6b82461fef84612486dca90160b15064f82f3621b0de2",
+        "size": 53900,
+        "subdir": "noarch",
+        "timestamp": 1796808578204,
+        "version": "0.15.3"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "tox",
+      "version": "4.68.3",
+      "platform": "linux-64",
+      "digest": "fd0985ed736483db50f761e87e256e23dc55c474cbae1058c17da7ed6cbd0db5",
+      "filename": "tox-4.68.3-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/tox-4.68.3-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "constrains": [
+          "argcomplete >=3.6.3"
+        ],
+        "depends": [
+          "cachetools >=7.0.3",
+          "colorama >=0.4.6",
+          "filelock >=3.25",
+          "packaging >=26",
+          "platformdirs >=4.9.4",
+          "pluggy >=1.6",
+          "pyproject-api >=1.12",
+          "python >=3.11",
+          "python-discovery >=1.9",
+          "tomli-w >=1.2",
+          "typing_extensions >=4.15",
+          "virtualenv >=21.1",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "7d16db7d4a09c5d3304e50fa20dad482",
+        "name": "tox",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/tox?source=hash-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "fd0985ed736483db50f761e87e256e23dc55c474cbae1058c17da7ed6cbd0db5",
+        "size": 531275,
+        "subdir": "noarch",
+        "timestamp": 1796916610941,
+        "version": "4.68.3"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "trove-classifiers",
+      "version": "2026.9.21.13",
+      "platform": "linux-64",
+      "digest": "43cde9446d690a198ab5b35801d08e2926afe7202495aaa3df98702cb4a19f9a",
+      "filename": "trove-classifiers-2026.9.21.13-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "python"
+        ],
+        "license": "Apache-2.0",
+        "license_family": "APACHE",
+        "md5": "ca71e34cacec0f00b1c7c312fbc884b7",
+        "name": "trove-classifiers",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/trove-classifiers?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "43cde9446d690a198ab5b35801d08e2926afe7202495aaa3df98702cb4a19f9a",
+        "size": 24553,
+        "subdir": "noarch",
+        "timestamp": 1790234842223,
+        "version": "2026.9.21.13"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
       "name": "truststore",
       "version": "0.10.5",
       "platform": "linux-64",
@@ -4250,6 +4800,43 @@
     },
     {
       "kind": "conda",
+      "name": "virtualenv",
+      "version": "21.17.2",
+      "platform": "linux-64",
+      "digest": "6fe489d399bffa26e9a05bcf0bf78516b8dda0cfaf4ed6ee267cfc7492650a27",
+      "filename": "virtualenv-21.17.2-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.17.2-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "distlib >=0.4.3,<1",
+          "filelock >=3.24.2,<5",
+          "packaging >=26.3",
+          "platformdirs >=4.4,<5",
+          "python-discovery >=1.6.1",
+          "python"
+        ],
+        "license": "MIT",
+        "md5": "573f9783a481b9fb5df5b93601795b00",
+        "name": "virtualenv",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/virtualenv?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "6fe489d399bffa26e9a05bcf0bf78516b8dda0cfaf4ed6ee267cfc7492650a27",
+        "size": 2814706,
+        "subdir": "noarch",
+        "timestamp": 1796910643152,
+        "version": "21.17.2"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
       "name": "watchfiles",
       "version": "1.3.0",
       "platform": "linux-64",
@@ -4395,6 +4982,39 @@
         "subdir": "linux-64",
         "timestamp": 1795512007714,
         "version": "0.2.7"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "conda",
+      "name": "zipp",
+      "version": "4.1.2",
+      "platform": "linux-64",
+      "digest": "4e5c50cf5ecc00d83a20b987c52d49b78fa96026437ab09b11f4b7c46b7fc061",
+      "filename": "zipp-4.1.2-pyh5ded981_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda",
+      "metadata": {
+        "build": "pyh5ded981_0",
+        "build_number": 0,
+        "depends": [
+          "python >=3.11",
+          "python"
+        ],
+        "license": "MIT",
+        "license_family": "MIT",
+        "md5": "3a99defa674883e167603f141728de7e",
+        "name": "zipp",
+        "noarch": "python",
+        "purls": [
+          "pkg:pypi/zipp?source=compressed-mapping"
+        ],
+        "run_exports": {},
+        "sha256": "4e5c50cf5ecc00d83a20b987c52d49b78fa96026437ab09b11f4b7c46b7fc061",
+        "size": 24791,
+        "subdir": "noarch",
+        "timestamp": 1792622774790,
+        "version": "4.1.2"
       },
       "integrity": null,
       "destinations": []
@@ -4653,20 +5273,6 @@
       "source": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
       "metadata": {
         "requires-python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*"
-      },
-      "integrity": null,
-      "destinations": []
-    },
-    {
-      "kind": "wheel",
-      "name": "tomlkit",
-      "version": "0.15.3",
-      "platform": "linux-64",
-      "digest": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
-      "filename": "tomlkit-0.15.3-py3-none-any.whl",
-      "source": "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",
-      "metadata": {
-        "requires-python": ">=3.9"
       },
       "integrity": null,
       "destinations": []
