@@ -19,7 +19,7 @@ def vale_tree(tmp_path):
         ignore=shutil.ignore_patterns("__pycache__"),
     )
     shutil.copytree(ROOT / ".vale", tmp_path / ".vale")
-    (tmp_path / "docs/content").mkdir(parents=True)
+    (tmp_path / "docs/src/content").mkdir(parents=True)
     return tmp_path
 
 
@@ -41,7 +41,7 @@ def checks(result):
 
 
 def test_three_vendored_styles_apply_to_documentation(vale_tree):
-    doc = vale_tree / "docs/content/example.mdx"
+    doc = vale_tree / "docs/src/content/example.mdx"
     doc.write_text(
         "# Test\n\nFirstly, open the file.\n\nThis works!\n\nThere is an example.\n\nThis is clearly useful.\n"
     )
@@ -57,7 +57,7 @@ def test_three_vendored_styles_apply_to_documentation(vale_tree):
 
 def test_styles_are_scoped_to_docs_and_warnings_are_advisory(vale_tree):
     body = "# Test\n\nThis is clearly useful.\n"
-    doc = vale_tree / "docs/content/example.mdx"
+    doc = vale_tree / "docs/src/content/example.mdx"
     other = vale_tree / "other.md"
     doc.write_text(body)
     other.write_text(body)
@@ -89,7 +89,7 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
     (vale_tree / "docs/README.md").write_text(
         "# Documentation\n\nThis is clearly useful.\n"
     )
-    doc = vale_tree / "docs/content/example.mdx"
+    doc = vale_tree / "docs/src/content/example.mdx"
     doc.write_text("# Example\n\nThis works well.\n")
     result = subprocess.run(
         ["crossgrain", "run", "docs:prose"],

@@ -111,16 +111,20 @@ def run_checks(checks: list[list[str]], *, cwd: Path, verbose: bool) -> int:
 
 def markdown_files(root: Path) -> list[str]:
     """Find maintained Markdown and MDX for whole-repository checks."""
+    bases = [
+        "backlog/docs",
+        "backlog/tasks",
+        "backlog/decisions",
+        "crossgrain",
+        ".vale",
+    ]
+    for candidate in ("docs/src/content", "docs/content"):
+        if (root / candidate).is_dir():
+            bases.append(candidate)
+            break
     paths = [
         str(path.relative_to(root))
-        for base in (
-            "backlog/docs",
-            "backlog/tasks",
-            "backlog/decisions",
-            "docs/content",
-            "crossgrain",
-            ".vale",
-        )
+        for base in bases
         for path in (root / base).rglob("*")
         if path.is_file()
         and path.suffix in {".md", ".mdx"}
@@ -144,8 +148,13 @@ def markdown_files(root: Path) -> list[str]:
 
 def link_command(markdown: list[str], *, root: Path, offline: bool) -> list[str]:
     """Check Markdown links, including docs-site routes and local anchors."""
-    site = root / "docs/src/content"
-    route_root = site if site.is_dir() else root
+    for candidate in ("docs/src/content", "docs/content"):
+        site = root / candidate
+        if site.is_dir():
+            route_root = site
+            break
+    else:
+        route_root = root
     command = [
         "lychee",
         "--config",
