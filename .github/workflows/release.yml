@@ -37,8 +37,11 @@ jobs:
       - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
           pixi-version: v0.84.2
-          environments: release
+          environments: docs release
           locked: true
+
+      - name: Install Bun workspace dependencies
+        run: pixi run --locked -e docs bun install
 
       - name: Build, test, and generate release notes via Crossgrain
         id: build
