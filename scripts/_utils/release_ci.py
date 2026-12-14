@@ -256,7 +256,6 @@ def publish_prefix(root: Path) -> None:
             "archont561",
             str(packages[0]),
             "--generate-attestation",
-            "--store-github-attestation",
         ],
         cwd=root,
         check=True,
