@@ -198,11 +198,17 @@ def smoke(root: Path) -> None:
         else:
             python = venv_dir / "bin" / "python"
             crossgrain = venv_dir / "bin" / "crossgrain"
-        subprocess.run([str(python), "-m", "pip", "install", "--upgrade", "pip"], check=True)
+        subprocess.run(
+            [str(python), "-m", "pip", "install", "--upgrade", "pip"], check=True
+        )
         subprocess.run([str(python), "-m", "pip", "install", str(wheel)], check=True)
         subprocess.run([str(crossgrain), "--help"], check=True)
         subprocess.run(
-            [str(python), "-c", "import crossgrain; print('crossgrain ' + crossgrain.__version__)"],
+            [
+                str(python),
+                "-c",
+                "import crossgrain; print('crossgrain ' + crossgrain.__version__)",
+            ],
             check=True,
         )
 
