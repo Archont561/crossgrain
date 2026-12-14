@@ -64,7 +64,8 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         if "actions/download-artifact@" in step.get("uses", "")
     )
     assert (
-        smoke_download["with"]["artifact-ids"] == "${{ needs.build.outputs.artifact_id }}"
+        smoke_download["with"]["artifact-ids"]
+        == "${{ needs.build.outputs.artifact_id }}"
     )
     smoke_checkout = next(
         step for step in smoke["steps"] if "actions/checkout@" in step.get("uses", "")
