@@ -6,6 +6,7 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 
 import tomlkit
 
@@ -235,72 +236,66 @@ def _toml_set(data: dict, key: str, value: str) -> None:
     cur[parts[-1]] = value
 
 
-def _manifest_key(manifest: VersionManifest) -> str:
-    if manifest.kind == "pyproject":
-        return "project.version"
-    if manifest.kind == "cargo":
-        return "package.version"
-    if manifest.kind == "cargo-workspace":
-        return "workspace.package.version"
-    if manifest.kind == "npm":
-        return "version"
-    if manifest.kind in {"toml", "json"}:
-        if not manifest.key:
+class VersionManifestAdapter(Protocol):
+    kind: str
+
+    def read(self, text: str, manifest: VersionManifest) -> str | None: ...
+
+    def write(self, text: str, manifest: VersionManifest, version: str) -> str: ...
+
+
+class _TomlManifestAdapter:
+    def __init__(self, kind: str, key: str | None = None) -> None:
+        self.kind = kind
+        self._key = key
+
+    def _key_for(self, manifest: VersionManifest) -> str:
+        key = self._key or manifest.key
+        if not key:
             raise CrossgrainError(
                 f"{manifest.kind} manifest requires key: {manifest.path}"
             )
-        return manifest.key
-    return ""
+        return key
 
-
-def read_version(text: str, manifest: VersionManifest) -> str | None:
-    kind = manifest.kind
-    if kind == "version-file":
-        value = text.strip()
-        return value or None
-    if kind in {"pyproject", "cargo", "cargo-workspace", "toml"}:
+    def read(self, text: str, manifest: VersionManifest) -> str | None:
         data = tomlkit.parse(text)
-        value = _toml_get(data, _manifest_key(manifest))
+        value = _toml_get(data, self._key_for(manifest))
         if value is None:
             return None
         if not isinstance(value, str):
             raise CrossgrainError(f"version is not a string in {manifest.path}")
         return value
-    if kind in {"npm", "json"}:
-        data = json.loads(text)
-        value = _toml_get(data, _manifest_key(manifest))
-        if value is None:
-            return None
-        if not isinstance(value, str):
-            raise CrossgrainError(f"version is not a string in {manifest.path}")
-        return value
-    if kind == "rattler-recipe":
-        match = re.search(r'(?m)^(\s*version:\s*)"([^"]+)"\s*$', text)
-        if not match:
-            return None
-        return match.group(2)
-    if kind == "python-module":
-        match = re.search(r'(?m)^__version__\s*=\s*"([^"]+)"\s*$', text)
-        if not match:
-            match = re.search(r"(?m)^__version__\s*=\s*'([^']+)'\s*$", text)
-        if not match:
-            return None
-        return match.group(1)
-    raise CrossgrainError(f"unsupported manifest kind: {kind}")
 
-
-def write_version(text: str, manifest: VersionManifest, version: str) -> str:
-    kind = manifest.kind
-    if kind == "version-file":
-        newline = "\r\n" if "\r\n" in text else "\n"
-        return version + newline
-    if kind in {"pyproject", "cargo", "cargo-workspace", "toml"}:
+    def write(self, text: str, manifest: VersionManifest, version: str) -> str:
         data = tomlkit.parse(text)
-        key = _manifest_key(manifest)
-        _toml_set(data, key, version)
+        _toml_set(data, self._key_for(manifest), version)
         return tomlkit.dumps(data)
-    if kind in {"npm", "json"}:
-        key = _manifest_key(manifest)
+
+
+class _JsonManifestAdapter:
+    def __init__(self, kind: str, key: str | None = None) -> None:
+        self.kind = kind
+        self._key = key
+
+    def _key_for(self, manifest: VersionManifest) -> str:
+        key = self._key or manifest.key
+        if not key:
+            raise CrossgrainError(
+                f"{manifest.kind} manifest requires key: {manifest.path}"
+            )
+        return key
+
+    def read(self, text: str, manifest: VersionManifest) -> str | None:
+        data = json.loads(text)
+        value = _toml_get(data, self._key_for(manifest))
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise CrossgrainError(f"version is not a string in {manifest.path}")
+        return value
+
+    def write(self, text: str, manifest: VersionManifest, version: str) -> str:
+        key = self._key_for(manifest)
         # Preserve formatting via targeted replacement when possible.
         pattern = re.compile(
             r'("(?P<key>' + re.escape(key) + r')"\s*:\s*")(?P<value>[^"]*)(")'
@@ -310,10 +305,20 @@ def write_version(text: str, manifest: VersionManifest, version: str) -> str:
             # Fall back to JSON load/dump.
             data = json.loads(text)
             _toml_set(data, key, version)
-            rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-            return rendered
+            return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         return text[: match.start("value")] + version + text[match.end("value") :]
-    if kind == "rattler-recipe":
+
+
+class _RattlerRecipeAdapter:
+    kind = "rattler-recipe"
+
+    def read(self, text: str, manifest: VersionManifest) -> str | None:
+        match = re.search(r'(?m)^(\s*version:\s*)"([^"]+)"\s*$', text)
+        if not match:
+            return None
+        return match.group(2)
+
+    def write(self, text: str, manifest: VersionManifest, version: str) -> str:
         pattern = re.compile(r'(?m)^(\s*version:\s*)"([^"]+)"(\s*)$')
         match = pattern.search(text)
         if not match:
@@ -321,8 +326,21 @@ def write_version(text: str, manifest: VersionManifest, version: str) -> str:
                 f"could not find version field in rattler recipe: {manifest.path}"
             )
         return text[: match.start(2)] + version + text[match.end(2) :]
-    if kind == "python-module":
-        pattern = re.compile(r'(?m)^(__version__\s*=\s*")([^"]+)("(?:\s*)$)')
+
+
+class _PythonModuleAdapter:
+    kind = "python-module"
+
+    def read(self, text: str, manifest: VersionManifest) -> str | None:
+        match = re.search(r'(?m)^__version__\s*=\s*"([^"]+)"\s*$', text)
+        if not match:
+            match = re.search(r"(?m)^__version__\s*=\s*'([^']+)'\s*$", text)
+        if not match:
+            return None
+        return match.group(1)
+
+    def write(self, text: str, manifest: VersionManifest, version: str) -> str:
+        pattern = re.compile(r'(?m)^(__version__\s*=\s*")([^"]+)("(\s*)$)')
         match = pattern.search(text)
         if not match:
             pattern = re.compile(r"(?m)^(__version__\s*=\s*')([^']+)('(\s*)$)")
@@ -332,4 +350,54 @@ def write_version(text: str, manifest: VersionManifest, version: str) -> str:
                 f"could not find __version__ in python module: {manifest.path}"
             )
         return text[: match.start(2)] + version + text[match.end(2) :]
-    raise CrossgrainError(f"unsupported manifest kind: {kind}")
+
+
+class _VersionFileAdapter:
+    kind = "version-file"
+
+    def read(self, text: str, manifest: VersionManifest) -> str | None:
+        value = text.strip()
+        return value or None
+
+    def write(self, text: str, manifest: VersionManifest, version: str) -> str:
+        newline = "\r\n" if "\r\n" in text else "\n"
+        return version + newline
+
+
+_REGISTRY: dict[str, VersionManifestAdapter] = {}
+
+
+def register_manifest_adapter(
+    adapter: VersionManifestAdapter,
+) -> VersionManifestAdapter:
+    _REGISTRY[adapter.kind] = adapter
+    return adapter
+
+
+def adapter_for(manifest: VersionManifest) -> VersionManifestAdapter:
+    try:
+        return _REGISTRY[manifest.kind]
+    except KeyError as exc:
+        raise CrossgrainError(f"unsupported manifest kind: {manifest.kind}") from exc
+
+
+for _adapter in (
+    _TomlManifestAdapter("pyproject", "project.version"),
+    _TomlManifestAdapter("cargo", "package.version"),
+    _TomlManifestAdapter("cargo-workspace", "workspace.package.version"),
+    _TomlManifestAdapter("toml"),
+    _JsonManifestAdapter("npm", "version"),
+    _JsonManifestAdapter("json"),
+    _RattlerRecipeAdapter(),
+    _PythonModuleAdapter(),
+    _VersionFileAdapter(),
+):
+    register_manifest_adapter(_adapter)
+
+
+def read_version(text: str, manifest: VersionManifest) -> str | None:
+    return adapter_for(manifest).read(text, manifest)
+
+
+def write_version(text: str, manifest: VersionManifest, version: str) -> str:
+    return adapter_for(manifest).write(text, manifest, version)
