@@ -50,9 +50,11 @@ def test_shared_runner_runs_all_checks_and_reports_failures(
 ):
     calls = []
 
-    def run(command, *, cwd):
+    def run(command, *, cwd, **kwargs):
         calls.append((command, cwd))
-        return subprocess.CompletedProcess(command, 1 if command[0] == "bad" else 0)
+        return subprocess.CompletedProcess(
+            command, 1 if command[0] == "bad" else 0, "", ""
+        )
 
     monkeypatch.setattr(utils.lint.subprocess, "run", run)
     checks = [["bad", "a space"], ["good", "b"]]

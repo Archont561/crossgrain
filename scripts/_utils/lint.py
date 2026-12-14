@@ -105,11 +105,31 @@ def run_checks(checks: list[list[str]], *, cwd: Path, verbose: bool) -> int:
             else f"{command[0]} ({len(command) - 1} arguments)"
         )
         print(f"+ {label}", flush=True)
-        return_code = subprocess.run(command, cwd=cwd).returncode
-        if return_code != 0:
+        result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+        if result.stdout:
             print(
-                f"::error title=Lint failed::{label} (exit {return_code})", flush=True
+                result.stdout,
+                end="" if result.stdout.endswith("\n") else "\n",
+                flush=True,
             )
+        if result.stderr:
+            print(
+                result.stderr,
+                end="" if result.stderr.endswith("\n") else "\n",
+                flush=True,
+            )
+        if result.returncode != 0:
+            details = (result.stdout or "") + (
+                ("\n" + result.stderr) if result.stderr else ""
+            )
+            detail_lines = [line for line in details.splitlines() if line.strip()]
+            error_lines = [line for line in detail_lines if "error" in line.lower()]
+            summary_lines = error_lines[-6:] or detail_lines[-6:]
+            tail = " | ".join(summary_lines)[:1000]
+            message = f"{label} (exit {result.returncode})"
+            if tail:
+                message = f"{message}: {tail}"
+            print(f"::error title=Lint failed::{message}", flush=True)
             failed = True
     return int(failed)
 
