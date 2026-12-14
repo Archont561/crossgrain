@@ -255,7 +255,6 @@ def publish_prefix(root: Path) -> None:
             "-c",
             "archont561",
             str(packages[0]),
-            "--generate-attestation",
         ],
         cwd=root,
         check=True,
