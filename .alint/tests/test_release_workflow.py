@@ -51,7 +51,8 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
     assert set(build_envs) >= {"docs", "release"}
     assert build_pixi["with"]["locked"] == "true"
     assert any(
-        "pixi run --locked -e docs bun install" in step.get("run", "")
+        "pixi run --locked -e release crossgrain run release-ci-install-docs-deps"
+        in step.get("run", "")
         for step in build["steps"]
     )
     upload = next(step for step in build["steps"] if step.get("id") == "upload")

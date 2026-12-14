@@ -41,7 +41,7 @@ jobs:
           locked: true
 
       - name: Install Bun workspace dependencies
-        run: pixi run --locked -e docs bun install
+        run: pixi run --locked -e release crossgrain run release-ci-install-docs-deps
 
       - name: Build, test, and generate release notes via Crossgrain
         id: build
