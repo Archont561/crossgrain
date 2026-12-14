@@ -6,8 +6,30 @@ build-backend = "hatchling.build"
 name = "crossgrain"
 version = "0.1.0"
 description = "Experimental workspace-aware task runner for coordinating project work"
+readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = ["typer>=0.12,<1", "pydantic>=2.7,<3", "pydantic-settings>=2.2,<3", "tomlkit>=0.13,<1", "jinja2>=3.1,<4"]
+keywords = ["task-runner", "workspace", "monorepo", "automation", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Archont561/crossgrain"
+Repository = "https://github.com/Archont561/crossgrain"
+Issues = "https://github.com/Archont561/crossgrain/issues"
+Documentation = "https://github.com/Archont561/crossgrain/tree/main/docs/src/content/docs"
+Changelog = "https://github.com/Archont561/crossgrain/releases"
 
 [project.scripts]
 crossgrain = "crossgrain.cli:app"

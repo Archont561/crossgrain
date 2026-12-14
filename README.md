@@ -8,9 +8,17 @@
 
 Crossgrain is an experimental, workspace-aware task runner for coordinating ordinary commands across projects. Define projects and tasks in `crossgrain.toml`; Crossgrain plans prerequisites and runs the resulting task graph. It does not install or manage environments.
 
-## Quick start from this checkout
+## Install
 
-Crossgrain is not published to PyPI yet. With Python 3.11 or newer, create a virtual environment, activate it, and install the local package:
+With Python 3.11 or newer:
+
+```sh
+pip install crossgrain
+```
+
+### Develop from this checkout
+
+To work on Crossgrain from this repository, create a virtual environment, activate it, and install the local package:
 
 ```sh
 python -m venv .venv
@@ -31,8 +39,8 @@ Pixi is optional. If you want Pixi to provision the repository's locked developm
 
 ## Workspace
 
-- `docs` — documentation site.
-- `crossgrain` — workspace-aware task runner.
+- `crossgrain` (`crossgrain`) — Workspace-aware task runner prototype
+- `docs` (`docs`) — Crossgrain documentation site
 - `crossgrain.toml` — workspace configuration and root tasks.
 - `scripts/` — shared repository automation.
 

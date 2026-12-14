@@ -39,7 +39,13 @@ tests:
 
 about:
   summary: Experimental workspace-aware task runner for coordinating project work
+  description: |
+    Crossgrain is an experimental, workspace-aware task runner for coordinating
+    ordinary commands across projects. Define projects and tasks in
+    crossgrain.toml; Crossgrain plans prerequisites and runs the resulting task
+    graph. It does not install or manage environments.
   license: MIT
   license_file: LICENSE
   homepage: https://github.com/Archont561/crossgrain
   repository: https://github.com/Archont561/crossgrain
+  documentation: https://github.com/Archont561/crossgrain/tree/main/docs/src/content/docs
