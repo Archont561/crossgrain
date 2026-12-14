@@ -11,7 +11,7 @@ from .lint import (
     lint_commands,
     lint_paths,
     markdown_files,
-    run_checks,
+    run_checks as run_checks,  # noqa: F401
     shell_scripts,
 )
 

@@ -10,8 +10,8 @@ from .errors import CrossgrainError
 from .services.workspace import (
     Workspace,
     WorkspaceService,
-    find_root,
-    read_toml,
+    find_root as find_root,  # noqa: F401
+    read_toml as read_toml,  # noqa: F401
     validate_manifest,
 )
 from .services.affected import AffectedService
@@ -19,7 +19,7 @@ from .services.graph import GraphService
 from .services.planning import PlanningService
 from .services.selectors import SelectorService
 from .services.changes import git_changes
-from .services.cache import fingerprint, hash_path
+from .services.cache import fingerprint as fingerprint, hash_path  # noqa: F401
 from .services.execution import run as _run
 
 

@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from ..errors import CrossgrainError
 from ..domain import Project, Task
 from ..domain_utils import safe_path, string_list, token
-from .settings import effective_settings
+from .settings import effective_settings as _effective_settings
 from ..models import (
     WorkspaceManifest,
     ProjectManifest,
@@ -129,7 +129,7 @@ class Workspace:
                     names[key] = f"{dep}:{name}"
 
     def effective_settings(self, **cli_overrides):
-        return effective_settings(self.manifest.settings, **cli_overrides)
+        return _effective_settings(self.manifest.settings, **cli_overrides)
 
     def ontology(self) -> WorkspaceOntology:
         """Return the validated definitions and resolved graph as Pydantic models."""

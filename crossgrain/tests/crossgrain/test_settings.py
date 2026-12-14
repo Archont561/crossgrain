@@ -10,7 +10,7 @@ from typer.testing import CliRunner
 import crossgrain.cli as cli
 import crossgrain.cli.tasks as cli_tasks
 from crossgrain.core import CrossgrainError, Workspace, run
-from crossgrain.settings import ManifestSettings, CrossgrainSettings, resolve_settings
+from crossgrain.settings import ManifestSettings, resolve_settings
 
 DEMO = (
     next(

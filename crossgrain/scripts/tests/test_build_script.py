@@ -85,7 +85,7 @@ def test_invalid_output_never_removes_existing_files(build_repository):
 
 
 def test_wrong_distribution_name_is_rejected(build_repository):
-    root, project, env = build_repository
+    _root, project, env = build_repository
     metadata = project / "pyproject.toml"
     metadata.write_text('[project]\nname="other"\nversion="0.1.0"\n', newline="\n")
     result = run_build(project, env)
