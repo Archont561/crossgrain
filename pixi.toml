@@ -17,6 +17,7 @@ pytest-cov = ">=6,<8"
 [feature.python.pypi-dependencies]
 crossgrain = { path = "crossgrain", editable = true }
 pytest-bdd = ">=8.1,<9"
+pytest-benchmark = ">=5, <6"
 
 # Repository policy, hooks, secret scanning, and documentation lint tools.
 [feature.policy.dependencies]
