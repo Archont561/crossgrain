@@ -40,6 +40,20 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         in step.get("run", "")
         for step in build["steps"]
     )
+    build_pixi = next(
+        step
+        for step in build["steps"]
+        if "prefix-dev/setup-pixi@" in step.get("uses", "")
+    )
+    build_envs = build_pixi["with"]["environments"]
+    if isinstance(build_envs, str):
+        build_envs = build_envs.split()
+    assert set(build_envs) >= {"docs", "release"}
+    assert build_pixi["with"]["locked"] == "true"
+    assert any(
+        "pixi run --locked -e docs bun install" in step.get("run", "")
+        for step in build["steps"]
+    )
     upload = next(step for step in build["steps"] if step.get("id") == "upload")
     paths = upload["with"]["path"].splitlines()
     assert paths == [
