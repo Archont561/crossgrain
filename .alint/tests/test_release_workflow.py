@@ -18,14 +18,25 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
     assert (
         workflow["on"]["workflow_dispatch"]["inputs"]["rehearsal"]["default"] == "true"
     )
-    assert "v*" in workflow["on"]["push"]["tags"]
+    assert workflow["on"]["push"]["tags"] == ["v[0-9]+.[0-9]+.[0-9]+"]
     jobs = workflow["jobs"]
-    assert set(jobs) == {"build", "publish-pypi", "publish-github"}
+    assert set(jobs) == {
+        "build",
+        "smoke-test",
+        "publish-pypi",
+        "publish-prefix",
+        "publish-github",
+    }
     build = jobs["build"]
     assert build["outputs"]["artifact_id"] == "${{ steps.upload.outputs.artifact-id }}"
     assert build["outputs"]["commit"] == "${{ steps.build.outputs.commit }}"
     assert any(
         "pixi run --locked -e release crossgrain run release-ci-build"
+        in step.get("run", "")
+        for step in build["steps"]
+    )
+    assert any(
+        "pixi run --locked -e release crossgrain run release-ci-conda-build"
         in step.get("run", "")
         for step in build["steps"]
     )
@@ -35,20 +46,44 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         "release-artifacts/dist/*.whl",
         "release-artifacts/dist/*.tar.gz",
         "release-artifacts/CHANGELOG.md",
+        "release-artifacts/conda/**/*.conda",
+        "release-artifacts/conda/SHA256SUMS",
     ]
     assert upload["with"]["if-no-files-found"] == "error"
-    for name in ("publish-pypi", "publish-github"):
+
+    smoke = jobs["smoke-test"]
+    assert smoke["needs"] == "build"
+    assert any(
+        "pixi run --locked -e release crossgrain run release-ci-smoke"
+        in step.get("run", "")
+        for step in smoke["steps"]
+    )
+    smoke_download = next(
+        step
+        for step in smoke["steps"]
+        if "actions/download-artifact@" in step.get("uses", "")
+    )
+    assert (
+        smoke_download["with"]["artifact-ids"] == "${{ needs.build.outputs.artifact_id }}"
+    )
+    smoke_checkout = next(
+        step for step in smoke["steps"] if "actions/checkout@" in step.get("uses", "")
+    )
+    assert smoke_checkout["with"]["ref"] == "${{ needs.build.outputs.commit }}"
+
+    publish_gate = [
+        "needs.build.outputs.artifact_id != ''",
+        "needs.build.outputs.commit != ''",
+        "startsWith(github.ref, 'refs/tags/')",
+        "github.event_name == 'push'",
+        "github.event_name == 'workflow_dispatch' && inputs.rehearsal == false",
+    ]
+    for name in ("publish-pypi", "publish-prefix", "publish-github"):
         job = jobs[name]
-        assert job["needs"] == "build"
+        assert job["needs"] == ["build", "smoke-test"]
         gate = job["if"]
-        assert "needs.build.outputs.artifact_id != ''" in gate
-        assert "needs.build.outputs.commit != ''" in gate
-        assert "startsWith(github.ref, 'refs/tags/')" in gate
-        assert "github.event_name == 'push'" in gate
-        assert (
-            "github.event_name == 'workflow_dispatch' && inputs.rehearsal == false"
-            in gate
-        )
+        for fragment in publish_gate:
+            assert fragment in gate
         download = next(
             step
             for step in job["steps"]
@@ -68,6 +103,12 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
             and step["with"]["locked"] == "true"
             for step in job["steps"]
         )
+
+    for name, expected in (
+        ("publish-pypi", "release-ci-verify"),
+        ("publish-github", "release-ci-publish-github"),
+    ):
+        job = jobs[name]
         verification = next(
             step for step in job["steps"] if step.get("env", {}).get("EXPECTED_COMMIT")
         )
@@ -75,17 +116,22 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
             verification["env"]["EXPECTED_COMMIT"]
             == "${{ needs.build.outputs.commit }}"
         )
-        expected = (
-            "release-ci-verify"
-            if name == "publish-pypi"
-            else "release-ci-publish-github"
-        )
         assert (
             verification["run"]
             == f"pixi run --locked -e release crossgrain run {expected}"
         )
+
+    prefix = jobs["publish-prefix"]
+    assert any(
+        "pixi run --locked -e release crossgrain run release-ci-publish-prefix"
+        in step.get("run", "")
+        for step in prefix["steps"]
+    )
     assert jobs["publish-pypi"]["environment"]["name"] == "pypi"
     assert jobs["publish-pypi"]["permissions"]["id-token"] == "write"
+    assert jobs["publish-prefix"]["environment"]["name"] == "prefix"
+    assert jobs["publish-prefix"]["permissions"]["id-token"] == "write"
+    assert jobs["publish-prefix"]["permissions"]["attestations"] == "write"
     assert jobs["publish-github"]["permissions"]["contents"] == "write"
     assert any(
         "pypa/gh-action-pypi-publish@" in step.get("uses", "")

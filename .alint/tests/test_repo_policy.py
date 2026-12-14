@@ -603,7 +603,7 @@ def test_features_must_be_outside_tests(policy_tree):
             'command = "lint-imports .importlinter"\ninputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "../pixi.lock"]\ncache = true',
         ),
         (
-            '[tasks.test]\ncommand = "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"\ndepends = ["check-boundaries"]',
+            '[tasks.test]\ncommand = "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests crossgrain/scripts/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"\ndepends = ["check-boundaries"]',
             '[tasks.test]\ncommand = "python -m pytest -q"\ndepends = []',
         ),
         (
