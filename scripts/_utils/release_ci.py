@@ -253,7 +253,7 @@ def publish_prefix(root: Path) -> None:
             "upload",
             "prefix",
             "-c",
-            "archont561",
+            "archont561/archont561",
             str(packages[0]),
         ],
         cwd=root,
