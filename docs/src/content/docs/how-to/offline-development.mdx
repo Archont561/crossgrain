@@ -11,11 +11,12 @@ This is not an operating-system network sandbox. Arbitrary tasks can still open 
 
 - The repository pins Isolock **0.2.2** and defines `default`, `docs`, `release`, `gherkin`, and `jinja` profiles for Linux x86-64 (`linux-64`).
 - The editable local `crossgrain` package is omitted from restored profiles. Run Crossgrain from the checked-out source tree instead of installing a copied workspace package.
-- Profile plans, a generated default seed manifest, and the POSIX bootstrap script live under `.isolock/`. The repository ignores CAS payloads, Git transport state, and materialized profiles.
-- The docs profile currently restores its Pixi tools only. Isolock 0.2.2 rejects the repository's Bun lockfile as invalid, so the NPM package closure is not covered by offline restore. Docs typecheck/build tasks therefore are not yet covered by the full offline guarantee.
-- The production storage configuration targets `https://github.com/Archont561/crossgrain.git`, ref `isolock/v1`. No current-profile payloads have been published there, and a cold restore from that production ref has not been tested.
-- A separate throwaway local bare-Git roundtrip passed with one compact earlier `default` profile fixture: Isolock 0.2.2 published its payload manifest and profile to local `isolock/v2`; a cold code checkout fetched 141 selected blobs, completed `sync --locked --offline`, and `crossgrain validate` returned `Valid: 2 projects, 38 tasks`. This does not validate the current five-profile payloads or production GitHub storage.
-- The candidate ingestion manifest and generated seed manifest for the current profiles still need independent review against trusted upstream metadata and originals. Do not publish these candidates until that review is complete.
+- Profile plans, reviewed seed manifests, and the POSIX bootstrap script live under `.isolock/`. The repository ignores CAS payloads, Git transport state, and materialized profiles.
+- The production storage configuration targets `https://github.com/Archont561/crossgrain.git`, ref `isolock/v1`. Reviewed payloads and all five Linux profiles are published there.
+- The docs profile restores Pixi tools **and** the reviewed npm closure from a derived v1 Bun lock + `isolock.catalog.json` (the root `bun.lock` v2 remains unchanged). Twelve `@types/*` tarballs are root-normalized repacks for Isolock 0.2.2 JS materializer compatibility (Archont561/isolock#185); dependency resolution is unchanged.
+- A clean Linux checkout (cold HOME/caches) was restored from the production Git ref with `sh scripts/restore_isolock_profiles.sh --remote`. All five profiles materialized with locked/offline sync. Under a no-network namespace (`unshare -rn`, registry access disabled), `crossgrain validate` reported `Valid: 2 projects, 43 tasks` and representative pytest tests passed (`crossgrain/tests/crossgrain/services/test_affected.py`, `test_cache.py`, `crossgrain/tests/crossgrain/cli/test__app.py`).
+- Docs offline verification (same restored checkout, no-network namespace): `bun run typecheck` (`tsc --noEmit`) and `bun run build` (`next build`, 26 static pages) succeeded using the restored docs profile and the materialized JS vendor `node_modules`.
+- Known Isolock 0.2.2 limitations tracked upstream: bun lockfile v2 rejection (Archont561/isolock#183) and duplicate-descriptor plan nondeterminism workaround (Archont561/isolock#184). The @types tarball root-name incompatibility is tracked as Archont561/isolock#185.
 
 ## First restore from Git
 
@@ -25,7 +26,7 @@ From a clean Linux x86-64 checkout with Git, `tar`, and a SHA-256 utility:
 sh scripts/restore_isolock_profiles.sh --remote
 ```
 
-The bootstrap script provisions the verified Isolock and Pixi seed tools, fetches the locked default plan and payload closure from Git, and performs `sync --locked --offline`. The helper then fetches each remaining profile closure from Git and runs the same offline sync. This restore flow has not yet been tested against the production remote.
+The bootstrap script provisions the verified Isolock and Pixi seed tools, fetches the locked default plan and payload closure from Git, and performs `sync --locked --offline`. The helper then fetches each remaining profile closure from Git and runs the same offline sync.
 
 Git fallback transfers a broader storage snapshot, not a blob-selective pack. Isolock selects and verifies the required closure locally. Keep storage objects on the dedicated `isolock/v1` ref; do not check CAS payloads or materialized environments into the code branch.
 
@@ -47,7 +48,22 @@ PYTHONPATH="$PWD/crossgrain/src" "$(readlink -f .pixi/envs/default/bin/python)" 
   -m crossgrain validate
 ```
 
-Isolock activation prepends the restored profile's `bin/` to `PATH`; it does not set `PIXI_ENVIRONMENT_NAME` or `CONDA_PREFIX`. Its `python` launcher also sets a profile-specific `PYTHONPATH`, so the command above calls the underlying Pixi interpreter directly to add the checked-out source. Crossgrain tasks that require a Pixi environment marker may therefore reject this activation until an explicit, trustworthy environment-identity integration is designed. Do not set the marker blindly: an environment variable alone does not prove which dependencies are active. Restore the relevant profile before using its tools. Until Isolock supports the checked-in Bun lock format or an explicitly reviewed alternative captures its dependency closure, do not treat documentation checks as an offline-ready gate.
+Isolock activation prepends the restored profile's `bin/` to `PATH`; it does not set `PIXI_ENVIRONMENT_NAME` or `CONDA_PREFIX`. Its `python` launcher also sets a profile-specific `PYTHONPATH`, so the command above calls the underlying Pixi interpreter directly to add the checked-out source. Crossgrain tasks that require a Pixi environment marker may therefore reject this activation until an explicit, trustworthy environment-identity integration is designed. Do not set the marker blindly: an environment variable alone does not prove which dependencies are active. Restore the relevant profile before using its tools.
+
+## Run docs offline
+
+The docs profile's JS closure is materialized under `.isolock/vendor/javascript/` and the Pixi tools (including `bun`/`node`) come from the restored docs profile. After restore, make the materialized `node_modules` visible to the docs project and run with the docs profile active:
+
+```sh
+js_vendor=$(find .isolock/vendor/javascript -maxdepth 1 -mindepth 1 -type d | head -n 1)
+ln -sfn "../${js_vendor}/node_modules" docs/node_modules
+. .isolock/activate/docs-linux-64
+cd docs
+bun run typecheck
+bun run build
+```
+
+Run these with registry access disabled when verifying the offline claim.
 
 ## Publish the storage generation
 
@@ -57,7 +73,7 @@ Publication has two phases. The workflow does not resolve versions or generate/r
 
 ### 1. Review and publish payloads
 
-Review the candidate records in `isolock.ingest.json` and the seed manifest against trusted upstream metadata and originals. Then dispatch one payload run per registry and exact `NAME==VERSION` batch. For example:
+Review the candidate records in `isolock.ingest.json` and the seed manifests against trusted upstream metadata and originals. Then dispatch one payload run per registry and exact `NAME==VERSION` batch. For example:
 
 ```sh
 gh workflow run isolock.yml \
@@ -85,10 +101,8 @@ git commit -m 'chore(deps): lock Isolock profiles to published storage'
 
 Then dispatch the workflow once per profile, choosing `operation=profile` and the profile/platform. The workflow runs `isolock plan --ci` to verify the committed plan before `isolock push --profile`; it will fail closed if the plan is stale or the payload generation is incomplete. Do not force-push or rewrite the storage ref to bypass that check.
 
-The current manifest and seeds are still candidates, not independently reviewed pins. No current-profile payloads have been ingested or pushed to GitHub; review them before dispatching these jobs.
-
 ## Verify offline behavior
 
-A successful profile plan does not prove that payloads have been published. After publication, test a clean checkout with cold Pixi and Isolock caches, restore from the Git ref, and run representative commands with `--locked --offline`. For the docs profile, first add successful Isolock-compatible coverage for Bun's dependency closure. Do not claim OS-level network isolation based on Isolock's offline options.
+A successful profile plan does not prove that payloads have been published. After publication, test a clean checkout with cold Pixi and Isolock caches, restore from the Git ref, and run representative commands with `--locked --offline` (and with registry access disabled). Do not claim OS-level network isolation based on Isolock's offline options.
 
 See Isolock's [offline build tutorial](https://archont561.github.io/isolock/docs/tutorial-offline-build), [adoption guide](https://archont561.github.io/isolock/docs/guides/adoption), [reviewed ingestion guide](https://archont561.github.io/isolock/docs/guides/ingestion), and [profile materialization reference](https://archont561.github.io/isolock/docs/reference/profiles-materialize) for the upstream guarantees and boundaries.
