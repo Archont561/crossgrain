@@ -48,7 +48,7 @@ Start with the [installation guide](docs/src/content/docs/how-to/install-crossgr
 
 ## Contributing and security
 
-Read the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security guidance](SECURITY.md). Crossgrain is distributed under the [MIT license](LICENSE); vendored material may use other licenses.
+Read the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security guidance](SECURITY.md). Crossgrain is distributed under the [MIT license](LICENSE). Third-party notices for vendored material are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Regenerate this README
 

@@ -41,4 +41,6 @@ Crossgrain is a prototype. Generic release planning/publish commands are scaffol
 
 ## License
 
-[MIT](https://github.com/Archont561/crossgrain/blob/main/LICENSE)
+[MIT](https://github.com/Archont561/crossgrain/blob/main/LICENSE). Third-party
+notices for vendored material are in
+[THIRD_PARTY_NOTICES.md](https://github.com/Archont561/crossgrain/blob/main/THIRD_PARTY_NOTICES.md).
