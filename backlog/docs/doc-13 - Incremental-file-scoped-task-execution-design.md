@@ -253,7 +253,7 @@ When incremental mode is active and no full-run trigger applies:
      route to cleanup/output-deletion logic when applicable.
 4. Apply `on_empty` policy.
 
-### on_empty
+### `on_empty`
 
 - `skip`: do not execute command; report skipped with reason.
 - `pass`: execute command with no file-list args (only when explicitly set).
