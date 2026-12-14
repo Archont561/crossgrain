@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "docs",
   "platform": "linux-64",
-  "configuration-digest": "9bd47dfba33883e0826679e240442fb07dcbd4700a40e36631e616da7ca0a130",
+  "configuration-digest": "213958bdab5bdf992f62508ca12c6070eb6692c8483d7a4e582264f0da3bc02f",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -53,14 +53,14 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "1f6803f77e86e8b8b797bf04e0d566db2975f5e3"
+    "commit": "962619584b4328cad9e4b6188d2733d2ee097a50"
   },
   "inputs": {
     ".isolock/npm/docs/bun.lock": "caec44fd9c6f3e3474e2cb358c7afd9c3d880a8a34508d76316e85e83d34d930",
     ".isolock/npm/docs/package.json": "155d95df97a66f9cefd6f771c7b394761f8e892587c579db6a2bf39ee5a8fe31",
     "isolock.catalog.json": "e96f89e55d4e6e1f15b9f6b4933b828e371f0c893ec1694b6f680e829959df0a",
-    "pixi.lock": "6ba58b7d28b998c254b447c06121d9604a7b576dbb21e12accbd9d5fcf3e2651",
-    "pixi.toml": "cebab88f49bfd224e36ace0f8ae2152445ac3312c0d0c420bd611df35e252a78"
+    "pixi.lock": "eb2428cf420e446b137c330b00a342ea009e86afae344a57543fa3d946c586e8",
+    "pixi.toml": "2ce2ef46861a13f34bbaacb581aae6b6a2fbd909ec5966ed7f22b4cc230812a4"
   },
   "artifacts": [
     {
@@ -11069,6 +11069,20 @@
     },
     {
       "kind": "wheel",
+      "name": "py-cpuinfo2",
+      "version": "10.1.1",
+      "platform": "linux-64",
+      "digest": "adc53396bfb206e6498d078ec2ab407f85799ecd819584ac36a8f80a2d4d762d",
+      "filename": "py_cpuinfo2-10.1.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "pytest-bdd",
       "version": "8.1.0",
       "platform": "linux-64",
@@ -11077,6 +11091,20 @@
       "source": "https://files.pythonhosted.org/packages/9f/7d/1461076b0cc9a9e6fa8b51b9dea2677182ba8bc248d99d95ca321f2c666f/pytest_bdd-8.1.0-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "pytest-benchmark",
+      "version": "5.3.1",
+      "platform": "linux-64",
+      "digest": "d7732a9952b1c4a4a32277adc693739126eab37afc3a711847f53805ccadc020",
+      "filename": "pytest_benchmark-5.3.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.10"
       },
       "integrity": null,
       "destinations": []
