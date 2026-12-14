@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 
@@ -13,6 +15,64 @@ class ScriptScaffold:
     name: str
     interpreter: str
     extension: str
+
+
+class ScriptTemplate(Protocol):
+    language: str
+    extension: str
+    interpreter: str
+
+    def render(self) -> str: ...
+
+
+@dataclass(frozen=True)
+class _StaticScriptTemplate:
+    language: str
+    extension: str
+    interpreter: str
+    content: str
+
+    def render(self) -> str:
+        return self.content
+
+
+_REGISTRY: dict[str, ScriptTemplate] = {}
+
+
+def register_script_template(template: ScriptTemplate) -> ScriptTemplate:
+    _REGISTRY[template.language] = template
+    return template
+
+
+def script_template_for(language: str) -> ScriptTemplate:
+    try:
+        return _REGISTRY[language]
+    except KeyError as exc:
+        choices = ", ".join(_REGISTRY)
+        raise CrossgrainError(f"language must be one of: {choices}") from exc
+
+
+for _template in (
+    _StaticScriptTemplate(
+        "bash",
+        "sh",
+        "bash",
+        '#!/usr/bin/env bash\nset -euo pipefail\necho "Hello from Crossgrain"\n',
+    ),
+    _StaticScriptTemplate(
+        "python",
+        "py",
+        "python",
+        '#!/usr/bin/env python3\nprint("Hello from Crossgrain")\n',
+    ),
+    _StaticScriptTemplate(
+        "typescript",
+        "ts",
+        "bun",
+        'console.log("Hello from Crossgrain");\n',
+    ),
+):
+    register_script_template(_template)
 
 
 def init_workspace(path: Path) -> Path:
@@ -36,27 +96,14 @@ def scaffold_script(
     if project and project not in ws.projects:
         raise CrossgrainError(f"unknown project: {project}")
     base = ws.projects[project].path if project else ws.root
-    templates = {
-        "bash": (
-            "sh",
-            '#!/usr/bin/env bash\nset -euo pipefail\necho "Hello from Crossgrain"\n',
-            "bash",
-        ),
-        "python": (
-            "py",
-            '#!/usr/bin/env python3\nprint("Hello from Crossgrain")\n',
-            "python",
-        ),
-        "typescript": ("ts", 'console.log("Hello from Crossgrain");\n', "bun"),
-    }
-    if language not in templates:
-        raise CrossgrainError("language must be bash, python, or typescript")
-    ext, content, interpreter = templates[language]
-    p = base / "scripts" / f"{name}.{ext}"
+    template = script_template_for(language)
+    p = base / "scripts" / f"{name}.{template.extension}"
     if not p.resolve().is_relative_to(ws.root):
         raise CrossgrainError("script path escapes workspace")
     if p.exists():
         raise CrossgrainError(f"{p} already exists")
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(content)
-    return ScriptScaffold(p, base / "crossgrain.toml", name, interpreter, ext)
+    p.write_text(template.render())
+    return ScriptScaffold(
+        p, base / "crossgrain.toml", name, template.interpreter, template.extension
+    )
