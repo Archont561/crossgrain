@@ -152,7 +152,9 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/14/ef/a13db699cdb088f31bd68a253df39e0c177656cd20a1a165cf68142fb290/lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/83/2c/b056fa1891dbd301fc36378f9e5a9bf356097422e1dc0c56feb2fd7df07f/rumdl-0.4.1-py3-none-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/86/5d/e720b313a6c4af07f1908b7893f2a79bf006ea2abc88428225ebc20d41ec/rude-0.1a4-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
@@ -286,8 +288,10 @@ environments:
       - conda: https://prefix.dev/github-releases/osx-arm64/gitleaks-8.30.1-h60d57d3_0.conda
       - pypi: ./crossgrain
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/44/a7/cb737d4c54ffff04364c5b85dcea12fdb351eb3ce8fb72df5d5e33129e9f/rude-0.1a4-cp311-abi3-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8d/fe/7cde8e928e736d1af1afe5a471494df8abc36dd18801045fa396f2d70b1d/alint-0.22.1-py3-none-macosx_11_0_arm64.whl
@@ -425,8 +429,10 @@ environments:
       - pypi: ./crossgrain
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/11/d8/7923ad6d7644bdee84b922d0bbc2bfa556ba90811cbfda93f2dd22d499c4/rumdl-0.4.1-py3-none-win_amd64.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6a/f9/879b1edb295f6f3b477beebd58e4aef7819dad2155c8e7ccd81eeaba0105/hadolint_py-2.16.1.0-py3-none-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/85/1e/33321d248f198edb39d0396ca4a377c924573a058448ed4cc38d00b594e5/alint-0.22.1-py3-none-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl
@@ -586,7 +592,9 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/14/ef/a13db699cdb088f31bd68a253df39e0c177656cd20a1a165cf68142fb290/lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/83/2c/b056fa1891dbd301fc36378f9e5a9bf356097422e1dc0c56feb2fd7df07f/rumdl-0.4.1-py3-none-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/86/5d/e720b313a6c4af07f1908b7893f2a79bf006ea2abc88428225ebc20d41ec/rude-0.1a4-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
@@ -732,8 +740,10 @@ environments:
       - conda: https://prefix.dev/github-releases/osx-arm64/gitleaks-8.30.1-h60d57d3_0.conda
       - pypi: ./crossgrain
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/44/a7/cb737d4c54ffff04364c5b85dcea12fdb351eb3ce8fb72df5d5e33129e9f/rude-0.1a4-cp311-abi3-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8d/fe/7cde8e928e736d1af1afe5a471494df8abc36dd18801045fa396f2d70b1d/alint-0.22.1-py3-none-macosx_11_0_arm64.whl
@@ -881,8 +891,10 @@ environments:
       - pypi: ./crossgrain
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/11/d8/7923ad6d7644bdee84b922d0bbc2bfa556ba90811cbfda93f2dd22d499c4/rumdl-0.4.1-py3-none-win_amd64.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6a/f9/879b1edb295f6f3b477beebd58e4aef7819dad2155c8e7ccd81eeaba0105/hadolint_py-2.16.1.0-py3-none-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/85/1e/33321d248f198edb39d0396ca4a377c924573a058448ed4cc38d00b594e5/alint-0.22.1-py3-none-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl
@@ -1230,7 +1242,9 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/14/ef/a13db699cdb088f31bd68a253df39e0c177656cd20a1a165cf68142fb290/lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/83/2c/b056fa1891dbd301fc36378f9e5a9bf356097422e1dc0c56feb2fd7df07f/rumdl-0.4.1-py3-none-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/86/5d/e720b313a6c4af07f1908b7893f2a79bf006ea2abc88428225ebc20d41ec/rude-0.1a4-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
@@ -1381,8 +1395,10 @@ environments:
       - conda: https://prefix.dev/github-releases/osx-arm64/gitleaks-8.30.1-h60d57d3_0.conda
       - pypi: ./crossgrain
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/44/a7/cb737d4c54ffff04364c5b85dcea12fdb351eb3ce8fb72df5d5e33129e9f/rude-0.1a4-cp311-abi3-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8d/fe/7cde8e928e736d1af1afe5a471494df8abc36dd18801045fa396f2d70b1d/alint-0.22.1-py3-none-macosx_11_0_arm64.whl
@@ -1537,8 +1553,10 @@ environments:
       - pypi: ./crossgrain
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/11/d8/7923ad6d7644bdee84b922d0bbc2bfa556ba90811cbfda93f2dd22d499c4/rumdl-0.4.1-py3-none-win_amd64.whl
+      - pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6a/f9/879b1edb295f6f3b477beebd58e4aef7819dad2155c8e7ccd81eeaba0105/hadolint_py-2.16.1.0-py3-none-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/85/1e/33321d248f198edb39d0396ca4a377c924573a058448ed4cc38d00b594e5/alint-0.22.1-py3-none-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8c/40/99e7bea355b2bb74fdee5d8b6faef5efb5ff1a812030cff160d304a1fbd4/validate_pyproject-0.27-py3-none-any.whl
@@ -2001,21 +2019,6 @@ packages:
     - libsqlite >=3.55.0,<4.0a0
   size: 997917
   timestamp: 1796702212831
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-hf739112_0.conda
-  sha256: 0288c16463b93dc58b5de2dce2695cde549bc588e8c1e2a28bc155697413f7de
-  md5: 42998cad7131a280750b178b7950d6a8
-  depends:
-  - __glibc >=2.17,<3.0.a0
-  - icu >=79.1,<80.0a0
-  - libgcc >=15
-  - libzlib >=1.3.2,<2.0a0
-  license: blessing
-  purls: []
-  run_exports:
-    weak:
-    - libsqlite >=3.55.0,<4.0a0
-  size: 1002084
-  timestamp: 1796702239975
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda
   sha256: fa7018298629fc429971fffd6ecba3d27a7b02e4e890d6a93ea01ffebe8cb745
   md5: 9b6707e0caca917fa6ea9ee473f37a5d
@@ -5663,6 +5666,11 @@ packages:
   version: 6.0.4
   sha256: 9d4211f080920629a90c9e31c51e326fb70cfae38f18d4128b9913c23642bace
   requires_python: '>=3.10'
+- pypi: https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl
+  name: py-cpuinfo2
+  version: 10.1.1
+  sha256: adc53396bfb206e6498d078ec2ab407f85799ecd819584ac36a8f80a2d4d762d
+  requires_python: '>=3.9'
 - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
   name: click
   version: 8.5.1
@@ -5749,6 +5757,19 @@ packages:
   - email-validator>=1.0.3 ; extra == 'email'
   - python-dotenv>=0.10.4 ; extra == 'dotenv'
   requires_python: '>=3.7'
+- pypi: https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl
+  name: pytest-benchmark
+  version: 5.3.1
+  sha256: d7732a9952b1c4a4a32277adc693739126eab37afc3a711847f53805ccadc020
+  requires_dist:
+  - py-cpuinfo2>=10.1
+  - pytest>=8.1
+  - aspectlib ; extra == 'aspect'
+  - elasticsearch ; extra == 'elasticsearch'
+  - pygal ; extra == 'histogram'
+  - pygaljs ; extra == 'histogram'
+  - setuptools ; extra == 'histogram'
+  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/7e/e5/ab51cd252d2c1f1419cf03fc0e5b85af11545cffde08d9f69ca27ebe7972/gherlint-0.5.0-py3-none-any.whl
   name: gherlint
   version: 0.5.0

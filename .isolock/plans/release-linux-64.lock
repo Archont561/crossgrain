@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "release",
   "platform": "linux-64",
-  "configuration-digest": "5407f33942f69caf0aa2f03720d153500b005631cd2117a4931ba1e3fa6e9fbd",
+  "configuration-digest": "fb4089fa7fb36079eaec5d47cc3d700fb06516fee2b7b53f080c67699f9dac53",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -53,11 +53,11 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "3e1fe0a3b0325d72eed9b2ed1816758c4a61bb15"
+    "commit": "4c6e82b40dd0742f2d891ca51ba03f3b01f000ba"
   },
   "inputs": {
-    "pixi.lock": "6ba58b7d28b998c254b447c06121d9604a7b576dbb21e12accbd9d5fcf3e2651",
-    "pixi.toml": "cebab88f49bfd224e36ace0f8ae2152445ac3312c0d0c420bd611df35e252a78"
+    "pixi.lock": "eb2428cf420e446b137c330b00a342ea009e86afae344a57543fa3d946c586e8",
+    "pixi.toml": "2ce2ef46861a13f34bbaacb581aae6b6a2fbd909ec5966ed7f22b4cc230812a4"
   },
   "artifacts": [
     {
@@ -5209,6 +5209,20 @@
     },
     {
       "kind": "wheel",
+      "name": "py-cpuinfo2",
+      "version": "10.1.1",
+      "platform": "linux-64",
+      "digest": "adc53396bfb206e6498d078ec2ab407f85799ecd819584ac36a8f80a2d4d762d",
+      "filename": "py_cpuinfo2-10.1.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "pytest-bdd",
       "version": "8.1.0",
       "platform": "linux-64",
@@ -5217,6 +5231,20 @@
       "source": "https://files.pythonhosted.org/packages/9f/7d/1461076b0cc9a9e6fa8b51b9dea2677182ba8bc248d99d95ca321f2c666f/pytest_bdd-8.1.0-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "pytest-benchmark",
+      "version": "5.3.1",
+      "platform": "linux-64",
+      "digest": "d7732a9952b1c4a4a32277adc693739126eab37afc3a711847f53805ccadc020",
+      "filename": "pytest_benchmark-5.3.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.10"
       },
       "integrity": null,
       "destinations": []
