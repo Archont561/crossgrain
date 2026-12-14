@@ -280,3 +280,9 @@ YAML
 stdin
 stdout
 stderr
+baselined
+baselines
+grandfather
+grandfathered
+grandfathering
+staleness
