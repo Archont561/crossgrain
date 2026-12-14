@@ -1,4 +1,4 @@
-manifest docs 221426830d88cac5d724bf536ff2630cf29baa6ccda46ca46bff115781888e75 linux-64 266695dc5c57daa96bf7c23a52f9882dc2ee63eac84adab785290df34dbeefcb -
+manifest docs cd4463878b538fcb95ed1bacf5f39005e6dd680e3758c067f8cec96dbc972015 linux-64 0ca4bd5bdf5a4dd1273fc3362ea6ea5ffd299315fb31c979bfc6083d9f01b11c -
 seed isolock 279312afa3cbbc0f820a5ffdf16428cdced79a018802ee0a1e0688e7298ccb19 isolock-linux-x86_64 - raw
 seed pixi 6d2a576bde0a7b26533a068fec0aea6e4ee21c36668efc1dc73fce90110906ae pixi-x86_64-unknown-linux-musl.tar.gz pixi tar-gz
 reference isolock/v1 -
