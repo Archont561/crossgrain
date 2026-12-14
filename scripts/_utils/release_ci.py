@@ -216,7 +216,36 @@ def publish_prefix(root: Path) -> None:
     conda_dir = root / "release-artifacts" / "conda"
     packages = sorted(p for p in conda_dir.rglob("*.conda") if p.is_file())
     if len(packages) != 1:
-        raise SystemExit(f"expected exactly one conda package, found {len(packages)}")
+        tag = os.environ.get("CROSSGRAIN_RELEASE_TAG", "").strip()
+        repository = os.environ.get("GITHUB_REPOSITORY", "").strip()
+        if not tag or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+            raise SystemExit(
+                f"expected exactly one conda package, found {len(packages)}"
+            )
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+            raise SystemExit("invalid GitHub repository")
+        conda_dir.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                "gh",
+                "release",
+                "download",
+                tag,
+                "--repo",
+                repository,
+                "--pattern",
+                "*.conda",
+                "--dir",
+                str(conda_dir),
+            ],
+            cwd=root,
+            check=True,
+        )
+        packages = sorted(p for p in conda_dir.rglob("*.conda") if p.is_file())
+        if len(packages) != 1:
+            raise SystemExit(
+                f"expected exactly one conda package, found {len(packages)}"
+            )
     subprocess.run(["pixi", "global", "install", "rattler-build"], cwd=root, check=True)
     subprocess.run(
         [

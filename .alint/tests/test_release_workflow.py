@@ -26,6 +26,7 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         "publish-pypi",
         "publish-prefix",
         "publish-github",
+        "publish-prefix-recovery",
     }
     build = jobs["build"]
     assert build["outputs"]["artifact_id"] == "${{ steps.upload.outputs.artifact-id }}"
@@ -153,6 +154,20 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         "pypa/gh-action-pypi-publish@" in step.get("uses", "")
         for step in jobs["publish-pypi"]["steps"]
     )
+    recovery = jobs["publish-prefix-recovery"]
+    assert "github.event_name == 'workflow_dispatch'" in recovery["if"]
+    assert "inputs.publish_prefix_tag != ''" in recovery["if"]
+    assert recovery["environment"]["name"] == "prefix"
+    assert recovery["permissions"]["id-token"] == "write"
+    assert recovery["permissions"]["attestations"] == "write"
+    assert any(
+        step.get("env", {}).get("CROSSGRAIN_RELEASE_TAG")
+        == "${{ inputs.publish_prefix_tag }}"
+        and step.get("run")
+        == "pixi run --locked -e release crossgrain run release-ci-publish-prefix"
+        for step in recovery["steps"]
+    )
+
     for job in jobs.values():
         for step in job["steps"]:
             if "uses" in step:
