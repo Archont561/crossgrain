@@ -3683,6 +3683,18 @@
       "version": "2.0.4",
       "registry": "Npm",
       "digest": "2c162e000f5fb5a816987d6f8ad7aad295203f777a5992d514ae4660778a51a4"
+    },
+    {
+      "name": "py-cpuinfo2",
+      "version": "10.1.1",
+      "registry": "Pypi",
+      "digest": "adc53396bfb206e6498d078ec2ab407f85799ecd819584ac36a8f80a2d4d762d"
+    },
+    {
+      "name": "pytest-benchmark",
+      "version": "5.3.1",
+      "registry": "Pypi",
+      "digest": "d7732a9952b1c4a4a32277adc693739126eab37afc3a711847f53805ccadc020"
     }
   ],
   "artifact_metadata": [
@@ -7366,6 +7378,18 @@
     },
     {
       "filename": "zwitch-2.0.4.tgz",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "py_cpuinfo2-10.1.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pytest_benchmark-5.3.1-py3-none-any.whl",
       "subdir": null,
       "registry_metadata": null,
       "requires_python": null

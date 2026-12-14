@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "py-cpuinfo2",
+  "version": "10.1.1",
+  "sha256": "adc53396bfb206e6498d078ec2ab407f85799ecd819584ac36a8f80a2d4d762d",
+  "filename": "py_cpuinfo2-10.1.1-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
