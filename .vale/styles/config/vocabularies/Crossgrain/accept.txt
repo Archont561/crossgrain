@@ -37,3 +37,7 @@ Gitleaks
 Hypothesis
 Codecov
 Cobertura
+materializer
+materialization
+materialize
+materialized
