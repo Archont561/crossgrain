@@ -1,0 +1,33 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "generic",
+      "name": "pixi-lock",
+      "version": "eb2428cf420e",
+      "sha256": "eb2428cf420e446b137c330b00a342ea009e86afae344a57543fa3d946c586e8",
+      "filename": "pixi.lock",
+      "source": "file://pixi.lock",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "pixi-toml",
+      "version": "2ce2ef46861a",
+      "sha256": "2ce2ef46861a13f34bbaacb581aae6b6a2fbd909ec5966ed7f22b4cc230812a4",
+      "filename": "pixi.toml",
+      "source": "file://pixi.toml",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}
