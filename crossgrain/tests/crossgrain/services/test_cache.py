@@ -159,3 +159,27 @@ def test_inputs_changed_during_execution_are_not_cached(tmp_path):
     assert ExecutionService(workspace).run(["build"], 1, emit=messages.append)
     assert "run     build" in messages and "cached  build" not in messages
     assert (tmp_path / "result.txt").read_text() == "after"
+
+
+def test_deferred_ticket_fingerprint_is_fail_closed_until_refreshed(tmp_path):
+    (tmp_path / "crossgrain.toml").write_text(
+        '[workspace]\nprojects=[]\n[tasks.build]\ncommand="true"\ninputs=["input.txt"]\n'
+        '[tasks.build.outputs.result]\npath="result.txt"\n'
+    )
+    (tmp_path / "input.txt").write_text("stable input")
+    (tmp_path / "result.txt").write_text("output")
+    workspace = Workspace(tmp_path)
+    task = workspace.tasks["build"]
+    cache = CacheService(workspace)
+
+    deferred = cache.ticket(task, compute_fingerprint=False)
+    assert deferred is not None
+    assert deferred.path == cache.ticket(task).path
+    assert deferred.fingerprint == ""
+    assert not cache.hit(deferred, task)
+    assert not cache.store(deferred, task)
+
+    refreshed = cache.refresh(deferred, task, workspace)
+    assert refreshed.fingerprint == fingerprint(workspace, task)
+    assert cache.store(refreshed, task)
+    assert cache.hit(refreshed, task)

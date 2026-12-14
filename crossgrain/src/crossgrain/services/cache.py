@@ -137,7 +137,9 @@ class CacheService:
         if enabled:
             self.directory.mkdir(parents=True, exist_ok=True)
 
-    def ticket(self, task: Task) -> CacheTicket | None:
+    def ticket(
+        self, task: Task, *, compute_fingerprint: bool = True
+    ) -> CacheTicket | None:
         if not (
             self.enabled
             and task.cache
@@ -149,7 +151,8 @@ class CacheService:
         path = self.directory / (
             hashlib.sha256(task.key.encode()).hexdigest() + ".json"
         )
-        return CacheTicket(path, fingerprint(self.workspace, task))
+        fp = fingerprint(self.workspace, task) if compute_fingerprint else ""
+        return CacheTicket(path, fp)
 
     @staticmethod
     def output_hashes(task: Task) -> dict[str, str]:

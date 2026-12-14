@@ -132,7 +132,7 @@ class ExecutionService:
 
         def execute(k):
             t = ws.tasks[k]
-            ticket = cache.ticket(t)
+            ticket = cache.ticket(t, compute_fingerprint=False)
             if ticket is None:
                 return run_task(t, None)
             with cache.locked(ticket):
