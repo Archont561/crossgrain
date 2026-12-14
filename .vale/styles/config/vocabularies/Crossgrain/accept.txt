@@ -41,3 +41,5 @@ materializer
 materialization
 materialize
 materialized
+uv
+uvx

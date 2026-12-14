@@ -25,7 +25,7 @@ crossgrain plan check
 crossgrain check
 ```
 
-Crossgrain coordinates tasks; it does not provision toolchains or environments. Use your existing environment manager (for example Pixi, uv, or a virtual environment) to install and run tools.
+Crossgrain coordinates tasks; it does not provision toolchains or environments. Use your existing environment manager (for example Pixi, `uv`, or a virtual environment) to install and run tools.
 
 ## Documentation
 
