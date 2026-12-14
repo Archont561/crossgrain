@@ -77,6 +77,12 @@ inputs = ["crossgrain.toml"]
 cache = false
 tags = ["test", "ci"]
 
+[tasks.bench]
+command = "python -m pytest -c crossgrain/pyproject.toml crossgrain/benchmarks --benchmark-only -q"
+inputs = ["crossgrain/benchmarks/**/*", "crossgrain/src/crossgrain/**/*", "crossgrain/pyproject.toml", "pixi.lock"]
+cache = false
+tags = ["bench"]
+
 [tasks.gherkin-lint]
 command = "gherlint lint crossgrain/features"
 inputs = ["crossgrain/features/**/*.feature", "pixi.lock"]
