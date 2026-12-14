@@ -6,6 +6,15 @@ Crossgrain is a prototype. Run only trusted manifests and templates: tasks execu
 
 ## Reporting a vulnerability
 
-Please do not post sensitive vulnerability details in a public issue. Contact the maintainers privately, using the repository's private vulnerability reporting feature if available. Include the affected version, impact, and steps to reproduce. Do not include credentials or sensitive user data.
+Please do not post sensitive vulnerability details in a public issue.
 
-There is currently no published response-time commitment or supported-version policy.
+Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/Archont561/crossgrain/security/advisories/new).
+
+If private vulnerability reporting is unavailable for this repository, contact
+the repository maintainer privately through [GitHub](https://github.com/Archont561) instead.
+
+Include the affected version or commit, impact, reproduction steps, and any
+suggested mitigation. Do not include credentials or sensitive user data.
+
+There is currently no published response-time commitment or supported-version
+policy.
