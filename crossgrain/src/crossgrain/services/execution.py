@@ -5,8 +5,9 @@ import concurrent.futures
 import json
 import os
 import threading
+
 from ..adapters.processes import run_shell, shell_quote
-from ..domain import WorkspaceView
+from ..domain import Task, WorkspaceView
 from ..domain_utils import token
 from ..errors import CrossgrainError
 from .settings import effective_settings
@@ -15,11 +16,39 @@ from .planning import PlanningService
 from .graph import GraphService
 
 
+class TaskCommandInvoker:
+    """Build and execute a task command (shell or Pixi-wrapped)."""
+
+    def command_for(self, task: Task) -> str:
+        command = task.command
+        pixi_options = task.definition.pixi
+        if (
+            pixi_options is not None
+            and os.environ.get("PIXI_ENVIRONMENT_NAME") != pixi_options.environment
+        ):
+            pixi_executable = shell_quote(os.environ["PIXI_EXE"])
+            environment_option = shell_quote(
+                "--environment=" + pixi_options.environment
+            )
+            locked_option = " --locked" if pixi_options.locked else ""
+            command = (
+                f"{pixi_executable} run{locked_option} "
+                f"{environment_option} -- {command}"
+            )
+        return command
+
+    def run(self, command: str, *, cwd, env: dict[str, str]) -> int:
+        return run_shell(command, cwd=cwd, env=env)
+
+
 class ExecutionService:
     """Execute a plan and send status messages to a caller-owned callback."""
 
-    def __init__(self, workspace: WorkspaceView):
+    def __init__(
+        self, workspace: WorkspaceView, invoker: TaskCommandInvoker | None = None
+    ):
         self.workspace = workspace
+        self.invoker = invoker or TaskCommandInvoker()
 
     def run(
         self,
@@ -40,78 +69,8 @@ class ExecutionService:
             )
         graph = GraphService(ws)
         order = list(PlanningService(ws, graph).plan_selected(selected).order)
-        # Validate the entire prerequisite closure before any task or cache hit.
-        # Pixi metadata is inherited, not accepted from task/runtime overrides.
-        required = {}
-        for key in order:
-            task = ws.tasks[key]
-            expected = task.definition.require_env
-            if expected is not None:
-                required.setdefault(expected, []).append(key)
-        if len(required) > 1:
-            details = "; ".join(
-                f"{name!r}: {', '.join(keys)}" for name, keys in required.items()
-            )
-            raise CrossgrainError(
-                "incompatible Pixi environment requirements in task graph: "
-                + details
-                + ". Run separate compatible task graphs."
-            )
-        if required:
-            expected, keys = next(iter(required.items()))
-            actual = os.environ.get("PIXI_ENVIRONMENT_NAME")
-            if actual != expected:
-                selector = (
-                    shell_quote(selected[0]) if len(selected) == 1 else "<selector>"
-                )
-                environment_option = shell_quote("--environment=" + expected)
-                raise CrossgrainError(
-                    f"{', '.join(keys)} require Pixi environment {expected!r}; "
-                    f"current environment is {actual!r}. "
-                    f"Run: pixi run --locked {environment_option} crossgrain run {selector}"
-                )
-            for key in order:
-                task = ws.tasks[key]
-                if task.definition.require_env is not None:
-                    for overrides in (task.env, runtime_env or {}):
-                        if (
-                            "PIXI_ENVIRONMENT_NAME" in overrides
-                            and overrides["PIXI_ENVIRONMENT_NAME"] != expected
-                        ):
-                            raise CrossgrainError(
-                                f"{key}: task or runtime environment cannot override the required PIXI_ENVIRONMENT_NAME"
-                            )
-        actual_environment = os.environ.get("PIXI_ENVIRONMENT_NAME")
-        for key in order:
-            task = ws.tasks[key]
-            target_environment = (
-                task.definition.pixi.environment
-                if task.definition.pixi is not None
-                else None
-            )
-            if target_environment is not None:
-                for overrides in (task.env, runtime_env or {}):
-                    if (
-                        "PIXI_ENVIRONMENT_NAME" in overrides
-                        and overrides["PIXI_ENVIRONMENT_NAME"] != target_environment
-                    ):
-                        raise CrossgrainError(
-                            f"{key}: task or runtime environment cannot override the target PIXI_ENVIRONMENT_NAME"
-                        )
-        alternate_environment_tasks = [
-            key
-            for key in order
-            if ws.tasks[key].definition.pixi is not None
-            and ws.tasks[key].definition.pixi.environment != actual_environment
-        ]
-        if alternate_environment_tasks and not os.environ.get("PIXI_EXE"):
-            required_environment = ws.tasks[
-                alternate_environment_tasks[0]
-            ].definition.pixi.environment
-            raise CrossgrainError(
-                f"tasks require Pixi environment {required_environment!r}, but PIXI_EXE is not set; "
-                "run Crossgrain from a Pixi-managed environment"
-            )
+        self._validate_runtime(order, selected, runtime_env)
+
         states = {}
         if cache_enabled is None:
             cache_enabled = effective_settings(ws.manifest.settings).cache
@@ -157,22 +116,8 @@ class ExecutionService:
             env["CROSSGRAIN_INPUTS_JSON"] = inputs_json
             env["CROSSGRAIN_OUTPUTS_JSON"] = outputs_json
             say(f"run     {k}")
-            command = t.command
-            pixi_options = t.definition.pixi
-            if (
-                pixi_options is not None
-                and os.environ.get("PIXI_ENVIRONMENT_NAME") != pixi_options.environment
-            ):
-                pixi_executable = shell_quote(os.environ["PIXI_EXE"])
-                environment_option = shell_quote(
-                    "--environment=" + pixi_options.environment
-                )
-                locked_option = " --locked" if pixi_options.locked else ""
-                command = (
-                    f"{pixi_executable} run{locked_option} "
-                    f"{environment_option} -- {command}"
-                )
-            code = run_shell(command, cwd=t.cwd, env=env)
+            command = self.invoker.command_for(t)
+            code = self.invoker.run(command, cwd=t.cwd, env=env)
             if code:
                 say(f"failed  {k} (exit {code})")
                 return False
@@ -234,6 +179,98 @@ class ExecutionService:
                 elif pending:
                     raise CrossgrainError("scheduler stalled")
         return all(v == "success" for v in states.values())
+
+    def _validate_runtime(
+        self,
+        order: list[str],
+        selected: list[str],
+        runtime_env: dict[str, str] | None,
+    ) -> None:
+        self._validate_require_env(order, selected, runtime_env)
+        self._validate_pixi_task_options(order, runtime_env)
+
+    def _validate_require_env(
+        self,
+        order: list[str],
+        selected: list[str],
+        runtime_env: dict[str, str] | None,
+    ) -> None:
+        ws = self.workspace
+        required = {}
+        for key in order:
+            task = ws.tasks[key]
+            expected = task.definition.require_env
+            if expected is not None:
+                required.setdefault(expected, []).append(key)
+        if len(required) > 1:
+            details = "; ".join(
+                f"{name!r}: {', '.join(keys)}" for name, keys in required.items()
+            )
+            raise CrossgrainError(
+                "incompatible Pixi environment requirements in task graph: "
+                + details
+                + ". Run separate compatible task graphs."
+            )
+        if required:
+            expected, keys = next(iter(required.items()))
+            actual = os.environ.get("PIXI_ENVIRONMENT_NAME")
+            if actual != expected:
+                selector = (
+                    shell_quote(selected[0]) if len(selected) == 1 else "<selector>"
+                )
+                environment_option = shell_quote("--environment=" + expected)
+                raise CrossgrainError(
+                    f"{', '.join(keys)} require Pixi environment {expected!r}; "
+                    f"current environment is {actual!r}. "
+                    f"Run: pixi run --locked {environment_option} crossgrain run {selector}"
+                )
+            for key in order:
+                task = ws.tasks[key]
+                if task.definition.require_env is not None:
+                    for overrides in (task.env, runtime_env or {}):
+                        if (
+                            "PIXI_ENVIRONMENT_NAME" in overrides
+                            and overrides["PIXI_ENVIRONMENT_NAME"] != expected
+                        ):
+                            raise CrossgrainError(
+                                f"{key}: task or runtime environment cannot override the required PIXI_ENVIRONMENT_NAME"
+                            )
+
+    def _validate_pixi_task_options(
+        self, order: list[str], runtime_env: dict[str, str] | None
+    ) -> None:
+        ws = self.workspace
+        actual_environment = os.environ.get("PIXI_ENVIRONMENT_NAME")
+        for key in order:
+            task = ws.tasks[key]
+            target_environment = (
+                task.definition.pixi.environment
+                if task.definition.pixi is not None
+                else None
+            )
+            if target_environment is not None:
+                for overrides in (task.env, runtime_env or {}):
+                    if (
+                        "PIXI_ENVIRONMENT_NAME" in overrides
+                        and overrides["PIXI_ENVIRONMENT_NAME"] != target_environment
+                    ):
+                        raise CrossgrainError(
+                            f"{key}: task or runtime environment cannot override the target PIXI_ENVIRONMENT_NAME"
+                        )
+        alternate_environment_tasks = [
+            key
+            for key in order
+            if ws.tasks[key].definition.pixi is not None
+            and ws.tasks[key].definition.pixi.environment != actual_environment
+        ]
+        if alternate_environment_tasks and not os.environ.get("PIXI_EXE"):
+            required_environment = ws.tasks[
+                alternate_environment_tasks[0]
+            ].definition.pixi.environment
+            raise CrossgrainError(
+                f"tasks require Pixi environment {required_environment!r}, but PIXI_EXE is not set; "
+                "run Crossgrain from a Pixi-managed environment"
+            )
 
 
 def run(

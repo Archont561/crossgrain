@@ -3,6 +3,9 @@
 from dataclasses import dataclass
 import json
 import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Protocol
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from .planning import PlanningService
@@ -23,6 +26,81 @@ class ReportResult:
         return any(item.error for item in self.items)
 
 
+class ReportParser(Protocol):
+    role: str
+    format: str
+
+    def summarize(self, path: Path) -> str: ...
+
+
+class _SarifDiagnosticsParser:
+    role = "diagnostics"
+    format = "sarif"
+
+    def summarize(self, path: Path) -> str:
+        d = json.loads(path.read_text())
+        val = sum(len(r.get("results", [])) for r in d.get("runs", []))
+        return f"{val} results"
+
+
+class _JunitTestsParser:
+    role = "tests"
+    format = "junit"
+
+    def summarize(self, path: Path) -> str:
+        root = ET.parse(path).getroot()
+        suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
+        return ", ".join(
+            f"{x}={sum(int(s.get(x, 0)) for s in suites)}"
+            for x in ["tests", "failures", "errors", "skipped"]
+        )
+
+
+class _CoberturaCoverageParser:
+    role = "coverage"
+    format = "cobertura"
+
+    def summarize(self, path: Path) -> str:
+        root = ET.parse(path).getroot()
+        return (
+            f"lines covered={root.get('lines-covered', '?')}, "
+            f"valid={root.get('lines-valid', '?')}, "
+            f"rate={root.get('line-rate', '?')}"
+        )
+
+
+class _LcovCoverageParser:
+    role = "coverage"
+    format = "lcov"
+
+    def summarize(self, path: Path) -> str:
+        text = path.read_text().splitlines()
+        lh = sum(int(x[3:]) for x in text if x.startswith("LH:"))
+        lf = sum(int(x[3:]) for x in text if x.startswith("LF:"))
+        return f"lines covered={lh}, valid={lf}"
+
+
+_REGISTRY: dict[tuple[str, str], ReportParser] = {}
+
+
+def register_report_parser(parser: ReportParser) -> ReportParser:
+    _REGISTRY[(parser.role, parser.format)] = parser
+    return parser
+
+
+def report_parser_for(role: str, fmt: str) -> ReportParser | None:
+    return _REGISTRY.get((role, fmt))
+
+
+for _parser in (
+    _SarifDiagnosticsParser(),
+    _JunitTestsParser(),
+    _CoberturaCoverageParser(),
+    _LcovCoverageParser(),
+):
+    register_report_parser(_parser)
+
+
 class ReportService:
     def __init__(self, workspace: WorkspaceView):
         self.workspace = workspace
@@ -40,38 +118,17 @@ class ReportService:
                 if not p.is_file():
                     items.append(ReportItem(f"{k}:{name}: missing {p}", True))
                     continue
+                parser = report_parser_for(role, fmt)
+                if parser is None:
+                    items.append(
+                        ReportItem(
+                            f"{k}:{name}: unsupported role/format {role}/{fmt}",
+                            True,
+                        )
+                    )
+                    continue
                 try:
-                    if role == "diagnostics" and fmt == "sarif":
-                        d = json.loads(p.read_text())
-                        val = sum(len(r.get("results", [])) for r in d.get("runs", []))
-                        summary = f"{val} results"
-                    elif role == "tests" and fmt == "junit":
-                        root = ET.parse(p).getroot()
-                        suites = (
-                            [root]
-                            if root.tag == "testsuite"
-                            else list(root.findall("testsuite"))
-                        )
-                        summary = ", ".join(
-                            f"{x}={sum(int(s.get(x, 0)) for s in suites)}"
-                            for x in ["tests", "failures", "errors", "skipped"]
-                        )
-                    elif role == "coverage" and fmt == "cobertura":
-                        root = ET.parse(p).getroot()
-                        summary = f"lines covered={root.get('lines-covered', '?')}, valid={root.get('lines-valid', '?')}, rate={root.get('line-rate', '?')}"
-                    elif role == "coverage" and fmt == "lcov":
-                        text = p.read_text().splitlines()
-                        lh = sum(int(x[3:]) for x in text if x.startswith("LH:"))
-                        lf = sum(int(x[3:]) for x in text if x.startswith("LF:"))
-                        summary = f"lines covered={lh}, valid={lf}"
-                    else:
-                        items.append(
-                            ReportItem(
-                                f"{k}:{name}: unsupported role/format {role}/{fmt}",
-                                True,
-                            )
-                        )
-                        continue
+                    summary = parser.summarize(p)
                     items.append(
                         ReportItem(f"{k}:{name} ({p.relative_to(ws.root)}): {summary}")
                     )

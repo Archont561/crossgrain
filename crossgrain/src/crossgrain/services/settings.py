@@ -11,10 +11,7 @@ def effective_settings(manifest: ManifestSettings, **cli_overrides):
     except ValidationError as e:
         field_names = {
             "CROSSGRAIN_JOBS": "jobs",
-            "CROSSGRAIN_JOBS": "jobs",
             "CROSSGRAIN_CACHE": "cache",
-            "CROSSGRAIN_CACHE": "cache",
-            "CROSSGRAIN_WATCH_INTERVAL": "watch_interval",
             "CROSSGRAIN_WATCH_INTERVAL": "watch_interval",
         }
         details = "; ".join(
