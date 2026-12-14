@@ -1,10 +1,10 @@
 ---
 id: TASK-11
 title: Review license and distribution metadata
-status: In Progress
+status: Done
 assignee: []
-created_date: '2026-12-09T19:10:00Z'
-updated_date: '2026-12-13T00:00:00Z'
+created_date: '2026-12-09 19:10'
+updated_date: '2026-12-14 19:40'
 labels: []
 dependencies: []
 type: task
@@ -19,7 +19,7 @@ The repository has a root MIT license and vendored upstream licenses. Verify pac
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Confirm maintainers have authority for the selected copyright attribution and license.
+- [x] #1 Confirm maintainers have authority for the selected copyright attribution and license.
 - [x] #2 Inspect wheel and source distribution metadata and included notices; correct omissions if needed.
 - [x] #3 Preserve and document third-party licenses for vendored styles.
 <!-- AC:END -->
@@ -30,5 +30,5 @@ The repository has a root MIT license and vendored upstream licenses. Verify pac
 - Inspected v0.1.0 sdist/wheel: package metadata was present, but the LICENSE file was missing from both the sdist and wheel.
 - Added `crossgrain/LICENSE` (copy of repo root MIT license) and `license-files = ["LICENSE"]` in `crossgrain/pyproject.toml`; rebuilt artifacts now include `LICENSE` in the sdist and `crossgrain-0.1.0.dist-info/licenses/LICENSE` in the wheel.
 - Confirmed vendored Vale style licenses are preserved (`.vale/styles/Google/LICENSE`, `.vale/styles/Microsoft/LICENSE`, `.vale/styles/write-good/LICENSE`) and added `THIRD_PARTY_NOTICES.md`; root README/template and `crossgrain/README.md` (package README) now reference it.
-- AC #1 remains a maintainer/legal confirmation (copyright attribution authority) and was not asserted by the agent.
+- Maintainer confirmation (2026-12-14): maintainer confirmed authority for the selected copyright attribution and MIT license. AC #1 satisfied.
 <!-- SECTION:PROGRESS:END -->
