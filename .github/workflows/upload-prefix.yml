@@ -1,0 +1,47 @@
+name: Upload conda package to prefix.dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to upload"
+        required: true
+        type: string
+        default: "v0.1.0"
+
+permissions: {}
+
+jobs:
+  upload:
+    name: Upload conda package to prefix.dev
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: prefix
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.84.2
+          environments: release
+          locked: true
+
+      - name: Download conda package from release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p release-artifacts/conda
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.conda' --dir release-artifacts/conda
+
+      - name: Publish conda package to prefix.dev
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pixi run --locked -e release crossgrain run release-ci-publish-prefix
