@@ -8,4 +8,11 @@ Treat people with respect. Be constructive, welcome different viewpoints, and fo
 
 ## Raising concerns
 
-Contact the maintainers privately about conduct concerns. Share enough context for them to understand the issue, but avoid posting private information publicly. Maintainers may take appropriate action to protect participants, including limiting participation.
+To report a conduct concern privately, contact the repository maintainer
+privately through [GitHub](https://github.com/Archont561).
+
+If the concern involves a security-sensitive issue, use the private security
+reporting channel described in [SECURITY.md](SECURITY.md). Share enough context
+for maintainers to understand the issue, but avoid posting private information
+publicly. Maintainers may take appropriate action to protect participants,
+including limiting participation.
