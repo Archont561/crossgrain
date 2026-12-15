@@ -6,14 +6,23 @@ from pathlib import Path
 import typer
 
 from ..errors import CrossgrainError
+from ..services.context import AppContext
 from ..services.workspace import Workspace, WorkspaceService
 
 
 def workspace() -> Workspace:
+    """Load the workspace from the current directory."""
     return WorkspaceService().load(Path.cwd())
 
 
+def app_context(ws: Workspace | None = None) -> AppContext:
+    """Build shared services for a workspace (loaded from cwd by default)."""
+    return AppContext.for_workspace(ws or workspace())
+
+
 def checked(f):
+    """Convert CrossgrainError into a CLI exit."""
+
     @wraps(f)
     def wrapper(*args, **kwargs):
         try:

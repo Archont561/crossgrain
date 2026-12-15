@@ -6,15 +6,12 @@ from typing import Annotated
 
 import typer
 
-from ..services.affected import AffectedService
 from ..services.changes import git_changes
 from ..services.execution import run
-from ..services.planning import PlanningService
 from ..services.scaffold import scaffold_script
-from ..services.selectors import SelectorService
 from ..services.watch import WatchService
 from ._app import app
-from .common import checked, workspace
+from .common import app_context, checked, workspace
 
 
 @app.command("list")
@@ -38,11 +35,11 @@ def plan(
     ] = None,
 ):
     """Print the prerequisite-first task plan without running it."""
-    ws = workspace()
-    task_plan = PlanningService(ws).plan(selector, tag)
+    ctx = app_context()
+    task_plan = ctx.planning.plan(selector, tag)
     selected = task_plan.selected
     for k in task_plan.order:
-        t = ws.tasks[k]
+        t = ctx.workspace.tasks[k]
         typer.echo(
             f"{k}"
             + (" [selected]" if k in selected else "")
@@ -77,8 +74,9 @@ def run_command(
     ),
 ):
     """Run a selector and its prerequisite closure."""
-    ws = workspace()
-    selected = list(PlanningService(ws).plan(selector, tag).selected)
+    ctx = app_context()
+    ws = ctx.workspace
+    selected = list(ctx.planning.plan(selector, tag).selected)
 
     def resolved(w):
         return w.effective_settings(
@@ -101,6 +99,7 @@ def run_command(
         sleep=time.sleep,
         emit=typer.echo,
         warn=lambda message: typer.echo(message, err=True),
+        planning=lambda ws: app_context(ws).planning,
     )
     if not watcher.watch(ws, selector, tag, config, resolved, ok, fresh):
         raise typer.Exit(1)
@@ -122,10 +121,11 @@ def affected(
     cache: bool | None = typer.Option(None, "--cache/--no-cache"),
 ):
     """Explain conservative affected project selection and optionally run it."""
-    ws = workspace()
+    ctx = app_context()
+    ws = ctx.workspace
     changes = git_changes(ws.root, base)
-    chosen, reasons = AffectedService(ws).affected(
-        SelectorService(ws).select(selector, tag), changes
+    chosen, reasons = ctx.affected().affected(
+        ctx.selectors.select(selector, tag), changes
     )
     if not chosen:
         typer.echo("No selected tasks affected.")

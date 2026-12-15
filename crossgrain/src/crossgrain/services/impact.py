@@ -6,11 +6,12 @@ from .graph import GraphService
 
 
 class ImpactService:
-    def __init__(self, workspace: WorkspaceView):
+    def __init__(self, workspace: WorkspaceView, graph: GraphService | None = None):
         self.workspace = workspace
+        self.graph = graph or GraphService(workspace)
 
     def project_reasons(self, changed: list[str]) -> dict[str, list[str]]:
-        affected = AffectedService(self.workspace)
+        affected = AffectedService(self.workspace, graph=self.graph)
         reasons = affected.project_reasons(changed)
         # Explicit cross-project task inputs and prerequisite edges can affect
         # a project even without a declared project dependency.
@@ -23,7 +24,7 @@ class ImpactService:
                 reasons[project].append(
                     f"task {key} is affected: {task_reasons[key][0]}"
                 )
-        graph = GraphService(self.workspace)
+        graph = self.graph
         changed_any = True
         while changed_any:
             changed_any = False

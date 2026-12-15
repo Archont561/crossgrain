@@ -6,9 +6,8 @@ import json
 
 import typer
 
-from ..services.graph import GraphService
 from ._app import app
-from .common import checked, workspace
+from .common import app_context, checked
 
 graph_app = typer.Typer(
     no_args_is_help=True, help="Inspect project and task dependency graphs."
@@ -24,8 +23,8 @@ def projects(
     ),
 ):
     """Show project -> prerequisite project edges (read-only)."""
-    ws = workspace()
-    view = GraphService(ws).project_graph()
+    ctx = app_context()
+    view = ctx.graph.project_graph()
     nodes = list(view.nodes)
     edges = [{"project": n, "prerequisite": d} for n, d in view.edges]
     if as_json:
@@ -44,8 +43,8 @@ def tasks(
     ),
 ):
     """Show task -> prerequisite task edges (read-only)."""
-    ws = workspace()
-    view = GraphService(ws).task_graph()
+    ctx = app_context()
+    view = ctx.graph.task_graph()
     nodes = list(view.nodes)
     edges = [{"task": n, "prerequisite": d} for n, d in view.edges]
     if as_json:

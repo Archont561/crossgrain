@@ -204,6 +204,7 @@ class WatchService:
         reconcile_interval: float | None = None,
         max_backoff_seconds: float = _MAX_BACKOFF_SECONDS,
         now: Callable[[], float] | None = None,
+        planning: Callable[[WorkspaceView], PlanningService] | None = None,
     ):
         self.load = load
         self.execute = execute
@@ -215,15 +216,21 @@ class WatchService:
         self._reconcile_interval = reconcile_interval
         self._max_backoff_seconds = max_backoff_seconds
         self._now = now or _time.monotonic
+        self._planning = planning or PlanningService
 
     @staticmethod
     def snapshot(
-        workspace: WorkspaceView, selector: str, tags: list[str] | None
+        workspace: WorkspaceView,
+        selector: str,
+        tags: list[str] | None,
+        *,
+        planning: Callable[[WorkspaceView], PlanningService] | None = None,
     ) -> dict[str, str]:
         """Fingerprint the selected task plan."""
+        plan_service = planning or PlanningService
         return {
             key: fingerprint(workspace, workspace.tasks[key])
-            for key in PlanningService(workspace).plan(selector, tags).order
+            for key in plan_service(workspace).plan(selector, tags).order
         }
 
     def _run_selected(
@@ -234,7 +241,7 @@ class WatchService:
         config: Any,
         fresh: bool,
     ) -> bool:
-        selected = list(PlanningService(workspace).plan(selector, tags).selected)
+        selected = list(self._planning(workspace).plan(selector, tags).selected)
         return self.execute(
             workspace,
             selected,
@@ -284,7 +291,7 @@ class WatchService:
         initial_ok: bool,
         fresh: bool,
     ) -> bool:
-        previous = self.snapshot(workspace, selector, tags)
+        previous = self.snapshot(workspace, selector, tags, planning=self._planning)
         ok = initial_ok
         backoff = _MIN_BACKOFF_SECONDS
         try:
@@ -293,14 +300,18 @@ class WatchService:
                 try:
                     updated = self.load()
                     new_config = resolve(updated)
-                    current = self.snapshot(updated, selector, tags)
+                    current = self.snapshot(
+                        updated, selector, tags, planning=self._planning
+                    )
                     if current != previous:
                         self.emit("Change detected; rerunning.")
                         workspace, config = updated, new_config
                         ok = self._run_selected(
                             workspace, selector, tags, config, fresh
                         )
-                        previous = self.snapshot(workspace, selector, tags)
+                        previous = self.snapshot(
+                            workspace, selector, tags, planning=self._planning
+                        )
                     else:
                         config = new_config
                     backoff = _MIN_BACKOFF_SECONDS
@@ -351,7 +362,7 @@ class WatchService:
         fresh: bool,
     ) -> tuple[bool, dict[str, str]]:
         ok = self._run_selected(workspace, selector, tags, config, fresh)
-        return ok, self.snapshot(workspace, selector, tags)
+        return ok, self.snapshot(workspace, selector, tags, planning=self._planning)
 
     @staticmethod
     def _overflow_warning(changed: bool) -> str:
@@ -377,7 +388,7 @@ class WatchService:
                 workspace, selector, tags, config, resolve, initial_ok, fresh
             )
 
-        previous = self.snapshot(workspace, selector, tags)
+        previous = self.snapshot(workspace, selector, tags, planning=self._planning)
         ok = initial_ok
         backoff = _MIN_BACKOFF_SECONDS
         reconcile_interval = self._reconcile_interval_for(backend, config)
@@ -402,7 +413,9 @@ class WatchService:
                 try:
                     updated = self.load()
                     new_config = resolve(updated)
-                    current = self.snapshot(updated, selector, tags)
+                    current = self.snapshot(
+                        updated, selector, tags, planning=self._planning
+                    )
                     changed = current != previous
                     overflow = decision["overflow"]
 

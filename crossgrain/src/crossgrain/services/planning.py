@@ -14,8 +14,13 @@ class TaskPlan:
 
 
 class PlanningService:
-    def __init__(self, workspace: WorkspaceView, graph: GraphService | None = None):
-        self.selectors = SelectorService(workspace)
+    def __init__(
+        self,
+        workspace: WorkspaceView,
+        graph: GraphService | None = None,
+        selectors: SelectorService | None = None,
+    ):
+        self.selectors = selectors or SelectorService(workspace)
         self.graph = graph or GraphService(workspace)
 
     def plan(self, selector: str, tags: list[str] | None = None) -> TaskPlan:
