@@ -138,6 +138,7 @@ class WorkspaceDocumentationSettings(DocumentationSettings):
     workspace_readme_template: NonEmpty | None = None
     workspace_agents_template: NonEmpty | None = None
     workspace_templates: dict[NonEmpty, NonEmpty] = Field(default_factory=dict)
+    macro_dirs: list[NonEmpty] = Field(default_factory=list)
 
 
 class VersionManifest(CrossgrainModel):

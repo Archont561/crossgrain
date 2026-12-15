@@ -7,45 +7,17 @@ load. Writes are non-destructive by default and use atomic replacement.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
-from jinja2 import BaseLoader, StrictUndefined, TemplateError
-from jinja2.sandbox import SandboxedEnvironment
+from jinja2 import TemplateError
 
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from .project_mutation import FileEdit, MutationPlan
-
-
-def _code(value: Any) -> str:
-    """Make a Markdown/YAML-safe code span for plain text values."""
-    text = str(value).replace("\n", " ").replace("\r", " ")
-    longest = max(
-        (len(match.group()) for match in re.finditer(r"`+", text)),
-        default=0,
-    )
-    fence = "`" * (longest + 1)
-    return (
-        f"{fence} {text} {fence}"
-        if "`" in text or text.startswith(" ") or text.endswith(" ")
-        else f"{fence}{text}{fence}"
-    )
-
-
-def _markdown(value: Any) -> str:
-    text = str(value).replace("\r", " ").replace("\n", " ")
-    return re.sub(r"([\\`*_{}\[\]()#+.!|>~-])", r"\\\1", text)
-
-
-def _yaml_quote(value: Any) -> str:
-    """Quote a value for safe YAML scalar interpolation in templates."""
-    import yaml
-
-    return yaml.safe_dump(str(value), default_style='"', allow_unicode=True).strip()
+from .template_engine import build_environment
 
 
 def _read(path: Path) -> str:
@@ -312,17 +284,10 @@ class GitHubTemplatesService:
 
     def _render(self, spec: GitHubTemplateSpec, context: dict[str, Any]) -> str:
         template_text = self.builtin(spec.name)
-        environment = SandboxedEnvironment(
-            loader=BaseLoader(),
-            undefined=StrictUndefined,
-            autoescape=False,
-            trim_blocks=True,
-            lstrip_blocks=True,
-            keep_trailing_newline=True,
+        environment = build_environment(
+            workspace_root=self.workspace.root,
+            macro_dirs=self.workspace.manifest.documentation.macro_dirs,
         )
-        environment.filters["code"] = _code
-        environment.filters["markdown"] = _markdown
-        environment.filters["yaml_quote"] = _yaml_quote
         try:
             rendered = environment.from_string(template_text).render(
                 **context, template=spec.name

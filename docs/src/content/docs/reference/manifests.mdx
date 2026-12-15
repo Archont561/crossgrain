@@ -111,4 +111,19 @@ Output paths are relative to the task's working directory, must stay within the 
 
 Project manifests may use `[documentation]` with `readme_template` and `agents_template`. The root manifest additionally supports `workspace_readme_template`, `workspace_agents_template`, and a `workspace_templates` table for the supported extra workspace documents: `contributing`, `license`, `security`, and `code-of-conduct`. Template paths are relative to the workspace root.
 
+The root `[documentation]` table can also declare `macro_dirs`, a list of workspace-relative directories that provide reusable Jinja macros. Templates can import macros by logical namespace name:
+
+- `builtin/<name>.j2` resolves to a Crossgrain built-in macro (packaged with Crossgrain).
+- `workspace/<name>.j2` resolves to a file inside a configured `macro_dirs` directory.
+
+Macro names must use one of those namespaces, end with `.j2`, and must not contain absolute paths or `..` traversal. Workspace macro files must stay inside the configured macro root (symlink escapes are rejected).
+
+Templates render with `StrictUndefined` and these escaping helpers:
+
+| Helper | Use |
+| --- | --- |
+| `code` filter | Render a value as an inline Markdown code span. |
+| `markdown` filter | Escape plain text for inline Markdown. |
+| `yaml_quote` filter | Quote a value as a YAML scalar (useful for GitHub issue/config templates). |
+
 For a safe preview and write workflow, see [Generate project documentation](/docs/how-to/generate-docs).
