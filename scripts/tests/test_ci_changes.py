@@ -3,10 +3,10 @@
 import importlib.util
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -210,6 +210,7 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
     )
     result = subprocess.run(
         ["crossgrain", "run", "ci-lint"],
+        check=False,
         cwd=repository,
         env=env,
         capture_output=True,
@@ -230,6 +231,7 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
     output.unlink()
     failed = subprocess.run(
         ["crossgrain", "run", "ci-lint"],
+        check=False,
         cwd=repository,
         env=env,
         capture_output=True,

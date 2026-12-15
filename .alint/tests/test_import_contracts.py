@@ -1,9 +1,9 @@
 """Prove each architecture contract detects a violation in isolation."""
 
-from pathlib import Path
 import os
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -33,6 +33,7 @@ def run_contracts(root, lint):
     env["PYTHONPATH"] = str(root / "src")
     return subprocess.run(
         [lint, ".importlinter", "--no-cache"],
+        check=False,
         cwd=root,
         env=env,
         text=True,

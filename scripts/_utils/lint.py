@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 SHELL_EXTENSIONS = {".sh", ".bash"}
 # Extensionless executable scripts can use an absolute shell or env with -S.
@@ -105,7 +105,9 @@ def run_checks(checks: list[list[str]], *, cwd: Path, verbose: bool) -> int:
             else f"{command[0]} ({len(command) - 1} arguments)"
         )
         print(f"+ {label}", flush=True)
-        result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+        result = subprocess.run(
+            command, cwd=cwd, capture_output=True, text=True, check=False
+        )
         if result.stdout:
             print(
                 result.stdout,

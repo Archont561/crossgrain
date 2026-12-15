@@ -1,12 +1,13 @@
 """CLI inspection and fail-safe scaffolds against the real Crossgrain workspace."""
 
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
+
 import pytest
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 ROOT = next(
     p
@@ -44,6 +45,7 @@ def test_entrypoints_work(repo):
     ):
         result = subprocess.run(
             args,
+            check=False,
             cwd=repo,
             text=True,
             encoding="utf-8",

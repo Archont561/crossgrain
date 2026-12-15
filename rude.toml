@@ -1,4 +1,18 @@
 # Rude is a linter, not a formatter. Formatting is handled by Ruff.
+#
+# Policy (TASK-32 audit follow-up):
+# - CI runs rude for signal (`scripts/_utils/lint.py`, `--config rude.toml`) but
+#   rude currently exits 0 in this codebase even when it reports findings; do not
+#   add rude-count gates.
+# - Actionable when touching code: F* correctness findings and structural
+#   complexity/size rules (C901, CC1xx-CC6xx) that indicate real maintainability
+#   risk. Fix opportunistically; prefer small behavior-preserving refactors.
+# - Accepted noise (bulk cleanup not required): E501 line length (ruff format owns
+#   formatting; rude's 79-char model is noisy here), CC901 missing docstrings,
+#   CC403 magic-literal findings, and W191 tab-indentation reports from
+#   intentional tab-indented shell snippets inside Python templates.
+# - The ignore list is intentionally locked by `.alint/schemas/rude-config.schema.json`
+#   (only F823). Noise rules above are handled by triage policy, not config ignores.
 [tool.rude]
 select = ["F", "CC0", "CC1", "CC2", "CC3", "CC4", "CC5", "CC6", "CC9"]
 # Rude 0.1a4 incorrectly reports closure variables as F823 in this codebase.

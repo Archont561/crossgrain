@@ -1,5 +1,5 @@
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_cli_report_scaffold_and_init(demo, tmp_path, monkeypatch):

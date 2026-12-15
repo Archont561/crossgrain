@@ -1,10 +1,10 @@
 """Exercise Crossgrain's real Gitleaks tasks against disposable Git history."""
 
-from pathlib import Path
 import random
 import shutil
 import string
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -29,6 +29,7 @@ def git(repo, *args):
 def scan(repo, task):
     return subprocess.run(
         ["crossgrain", "run", task],
+        check=False,
         cwd=repo,
         capture_output=True,
         text=True,

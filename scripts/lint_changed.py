@@ -1,7 +1,7 @@
 """Lint a CI checkout's changed files and expose a conservative docs-only flag."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from _utils import changed_paths, is_docs_only
 from _utils.changes import lint_changed_files, read_ci_event, write_docs_only

@@ -1,8 +1,8 @@
 """Run djLint against Jinja template sources in the workspace."""
 
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {

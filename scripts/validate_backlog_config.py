@@ -1,7 +1,7 @@
 """Validate the project-owned backlog YAML configuration."""
 
-from importlib import import_module
 import sys
+from importlib import import_module
 from json import JSONDecodeError
 from pathlib import Path
 

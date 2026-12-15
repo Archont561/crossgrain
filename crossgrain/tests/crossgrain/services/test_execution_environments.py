@@ -4,7 +4,7 @@ from crossgrain.core import Workspace, run
 def test_task_runs_in_its_declared_pixi_environment_without_requiring_graph_env(
     tmp_path, monkeypatch
 ):
-    import crossgrain.services.execution as execution
+    from crossgrain.services import execution
 
     (tmp_path / "crossgrain.toml").write_text(
         """[workspace]
@@ -52,7 +52,7 @@ def test_task_environment_switch_requires_pixis_injected_executable_before_runni
 ):
     import pytest
     from crossgrain.errors import CrossgrainError
-    import crossgrain.services.execution as execution
+    from crossgrain.services import execution
 
     (tmp_path / "crossgrain.toml").write_text(
         """[workspace]

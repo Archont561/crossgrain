@@ -1,6 +1,7 @@
 """Declared artifact inspection; existence does not imply freshness."""
 
 from pydantic import BaseModel
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from .planning import PlanningService

@@ -239,7 +239,10 @@ def test_python_helper_delegates_to_task_context_contract(tmp_path, monkeypatch)
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3] / "src"))
 
     namespace: dict[str, object] = {}
-    exec(compile(helper.read_text(encoding="utf-8"), str(helper), "exec"), namespace)
+    exec(  # noqa: S102
+        compile(helper.read_text(encoding="utf-8"), str(helper), "exec"),
+        namespace,
+    )
 
     load = namespace["load"]
     input_path = namespace["input_path"]

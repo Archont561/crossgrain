@@ -1,8 +1,8 @@
 """Shared lint helpers retain command arguments and failure behavior."""
 
 import importlib
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import pytest
 

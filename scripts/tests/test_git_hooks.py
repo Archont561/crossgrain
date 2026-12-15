@@ -1,12 +1,12 @@
 """Real Lefthook, Crossgrain, Convco, and Git in disposable repositories."""
 
 import os
-from pathlib import Path
 import shlex
 import shutil
 import subprocess
 import sys
 import tomllib
+from pathlib import Path
 
 import pytest
 
@@ -75,6 +75,7 @@ def hook_repo(tmp_path, monkeypatch):
     monkeypatch.setenv("PATH", str(bin_dir) + os.pathsep + os.environ["PATH"])
     result = subprocess.run(
         ["lefthook", "install"],
+        check=False,
         cwd=root,
         capture_output=True,
         text=True,
@@ -95,6 +96,7 @@ def test_commit_message_hook_checks_original_argument_without_shell_expansion(
     hook = hook_repo / ".git/hooks/commit-msg"
     valid = subprocess.run(
         [str(hook), str(message)],
+        check=False,
         cwd=hook_repo,
         capture_output=True,
         text=True,
@@ -105,6 +107,7 @@ def test_commit_message_hook_checks_original_argument_without_shell_expansion(
     message.write_text("a bad commit message\n", newline="\n")
     invalid = subprocess.run(
         [str(hook), str(message)],
+        check=False,
         cwd=hook_repo,
         capture_output=True,
         text=True,
@@ -121,6 +124,7 @@ def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo)
     env = os.environ.copy()
     invalid = subprocess.run(
         [*git, "commit", "-qm", "bad subject"],
+        check=False,
         env=env,
         capture_output=True,
         text=True,
@@ -130,6 +134,7 @@ def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo)
     assert invalid.returncode != 0, invalid.stdout + invalid.stderr
     valid = subprocess.run(
         [*git, "commit", "-qm", "feat: valid subject"],
+        check=False,
         env=env,
         capture_output=True,
         text=True,
@@ -163,6 +168,7 @@ def test_non_slow_task_excludes_only_slow_tests(tmp_path):
     command[0] = sys.executable
     result = subprocess.run(
         command,
+        check=False,
         cwd=tmp_path,
         capture_output=True,
         text=True,
@@ -180,6 +186,7 @@ def test_pre_commit_blocks_staged_bad_markdown(hook_repo):
     subprocess.run([*git, "add", "-A"], check=True)
     result = subprocess.run(
         [*git, "commit", "-qm", "docs: add note"],
+        check=False,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -194,6 +201,7 @@ def test_commit_message_hook_fails_when_file_is_missing(hook_repo):
     hook = hook_repo / ".git/hooks/commit-msg"
     result = subprocess.run(
         [str(hook), "missing message.txt"],
+        check=False,
         cwd=hook_repo,
         capture_output=True,
         text=True,
@@ -211,6 +219,7 @@ def test_pre_commit_blocks_bad_shell_script(hook_repo):
     subprocess.run([*git, "add", "-A"], check=True)
     result = subprocess.run(
         [*git, "commit", "-qm", "fix: check shell"],
+        check=False,
         capture_output=True,
         text=True,
         encoding="utf-8",

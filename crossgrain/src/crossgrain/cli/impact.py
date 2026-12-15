@@ -1,11 +1,13 @@
 """Project-level conservative impact explanation."""
 
 import json
+
 import typer
+
+from ..services.changes import git_changes
+from ..services.impact import ImpactService
 from ._app import app
 from .common import checked, workspace
-from ..services.impact import ImpactService
-from ..services.changes import git_changes
 
 
 @app.command()

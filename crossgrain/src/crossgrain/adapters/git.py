@@ -1,15 +1,18 @@
 """Read changed paths from Git without changing repository state."""
 
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
+
 from ..errors import CrossgrainError
 
 
 def git_changes(root: Path, base: str) -> list[str]:
     def run(args, cwd=root):
         try:
-            result = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True)
+            result = subprocess.run(
+                ["git", "-C", str(cwd), *args], capture_output=True, check=False
+            )
         except OSError as exc:
             raise CrossgrainError(f"git: {exc}") from exc
         if result.returncode:

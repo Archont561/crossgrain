@@ -1,27 +1,30 @@
 """Workspace discovery, manifest loading and validation."""
 
 from __future__ import annotations
+
 import glob
 import tomllib
 from pathlib import Path
+
 from pydantic import ValidationError
-from ..errors import CrossgrainError
+
 from ..domain import Project, Task
 from ..domain_utils import safe_path, string_list, token
-from .settings import effective_settings as _effective_settings
+from ..errors import CrossgrainError
 from ..models import (
-    WorkspaceManifest,
+    ProjectDependency,
     ProjectManifest,
-    WorkspaceOntology,
     ProjectNode,
+    TaskDependency,
     TaskNode,
     TaskRef,
-    ProjectDependency,
-    TaskDependency,
+    WorkspaceManifest,
+    WorkspaceOntology,
 )
+from .affected import AffectedService
 from .graph import GraphService
 from .selectors import SelectorService
-from .affected import AffectedService
+from .settings import effective_settings as _effective_settings
 
 
 def read_toml(path: Path) -> dict:
@@ -95,36 +98,52 @@ class Workspace:
         for project in self.projects.values():
             for source in project.sources:
                 safe_path(project.path, source, self.root)
-        output_paths = []
+        self._validate_output_overlaps()
+        self._project_cycles()
+        self._resolve_and_validate_dependencies()
+
+    def _validate_output_overlaps(self) -> None:
+        """Reject outputs that overlap across tasks."""
+        output_paths: list[tuple[Path, str]] = []
         for task in self.tasks.values():
             for out in task.outputs.values():
-                p = out["absolute"]
+                path = out["absolute"]
                 for prev, owner in output_paths:
-                    if p == prev or p.is_relative_to(prev) or prev.is_relative_to(p):
+                    if (
+                        path == prev
+                        or path.is_relative_to(prev)
+                        or prev.is_relative_to(path)
+                    ):
                         raise CrossgrainError(
                             f"overlapping outputs: {owner} and {task.key}"
                         )
-                output_paths.append((p, task.key))
-        self._project_cycles()
-        for t in self.tasks.values():
-            for ref in t.depends:
-                if ref.startswith(":"):
-                    ref = ref[1:]  # explicit workspace-root prerequisite
-                elif ":" not in ref:
-                    ref = f"{t.project}:{ref}" if t.project else ref
-                if ref not in self.tasks:
-                    raise CrossgrainError(f"{t.key}: unknown prerequisite {ref}")
-                if ref not in t.deps:
-                    t.deps.append(ref)
+                output_paths.append((path, task.key))
+
+    def _resolve_and_validate_dependencies(self) -> None:
+        """Resolve task dependency refs and validate the task graph."""
+        for task in self.tasks.values():
+            for ref in task.depends:
+                resolved = ref
+                if resolved.startswith(":"):
+                    resolved = resolved[1:]  # explicit workspace-root prerequisite
+                elif ":" not in resolved:
+                    resolved = (
+                        f"{task.project}:{resolved}" if task.project else resolved
+                    )
+                if resolved not in self.tasks:
+                    raise CrossgrainError(f"{task.key}: unknown prerequisite {ref}")
+                if resolved not in task.deps:
+                    task.deps.append(resolved)
         self.order(list(self.tasks))  # validate even unselected definitions
         for task in self.tasks.values():
-            names = {}
+            names: dict[str, str] = {}
             for dep in task.deps:
                 for name in self.tasks[dep].outputs:
                     key = token(name)
                     if key in names:
                         raise CrossgrainError(
-                            f"{task.key}: dependency output environment collision: {names[key]} and {dep}:{name}"
+                            f"{task.key}: dependency output environment collision: "
+                            f"{names[key]} and {dep}:{name}"
                         )
                     names[key] = f"{dep}:{name}"
 

@@ -1,7 +1,8 @@
 """Exercise reusable services on Crossgrain's own workspace."""
 
-from pathlib import Path
 import shutil
+from pathlib import Path
+
 from crossgrain.services.execution import ExecutionService
 from crossgrain.services.workspace import WorkspaceService
 

@@ -1,6 +1,5 @@
-from typer.testing import CliRunner
-
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_generate_script_utils_dry_run_and_force(tmp_path, monkeypatch):

@@ -1,6 +1,6 @@
-from typer.testing import CliRunner
 from crossgrain.cli import app
 from crossgrain.cli._app import app as root_app
+from typer.testing import CliRunner
 
 
 def test_command_modules_register_on_shared_root_application():

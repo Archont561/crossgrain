@@ -1,8 +1,9 @@
 """CLI inspection and fail-safe scaffolds against the real Crossgrain workspace."""
 
 import json
-from typer.testing import CliRunner
+
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def invoke(args):

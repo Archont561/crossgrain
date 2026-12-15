@@ -3,11 +3,10 @@
 import json
 from pathlib import Path
 
-from pytest_bdd import given, parsers, scenarios, then, when
-from typer.testing import CliRunner
-
 from crossgrain.cli import app
 from crossgrain.services.workspace import Workspace
+from pytest_bdd import given, parsers, scenarios, then, when
+from typer.testing import CliRunner
 
 ROOT = next(
     p

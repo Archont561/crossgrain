@@ -1,8 +1,8 @@
 """Per-artifact summaries, without output formatting or CLI dependencies."""
 
-from dataclasses import dataclass
 import json
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 

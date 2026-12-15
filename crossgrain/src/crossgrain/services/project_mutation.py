@@ -18,8 +18,8 @@ from pathlib import Path
 import tomlkit
 
 from ..errors import CrossgrainError
-from .workspace import Workspace, validate_manifest
 from ..models import ProjectManifest
+from .workspace import Workspace, validate_manifest
 
 
 @dataclass(frozen=True)

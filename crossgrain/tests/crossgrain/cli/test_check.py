@@ -1,5 +1,5 @@
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_missing_configured_check_is_error(sample_workspace, monkeypatch):

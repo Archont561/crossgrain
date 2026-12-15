@@ -1,6 +1,7 @@
 """Project and task graphs: distinct edges and shared traversal semantics."""
 
 from dataclasses import dataclass
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 

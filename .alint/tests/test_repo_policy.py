@@ -78,7 +78,12 @@ REQUIRED = (
 
 def run_alint(root):
     return subprocess.run(
-        ["alint", "check"], cwd=root, capture_output=True, text=True, timeout=30
+        ["alint", "check"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
 
 
@@ -386,6 +391,7 @@ def test_lefthook_runs_crossgrain_and_propagates_failure(tmp_path, monkeypatch):
     monkeypatch.setenv("HOOK_LOG", str(log))
     install = subprocess.run(
         ["lefthook", "install"],
+        check=False,
         cwd=tmp_path,
         capture_output=True,
         text=True,
@@ -395,7 +401,12 @@ def test_lefthook_runs_crossgrain_and_propagates_failure(tmp_path, monkeypatch):
     subprocess.run(["git", "add", "lefthook.yml"], cwd=tmp_path, check=True, timeout=30)
     hook = tmp_path / ".git/hooks/pre-commit"
     ok = subprocess.run(
-        [str(hook)], cwd=tmp_path, capture_output=True, text=True, timeout=30
+        [str(hook)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
     assert ok.returncode == 0, ok.stdout + ok.stderr
     assert set(log.read_text().splitlines()) == {
@@ -421,6 +432,7 @@ def test_lefthook_runs_crossgrain_and_propagates_failure(tmp_path, monkeypatch):
     push = tmp_path / ".git/hooks/pre-push"
     pushed = subprocess.run(
         [str(push), "origin", "unused"],
+        check=False,
         cwd=tmp_path,
         capture_output=True,
         text=True,
@@ -441,6 +453,7 @@ def test_lefthook_runs_crossgrain_and_propagates_failure(tmp_path, monkeypatch):
     )
     policy_failed_push = subprocess.run(
         [str(push), "origin", "unused"],
+        check=False,
         cwd=tmp_path,
         capture_output=True,
         text=True,
@@ -456,11 +469,17 @@ def test_lefthook_runs_crossgrain_and_propagates_failure(tmp_path, monkeypatch):
     (tmp_path / "changed.md").write_text("# changed\n")
     subprocess.run(["git", "add", "changed.md"], cwd=tmp_path, check=True)
     failed = subprocess.run(
-        [str(hook)], cwd=tmp_path, capture_output=True, text=True, timeout=30
+        [str(hook)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
     assert failed.returncode != 0, failed.stdout + failed.stderr
     failed_push = subprocess.run(
         [str(push), "origin", "unused"],
+        check=False,
         cwd=tmp_path,
         capture_output=True,
         text=True,
@@ -761,7 +780,12 @@ def test_fast_policy_task_excludes_only_slow_tests(tmp_path):
     command = shlex.split(task["command"])
     command[0] = sys.executable
     result = subprocess.run(
-        command, cwd=tmp_path, capture_output=True, text=True, timeout=30
+        command,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "1 passed" in result.stdout and "1 deselected" in result.stdout

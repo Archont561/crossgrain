@@ -1,9 +1,9 @@
 """Execution adapter for ordinary shell commands."""
 
-from pathlib import Path
 import os
 import shlex
 import subprocess
+from pathlib import Path
 
 
 def shell_quote(value: str) -> str:
@@ -14,4 +14,4 @@ def shell_quote(value: str) -> str:
 
 
 def run_shell(command: str, cwd: Path, env: dict[str, str]) -> int:
-    return subprocess.run(command, cwd=cwd, env=env, shell=True).returncode
+    return subprocess.run(command, cwd=cwd, env=env, shell=True, check=False).returncode

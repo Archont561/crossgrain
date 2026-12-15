@@ -1,6 +1,7 @@
 """Build a prerequisite-first plan without executing any tasks."""
 
 from dataclasses import dataclass
+
 from ..domain import WorkspaceView
 from .graph import GraphService
 from .selectors import SelectorService

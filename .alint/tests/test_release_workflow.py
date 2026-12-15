@@ -1,6 +1,7 @@
 """Static guardrails; actionlint and an actual GitHub rehearsal remain necessary."""
 
 from pathlib import Path
+
 import yaml
 
 ROOT = next(

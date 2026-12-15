@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .lint import lint_paths
 
@@ -69,7 +69,9 @@ def lint_changed_files(root: Path, paths: list[str] | None, docs_only: bool) -> 
             flush=True,
         )
         return subprocess.run(
-            [sys.executable, str(root / "scripts/lint_repo.py")], cwd=root
+            [sys.executable, str(root / "scripts/lint_repo.py")],
+            cwd=root,
+            check=False,
         ).returncode
     print(
         f"Linting {len(paths)} changed paths; docs-only={str(docs_only).lower()}",

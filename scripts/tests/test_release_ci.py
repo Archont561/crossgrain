@@ -1,10 +1,10 @@
 """Test release verification and GitHub glue without contacting GitHub."""
 
-from pathlib import Path
 import runpy
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 

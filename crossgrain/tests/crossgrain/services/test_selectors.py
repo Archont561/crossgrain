@@ -1,11 +1,11 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from hypothesis import given, strategies as st
 import pytest
-
-from crossgrain.core import Workspace, CrossgrainError
+from crossgrain.core import CrossgrainError, Workspace
 from crossgrain.services.selectors import SelectorService
+from hypothesis import given
+from hypothesis import strategies as st
 
 
 def test_selectors_and_plan(demo):

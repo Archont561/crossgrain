@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import time
+from typing import Annotated
 
 import typer
 
@@ -31,9 +32,10 @@ def list_tasks():
 @checked
 def plan(
     selector: str,
-    tag: list[str] = typer.Option(
-        None, "--tag", help="Filter initial selection; repeat for all tags."
-    ),
+    tag: Annotated[
+        list[str] | None,
+        typer.Option("--tag", help="Filter initial selection; repeat for all tags."),
+    ] = None,
 ):
     """Print the prerequisite-first task plan without running it."""
     ws = workspace()
@@ -52,7 +54,7 @@ def plan(
 @checked
 def run_command(
     selector: str,
-    tag: list[str] = typer.Option(None, "--tag"),
+    tag: Annotated[list[str] | None, typer.Option("--tag")] = None,
     jobs: int | None = typer.Option(
         None, "--jobs", "-j", min=1, help="Override configured concurrency."
     ),
@@ -113,7 +115,7 @@ def affected(
         "--base",
         help="Git revision compared to working tree, including staged and untracked files.",
     ),
-    tag: list[str] = typer.Option(None, "--tag"),
+    tag: Annotated[list[str] | None, typer.Option("--tag")] = None,
     execute: bool = typer.Option(False, "--run"),
     jobs: int | None = typer.Option(None, "--jobs", "-j", min=1),
     fresh: bool = typer.Option(False, "--fresh"),

@@ -1,6 +1,7 @@
-from crossgrain import core
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.workspace import Workspace
+
+from crossgrain import core
 
 
 def test_compatibility_facade_exports_domain_and_services():

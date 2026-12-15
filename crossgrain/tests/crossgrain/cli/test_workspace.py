@@ -1,5 +1,5 @@
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_init_validate_and_overwrite_refusal(tmp_path, monkeypatch):

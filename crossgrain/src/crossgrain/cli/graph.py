@@ -1,11 +1,14 @@
 """Read-only project and task graph views."""
 
 from __future__ import annotations
+
 import json
+
 import typer
+
+from ..services.graph import GraphService
 from ._app import app
 from .common import checked, workspace
-from ..services.graph import GraphService
 
 graph_app = typer.Typer(
     no_args_is_help=True, help="Inspect project and task dependency graphs."

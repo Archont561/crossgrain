@@ -1,13 +1,15 @@
 """Delegate named checks to explicitly configured workspace tasks."""
 
 from collections.abc import Callable
+from typing import ClassVar
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from .execution import ExecutionService
 
 
 class CheckService:
-    TASKS = {
+    TASKS: ClassVar[dict[str, str]] = {
         "all": "check",
         "boundaries": "check-boundaries",
         "commits": "check-commits",
