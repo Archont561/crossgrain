@@ -1,4 +1,16 @@
 {
   "title": "How-to guides",
-  "pages": ["install-crossgrain", "run-task", "manage-projects", "inspect-changes", "generate-docs", "generate-script-helpers", "pixi-integration", "offline-development", "work-on-crossgrain"]
+  "pages": [
+    "install-crossgrain",
+    "run-task",
+    "manage-projects",
+    "inspect-changes",
+    "generate-docs",
+    "generate-script-helpers",
+    "generate-github-templates",
+    "manage-releases",
+    "pixi-integration",
+    "offline-development",
+    "work-on-crossgrain"
+  ]
 }

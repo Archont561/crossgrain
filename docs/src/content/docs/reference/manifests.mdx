@@ -127,3 +127,58 @@ Templates render with `StrictUndefined` and these escaping helpers:
 | `yaml_quote` filter | Quote a value as a YAML scalar (useful for GitHub issue/config templates). |
 
 For a safe preview and write workflow, see [Generate project documentation](/docs/how-to/generate-docs).
+
+## Release configuration
+
+The root manifest may declare release units under `[release]`. Release units are used by `crossgrain release ...` to check, bump, and stamp versions across declared manifest files.
+
+```toml
+[[release.units]]
+name = "crossgrain"
+strategy = "fixed"
+version = "0.1.0"
+projects = ["crossgrain"]
+
+[[release.units.manifests]]
+path = "crossgrain/pyproject.toml"
+kind = "pyproject"
+
+[[release.units.manifests]]
+path = "recipe/recipe.yaml"
+kind = "rattler-recipe"
+```
+
+| `[[release.units]]` field | Type | Meaning |
+| --- | --- | --- |
+| `name` | non-empty string | Release unit name (used by `release status/bump/stamp/check`). |
+| `strategy` | `fixed`, `linked`, `independent`, or `unversioned` | Versioning strategy. Defaults to `fixed`. |
+| `version` | non-empty string, optional | Canonical version for the unit. Required for `fixed` and `linked` units. |
+| `projects` | list of strings | Workspace project names associated with the unit. |
+| `version_source` | non-empty string, optional | Optional metadata describing the version source. |
+| `manifests` | list of manifest entries | Files whose versions are read/stamped. |
+
+A release unit must declare at least one project or one manifest.
+
+Each `[[release.units.manifests]]` entry declares a version-carrying file:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `path` | non-empty string | Workspace-relative path to the manifest file. |
+| `kind` | enum | Manifest format/kind (see below). |
+| `key` | non-empty string, optional | Version key path. Required for `toml` and `json` kinds. |
+
+Supported manifest kinds:
+
+| Kind | Reads/writes | Key |
+| --- | --- | --- |
+| `pyproject` | `project.version` in a TOML file | Not used (fixed key). |
+| `cargo` | `package.version` in a TOML file | Not used (fixed key). |
+| `cargo-workspace` | `workspace.package.version` in a TOML file | Not used (fixed key). |
+| `toml` | A TOML key path | Required (`key`). |
+| `npm` | `version` in a JSON file | Not used (fixed key). |
+| `json` | A JSON key path | Required (`key`). |
+| `rattler-recipe` | `version:` in a rattler recipe | Not used. |
+| `python-module` | `__version__ = "..."` assignment | Not used. |
+| `version-file` | The file's trimmed text content | Not used. |
+
+`crossgrain release bump` updates the canonical unit version in `crossgrain.toml` and stamps declared manifests. `crossgrain release stamp` rewrites manifests to the configured canonical version. `crossgrain release check` fails when a manifest version does not match the canonical version. See [Manage release versions](/docs/how-to/manage-releases) for the workflow.

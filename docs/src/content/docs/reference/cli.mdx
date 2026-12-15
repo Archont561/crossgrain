@@ -51,19 +51,40 @@ A task selector only determines the initial tasks. `plan` and `run` include thei
 | `crossgrain project create NAME --template minimal` | Create a minimal manifest-only project. |
 | `crossgrain project add PATH` / `remove NAME` | Register an existing project path or unregister it without deleting files. |
 | `crossgrain project link PROJECT DEPENDENCY` / `unlink` | Edit project relationships, not task prerequisites or package installations. |
+| `crossgrain project template {readme\|agents}` | Print a built-in project Jinja2 template for review/customization. |
+| `crossgrain project docs NAME` | Generate project README.md and/or AGENTS.md from project metadata. |
 | `crossgrain graph projects` / `tasks` | Display project or task prerequisite edges. |
 
-Project create/add/remove/link/unlink support `--dry-run`. See [Add and manage projects](/docs/how-to/manage-projects) before applying mutations.
+Project create/add/remove/link/unlink support `--dry-run`. `project docs` supports `--document readme|agents|all`, template overrides (`--readme-template`, `--agents-template`), `--dry-run`, and `--force`. See [Add and manage projects](/docs/how-to/manage-projects) before applying mutations.
 
-## Outputs and other commands
+## Outputs and reports
 
 - `crossgrain artifact list [SELECTOR]` lists declared outputs; `--json` returns JSON. When given a selector, the list includes its prerequisites.
 - `crossgrain artifact show TASK:OUTPUT` or `crossgrain artifact show PROJECT:TASK:OUTPUT` displays one output.
 - `crossgrain report SELECTOR --role ROLE` summarizes existing supported reports. Roles are `coverage`, `diagnostics`, and `tests`.
 - `crossgrain impact --base REV` explains affected projects; add `--json` for JSON output.
+
+Report summaries do not merge files and do not verify that a report is fresh.
+
+## Generation and scaffolding
+
 - `crossgrain scaffold NAME --language {bash,python,typescript}` creates a script and prints a manifest snippet. It does not edit manifests; `--project NAME` places it in a project rather than the workspace root.
 - `crossgrain generate script-utils --dir DIR` generates versioned Python and POSIX shell helper files for task scripts. Use `--lang python|shell|all` to select files, `--dry-run` to preview, and `--force` to replace existing files.
-- `crossgrain workspace-docs` previews or writes workspace-root documentation. Use `--document` to select a document and `--force` to replace existing files.
-- `crossgrain project docs NAME` generates project README/AGENTS documents. Existing files require `--force`; `--dry-run` previews changes.
+- `crossgrain generate github-templates` generates allowlisted `.github/` contribution templates. Use `--template bug-report|feature-request|config|pull-request` or `--all`, with `--dry-run` and `--force`.
+- `crossgrain generate github-template NAME` prints a built-in GitHub template for review/customization.
+- `crossgrain workspace-docs` previews or writes workspace-root documentation. Use `--document` to select a document (`readme`, `agents`, `contributing`, `license`, `security`, `code-of-conduct`, or `all`), optional template overrides (`--readme-template`, `--agents-template`, `--template`), `--dry-run`, and `--force`.
+- `crossgrain workspace-template {readme|agents}` prints a built-in workspace Jinja2 template for review/customization.
 
-`crossgrain release` is an unimplemented lifecycle scaffold, not a release tool. See [prototype limitations](/docs/explanation/limitations).
+## Release commands
+
+`crossgrain release` manages release-unit versions and manifest stamping. It does not publish packages, create tags, or run a release backend.
+
+| Command | Purpose |
+| --- | --- |
+| `crossgrain release units [--json]` | List configured release units. |
+| `crossgrain release status [NAME] [--json]` | Show canonical versions and manifest sync/drift status. |
+| `crossgrain release check [NAME]` | Exit with code 1 if any manifest version does not match its release unit. |
+| `crossgrain release bump NAME {major\|minor\|patch}` | Bump the unit's canonical semantic version and stamp declared manifests. |
+| `crossgrain release stamp [NAME]` | Rewrite manifests to match the configured canonical version. |
+
+`release plan`, `release prepare`, and `release publish` are scaffolds and currently return “not implemented.”

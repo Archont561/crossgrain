@@ -22,7 +22,7 @@ Crossgrain coordinates declared tasks. Its guarantees stop at the boundaries of 
 ## Prototype scope
 
 - **Crossgrain does not provision environments.** Use Pixi or the relevant ecosystem tool for dependencies and environment activation.
-- **General release lifecycle commands are not implemented.** `crossgrain release` is a scaffold, not a publishing service. This repository's own release workflow is separate.
+- **Release management is limited to version metadata.** `crossgrain release` can list units, report drift, stamp manifests, and bump semantic `X.Y.Z` release-unit versions. It does not publish packages, create tags, or run a release backend; `release plan/prepare/publish` remain scaffolds. This repository's own release workflow is separate.
 - **Platform coverage is limited.** The prototype has been exercised on Linux x86-64; other platforms need independent verification.
 
 For exact command and field behavior, consult the [CLI reference](/docs/reference/cli) and [manifest reference](/docs/reference/manifests). This page summarizes boundaries rather than every configuration detail.
