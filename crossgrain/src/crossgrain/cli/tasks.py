@@ -1,17 +1,19 @@
 from __future__ import annotations
 
-import typer
-from ._app import app
-from .common import checked, workspace
 import json
 import time
+
+import typer
+
+from ..services.affected import AffectedService
 from ..services.changes import git_changes
 from ..services.execution import run
 from ..services.planning import PlanningService
-from ..services.selectors import SelectorService
-from ..services.affected import AffectedService
 from ..services.scaffold import scaffold_script
+from ..services.selectors import SelectorService
 from ..services.watch import WatchService
+from ._app import app
+from .common import checked, workspace
 
 
 @app.command("list")
@@ -61,10 +63,15 @@ def run_command(
         None, "--cache/--no-cache", help="Override configured cache reads and writes."
     ),
     watch: bool = typer.Option(
-        False, "--watch", help="Poll declared inputs and project sources for changes."
+        False, "--watch", help="Watch inputs/sources and rerun on change."
     ),
     interval: float | None = typer.Option(
         None, "--interval", min=0.1, help="Override watch polling interval."
+    ),
+    watch_backend: str | None = typer.Option(
+        None,
+        "--watch-backend",
+        help="Watch backend: poll (default), hybrid, or native.",
     ),
 ):
     """Run a selector and its prerequisite closure."""
@@ -72,7 +79,12 @@ def run_command(
     selected = list(PlanningService(ws).plan(selector, tag).selected)
 
     def resolved(w):
-        return w.effective_settings(jobs=jobs, cache=cache, watch_interval=interval)
+        return w.effective_settings(
+            jobs=jobs,
+            cache=cache,
+            watch_interval=interval,
+            watch_backend=watch_backend,
+        )
 
     config = resolved(ws)
     ok = run(ws, selected, config.jobs, fresh, typer.echo, cache_enabled=config.cache)

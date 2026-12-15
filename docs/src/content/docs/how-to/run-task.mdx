@@ -70,7 +70,7 @@ To rerun when declared inputs or project sources change, use watch mode:
 crossgrain run app:build --watch
 ```
 
-Watch mode polls; it is not an immediate file-system notification or a repository-policy guard. Stop it with Ctrl-C. For the cache's inputs, outputs, and limitations, see [How caching works](/docs/explanation/caching).
+Watch mode uses polling by default. For lower-latency local feedback, use `--watch-backend hybrid` (native events with polling reconciliation/fallback) or `--watch-backend native` (native events only). If a native backend is unavailable, Crossgrain warns and falls back to polling. Watch mode is not a repository-policy guard. Stop it with Ctrl-C. For the cache's inputs, outputs, and limitations, see [How caching works](/docs/explanation/caching).
 
 ## If the run fails
 
