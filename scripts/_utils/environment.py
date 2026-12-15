@@ -56,9 +56,3 @@ class ReleaseNotesEnvironment(BaseSettings):
     )
     release_ref: str = Field(default="", validation_alias="CROSSGRAIN_RELEASE_REF")
     release_sha: str = Field(default="", validation_alias="CROSSGRAIN_RELEASE_SHA")
-    input_distributions: Path | None = Field(
-        default=None, validation_alias="CROSSGRAIN_INPUT_DISTRIBUTIONS"
-    )
-    output_changelog: Path | None = Field(
-        default=None, validation_alias="CROSSGRAIN_OUTPUT_CHANGELOG"
-    )

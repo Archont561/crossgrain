@@ -1,5 +1,6 @@
 """Exercise the project build entry point with a stub builder, never publishing."""
 
+import json
 import os
 from pathlib import Path
 import shutil
@@ -13,6 +14,19 @@ ROOT = next(
     for p in Path(__file__).resolve().parents
     if (p / "crossgrain/crossgrain.toml").is_file()
 )
+
+
+def _set_output(env: dict[str, str], path: Path) -> None:
+    env["CROSSGRAIN_OUTPUTS_JSON"] = json.dumps(
+        {
+            "distributions": {
+                "path": str(path),
+                "role": "package",
+                "format": "python-distributions",
+            }
+        }
+    )
+    env.setdefault("CROSSGRAIN_INPUTS_JSON", json.dumps({}))
 
 
 @pytest.fixture
@@ -40,8 +54,8 @@ def build_repository(tmp_path):
         newline="\n",
     )
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(package.parent)
-    env["CROSSGRAIN_OUTPUT_DISTRIBUTIONS"] = str(tmp_path / "release-artifacts/dist")
+    env["PYTHONPATH"] = str(package.parent) + os.pathsep + str(ROOT / "crossgrain/src")
+    _set_output(env, tmp_path / "release-artifacts/dist")
     return tmp_path, project, env
 
 
@@ -77,7 +91,7 @@ def test_invalid_output_never_removes_existing_files(build_repository):
     outside.mkdir()
     sentinel = outside / "keep"
     sentinel.write_text("safe", newline="\n")
-    env["CROSSGRAIN_OUTPUT_DISTRIBUTIONS"] = str(outside)
+    _set_output(env, outside)
     result = run_build(project, env)
     assert result.returncode != 0
     assert "unexpected or unsafe distributions output path" in result.stderr
