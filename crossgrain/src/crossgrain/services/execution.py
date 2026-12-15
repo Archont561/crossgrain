@@ -6,6 +6,11 @@ import concurrent.futures
 import json
 import os
 import threading
+from collections.abc import Callable
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+from typing import Any
 
 from ..adapters.processes import run_shell, shell_quote
 from ..domain import Task, WorkspaceView
@@ -42,8 +47,25 @@ class TaskCommandInvoker:
         return run_shell(command, cwd=cwd, env=env)
 
 
-class ExecutionService:
-    """Execute a plan and send status messages to a caller-owned callback."""
+@dataclass(frozen=True)
+class TaskInvocation:
+    """A ready-to-run task command with its resolved environment."""
+
+    task: Task
+    command: str
+    env: dict[str, str]
+
+    @property
+    def key(self) -> str:
+        return self.task.key
+
+    @property
+    def cwd(self) -> Path:
+        return self.task.cwd
+
+
+class TaskInvocationBuilder:
+    """Build task invocations (command + environment) for execution."""
 
     def __init__(
         self, workspace: WorkspaceView, invoker: TaskCommandInvoker | None = None
@@ -51,7 +73,19 @@ class ExecutionService:
         self.workspace = workspace
         self.invoker = invoker or TaskCommandInvoker()
 
-    def _task_env(self, task, runtime_env: dict[str, str] | None) -> dict[str, str]:
+    def build(
+        self, task: Task, runtime_env: dict[str, str] | None = None
+    ) -> TaskInvocation:
+        """Build a runnable invocation for one task."""
+        return TaskInvocation(
+            task=task,
+            command=self.invoker.command_for(task),
+            env=self.task_env(task, runtime_env),
+        )
+
+    def task_env(
+        self, task: Task, runtime_env: dict[str, str] | None
+    ) -> dict[str, str]:
         """Build the process environment for one task invocation."""
         ws = self.workspace
         env = os.environ.copy()
@@ -83,6 +117,88 @@ class ExecutionService:
         )
         return env
 
+
+class TaskEventKind(str, Enum):
+    """Structured execution lifecycle events."""
+
+    RUN = "run"
+    CACHED = "cached"
+    DONE = "done"
+    FAILED = "failed"
+    BLOCKED = "blocked"
+
+
+@dataclass(frozen=True)
+class TaskEvent:
+    """A structured task execution event."""
+
+    kind: TaskEventKind
+    task: str
+    exit_code: int | None = None
+    missing_outputs: tuple[str, ...] = ()
+    error: str | None = None
+
+
+def format_task_event(event: TaskEvent) -> str:
+    """Render a task event using the stable CLI text format."""
+    if event.kind is TaskEventKind.RUN:
+        return f"run     {event.task}"
+    if event.kind is TaskEventKind.CACHED:
+        return f"cached  {event.task}"
+    if event.kind is TaskEventKind.DONE:
+        return f"done    {event.task}"
+    if event.kind is TaskEventKind.BLOCKED:
+        return f"blocked {event.task}"
+    if event.missing_outputs:
+        return (
+            f"failed  {event.task} "
+            f"(missing declared outputs: {', '.join(event.missing_outputs)})"
+        )
+    if event.exit_code is not None:
+        return f"failed  {event.task} (exit {event.exit_code})"
+    if event.error:
+        return f"failed  {event.task}: {event.error}"
+    return f"failed  {event.task}"
+
+
+class ExecutionReporter:
+    """Receives structured execution events."""
+
+    def report(self, event: TaskEvent) -> None:
+        raise NotImplementedError
+
+
+class NullReporter(ExecutionReporter):
+    """Drops execution events."""
+
+    def report(self, _event: TaskEvent) -> None:
+        return None
+
+
+class CallbackReporter(ExecutionReporter):
+    """Adapts structured events to the legacy string callback."""
+
+    def __init__(self, emit: Callable[[str], Any]):
+        self._emit = emit
+
+    def report(self, event: TaskEvent) -> None:
+        self._emit(format_task_event(event))
+
+
+class ExecutionService:
+    """Execute a plan and send status messages to a caller-owned callback."""
+
+    def __init__(
+        self, workspace: WorkspaceView, invoker: TaskCommandInvoker | None = None
+    ):
+        self.workspace = workspace
+        self.invoker = invoker or TaskCommandInvoker()
+        self._builder = TaskInvocationBuilder(workspace, self.invoker)
+
+    def _task_env(self, task, runtime_env: dict[str, str] | None) -> dict[str, str]:
+        """Build the process environment for one task invocation."""
+        return self._builder.task_env(task, runtime_env)
+
     def run(
         self,
         selected: list[str],
@@ -92,10 +208,11 @@ class ExecutionService:
         *,
         cache_enabled: bool | None = None,
         runtime_env: dict[str, str] | None = None,
+        reporter: ExecutionReporter | None = None,
     ) -> bool:
         ws = self.workspace
-        if emit is None:
-            emit = lambda message: None
+        if reporter is None:
+            reporter = CallbackReporter(emit) if emit is not None else NullReporter()
         if runtime_env:
             cache_enabled = (
                 False  # runtime overrides are not part of cache fingerprints
@@ -110,26 +227,33 @@ class ExecutionService:
         cache = CacheService(ws, cache_enabled)
         lock = threading.Lock()
 
-        def say(s):
+        def report(event: TaskEvent) -> None:
             with lock:
-                emit(s)
+                reporter.report(event)
 
         def run_task(t, ticket):
             k = t.key
-            env = self._task_env(t, runtime_env)
-            say(f"run     {k}")
-            command = self.invoker.command_for(t)
-            code = self.invoker.run(command, cwd=t.cwd, env=env)
+            invocation = self._builder.build(t, runtime_env)
+            report(TaskEvent(TaskEventKind.RUN, k))
+            code = self.invoker.run(
+                invocation.command, cwd=invocation.cwd, env=invocation.env
+            )
             if code:
-                say(f"failed  {k} (exit {code})")
+                report(TaskEvent(TaskEventKind.FAILED, k, exit_code=code))
                 return False
             absent = [n for n, o in t.outputs.items() if not o["absolute"].exists()]
             if absent:
-                say(f"failed  {k} (missing declared outputs: {', '.join(absent)})")
+                report(
+                    TaskEvent(
+                        TaskEventKind.FAILED,
+                        k,
+                        missing_outputs=tuple(absent),
+                    )
+                )
                 return False
             if ticket:
                 cache.store(ticket, t)
-            say(f"done    {k}")
+            report(TaskEvent(TaskEventKind.DONE, k))
             return True
 
         def execute(k):
@@ -142,7 +266,7 @@ class ExecutionService:
                 # while this invocation waited for the per-task lock.
                 ticket = cache.refresh(ticket, t, ws)
                 if not fresh and cache.hit(ticket, t):
-                    say(f"cached  {k}")
+                    report(TaskEvent(TaskEventKind.CACHED, k))
                     return True
                 # Failed or stale executions must never leave a reusable record.
                 cache.invalidate(ticket)
@@ -159,7 +283,7 @@ class ExecutionService:
                     if any(states.get(d) in ("failed", "blocked") for d in deps):
                         states[k] = "blocked"
                         pending.remove(k)
-                        say(f"blocked {k}")
+                        report(TaskEvent(TaskEventKind.BLOCKED, k))
                         continue
                     if (
                         all(states.get(d) == "success" for d in deps)
@@ -176,7 +300,13 @@ class ExecutionService:
                         try:
                             states[k] = "success" if f.result() else "failed"
                         except Exception as e:  # noqa: BLE001
-                            say(f"failed  {k}: {type(e).__name__}: {e}")
+                            report(
+                                TaskEvent(
+                                    TaskEventKind.FAILED,
+                                    k,
+                                    error=f"{type(e).__name__}: {e}",
+                                )
+                            )
                             states[k] = "failed"
                 elif pending:
                     raise CrossgrainError("scheduler stalled")
