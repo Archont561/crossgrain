@@ -185,6 +185,20 @@ class CallbackReporter(ExecutionReporter):
         self._emit(format_task_event(event))
 
 
+@dataclass(frozen=True)
+class RunOptions:
+    """Execution options for a task run."""
+
+    jobs: int = 1
+    fresh: bool = False
+    cache_enabled: bool | None = None
+
+    @classmethod
+    def from_settings(cls, settings: Any, *, fresh: bool = False) -> RunOptions:
+        """Build run options from resolved workspace settings."""
+        return cls(jobs=settings.jobs, fresh=fresh, cache_enabled=settings.cache)
+
+
 class ExecutionService:
     """Execute a plan and send status messages to a caller-owned callback."""
 
@@ -195,14 +209,10 @@ class ExecutionService:
         self.invoker = invoker or TaskCommandInvoker()
         self._builder = TaskInvocationBuilder(workspace, self.invoker)
 
-    def _task_env(self, task, runtime_env: dict[str, str] | None) -> dict[str, str]:
-        """Build the process environment for one task invocation."""
-        return self._builder.task_env(task, runtime_env)
-
     def run(
         self,
         selected: list[str],
-        jobs: int,
+        jobs: int | RunOptions = 1,
         fresh: bool = False,
         emit=None,
         *,
@@ -210,6 +220,11 @@ class ExecutionService:
         runtime_env: dict[str, str] | None = None,
         reporter: ExecutionReporter | None = None,
     ) -> bool:
+        if isinstance(jobs, RunOptions):
+            options = jobs
+            jobs = options.jobs
+            fresh = options.fresh
+            cache_enabled = options.cache_enabled
         ws = self.workspace
         if reporter is None:
             reporter = CallbackReporter(emit) if emit is not None else NullReporter()
@@ -408,8 +423,8 @@ class ExecutionService:
 def run(
     ws: WorkspaceView,
     selected: list[str],
-    jobs: int,
-    fresh: bool,
+    jobs: int | RunOptions,
+    fresh: bool = False,
     emit=None,
     *,
     cache_enabled: bool | None = None,

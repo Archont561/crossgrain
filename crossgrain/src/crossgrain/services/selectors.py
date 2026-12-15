@@ -4,7 +4,7 @@ import fnmatch
 from dataclasses import dataclass
 from typing import Protocol
 
-from ..domain import WorkspaceView
+from ..domain import TaskKey, WorkspaceView
 from ..errors import CrossgrainError
 
 
@@ -48,9 +48,9 @@ class _ScopedTaskSelector:
 
 
 def parse_selector(selector: str) -> TaskSelector:
-    if ":" not in selector:
-        return _RootTaskSelector(selector)
-    scope, name = selector.rsplit(":", 1)
+    scope, name = TaskKey.split(selector)
+    if scope is None:
+        return _RootTaskSelector(name)
     return _ScopedTaskSelector(scope, name)
 
 

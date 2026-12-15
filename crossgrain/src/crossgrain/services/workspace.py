@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 from pydantic import ValidationError
 
-from ..domain import Project, Task
+from ..domain import Project, Task, TaskKey
 from ..domain_utils import safe_path, string_list, token
 from ..errors import CrossgrainError
 from ..models import (
@@ -84,11 +84,7 @@ def resolve_and_validate_dependencies(tasks: dict[str, Task]) -> None:
     """Resolve task dependency refs and validate the task graph."""
     for task in tasks.values():
         for ref in task.depends:
-            resolved = ref
-            if resolved.startswith(":"):
-                resolved = resolved[1:]  # explicit workspace-root prerequisite
-            elif ":" not in resolved:
-                resolved = f"{task.project}:{resolved}" if task.project else resolved
+            resolved = TaskKey.resolve_dependency(ref, project=task.project)
             if resolved not in tasks:
                 raise CrossgrainError(f"{task.key}: unknown prerequisite {ref}")
             if resolved not in task.deps:
@@ -210,7 +206,7 @@ class WorkspaceBuilder:
             raise CrossgrainError("tasks must be a table")
         for name, definition in table.items():
             raw_def = definition.model_dump(exclude_none=True)
-            key = f"{project}:{name}" if project else name
+            key = TaskKey.for_task(project=project, name=name).value
             if ":" in name or not name or not isinstance(raw_def, dict):
                 raise CrossgrainError(f"invalid task {key}")
             command = raw_def.get("command")

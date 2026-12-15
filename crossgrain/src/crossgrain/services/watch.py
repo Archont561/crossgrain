@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import time as _time
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -31,8 +32,28 @@ _MIN_BACKOFF_SECONDS = 0.1
 _MAX_BACKOFF_SECONDS = 5.0
 _DEFAULT_DEBOUNCE_SECONDS = 0.2
 
-# Compatibility alias for the old private helper name.
-_drain_events = drain_events
+
+@dataclass(frozen=True)
+class WatchOptions:
+    """Execution options for a watch session."""
+
+    jobs: int = 1
+    cache: bool | None = None
+    watch_interval: float = 1.0
+    watch_backend: str = "poll"
+    fresh: bool = False
+
+    @classmethod
+    def from_settings(cls, settings: Any, *, fresh: bool = False) -> WatchOptions:
+        """Build watch options from resolved workspace settings."""
+        return cls(
+            jobs=settings.jobs,
+            cache=settings.cache,
+            watch_interval=settings.watch_interval,
+            watch_backend=settings.watch_backend,
+            fresh=fresh,
+        )
+
 
 __all__ = [
     "EventSource",
@@ -40,6 +61,7 @@ __all__ = [
     "PollWatchRunner",
     "WatchEvent",
     "WatchEventKind",
+    "WatchOptions",
     "WatchService",
     "WatchdogEventSource",
     "coalesce_events",
@@ -120,8 +142,10 @@ class WatchService:
         selector: str,
         tags: list[str] | None,
         config: Any,
-        fresh: bool,
+        fresh: bool | None = None,
     ) -> bool:
+        if fresh is None:
+            fresh = bool(getattr(config, "fresh", False))
         selected = list(self._planning(workspace).plan(selector, tags).selected)
         return self.execute(
             workspace,
@@ -140,9 +164,10 @@ class WatchService:
         config: Any,
         resolve: Callable[[WorkspaceView], Any],
         initial_ok: bool,
-        fresh: bool,
+        fresh: bool | None = None,
     ) -> bool:
         """Watch and rerun selected tasks until interrupted."""
+        fresh = bool(getattr(config, "fresh", False)) if fresh is None else fresh
         _backend, runner = select_watch_runner(self, config)
         return runner.run(workspace, selector, tags, config, resolve, initial_ok, fresh)
 
@@ -154,8 +179,9 @@ class WatchService:
         config: Any,
         resolve: Callable[[WorkspaceView], Any],
         initial_ok: bool,
-        fresh: bool,
+        fresh: bool | None = None,
     ) -> bool:
+        fresh = bool(getattr(config, "fresh", False)) if fresh is None else fresh
         return PollWatchRunner(self).run(
             workspace, selector, tags, config, resolve, initial_ok, fresh
         )
@@ -168,10 +194,11 @@ class WatchService:
         config: Any,
         resolve: Callable[[WorkspaceView], Any],
         initial_ok: bool,
-        fresh: bool,
+        fresh: bool | None = None,
         *,
         backend: str,
     ) -> bool:
+        fresh = bool(getattr(config, "fresh", False)) if fresh is None else fresh
         return EventWatchRunner(self, backend=backend).run(
             workspace, selector, tags, config, resolve, initial_ok, fresh
         )
@@ -224,9 +251,10 @@ class PollWatchRunner:
         config: Any,
         resolve: Callable[[WorkspaceView], Any],
         initial_ok: bool,
-        fresh: bool,
+        fresh: bool | None = None,
     ) -> bool:
         """Watch by polling fingerprint snapshots."""
+        fresh = bool(getattr(config, "fresh", False)) if fresh is None else fresh
         service = self.service
         previous = service.snapshot(
             workspace, selector, tags, planning=service._planning
@@ -278,9 +306,10 @@ class EventWatchRunner:
         config: Any,
         resolve: Callable[[WorkspaceView], Any],
         initial_ok: bool,
-        fresh: bool,
+        fresh: bool | None = None,
     ) -> bool:
         """Watch using an event source with optional reconciliation."""
+        fresh = bool(getattr(config, "fresh", False)) if fresh is None else fresh
         service = self.service
         source = _make_event_source(service, workspace.root, self.backend)
         if source is None:

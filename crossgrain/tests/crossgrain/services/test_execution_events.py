@@ -93,3 +93,27 @@ def test_execution_service_accepts_structured_reporter(demo):
         (TaskEventKind.RUN, "app:build"),
         (TaskEventKind.DONE, "app:build"),
     ]
+
+
+from crossgrain.services.execution import RunOptions
+
+
+def test_run_options_from_settings():
+    settings = type("S", (), {"jobs": 4, "cache": False})()
+    options = RunOptions.from_settings(settings, fresh=True)
+
+    assert options.jobs == 4
+    assert options.cache_enabled is False
+    assert options.fresh is True
+
+
+def test_execution_service_accepts_run_options(demo):
+    ws = Workspace(demo)
+    messages = []
+
+    ok = ExecutionService(ws).run(
+        ["app:build"], RunOptions(jobs=2), emit=messages.append
+    )
+
+    assert ok is True
+    assert "done    app:build" in messages
