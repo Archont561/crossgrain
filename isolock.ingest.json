@@ -688,6 +688,20 @@
     },
     {
       "registry": "conda",
+      "name": "icu",
+      "version": "79.1",
+      "sha256": "9a339bedff62e63bb949383edc656956abef1f23663c879f7fcb66a004a18ef9",
+      "filename": "icu-79.1-py314hb486520_0.conda",
+      "source": "https://conda.anaconda.org/conda-forge/linux-64/icu-79.1-py314hb486520_0.conda",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "conda",
       "name": "idna",
       "version": "3.21",
       "sha256": "ec6a2dfb061a2a486adf44cf5d1af2dfd80459f2ad55d91c8ce1fe6957f8178f",
@@ -1183,6 +1197,20 @@
       "sha256": "5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44ffb3",
       "filename": "ncurses-6.6-hdb14827_1.conda",
       "source": "https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "conda",
+      "name": "nodejs",
+      "version": "22.23.5",
+      "sha256": "fefe7c8b20019903863db5ecedad2e965b48baae8823b862c6621096ec3a7c7e",
+      "filename": "nodejs-22.23.5-h7cdbfde_2.conda",
+      "source": "https://conda.anaconda.org/conda-forge/linux-64/nodejs-22.23.5-h7cdbfde_2.conda",
       "metadata": {
         "filename": null,
         "subdir": null,
@@ -4319,6 +4347,20 @@
       "sha256": "3a43385c3f5dd103703f37f839c689f4e11941a34ebb0e594464d94cb6eb8f41",
       "filename": "ms-2.1.0.tgz",
       "source": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@types/node",
+      "version": "22.15.32",
+      "sha256": "74968e03115c8d6e280e15980872087eb0a19cc599d36ffc341f01700441547f",
+      "filename": "node-22.15.32.tgz",
+      "source": "https://registry.npmjs.org/@types/node/-/node-22.15.32.tgz",
       "metadata": {
         "filename": null,
         "subdir": null,
@@ -7833,6 +7875,20 @@
       "sha256": "94d4ba5f47188808fa160eede68e0b39deb0fa82bd40db9fd2bdc233f915eed8",
       "filename": "unconfig-core-7.5.0.tgz",
       "source": "https://registry.npmjs.org/unconfig-core/-/unconfig-core-7.5.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "undici-types",
+      "version": "6.21.0",
+      "sha256": "cfa1a9a5e18988850e548f4f6b629c58da32dc32bebb116e58ea301e516fd16d",
+      "filename": "undici-types-6.21.0.tgz",
+      "source": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
       "metadata": {
         "filename": null,
         "subdir": null,

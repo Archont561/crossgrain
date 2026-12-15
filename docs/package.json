@@ -6,13 +6,13 @@
   "scripts": {
     "css:build": "bun x --bun unocss \"src/{app,components,content,lib}/**/*.{js,jsx,ts,tsx,md,mdx}\" \"mdx-components.tsx\" --preflights --out-file src/app/uno.generated.css",
     "css:watch": "bun x --bun unocss \"src/{app,components,content,lib}/**/*.{js,jsx,ts,tsx,md,mdx}\" \"mdx-components.tsx\" --preflights --out-file src/app/uno.generated.css --watch",
-    "dev": "bun x --bun concurrently -k \"bun run css:watch\" \"bun x --bun next dev\"",
+    "dev": "bun x --bun concurrently -k \"bun run css:watch\" \"next dev\"",
     "test": "bun test tests",
     "test:css": "bun test tests",
-    "build": "bun run test:css && bun run css:build && bun x --bun next build",
+    "build": "bun run test:css && bun run css:build && next build",
     "preview": "bun run scripts/serve.ts",
     "start": "bun run scripts/serve.ts",
-    "typecheck": "bun x --bun tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "fumadocs-core": "16.20.1",
@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@types/mdx": "2.0.14",
+    "@types/node": "22.15.32",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@unocss/cli": "66.14.0",
