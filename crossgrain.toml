@@ -276,7 +276,7 @@ tags = ["check", "lint", "ci"]
 [[release.units]]
 name = "crossgrain"
 strategy = "fixed"
-version = "0.1.0"
+version = "0.2.0"
 projects = ["crossgrain"]
 
 [[release.units.manifests]]
