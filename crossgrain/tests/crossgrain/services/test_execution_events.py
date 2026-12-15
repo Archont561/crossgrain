@@ -117,3 +117,10 @@ def test_execution_service_accepts_run_options(demo):
 
     assert ok is True
     assert "done    app:build" in messages
+
+
+def test_run_options_cache_alias_matches_cache_enabled():
+    from crossgrain.services.execution import RunOptions
+
+    options = RunOptions(jobs=1, cache_enabled=False)
+    assert options.cache is False

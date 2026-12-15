@@ -18,8 +18,6 @@ from ..adapters.watch_events import (
     WatchdogEventSource,
     WatchEvent,
     WatchEventKind,
-    _is_ignored_path,
-    _normalize_watch_path,
     drain_events,
 )
 from ..domain import WorkspaceView
@@ -42,6 +40,11 @@ class WatchOptions:
     watch_interval: float = 1.0
     watch_backend: str = "poll"
     fresh: bool = False
+
+    @property
+    def cache_enabled(self) -> bool | None:
+        """Alias for cache (matches execution option naming)."""
+        return self.cache
 
     @classmethod
     def from_settings(cls, settings: Any, *, fresh: bool = False) -> WatchOptions:
