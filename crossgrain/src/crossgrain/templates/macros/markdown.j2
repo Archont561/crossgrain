@@ -1,0 +1,15 @@
+{# Built-in Markdown macros for Crossgrain templates.
+   Import with: {% from "builtin/markdown.j2" import task_list %}
+#}
+
+{% macro task_list(tasks) -%}
+{% for task in tasks %}
+- {{ task.name | code }}{% if task.description %}: {{ task.description | markdown }}{% endif %}
+{% endfor %}
+{%- endmacro %}
+
+{% macro name_list(items) -%}
+{% for item in items %}
+- {{ item | code }}
+{% endfor %}
+{%- endmacro %}

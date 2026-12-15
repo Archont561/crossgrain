@@ -9,17 +9,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
-import re
 
-from jinja2 import BaseLoader, StrictUndefined, TemplateError
-from jinja2.sandbox import SandboxedEnvironment
+from jinja2 import TemplateError
 
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from ..models import ProjectManifest
 from .project_mutation import FileEdit, MutationPlan
+from .template_engine import build_environment
 from .workspace import validate_manifest
-
 
 DOCUMENTS = {"readme": "README.md", "agents": "AGENTS.md"}
 WORKSPACE_EXTRA_DOCUMENTS = {
@@ -28,24 +26,6 @@ WORKSPACE_EXTRA_DOCUMENTS = {
     "security": "SECURITY.md",
     "code-of-conduct": "CODE_OF_CONDUCT.md",
 }
-
-
-def _code(value) -> str:
-    """Make a Markdown code span even when the value contains backticks."""
-    text = str(value).replace("\n", " ").replace("\r", " ")
-    longest = max((len(match.group()) for match in re.finditer(r"`+", text)), default=0)
-    fence = "`" * (longest + 1)
-    return (
-        f"{fence} {text} {fence}"
-        if "`" in text or text.startswith(" ") or text.endswith(" ")
-        else f"{fence}{text}{fence}"
-    )
-
-
-def _markdown(value) -> str:
-    # Prevent names from becoming Markdown headings/links or extra lines.
-    text = str(value).replace("\r", " ").replace("\n", " ")
-    return re.sub(r"([\\`*_{}\[\]()#+.!|>~-])", r"\\\1", text)
 
 
 def _read(path: Path) -> str:
@@ -200,16 +180,10 @@ class DocumentationService:
                 "projects": projects,
                 "tasks": tasks,
             }
-        environment = SandboxedEnvironment(
-            loader=BaseLoader(),
-            undefined=StrictUndefined,
-            autoescape=False,
-            trim_blocks=True,
-            lstrip_blocks=True,
-            keep_trailing_newline=True,
+        environment = build_environment(
+            workspace_root=ws.root,
+            macro_dirs=ws.manifest.documentation.macro_dirs,
         )
-        environment.filters["code"] = _code
-        environment.filters["markdown"] = _markdown
         edits = []
         requires_force = []
         sources = []
