@@ -362,3 +362,20 @@ def test_watch_backend_unknown_falls_back_to_poll(tmp_path):
 #   backend is optional and falls back to polling with a warning when watchdog
 #   is unavailable. Linux CI exercises the poll path; native watcher behavior
 #   should be validated on macOS/Windows when watchdog is present.
+
+
+def test_watch_options_from_settings():
+    from crossgrain.services.watch import WatchOptions
+
+    settings = type(
+        "S",
+        (),
+        {"jobs": 2, "cache": False, "watch_interval": 0.5, "watch_backend": "hybrid"},
+    )()
+    options = WatchOptions.from_settings(settings, fresh=True)
+
+    assert options.jobs == 2
+    assert options.cache is False
+    assert options.watch_interval == 0.5
+    assert options.watch_backend == "hybrid"
+    assert options.fresh is True

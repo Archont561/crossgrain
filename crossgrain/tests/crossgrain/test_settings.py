@@ -144,8 +144,12 @@ def test_cli_settings_and_run_override(monkeypatch, demo):
     }
     calls = []
 
-    def fake(ws, selected, jobs, fresh, emit, *, cache_enabled):
-        calls.append((selected, jobs, fresh, cache_enabled))
+    def fake(ws, selected, jobs, fresh=False, emit=None, *, cache_enabled=None):
+        if hasattr(jobs, "jobs"):
+            options = jobs
+            calls.append((selected, options.jobs, options.fresh, options.cache_enabled))
+        else:
+            calls.append((selected, jobs, fresh, cache_enabled))
         return True
 
     monkeypatch.setattr(cli_tasks, "run", fake)
@@ -225,8 +229,12 @@ def test_watch_reloads_settings_and_respects_cli_override(monkeypatch, demo):
     calls = []
     sleeps = []
 
-    def fake_run(ws, selected, jobs, fresh, emit, *, cache_enabled):
-        calls.append((jobs, cache_enabled))
+    def fake_run(ws, selected, jobs, fresh=False, emit=None, *, cache_enabled=None):
+        if hasattr(jobs, "jobs"):
+            options = jobs
+            calls.append((options.jobs, options.cache_enabled))
+        else:
+            calls.append((jobs, cache_enabled))
         return True
 
     def fake_sleep(seconds):
@@ -261,8 +269,12 @@ def test_affected_run_uses_resolved_settings(monkeypatch, demo):
     )
     calls = []
 
-    def fake(ws, selected, jobs, fresh, emit, *, cache_enabled):
-        calls.append((selected, jobs, fresh, cache_enabled))
+    def fake(ws, selected, jobs, fresh=False, emit=None, *, cache_enabled=None):
+        if hasattr(jobs, "jobs"):
+            options = jobs
+            calls.append((selected, options.jobs, options.fresh, options.cache_enabled))
+        else:
+            calls.append((selected, jobs, fresh, cache_enabled))
         return True
 
     monkeypatch.setattr(cli_tasks, "run", fake)

@@ -4,7 +4,7 @@ New code should use domain, services, and adapters directly. Internal layers do
 not import this module; import-linter enforces that boundary.
 """
 
-from .domain import Project, Task
+from .domain import Project, Task, TaskKey
 from .domain_utils import safe_path, string_list, token
 from .errors import CrossgrainError
 from .services.affected import AffectedService
@@ -36,6 +36,7 @@ __all__ = [
     "Project",
     "SelectorService",
     "Task",
+    "TaskKey",
     "Workspace",
     "WorkspaceService",
     "find_root",

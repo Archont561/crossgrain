@@ -7,9 +7,9 @@ from typing import Annotated
 import typer
 
 from ..services.changes import git_changes
-from ..services.execution import run
+from ..services.execution import RunOptions, run
 from ..services.scaffold import scaffold_script
-from ..services.watch import WatchService
+from ..services.watch import WatchOptions, WatchService
 from ._app import app
 from .common import app_context, checked, workspace
 
@@ -87,12 +87,14 @@ def run_command(
         )
 
     config = resolved(ws)
-    ok = run(ws, selected, config.jobs, fresh, typer.echo, cache_enabled=config.cache)
+    run_options = RunOptions.from_settings(config, fresh=fresh)
+    ok = run(ws, selected, run_options, emit=typer.echo)
     if not watch:
         if not ok:
             raise typer.Exit(1)
         return
     typer.echo("Watching inputs and project sources; Ctrl-C to stop.")
+    watch_options = WatchOptions.from_settings(config, fresh=fresh)
     watcher = WatchService(
         load=workspace,
         execute=run,
@@ -101,7 +103,9 @@ def run_command(
         warn=lambda message: typer.echo(message, err=True),
         planning=lambda ws: app_context(ws).planning,
     )
-    if not watcher.watch(ws, selector, tag, config, resolved, ok, fresh):
+    if not watcher.watch(
+        ws, selector, tag, watch_options, resolved, ok, watch_options.fresh
+    ):
         raise typer.Exit(1)
 
 
@@ -136,9 +140,8 @@ def affected(
             typer.echo(f"  - {why}")
     if execute:
         config = ws.effective_settings(jobs=jobs, cache=cache)
-        if not run(
-            ws, chosen, config.jobs, fresh, typer.echo, cache_enabled=config.cache
-        ):
+        options = RunOptions.from_settings(config, fresh=fresh)
+        if not run(ws, chosen, options, emit=typer.echo):
             raise typer.Exit(1)
 
 
