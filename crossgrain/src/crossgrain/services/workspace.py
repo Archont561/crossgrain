@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import glob
 import tomllib
+from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 from pydantic import ValidationError
 
@@ -46,106 +48,229 @@ def validate_manifest(model, path: Path):
         raise CrossgrainError(f"{path}: {details}") from e
 
 
-class Workspace:
-    def __init__(self, root: Path):
-        self.root = root.resolve()
-        manifest_path = self.root / "crossgrain.toml"
-        self.manifest = validate_manifest(WorkspaceManifest, manifest_path)
-        patterns = self.manifest.workspace.projects
-        self.projects: dict[str, Project] = {}
-        self.tasks: dict[str, Task] = {}
-        self._add_tasks(self.manifest.tasks, None, self.root)
-        paths = set()
-        excludes = set()
-        for item in self.manifest.workspace.project_excludes:
-            excluded = safe_path(self.root, item, self.root)
-            if excluded == self.root or any(c in item for c in "*?["):
+@dataclass
+class _WorkspaceData:
+    root: Path
+    manifest: WorkspaceManifest
+    projects: dict[str, Project]
+    tasks: dict[str, Task]
+
+
+def validate_output_overlaps(tasks: dict[str, Task]) -> None:
+    """Reject outputs that overlap across tasks."""
+    output_paths: list[tuple[Path, str]] = []
+    for task in tasks.values():
+        for out in task.outputs.values():
+            path = out["absolute"]
+            for prev, owner in output_paths:
+                if (
+                    path == prev
+                    or path.is_relative_to(prev)
+                    or prev.is_relative_to(path)
+                ):
+                    raise CrossgrainError(
+                        f"overlapping outputs: {owner} and {task.key}"
+                    )
+            output_paths.append((path, task.key))
+
+
+def validate_project_cycles(projects: dict[str, Project]) -> None:
+    """Reject dependency cycles across projects."""
+    view = SimpleNamespace(projects=projects, tasks={}, root=Path("."), manifest=None)
+    GraphService(view).validate_project_cycles()
+
+
+def resolve_and_validate_dependencies(tasks: dict[str, Task]) -> None:
+    """Resolve task dependency refs and validate the task graph."""
+    for task in tasks.values():
+        for ref in task.depends:
+            resolved = ref
+            if resolved.startswith(":"):
+                resolved = resolved[1:]  # explicit workspace-root prerequisite
+            elif ":" not in resolved:
+                resolved = f"{task.project}:{resolved}" if task.project else resolved
+            if resolved not in tasks:
+                raise CrossgrainError(f"{task.key}: unknown prerequisite {ref}")
+            if resolved not in task.deps:
+                task.deps.append(resolved)
+    view = SimpleNamespace(projects={}, tasks=tasks, root=Path("."), manifest=None)
+    GraphService(view).task_order(list(tasks))  # validate even unselected definitions
+    for task in tasks.values():
+        names: dict[str, str] = {}
+        for dep in task.deps:
+            for name in tasks[dep].outputs:
+                key = token(name)
+                if key in names:
+                    raise CrossgrainError(
+                        f"{task.key}: dependency output environment collision: "
+                        f"{names[key]} and {dep}:{name}"
+                    )
+                names[key] = f"{dep}:{name}"
+
+
+class WorkspaceBuilder:
+    """Load and validate a workspace from a root directory."""
+
+    def load(self, root: Path) -> _WorkspaceData:
+        root = root.resolve()
+        manifest = validate_manifest(WorkspaceManifest, root / "crossgrain.toml")
+        projects: dict[str, Project] = {}
+        tasks: dict[str, Task] = {}
+        self._add_tasks(manifest.tasks, None, root, root, tasks)
+        excludes = self._resolve_excludes(root, manifest)
+        paths = self._discover_project_paths(
+            root, manifest.workspace.projects, excludes
+        )
+        self._load_projects(root, paths, projects, tasks)
+        self._validate_project_dependencies(projects)
+        self._validate_project_sources(root, projects)
+        validate_output_overlaps(tasks)
+        validate_project_cycles(projects)
+        resolve_and_validate_dependencies(tasks)
+        return _WorkspaceData(
+            root=root, manifest=manifest, projects=projects, tasks=tasks
+        )
+
+    @staticmethod
+    def _resolve_excludes(root: Path, manifest: WorkspaceManifest) -> set[Path]:
+        excludes: set[Path] = set()
+        for item in manifest.workspace.project_excludes:
+            excluded = safe_path(root, item, root)
+            if excluded == root or any(c in item for c in "*?["):
                 raise CrossgrainError(
                     f"project exclusion must be an exact project path: {item}"
                 )
             excludes.add(excluded)
+        return excludes
+
+    @staticmethod
+    def _discover_project_paths(
+        root: Path, patterns: list[str], excludes: set[Path]
+    ) -> list[Path]:
+        paths: set[Path] = set()
         for pattern in patterns:
-            safe_path(self.root, pattern, self.root)
-            for match in glob.glob(str(self.root / pattern), recursive=True):
+            safe_path(root, pattern, root)
+            for match in glob.glob(str(root / pattern), recursive=True):
                 path = Path(match).resolve()
-                if not path.is_relative_to(self.root):
+                if not path.is_relative_to(root):
                     raise CrossgrainError(f"project escapes workspace: {match}")
                 path = (
                     path if path.name == "crossgrain.toml" else path / "crossgrain.toml"
                 )
                 if (
                     path.is_file()
-                    and path != self.root / "crossgrain.toml"
+                    and path != root / "crossgrain.toml"
                     and path.parent not in excludes
                 ):
                     paths.add(path)
-        for path in sorted(paths):
+        return sorted(paths)
+
+    def _load_projects(
+        self,
+        root: Path,
+        paths: list[Path],
+        projects: dict[str, Project],
+        tasks: dict[str, Task],
+    ) -> None:
+        for path in paths:
             manifest = validate_manifest(ProjectManifest, path)
-            p = manifest.project
-            name = p.name
-            if name in self.projects or name in self.tasks:
+            project_meta = manifest.project
+            name = project_meta.name
+            if name in projects or name in tasks:
                 raise CrossgrainError(
                     f"duplicate, invalid, or root-task-colliding project name: {name}"
                 )
-            self.projects[name] = Project(
-                name, path.parent, p.dependencies, p.tags, p.sources, p
+            projects[name] = Project(
+                name,
+                path.parent,
+                project_meta.dependencies,
+                project_meta.tags,
+                project_meta.sources,
+                project_meta,
             )
-            self._add_tasks(manifest.tasks, name, path.parent)
-        for p in self.projects.values():
-            for dep in p.dependencies:
-                if dep not in self.projects:
-                    raise CrossgrainError(f"{p.name}: unknown project dependency {dep}")
-        for project in self.projects.values():
-            for source in project.sources:
-                safe_path(project.path, source, self.root)
-        self._validate_output_overlaps()
-        self._project_cycles()
-        self._resolve_and_validate_dependencies()
+            self._add_tasks(manifest.tasks, name, path.parent, root, tasks)
 
-    def _validate_output_overlaps(self) -> None:
-        """Reject outputs that overlap across tasks."""
-        output_paths: list[tuple[Path, str]] = []
-        for task in self.tasks.values():
-            for out in task.outputs.values():
-                path = out["absolute"]
-                for prev, owner in output_paths:
-                    if (
-                        path == prev
-                        or path.is_relative_to(prev)
-                        or prev.is_relative_to(path)
-                    ):
-                        raise CrossgrainError(
-                            f"overlapping outputs: {owner} and {task.key}"
-                        )
-                output_paths.append((path, task.key))
-
-    def _resolve_and_validate_dependencies(self) -> None:
-        """Resolve task dependency refs and validate the task graph."""
-        for task in self.tasks.values():
-            for ref in task.depends:
-                resolved = ref
-                if resolved.startswith(":"):
-                    resolved = resolved[1:]  # explicit workspace-root prerequisite
-                elif ":" not in resolved:
-                    resolved = (
-                        f"{task.project}:{resolved}" if task.project else resolved
+    @staticmethod
+    def _validate_project_dependencies(projects: dict[str, Project]) -> None:
+        for project in projects.values():
+            for dep in project.dependencies:
+                if dep not in projects:
+                    raise CrossgrainError(
+                        f"{project.name}: unknown project dependency {dep}"
                     )
-                if resolved not in self.tasks:
-                    raise CrossgrainError(f"{task.key}: unknown prerequisite {ref}")
-                if resolved not in task.deps:
-                    task.deps.append(resolved)
-        self.order(list(self.tasks))  # validate even unselected definitions
-        for task in self.tasks.values():
-            names: dict[str, str] = {}
-            for dep in task.deps:
-                for name in self.tasks[dep].outputs:
-                    key = token(name)
-                    if key in names:
-                        raise CrossgrainError(
-                            f"{task.key}: dependency output environment collision: "
-                            f"{names[key]} and {dep}:{name}"
-                        )
-                    names[key] = f"{dep}:{name}"
+
+    @staticmethod
+    def _validate_project_sources(root: Path, projects: dict[str, Project]) -> None:
+        for project in projects.values():
+            for source in project.sources:
+                safe_path(project.path, source, root)
+
+    def _add_tasks(self, table, project, cwd, root, tasks):
+        if not isinstance(table, dict):
+            raise CrossgrainError("tasks must be a table")
+        for name, definition in table.items():
+            raw_def = definition.model_dump(exclude_none=True)
+            key = f"{project}:{name}" if project else name
+            if ":" in name or not name or not isinstance(raw_def, dict):
+                raise CrossgrainError(f"invalid task {key}")
+            command = raw_def.get("command")
+            if not isinstance(command, str) or not command.strip():
+                raise CrossgrainError(f"{key}: command must be a nonempty string")
+            raw = raw_def.get("outputs", {})
+            if not isinstance(raw, dict):
+                raise CrossgrainError(f"{key}: outputs must be a table")
+            outputs = {}
+            output_tokens = set()
+            for output_name, value in raw.items():
+                spec = {"path": value} if isinstance(value, str) else value
+                if not isinstance(spec, dict) or not isinstance(spec.get("path"), str):
+                    raise CrossgrainError(f"{key}: output {output_name} needs a path")
+                if token(output_name) in output_tokens:
+                    raise CrossgrainError(
+                        f"{key}: output environment name collision: {output_name}"
+                    )
+                output_tokens.add(token(output_name))
+                path = safe_path(cwd, spec["path"], root)
+                if path == root or path == cwd:
+                    raise CrossgrainError(
+                        f"{key}: output cannot be workspace or project directory"
+                    )
+                outputs[output_name] = {**spec, "absolute": path}
+            ins = raw_def.get("inputs")
+            if ins is not None:
+                ins = string_list(ins, f"{key}.inputs")
+                for item in ins:
+                    safe_path(cwd, item, root)
+            env = raw_def.get("env", {})
+            if not isinstance(env, dict) or not all(
+                isinstance(k, str) and isinstance(v, str) for k, v in env.items()
+            ):
+                raise CrossgrainError(f"{key}: env must map strings to strings")
+            if not isinstance(raw_def.get("cache", True), bool):
+                raise CrossgrainError(f"{key}: cache must be boolean")
+            tasks[key] = Task(
+                key,
+                name,
+                project,
+                cwd,
+                command,
+                string_list(raw_def.get("depends", []), f"{key}.depends"),
+                ins,
+                outputs,
+                string_list(raw_def.get("tags", []), f"{key}.tags"),
+                env,
+                raw_def.get("cache", True),
+                definition,
+            )
+
+
+class Workspace:
+    def __init__(self, root: Path):
+        data = WorkspaceBuilder().load(root)
+        self.root = data.root
+        self.manifest = data.manifest
+        self.projects = data.projects
+        self.tasks = data.tasks
 
     def effective_settings(self, **cli_overrides):
         return _effective_settings(self.manifest.settings, **cli_overrides)
@@ -183,65 +308,18 @@ class Workspace:
         )
 
     def _add_tasks(self, table, project, cwd):
-        if not isinstance(table, dict):
-            raise CrossgrainError("tasks must be a table")
-        for name, definition in table.items():
-            d = definition.model_dump(exclude_none=True)
-            key = f"{project}:{name}" if project else name
-            if ":" in name or not name or not isinstance(d, dict):
-                raise CrossgrainError(f"invalid task {key}")
-            command = d.get("command")
-            if not isinstance(command, str) or not command.strip():
-                raise CrossgrainError(f"{key}: command must be a nonempty string")
-            raw = d.get("outputs", {})
-            if not isinstance(raw, dict):
-                raise CrossgrainError(f"{key}: outputs must be a table")
-            outputs = {}
-            output_tokens = set()
-            for n, value in raw.items():
-                spec = {"path": value} if isinstance(value, str) else value
-                if not isinstance(spec, dict) or not isinstance(spec.get("path"), str):
-                    raise CrossgrainError(f"{key}: output {n} needs a path")
-                if token(n) in output_tokens:
-                    raise CrossgrainError(
-                        f"{key}: output environment name collision: {n}"
-                    )
-                output_tokens.add(token(n))
-                path = safe_path(cwd, spec["path"], self.root)
-                if path == self.root or path == cwd:
-                    raise CrossgrainError(
-                        f"{key}: output cannot be workspace or project directory"
-                    )
-                outputs[n] = {**spec, "absolute": path}
-            ins = d.get("inputs")
-            if ins is not None:
-                ins = string_list(ins, f"{key}.inputs")
-                for x in ins:
-                    safe_path(cwd, x, self.root)
-            env = d.get("env", {})
-            if not isinstance(env, dict) or not all(
-                isinstance(k, str) and isinstance(v, str) for k, v in env.items()
-            ):
-                raise CrossgrainError(f"{key}: env must map strings to strings")
-            if not isinstance(d.get("cache", True), bool):
-                raise CrossgrainError(f"{key}: cache must be boolean")
-            self.tasks[key] = Task(
-                key,
-                name,
-                project,
-                cwd,
-                command,
-                string_list(d.get("depends", []), f"{key}.depends"),
-                ins,
-                outputs,
-                string_list(d.get("tags", []), f"{key}.tags"),
-                env,
-                d.get("cache", True),
-                definition,
-            )
+        WorkspaceBuilder()._add_tasks(table, project, cwd, self.root, self.tasks)
+
+    def _validate_output_overlaps(self) -> None:
+        """Reject outputs that overlap across tasks."""
+        validate_output_overlaps(self.tasks)
+
+    def _resolve_and_validate_dependencies(self) -> None:
+        """Resolve task dependency refs and validate the task graph."""
+        resolve_and_validate_dependencies(self.tasks)
 
     def _project_cycles(self):
-        GraphService(self).validate_project_cycles()
+        validate_project_cycles(self.projects)
 
     def select(self, selector: str, tags: list[str] | None = None) -> list[str]:
         return SelectorService(self).select(selector, tags)
