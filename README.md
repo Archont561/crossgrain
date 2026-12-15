@@ -50,15 +50,6 @@ Start with the [installation guide](docs/src/content/docs/how-to/install-crossgr
 
 Read the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security guidance](SECURITY.md). Crossgrain is distributed under the [MIT license](LICENSE). Third-party notices for vendored material are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Regenerate this README
-
-```sh
-crossgrain workspace-docs --document readme --dry-run
-crossgrain workspace-docs --document readme --force
-```
-
-The workspace manifest selects the custom template. `--force` replaces the complete README; preview changes first.
-
 ## Generate GitHub templates
 
 ```sh
@@ -68,3 +59,12 @@ crossgrain generate github-templates --all --force
 ```
 
 Built-in templates are rendered explicitly from trusted workspace metadata and written only to allowlisted `.github/` destinations. Existing files require `--force`; dry-run validates rendered YAML/Markdown before any write. Crossgrain only generates files — repository policy/checking (for example via `alint`) stays separate.
+
+## Regenerate this README
+
+```sh
+crossgrain workspace-docs --document readme --dry-run
+crossgrain workspace-docs --document readme --force
+```
+
+The workspace manifest selects the custom template. `--force` replaces the complete README; preview changes first.

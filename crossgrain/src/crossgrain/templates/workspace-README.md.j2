@@ -1,3 +1,4 @@
+{% from "builtin/markdown.j2" import name_list %}
 # {{ workspace.name | markdown }}
 
 {% if workspace.description %}
@@ -19,9 +20,7 @@ No projects are declared in the workspace.
 ## Workspace tasks
 
 {% if tasks %}
-{% for task in tasks %}
-- {{ task.name | code }}
-{% endfor %}
+{{ name_list(tasks | map(attribute='name') | list) }}
 
 Use `crossgrain list` to inspect tasks and `crossgrain run TASK` to run one. Consult `crossgrain.toml` for commands and prerequisites.
 {% else %}

@@ -6,6 +6,7 @@ projects = ["crossgrain", "docs"]
 
 [documentation]
 workspace_readme_template = "templates/workspace-readme.md.j2"
+macro_dirs = ["templates/macros"]
 
 [documentation.workspace_templates]
 contributing = "templates/contributing.md.j2"
