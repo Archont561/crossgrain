@@ -1,6 +1,7 @@
 [workspace]
 name = "crossgrain"
 version = "0.1.0"
+conda-pypi-map = false
 channels = ["conda-forge", "https://prefix.dev/archont561/archont561", "https://prefix.dev/github-releases"]
 platforms = ["linux-64", "osx-arm64", "win-64"]
 
@@ -43,7 +44,6 @@ hadolint-py = "==2.16.1.0"
 
 # Site tooling is opt-in and is not part of Crossgrain's Python runtime.
 [feature.docs.dependencies]
-nodejs = ">=22.15,<23"
 bun = ">=1.1,<2"
 
 # Gherlint requires Pydantic 1, so isolate it from Crossgrain's Pydantic 2 environment.
