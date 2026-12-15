@@ -1,0 +1,5 @@
+{# Workspace-owned macros for Crossgrain repository templates. #}
+
+{% macro project_bullet(project) -%}
+- {{ project.name | code }} ({{ project.root | code }}){{ " — " ~ project.description if project.description else "" }}
+{%- endmacro %}

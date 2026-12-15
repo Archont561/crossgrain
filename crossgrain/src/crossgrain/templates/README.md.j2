@@ -1,3 +1,4 @@
+{% from "builtin/markdown.j2" import name_list %}
 # {{ project.name | markdown }}
 
 {% if project.description %}
@@ -25,9 +26,7 @@
 ## Tasks
 
 {% if tasks %}
-{% for task in tasks %}
-- {{ task.name | code }}
-{% endfor %}
+{{ name_list(tasks | map(attribute='name') | list) }}
 
 Use `crossgrain list` to inspect tasks and `crossgrain run 'PROJECT:TASK'` to run a project task, replacing the placeholders with the relevant names. Consult `crossgrain.toml` for the commands and prerequisites.
 {% else %}
