@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "jinja",
   "platform": "linux-64",
-  "configuration-digest": "65df7077df2a7c03becdcc30a14014d8531b20292a244cafe25f27782b772a92",
+  "configuration-digest": "3e9281149b3fcc7387110c2f4609d67f15493eb0d124909cafebd402120080f8",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -56,8 +56,8 @@
     "commit": "1e3ba3427edc030df2a5fce37389af36bd9063ac"
   },
   "inputs": {
-    "pixi.lock": "0c5f9bf36c7f02f9d2da72e7f5ad2ed7361e18fd1aacd52b52440add395a7557",
-    "pixi.toml": "27760a66235df6f78100ff8069d73cc980b9a2960b0261563ece54bb66ae7771"
+    "pixi.lock": "098fbb8a079202bd1f22ef31a7d60df8138ae01b2535f9739112cfdc606d5472",
+    "pixi.toml": "0967a2609c565b2925bcae01a7d1e1a0cee73fd67388496af6f3db8ed52f0215"
   },
   "artifacts": [
     {
