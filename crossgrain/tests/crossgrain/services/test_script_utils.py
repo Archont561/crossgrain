@@ -6,7 +6,9 @@ from pathlib import Path
 
 import pytest
 
-requires_sh = pytest.mark.skipif(shutil.which("sh") is None, reason="POSIX sh required")
+requires_sh = pytest.mark.skipif(
+    os.name == "nt" or shutil.which("sh") is None, reason="POSIX sh required"
+)
 from crossgrain.core import Workspace, run
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.script_utils import ScriptUtilsService
@@ -119,7 +121,11 @@ def test_plan_rejects_symlink_escape(tmp_path):
     ws = _ws(tmp_path)
     outside = tmp_path.parent / f"{tmp_path.name}-outside"
     outside.mkdir()
-    (tmp_path / "linkdir").symlink_to(outside)
+    link = tmp_path / "linkdir"
+    try:
+        link.symlink_to(outside)
+    except OSError:
+        pytest.skip("symlinks not supported")
     with pytest.raises(CrossgrainError, match="inside the workspace|symlink"):
         ScriptUtilsService(ws).plan(directory="linkdir")
 
@@ -127,8 +133,14 @@ def test_plan_rejects_symlink_escape(tmp_path):
     target.mkdir()
     real = tmp_path / "real.py"
     real.write_text("x", encoding="utf-8")
-    (target / "task_context.py").symlink_to(real)
-    with pytest.raises(CrossgrainError, match="not a regular file|symlink"):
+    output_link = target / "task_context.py"
+    try:
+        output_link.symlink_to(real)
+    except OSError:
+        pytest.skip("symlinks not supported")
+    with pytest.raises(
+        CrossgrainError, match="not a regular file|symlink|unsafe output path"
+    ):
         ScriptUtilsService(ws).plan(directory="scripts", lang="python", force=True)
 
 
