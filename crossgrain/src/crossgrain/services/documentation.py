@@ -10,13 +10,12 @@ from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
 
-from jinja2 import TemplateError
-
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from ..models import ProjectManifest
-from .project_mutation import FileEdit, MutationPlan
-from .template_engine import build_environment
+from .generation import GenerationPlan, plan_file_write, read_text_file
+from .project_mutation import MutationPlan
+from .template_engine import TemplateRenderer
 from .workspace import validate_manifest
 
 DOCUMENTS = {"readme": "README.md", "agents": "AGENTS.md"}
@@ -28,33 +27,9 @@ WORKSPACE_EXTRA_DOCUMENTS = {
 }
 
 
-def _read(path: Path) -> str:
-    try:
-        with path.open("r", encoding="utf-8", newline="") as stream:
-            return stream.read()
-    except (OSError, UnicodeError) as exc:
-        raise CrossgrainError(f"{path}: {exc}") from exc
-
-
 @dataclass(frozen=True)
-class DocumentationPlan:
-    mutation: MutationPlan
-    requires_force: tuple[str, ...]
+class DocumentationPlan(GenerationPlan):
     sources: tuple[tuple[str, str], ...]
-
-    @property
-    def message(self) -> str:
-        return self.mutation.message
-
-    def diff(self) -> str:
-        return self.mutation.diff()
-
-    def apply(self) -> None:
-        if self.requires_force:
-            raise CrossgrainError(
-                "existing files require --force: " + ", ".join(self.requires_force)
-            )
-        self.mutation.apply()
 
 
 class DocumentationService:
@@ -100,7 +75,7 @@ class DocumentationService:
             )
         if not path.is_file():
             raise CrossgrainError(f"template not found: {source}")
-        return _read(path), path.relative_to(root).as_posix()
+        return read_text_file(path), path.relative_to(root).as_posix()
 
     def _context(self, name: str) -> dict:
         ws = self.workspace
@@ -180,10 +155,7 @@ class DocumentationService:
                 "projects": projects,
                 "tasks": tasks,
             }
-        environment = build_environment(
-            workspace_root=ws.root,
-            macro_dirs=ws.manifest.documentation.macro_dirs,
-        )
+        renderer = TemplateRenderer.for_workspace(ws)
         edits = []
         requires_force = []
         sources = []
@@ -207,22 +179,19 @@ class DocumentationService:
             template_text, label = self._template(
                 kind, source, scope="project" if project else "workspace"
             )
-            try:
-                rendered = environment.from_string(template_text).render(
-                    **context, document=kind
-                )
-            except (TemplateError, ValueError, TypeError) as exc:
-                raise CrossgrainError(f"{kind} template ({label}): {exc}") from exc
+            rendered = renderer.render(
+                template_text,
+                context={**context, "document": kind},
+                error_label=f"{kind} template ({label})",
+            )
             output = (project.path if project else ws.root) / documents[kind]
-            if output.is_symlink() or not output.resolve().is_relative_to(ws.root):
-                raise CrossgrainError(f"unsafe output path: {output}")
-            if output.exists() and not output.is_file():
-                raise CrossgrainError(f"output is not a regular file: {output}")
-            before = _read(output) if output.exists() else None
-            if before is not None and not force:
-                requires_force.append(output.relative_to(ws.root).as_posix())
-            if before != rendered:
-                edits.append(FileEdit(output, before, rendered))
+            edit, forced, _rel = plan_file_write(
+                output, rendered, root=ws.root, force=force
+            )
+            if forced is not None:
+                requires_force.append(forced)
+            if edit is not None:
+                edits.append(edit)
             sources.append((kind, label))
         mutation = MutationPlan(
             ws.root,
