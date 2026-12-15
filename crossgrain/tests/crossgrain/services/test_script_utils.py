@@ -1,9 +1,12 @@
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+
+requires_sh = pytest.mark.skipif(shutil.which("sh") is None, reason="POSIX sh required")
 from crossgrain.core import Workspace, run
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.script_utils import ScriptUtilsService
@@ -145,6 +148,7 @@ def _run_shell(script: str, *, env: dict[str, str]) -> subprocess.CompletedProce
     )
 
 
+@requires_sh
 def test_shell_helper_reads_flat_env_and_errors_clearly(tmp_path):
     ws = _ws(tmp_path)
     plan = ScriptUtilsService(ws).plan(directory="scripts/crossgrain", lang="shell")
@@ -175,6 +179,7 @@ def test_shell_helper_reads_flat_env_and_errors_clearly(tmp_path):
     assert "CROSSGRAIN_OUTPUT_REPORT" in bad_env.stderr
 
 
+@requires_sh
 def test_shell_helper_ensure_output_parent_and_require_env(tmp_path):
     ws = _ws(tmp_path)
     ScriptUtilsService(ws).plan(directory="scripts/crossgrain", lang="shell").apply()
@@ -199,6 +204,7 @@ def test_shell_helper_ensure_output_parent_and_require_env(tmp_path):
     assert "NOPE" in bad.stderr
 
 
+@requires_sh
 def test_shell_helper_handles_special_name_tokenization(tmp_path):
     ws = _ws(tmp_path)
     ScriptUtilsService(ws).plan(directory="scripts/crossgrain", lang="shell").apply()
@@ -326,6 +332,7 @@ format = "json"
     assert report["report"] == str((pkg / "out/report.json").resolve())
 
 
+@requires_sh
 def test_shell_helper_task_script_integration(tmp_path):
     ws = _ws(tmp_path)
     ScriptUtilsService(ws).plan(
