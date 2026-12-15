@@ -7,10 +7,10 @@ load. Writes are non-destructive by default and use atomic replacement.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
-import re
 from typing import Any
 
 from jinja2 import BaseLoader, StrictUndefined, TemplateError
@@ -24,7 +24,10 @@ from .project_mutation import FileEdit, MutationPlan
 def _code(value: Any) -> str:
     """Make a Markdown/YAML-safe code span for plain text values."""
     text = str(value).replace("\n", " ").replace("\r", " ")
-    longest = max((len(match.group()) for match in re.finditer(r"`+", text)), default=0)
+    longest = max(
+        (len(match.group()) for match in re.finditer(r"`+", text)),
+        default=0,
+    )
     fence = "`" * (longest + 1)
     return (
         f"{fence} {text} {fence}"
@@ -55,6 +58,8 @@ def _read(path: Path) -> str:
 
 @dataclass(frozen=True)
 class GitHubTemplateSpec:
+    """One allowlisted GitHub template and its destination."""
+
     name: str
     destination: str  # workspace-relative POSIX path under .github/
     kind: str  # issue-form | issue-config | pull-request
@@ -94,18 +99,23 @@ ALLOWED_DESTINATIONS = frozenset(spec.destination for spec in GITHUB_TEMPLATES.v
 
 @dataclass(frozen=True)
 class GitHubTemplatesPlan:
+    """Preview/apply plan for selected GitHub templates."""
+
     mutation: MutationPlan
     requires_force: tuple[str, ...]
     sources: tuple[tuple[str, str, str], ...]  # (name, destination, source)
 
     @property
     def message(self) -> str:
+        """Human-readable summary of the plan."""
         return self.mutation.message
 
     def diff(self) -> str:
+        """Unified diff of planned file changes."""
         return self.mutation.diff()
 
     def apply(self) -> None:
+        """Apply the plan after enforcing overwrite protection."""
         if self.requires_force:
             raise CrossgrainError(
                 "existing files require --force: " + ", ".join(self.requires_force)
@@ -113,94 +123,106 @@ class GitHubTemplatesPlan:
         self.mutation.apply()
 
 
-def _validate_issue_form(data: Any, *, destination: str) -> None:
+def _expect_mapping(data: Any, *, destination: str, label: str) -> dict[str, Any]:
     if not isinstance(data, dict):
+        raise CrossgrainError(f"{destination}: {label} must be a YAML mapping")
+    return data
+
+
+def _expect_nonempty_string(data: dict[str, Any], key: str, *, destination: str) -> str:
+    value = data.get(key)
+    if not isinstance(value, str) or not value.strip():
         raise CrossgrainError(
-            f"{destination}: issue form must be a YAML mapping with top-level fields"
+            f"{destination}: issue form '{key}' must be a non-empty string"
         )
+    return value
+
+
+def _validate_issue_form_body_item(item: Any, *, destination: str, index: int) -> None:
+    if not isinstance(item, dict):
+        raise CrossgrainError(
+            f"{destination}: issue form body item {index} must be a mapping"
+        )
+    item_type = item.get("type")
+    if not isinstance(item_type, str) or not item_type:
+        raise CrossgrainError(
+            f"{destination}: issue form body item {index} must have a string 'type'"
+        )
+    for key in ("attributes", "validations"):
+        value = item.get(key)
+        if value is not None and not isinstance(value, dict):
+            raise CrossgrainError(
+                f"{destination}: issue form body item {index} '{key}' must be a mapping"
+            )
+
+
+def _validate_issue_form(data: Any, *, destination: str) -> None:
+    mapping = _expect_mapping(data, destination=destination, label="issue form")
     for key in ("name", "description", "body"):
-        if key not in data:
+        if key not in mapping:
             raise CrossgrainError(
                 f"{destination}: issue form is missing required field '{key}'"
             )
-    if not isinstance(data["name"], str) or not data["name"].strip():
-        raise CrossgrainError(f"{destination}: issue form 'name' must be a non-empty string")
-    if not isinstance(data["description"], str) or not data["description"].strip():
-        raise CrossgrainError(
-            f"{destination}: issue form 'description' must be a non-empty string"
-        )
-    body = data["body"]
+    _expect_nonempty_string(mapping, "name", destination=destination)
+    _expect_nonempty_string(mapping, "description", destination=destination)
+    body = mapping["body"]
     if not isinstance(body, list):
         raise CrossgrainError(f"{destination}: issue form 'body' must be a list")
     for index, item in enumerate(body):
-        if not isinstance(item, dict):
-            raise CrossgrainError(
-                f"{destination}: issue form body item {index} must be a mapping"
-            )
-        item_type = item.get("type")
-        if not isinstance(item_type, str) or not item_type:
-            raise CrossgrainError(
-                f"{destination}: issue form body item {index} must have a string 'type'"
-            )
-        attrs = item.get("attributes")
-        if attrs is not None and not isinstance(attrs, dict):
-            raise CrossgrainError(
-                f"{destination}: issue form body item {index} 'attributes' must be a mapping"
-            )
-        validations = item.get("validations")
-        if validations is not None and not isinstance(validations, dict):
-            raise CrossgrainError(
-                f"{destination}: issue form body item {index} 'validations' must be a mapping"
-            )
-    labels = data.get("labels")
+        _validate_issue_form_body_item(item, destination=destination, index=index)
+    labels = mapping.get("labels")
     if labels is not None and (
         not isinstance(labels, list) or not all(isinstance(x, str) for x in labels)
     ):
-        raise CrossgrainError(f"{destination}: issue form 'labels' must be a list of strings")
+        raise CrossgrainError(
+            f"{destination}: issue form 'labels' must be a list of strings"
+        )
+
+
+def _validate_contact_link(link: Any, *, destination: str, index: int) -> None:
+    mapping = _expect_mapping(
+        link,
+        destination=destination,
+        label=f"issue config contact_links[{index}]",
+    )
+    for key in ("name", "url", "about"):
+        value = mapping.get(key)
+        if not isinstance(value, str) or not value.strip():
+            raise CrossgrainError(
+                f"{destination}: issue config contact_links[{index}] requires non-empty string '{key}'"
+            )
+    unknown = sorted(set(mapping) - {"name", "url", "about"})
+    if unknown:
+        raise CrossgrainError(
+            f"{destination}: issue config contact_links[{index}] has unknown keys: {', '.join(unknown)}"
+        )
 
 
 def _validate_issue_config(data: Any, *, destination: str) -> None:
-    if not isinstance(data, dict):
-        raise CrossgrainError(
-            f"{destination}: issue config must be a YAML mapping"
-        )
-    allowed = {"blank_issues_enabled", "contact_links"}
-    unknown = sorted(set(data) - allowed)
+    mapping = _expect_mapping(data, destination=destination, label="issue config")
+    unknown = sorted(set(mapping) - {"blank_issues_enabled", "contact_links"})
     if unknown:
         raise CrossgrainError(
             f"{destination}: issue config has unknown top-level keys: {', '.join(unknown)}"
         )
-    blank = data.get("blank_issues_enabled")
+    blank = mapping.get("blank_issues_enabled")
     if blank is not None and not isinstance(blank, bool):
         raise CrossgrainError(
             f"{destination}: issue config 'blank_issues_enabled' must be a boolean"
         )
-    links = data.get("contact_links")
+    links = mapping.get("contact_links")
     if links is None:
         return
     if not isinstance(links, list):
-        raise CrossgrainError(f"{destination}: issue config 'contact_links' must be a list")
+        raise CrossgrainError(
+            f"{destination}: issue config 'contact_links' must be a list"
+        )
     for index, link in enumerate(links):
-        if not isinstance(link, dict):
-            raise CrossgrainError(
-                f"{destination}: issue config contact_links[{index}] must be a mapping"
-            )
-        for key in ("name", "url", "about"):
-            if key not in link or not isinstance(link[key], str) or not link[key].strip():
-                raise CrossgrainError(
-                    f"{destination}: issue config contact_links[{index}] requires non-empty string '{key}'"
-                )
-        allowed_link = {"name", "url", "about"}
-        unknown_link = sorted(set(link) - allowed_link)
-        if unknown_link:
-            raise CrossgrainError(
-                f"{destination}: issue config contact_links[{index}] has unknown keys: {', '.join(unknown_link)}"
-            )
+        _validate_contact_link(link, destination=destination, index=index)
 
 
 def _validate_rendered(spec: GitHubTemplateSpec, rendered: str) -> None:
     if spec.kind == "pull-request":
-        # Markdown/text: no YAML schema validation.
         if not rendered.strip():
             raise CrossgrainError(f"{spec.destination}: rendered template is empty")
         return
@@ -226,10 +248,12 @@ class GitHubTemplatesService:
 
     @staticmethod
     def names() -> tuple[str, ...]:
+        """Return allowlisted template names."""
         return tuple(GITHUB_TEMPLATES)
 
     @staticmethod
     def builtin(name: str) -> str:
+        """Return a built-in template source by name."""
         spec = GITHUB_TEMPLATES.get(name)
         if spec is None:
             raise CrossgrainError(
@@ -286,27 +310,8 @@ class GitHubTemplatesService:
             raise CrossgrainError(f"unsafe destination path: {spec.destination}")
         return path
 
-    def plan(
-        self,
-        *,
-        template: str | None = None,
-        all_templates: bool = False,
-        force: bool = False,
-    ) -> GitHubTemplatesPlan:
-        if all_templates == (template is not None):
-            raise CrossgrainError(
-                "select exactly one of --template <name> or --all"
-            )
-        if template is not None and template not in GITHUB_TEMPLATES:
-            raise CrossgrainError(
-                "unknown GitHub template; choose one of: " + ", ".join(GITHUB_TEMPLATES)
-            )
-        selected = (
-            list(GITHUB_TEMPLATES.values())
-            if all_templates
-            else [GITHUB_TEMPLATES[template]]  # type: ignore[index]
-        )
-        context = self._context()
+    def _render(self, spec: GitHubTemplateSpec, context: dict[str, Any]) -> str:
+        template_text = self.builtin(spec.name)
         environment = SandboxedEnvironment(
             loader=BaseLoader(),
             undefined=StrictUndefined,
@@ -318,34 +323,70 @@ class GitHubTemplatesService:
         environment.filters["code"] = _code
         environment.filters["markdown"] = _markdown
         environment.filters["yaml_quote"] = _yaml_quote
+        try:
+            rendered = environment.from_string(template_text).render(
+                **context, template=spec.name
+            )
+        except (TemplateError, ValueError, TypeError) as exc:
+            raise CrossgrainError(
+                f"GitHub template '{spec.name}' ({spec.builtin}): {exc}"
+            ) from exc
+        _validate_rendered(spec, rendered)
+        return rendered
 
+    def _selected_specs(
+        self, *, template: str | None, all_templates: bool
+    ) -> list[GitHubTemplateSpec]:
+        if all_templates == (template is not None):
+            raise CrossgrainError("select exactly one of --template <name> or --all")
+        if template is not None and template not in GITHUB_TEMPLATES:
+            raise CrossgrainError(
+                "unknown GitHub template; choose one of: " + ", ".join(GITHUB_TEMPLATES)
+            )
+        if all_templates:
+            return list(GITHUB_TEMPLATES.values())
+        return [GITHUB_TEMPLATES[template]]  # type: ignore[index]
+
+    def _plan_one(
+        self,
+        spec: GitHubTemplateSpec,
+        *,
+        context: dict[str, Any],
+        force: bool,
+    ) -> tuple[FileEdit | None, str | None, tuple[str, str, str]]:
+        rendered = self._render(spec, context)
+        output = self._destination_path(spec)
+        if output.is_symlink() or not output.resolve().is_relative_to(
+            self.workspace.root.resolve()
+        ):
+            raise CrossgrainError(f"unsafe output path: {spec.destination}")
+        if output.exists() and not output.is_file():
+            raise CrossgrainError(f"output is not a regular file: {spec.destination}")
+        before = _read(output) if output.exists() else None
+        requires_force = spec.destination if before is not None and not force else None
+        edit = None if before == rendered else FileEdit(output, before, rendered)
+        return edit, requires_force, (spec.name, spec.destination, "builtin")
+
+    def plan(
+        self,
+        *,
+        template: str | None = None,
+        all_templates: bool = False,
+        force: bool = False,
+    ) -> GitHubTemplatesPlan:
+        """Build a validated plan for selected GitHub templates."""
+        selected = self._selected_specs(template=template, all_templates=all_templates)
+        context = self._context()
         edits: list[FileEdit] = []
         requires_force: list[str] = []
         sources: list[tuple[str, str, str]] = []
         for spec in selected:
-            template_text = self.builtin(spec.name)
-            try:
-                rendered = environment.from_string(template_text).render(
-                    **context, template=spec.name
-                )
-            except (TemplateError, ValueError, TypeError) as exc:
-                raise CrossgrainError(
-                    f"GitHub template '{spec.name}' ({spec.builtin}): {exc}"
-                ) from exc
-            _validate_rendered(spec, rendered)
-            output = self._destination_path(spec)
-            if output.is_symlink() or not output.resolve().is_relative_to(
-                self.workspace.root.resolve()
-            ):
-                raise CrossgrainError(f"unsafe output path: {spec.destination}")
-            if output.exists() and not output.is_file():
-                raise CrossgrainError(f"output is not a regular file: {spec.destination}")
-            before = _read(output) if output.exists() else None
-            if before is not None and not force:
-                requires_force.append(spec.destination)
-            if before != rendered:
-                edits.append(FileEdit(output, before, rendered))
-            sources.append((spec.name, spec.destination, "builtin"))
+            edit, forced, source = self._plan_one(spec, context=context, force=force)
+            if edit is not None:
+                edits.append(edit)
+            if forced is not None:
+                requires_force.append(forced)
+            sources.append(source)
         mutation = MutationPlan(
             self.workspace.root,
             tuple(edits),

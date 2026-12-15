@@ -1,8 +1,6 @@
 from pathlib import Path
 
 import pytest
-from typer.testing import CliRunner
-
 from crossgrain.cli import app
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.github_templates import (
@@ -10,6 +8,7 @@ from crossgrain.services.github_templates import (
     GitHubTemplatesService,
 )
 from crossgrain.services.workspace import WorkspaceService
+from typer.testing import CliRunner
 
 
 def run(*args):
@@ -46,9 +45,17 @@ def test_builtin_all_dry_run_and_apply(repo):
     before = contents(repo)
     result = run("generate", "github-templates", "--all", "--dry-run")
     assert result.exit_code == 0, result.output
-    assert "bug-report template: builtin -> .github/ISSUE_TEMPLATE/bug-report.yml" in result.stdout
-    assert "config template: builtin -> .github/ISSUE_TEMPLATE/config.yml" in result.stdout
-    assert "pull-request template: builtin -> .github/pull_request_template.md" in result.stdout
+    assert (
+        "bug-report template: builtin -> .github/ISSUE_TEMPLATE/bug-report.yml"
+        in result.stdout
+    )
+    assert (
+        "config template: builtin -> .github/ISSUE_TEMPLATE/config.yml" in result.stdout
+    )
+    assert (
+        "pull-request template: builtin -> .github/pull_request_template.md"
+        in result.stdout
+    )
     assert "Dry run; no workspace files changed." in result.stdout
     assert "+name: Bug report" in result.stdout
     assert contents(repo) == before
@@ -97,7 +104,9 @@ def test_existing_files_require_force_and_preview(repo):
 
     preview = run("generate", "github-templates", "--template", "config", "--dry-run")
     assert preview.exit_code == 0, preview.output
-    assert "Requires --force to write: .github/ISSUE_TEMPLATE/config.yml" in preview.stdout
+    assert (
+        "Requires --force to write: .github/ISSUE_TEMPLATE/config.yml" in preview.stdout
+    )
     assert "-blank_issues_enabled: true" in preview.stdout
     assert "+blank_issues_enabled: false" in preview.stdout
     assert contents(repo) == before
@@ -130,7 +139,10 @@ def test_unchanged_file_not_rewritten(repo, monkeypatch):
     assert result.exit_code == 0, result.output
     assert target.read_text() == before
     assert not any(p == target for p in writes)
-    assert "(no file changes)" in result.stdout or "Generate GitHub contribution templates" in result.stdout
+    assert (
+        "(no file changes)" in result.stdout
+        or "Generate GitHub contribution templates" in result.stdout
+    )
 
 
 def test_dry_run_fails_on_invalid_rendered_yaml(repo, monkeypatch):
@@ -177,7 +189,9 @@ def test_cli_dry_run_fails_on_invalid_rendered_output(repo, monkeypatch):
 
     monkeypatch.setattr(GitHubTemplatesService, "builtin", staticmethod(broken))
     before = contents(repo)
-    result = run("generate", "github-templates", "--template", "pull-request", "--dry-run")
+    result = run(
+        "generate", "github-templates", "--template", "pull-request", "--dry-run"
+    )
     assert result.exit_code == 1
     assert "rendered template is empty" in result.output
     assert contents(repo) == before
@@ -210,7 +224,9 @@ def test_destination_must_stay_under_github_allowlist(repo, monkeypatch):
         builtin=spec.builtin,
     )
     monkeypatch.setitem(GITHUB_TEMPLATES, "config", bad)
-    with pytest.raises(CrossgrainError, match="non-allowlisted GitHub template destination"):
+    with pytest.raises(
+        CrossgrainError, match="non-allowlisted GitHub template destination"
+    ):
         svc.plan(template="config")
 
     # also reject non-.github destinations
@@ -223,7 +239,9 @@ def test_destination_must_stay_under_github_allowlist(repo, monkeypatch):
         builtin=spec.builtin,
     )
     monkeypatch.setitem(GITHUB_TEMPLATES, "pull-request", bad)
-    with pytest.raises(CrossgrainError, match="non-allowlisted GitHub template destination"):
+    with pytest.raises(
+        CrossgrainError, match="non-allowlisted GitHub template destination"
+    ):
         svc.plan(template="pull-request")
 
 
