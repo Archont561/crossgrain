@@ -284,9 +284,5 @@ path = "crossgrain/pyproject.toml"
 kind = "pyproject"
 
 [[release.units.manifests]]
-path = "crossgrain/src/crossgrain/__init__.py"
-kind = "python-module"
-
-[[release.units.manifests]]
 path = "recipe/recipe.yaml"
 kind = "rattler-recipe"
