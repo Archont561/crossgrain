@@ -332,3 +332,11 @@ subprocess
 benchmarks
 lookups
 resubmits
+backoff
+coalescing
+Coalescing
+depcruise
+FSEvents
+inotify
+ReadDirectoryChangesW
+watchdog
