@@ -1,0 +1,90 @@
+---
+title: Manage release versions
+description: Check, bump, and stamp versions declared in Crossgrain release units.
+---
+
+Use this guide when a workspace tracks release versions in `crossgrain.toml`. Crossgrain can report version drift, bump a release unit's canonical version, and stamp declared manifests. It does not publish packages or create tags.
+
+## Configure a release unit
+
+Release units live in the workspace `crossgrain.toml`. Each unit names the projects/manifests that belong together and declares the manifest files that carry the version:
+
+```toml
+[[release.units]]
+name = "crossgrain"
+strategy = "fixed"
+version = "0.1.0"
+projects = ["crossgrain"]
+
+[[release.units.manifests]]
+path = "crossgrain/pyproject.toml"
+kind = "pyproject"
+
+[[release.units.manifests]]
+path = "recipe/recipe.yaml"
+kind = "rattler-recipe"
+```
+
+See [Release configuration](/docs/reference/manifests#release-configuration) for the full field and manifest-kind reference.
+
+## Inspect configured units
+
+List configured release units:
+
+```sh
+crossgrain release units
+```
+
+Show the canonical version and each manifest's sync state:
+
+```sh
+crossgrain release status
+crossgrain release status crossgrain
+```
+
+Add `--json` for machine-readable output:
+
+```sh
+crossgrain release status --json
+```
+
+## Check for version drift
+
+Fail if any declared manifest version does not match its release unit's canonical version:
+
+```sh
+crossgrain release check
+```
+
+Check a single unit:
+
+```sh
+crossgrain release check crossgrain
+```
+
+`release check` exits with code 1 when drift is found. It does not modify files.
+
+## Bump a version
+
+Bump the canonical version and stamp declared manifests. The bump part must be `major`, `minor`, or `patch`, and the current version must be a semantic `X.Y.Z` version:
+
+```sh
+crossgrain release bump crossgrain patch
+```
+
+`bump` updates the unit's `version` in `crossgrain.toml` and rewrites each manifest that does not already match the new version.
+
+## Resync manifests
+
+If the canonical version is correct but a manifest drifted, stamp manifests back to the configured version:
+
+```sh
+crossgrain release stamp
+crossgrain release stamp crossgrain
+```
+
+`stamp` makes no changes when manifests are already in sync.
+
+## Current scope
+
+`release units`, `status`, `check`, `bump`, and `stamp` are implemented. `release plan`, `release prepare`, and `release publish` are scaffolds and currently return “not implemented.” Crossgrain release management updates version metadata; publishing, tagging, and release notes remain separate workflows.

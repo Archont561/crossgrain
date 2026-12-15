@@ -12,7 +12,7 @@ Crossgrain is experimental. It is not a production build system, and its cache i
 ## Choose what you need
 
 - **Get started:** [install Crossgrain](/docs/how-to/install-crossgrain), then follow the [first-workspace tutorial](/docs/tutorials/first-workspace).
-- **Get a task done:** use a [how-to guide](/docs/how-to) to run tasks, manage projects, inspect changes, generate documentation, or optionally integrate Pixi.
+- **Get a task done:** use a [how-to guide](/docs/how-to) to run tasks, manage projects, inspect changes, generate docs/helpers/GitHub templates, manage release versions, or optionally integrate Pixi.
 - **Look up a detail:** consult the [reference](/docs/reference) for CLI commands, manifest fields, selectors, and outputs.
 - **Understand the design:** read the [explanations](/docs/explanation) for the workspace model, task planning, caching, and limitations.
 
@@ -22,6 +22,7 @@ Crossgrain is experimental. It is not a production build system, and its cache i
 - Plans task prerequisites, detects cycles, and runs independent tasks in parallel.
 - Explains affected tasks and projects from Git changes and declared inputs.
 - Passes declared outputs to dependent tasks and summarizes supported reports.
-- Delegates checks to existing tools and can generate project documentation from templates.
+- Delegates checks to existing tools and can generate project/workspace docs, script helpers, and GitHub templates.
+- Tracks release-unit versions and can check, bump, and stamp declared manifest versions.
 
 Crossgrain is not a package or environment manager. Pixi, Cargo, npm, and similar tools remain responsible for dependencies. Linters such as Alint and Import Linter enforce their own rules; Crossgrain coordinates the commands that invoke them.

@@ -1,25 +1,31 @@
 ---
 title: Generate project documentation
-description: Preview or write a project README and AGENTS.md from templates.
+description: Preview or write project and workspace-root documents from templates.
 ---
 
-Crossgrain can generate `README.md` and `AGENTS.md` from project metadata. Generation does not run project tasks.
+Crossgrain can generate project and workspace-root Markdown documents from templates. Generation is explicit and does not run project tasks.
 
-## Preview the generated files
+## Preview project documents
 
-From the workspace root, inspect the proposed documents without changing files:
+From the workspace root, inspect the proposed project documents without changing files:
 
 ```sh
 crossgrain project docs crossgrain --dry-run
 ```
 
-By default, Crossgrain previews both documents. To preview one, pass `--document readme` or `--document agents`:
+By default, Crossgrain previews both README and AGENTS documents. To preview one, pass `--document readme` or `--document agents`:
 
 ```sh
 crossgrain project docs crossgrain --document readme --dry-run
 ```
 
-## Write or replace a document
+To use a one-off template override, pass a workspace-relative template path or `builtin`:
+
+```sh
+crossgrain project docs crossgrain --document readme --readme-template templates/readme.md.j2 --dry-run
+```
+
+## Write or replace a project document
 
 After reviewing the preview, write a document that does not already exist:
 
@@ -36,7 +42,7 @@ crossgrain project docs crossgrain --document readme --force
 
 Review generated agent instructions before using them. Generated files are starting points, not a substitute for project-specific guidance.
 
-## Customize a template
+## Customize project templates
 
 Project template precedence is CLI override, project manifest, workspace manifest, then built-in. Configure workspace-relative paths in the project manifest:
 
@@ -46,8 +52,63 @@ readme_template = "templates/readme.md.j2"
 agents_template = "templates/agents.md.j2"
 ```
 
-Use `crossgrain project template readme` or `crossgrain project template agents` to print the built-in template before customizing it.
+Print a built-in project template before customizing it:
 
-Crossgrain also supports workspace-root documents. Preview them with `crossgrain workspace-docs --dry-run`; use `--document readme` or `--document agents` to select one. Root templates are configured separately from project templates. See [Documentation template settings](/docs/reference/manifests#documentation-settings) for configuration fields and the template context.
+```sh
+crossgrain project template readme
+crossgrain project template agents
+```
+
+## Generate workspace-root documents
+
+Workspace-root documents are generated separately from project docs. Preview them with:
+
+```sh
+crossgrain workspace-docs --dry-run
+```
+
+Select one document with `--document`:
+
+```sh
+crossgrain workspace-docs --document readme --dry-run
+crossgrain workspace-docs --document agents --dry-run
+```
+
+Crossgrain also supports extra workspace-root documents: `contributing`, `license`, `security`, and `code-of-conduct`. These require a configured template (or a one-off `--template` override):
+
+```sh
+crossgrain workspace-docs --document contributing --template templates/contributing.md.j2 --dry-run
+```
+
+Write after review:
+
+```sh
+crossgrain workspace-docs --document contributing --template templates/contributing.md.j2
+```
+
+Print the built-in workspace README/AGENTS templates with:
+
+```sh
+crossgrain workspace-template readme
+crossgrain workspace-template agents
+```
+
+## Configure workspace-root templates
+
+Root templates are configured in the workspace `[documentation]` table:
+
+```toml
+[documentation]
+workspace_readme_template = "templates/workspace-readme.md.j2"
+workspace_agents_template = "templates/workspace-agents.md.j2"
+
+[documentation.workspace_templates]
+contributing = "templates/contributing.md.j2"
+license = "templates/license.md.j2"
+security = "templates/security.md.j2"
+code-of-conduct = "templates/code-of-conduct.md.j2"
+```
+
+Template paths are workspace-relative. See [Documentation template settings](/docs/reference/manifests#documentation-settings) for the full field reference and template context.
 
 Templates use strict undefined variables and should be trusted. Sandboxing is not a security boundary. Task environment values are omitted from the context, but commands themselves can contain sensitive text.

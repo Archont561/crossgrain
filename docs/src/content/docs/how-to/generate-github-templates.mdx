@@ -1,0 +1,62 @@
+---
+title: Generate GitHub templates
+description: Preview or write allowlisted GitHub issue and pull request templates from workspace metadata.
+---
+
+Use this guide to generate GitHub contribution templates under `.github/` from the current workspace. Generation is explicit: Crossgrain only writes files when you run the command.
+
+## See available templates
+
+Crossgrain exposes a fixed allowlist of templates:
+
+| Template | Destination | Purpose |
+| --- | --- | --- |
+| `bug-report` | `.github/ISSUE_TEMPLATE/bug-report.yml` | Issue form for bug reports. |
+| `feature-request` | `.github/ISSUE_TEMPLATE/feature-request.yml` | Issue form for feature requests. |
+| `config` | `.github/ISSUE_TEMPLATE/config.yml` | Issue chooser configuration. |
+| `pull-request` | `.github/pull_request_template.md` | Pull request template. |
+
+Print a built-in template source for review or customization:
+
+```sh
+crossgrain generate github-template bug-report
+```
+
+## Preview before writing
+
+Preview one template without changing files:
+
+```sh
+crossgrain generate github-templates --template bug-report --dry-run
+```
+
+Preview every allowlisted template:
+
+```sh
+crossgrain generate github-templates --all --dry-run
+```
+
+The command renders templates from trusted workspace data (workspace metadata, discovered projects, and workspace-root task metadata; task environment values are not exposed). Rendered issue forms/config are validated before writing.
+
+## Write templates
+
+Write a selected template:
+
+```sh
+crossgrain generate github-templates --template pull-request
+```
+
+Generate all allowlisted templates:
+
+```sh
+crossgrain generate github-templates --all
+```
+
+Existing files are protected. Review the dry-run diff, then use `--force` only when you intend to replace the file:
+
+```sh
+crossgrain generate github-templates --all --dry-run
+crossgrain generate github-templates --all --force
+```
+
+Crossgrain writes only the allowlisted destinations under `.github/`.
