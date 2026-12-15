@@ -324,7 +324,8 @@ def test_documentation_scaffold_is_separate_and_planned():
         pixi["feature"]["python"]["pypi-dependencies"]["crossgrain"]["path"]
         == "crossgrain"
     )
-    assert "nodejs" in pixi["feature"]["docs"]["dependencies"]
+    assert "nodejs" not in pixi["feature"]["docs"]["dependencies"]
+    assert "bun" in pixi["feature"]["docs"]["dependencies"]
     pyproject = tomllib.loads((PROJECT / "pyproject.toml").read_text())
     assert not any(
         "fumadocs" in dep.lower() for dep in pyproject["project"]["dependencies"]
@@ -406,7 +407,8 @@ def test_pixi_named_environments_compose_the_expected_features():
     assert set(pixi["environments"]["jinja"]) == {"jinja"}
     assert "djlint" in pixi["feature"]["jinja"]["pypi-dependencies"]
     assert "gherlint" in pixi["feature"]["gherkin"]["pypi-dependencies"]
-    assert {"nodejs", "bun"} <= pixi["feature"]["docs"]["dependencies"].keys()
+    assert "nodejs" not in pixi["feature"]["docs"]["dependencies"]
+    assert {"bun"} <= pixi["feature"]["docs"]["dependencies"].keys()
     assert {"python-build", "hatchling"} <= pixi["feature"]["release"][
         "dependencies"
     ].keys()
