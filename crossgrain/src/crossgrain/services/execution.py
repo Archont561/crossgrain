@@ -193,6 +193,11 @@ class RunOptions:
     fresh: bool = False
     cache_enabled: bool | None = None
 
+    @property
+    def cache(self) -> bool | None:
+        """Alias for cache_enabled (matches settings/watch config naming)."""
+        return self.cache_enabled
+
     @classmethod
     def from_settings(cls, settings: Any, *, fresh: bool = False) -> RunOptions:
         """Build run options from resolved workspace settings."""

@@ -1,7 +1,7 @@
 ---
 id: TASK-40
 title: Address audit lint and API consistency findings
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-13'
 updated_date: '2026-12-13'
@@ -31,8 +31,22 @@ The audit also noted larger pre-existing complexity hotspots (`execution.run`, `
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Resolve the reported `ruff check crossgrain/src crossgrain/tests` errors (UP037 in `context.py`/`template_engine.py`; F401 re-export case in `services/watch.py`) without changing runtime behavior.
-- [ ] #2 Make the watch helper re-export explicit or move test imports to the adapter module so private adapter symbols are not implicitly surfaced through `services.watch`.
-- [ ] #3 Align the `RunOptions`/`WatchOptions` and `core.run()` compatibility surface for the TASK-39 config objects (naming/export/signature as appropriate) while preserving existing call behavior.
-- [ ] #4 Add or adjust tests only for touched compatibility surfaces.
+- [x] #1 Resolve the reported `ruff check crossgrain/src crossgrain/tests` errors (UP037 in `context.py`/`template_engine.py`; F401 re-export case in `services/watch.py`) without changing runtime behavior.
+- [x] #2 Make the watch helper re-export explicit or move test imports to the adapter module so private adapter symbols are not implicitly surfaced through `services.watch`.
+- [x] #3 Align the `RunOptions`/`WatchOptions` and `core.run()` compatibility surface for the TASK-39 config objects (naming/export/signature as appropriate) while preserving existing call behavior.
+- [x] #4 Add or adjust tests only for touched compatibility surfaces.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Fixed `UP037` by removing quoted return annotations in `services/context.py` and `services/template_engine.py` (both already use postponed annotations).
+- Removed implicit watch helper re-exports from `services/watch.py` and updated `tests/crossgrain/services/test_watch.py` to import `_is_ignored_path` / `_normalize_watch_path` from `crossgrain.adapters.watch_events`.
+- Aligned TASK-39 config/compatibility surface: `RunOptions` now exposes a `cache` alias property, `WatchOptions` exposes a `cache_enabled` alias property, and `core.run()` now accepts defaulted args/`RunOptions` pass-through while preserving existing call behavior; `RunOptions` is exported from `core`.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Resolved the audit lint/API consistency findings: `ruff check crossgrain/src crossgrain/tests` is clean, watch helper imports come from the adapter module (no implicit service re-export), and the TASK-39 run/watch option compatibility surface is aligned (`core.run`/`RunOptions`/`WatchOptions`) without runtime behavior changes. Verification: `ruff check` (src+tests) clean, `ruff format --check` clean, targeted pytest 90 passed, full `PYTHONPATH=crossgrain/src python -m pytest -q crossgrain/tests` 278 passed, `lint-imports` 6 contracts kept.
+<!-- SECTION:FINAL_SUMMARY:END -->

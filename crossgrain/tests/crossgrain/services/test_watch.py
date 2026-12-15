@@ -79,7 +79,7 @@ def test_coalesce_events_overflow_forces_conservative_rerun():
 
 
 def test_normalize_watch_path_and_ignore():
-    from crossgrain.services.watch import _is_ignored_path, _normalize_watch_path
+    from crossgrain.adapters.watch_events import _is_ignored_path, _normalize_watch_path
 
     root = __import__("pathlib").Path("/tmp/demo").resolve()
     assert _normalize_watch_path(root, str(root / "src/app.py")) == "src/app.py"
@@ -379,3 +379,10 @@ def test_watch_options_from_settings():
     assert options.watch_interval == 0.5
     assert options.watch_backend == "hybrid"
     assert options.fresh is True
+
+
+def test_watch_options_cache_enabled_alias_matches_cache():
+    from crossgrain.services.watch import WatchOptions
+
+    options = WatchOptions(cache=False)
+    assert options.cache_enabled is False

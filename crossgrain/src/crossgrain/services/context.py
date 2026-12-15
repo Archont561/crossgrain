@@ -21,7 +21,7 @@ class AppContext:
     planning: PlanningService
 
     @classmethod
-    def for_workspace(cls, workspace: WorkspaceView) -> "AppContext":
+    def for_workspace(cls, workspace: WorkspaceView) -> AppContext:
         """Build the standard service graph for a workspace."""
         graph = GraphService(workspace)
         selectors = SelectorService(workspace)

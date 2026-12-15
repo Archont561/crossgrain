@@ -300,7 +300,7 @@ class TemplateRenderer:
         self.macro_dirs = tuple(macro_dirs or ())
 
     @classmethod
-    def for_workspace(cls, workspace: Any) -> "TemplateRenderer":
+    def for_workspace(cls, workspace: Any) -> TemplateRenderer:
         """Build a renderer using workspace macro settings."""
         return cls(
             workspace_root=workspace.root,

@@ -10,6 +10,7 @@ from .errors import CrossgrainError
 from .services.affected import AffectedService
 from .services.cache import fingerprint, hash_path
 from .services.changes import git_changes
+from .services.execution import RunOptions
 from .services.execution import run as _run
 from .services.graph import GraphService
 from .services.planning import PlanningService
@@ -23,7 +24,7 @@ from .services.workspace import (
 )
 
 
-def run(ws, selected, jobs, fresh, emit=print, *, cache_enabled=None):
+def run(ws, selected, jobs=1, fresh=False, emit=print, *, cache_enabled=None):
     """Compatibility behavior; prefer ExecutionService in new code."""
     return _run(ws, selected, jobs, fresh, emit, cache_enabled=cache_enabled)
 
@@ -34,6 +35,7 @@ __all__ = [
     "GraphService",
     "PlanningService",
     "Project",
+    "RunOptions",
     "SelectorService",
     "Task",
     "TaskKey",
