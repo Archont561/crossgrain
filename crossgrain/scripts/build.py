@@ -1,7 +1,8 @@
 """Build exactly one wheel and source distribution into Crossgrain's declared output."""
 
 from pathlib import Path
-import os
+
+from crossgrain.task_context import TaskContext, TaskContextError
 
 from _utils.build import (
     build_distributions,
@@ -14,7 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> None:
-    output = Path(os.environ["CROSSGRAIN_OUTPUT_DISTRIBUTIONS"])
+    try:
+        context = TaskContext.from_env()
+        output = context.output("distributions").path
+    except TaskContextError as exc:
+        raise SystemExit(str(exc)) from exc
     validate_output(ROOT, output)
     prepare_output(output)
     build_distributions(ROOT, output)

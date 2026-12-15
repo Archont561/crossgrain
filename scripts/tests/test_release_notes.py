@@ -1,6 +1,8 @@
 """Release-ref safety using a real temporary Git repository and a stubbed convco."""
 
 from pathlib import Path
+import json
+import os
 import runpy
 import shutil
 import subprocess
@@ -25,7 +27,13 @@ def release_repo(tmp_path, monkeypatch):
         tmp_path / "scripts/_utils",
         ignore=shutil.ignore_patterns("__pycache__"),
     )
+    # The release script uses the Crossgrain task-context API.
+    monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
     monkeypatch.syspath_prepend(str(tmp_path / "scripts"))
+    monkeypatch.setenv(
+        "PYTHONPATH",
+        str(ROOT / "crossgrain/src") + os.pathsep + os.environ.get("PYTHONPATH", ""),
+    )
     project = tmp_path / "crossgrain"
     project.mkdir(parents=True)
     (project / "pyproject.toml").write_text(
@@ -55,12 +63,48 @@ def release_repo(tmp_path, monkeypatch):
     (dist / "package.whl").write_bytes(b"wheel")
     (dist / "package.tar.gz").write_bytes(b"sdist")
     monkeypatch.setenv(
-        "CROSSGRAIN_OUTPUT_CHANGELOG", str(tmp_path / "release-artifacts/CHANGELOG.md")
+        "CROSSGRAIN_OUTPUTS_JSON",
+        json.dumps(
+            {
+                "changelog": {
+                    "path": str(tmp_path / "release-artifacts/CHANGELOG.md"),
+                    "role": "release-notes",
+                    "format": "markdown",
+                }
+            }
+        ),
     )
-    monkeypatch.setenv("CROSSGRAIN_INPUT_DISTRIBUTIONS", str(dist))
+    monkeypatch.setenv(
+        "CROSSGRAIN_INPUTS_JSON",
+        json.dumps(
+            {
+                "distributions": {
+                    "path": str(dist),
+                    "producer": "crossgrain:build",
+                    "role": "package",
+                    "format": "python-distributions",
+                }
+            }
+        ),
+    )
     monkeypatch.setenv("CROSSGRAIN_RELEASE_SHA", head)
     monkeypatch.setenv("CROSSGRAIN_RELEASE_REF", "refs/tags/v0.1.0")
     monkeypatch.setenv("CROSSGRAIN_REHEARSAL", "false")
+
+    fakebin = tmp_path / "bin"
+    fakebin.mkdir()
+    convco = fakebin / "convco"
+    convco.write_text(
+        "#!/usr/bin/env python3\n"
+        "import sys\n"
+        "from pathlib import Path\n"
+        "args = sys.argv[1:]\n"
+        "out = args[args.index('--output') + 1]\n"
+        "Path(out).write_text('# Changelog\\n\\n## v0.1.0\\n')\n",
+        newline="\n",
+    )
+    convco.chmod(0o755)
+    monkeypatch.setenv("PATH", str(fakebin) + os.pathsep + os.environ.get("PATH", ""))
     return tmp_path
 
 
@@ -141,11 +185,28 @@ def test_rehearsal_requires_exact_literal(release_repo, monkeypatch, value):
 
 
 @pytest.mark.parametrize(
-    "name", ["CROSSGRAIN_INPUT_DISTRIBUTIONS", "CROSSGRAIN_OUTPUT_CHANGELOG"]
+    ("kind", "name", "message"),
+    [
+        ("input", "distributions", "unknown input artifact 'distributions'"),
+        ("output", "changelog", "unknown output artifact 'changelog'"),
+    ],
 )
-def test_missing_artifact_environment_fails_closed(release_repo, monkeypatch, name):
-    monkeypatch.delenv(name)
-    with pytest.raises(SystemExit, match=f"{name} is required"):
+def test_missing_artifact_environment_fails_closed(
+    release_repo, monkeypatch, kind, name, message
+):
+    env_name = (
+        "CROSSGRAIN_INPUTS_JSON" if kind == "input" else "CROSSGRAIN_OUTPUTS_JSON"
+    )
+    monkeypatch.setenv(env_name, json.dumps({}))
+    with pytest.raises(SystemExit, match=message):
+        run_notes(release_repo, monkeypatch)
+    assert not (release_repo / "release-artifacts/CHANGELOG.md").exists()
+
+
+def test_missing_task_context_fails_closed(release_repo, monkeypatch):
+    monkeypatch.delenv("CROSSGRAIN_INPUTS_JSON")
+    monkeypatch.delenv("CROSSGRAIN_OUTPUTS_JSON")
+    with pytest.raises(SystemExit, match="task context is not available"):
         run_notes(release_repo, monkeypatch)
     assert not (release_repo / "release-artifacts/CHANGELOG.md").exists()
 
@@ -157,9 +218,17 @@ def test_release_settings_are_typed_and_ignore_dotenv(release_repo, monkeypatch)
     module = runpy.run_path(str(release_repo / "scripts/release_notes.py"))
     settings = module["load_release_settings"]()
     assert settings.rehearsal == "true"
-    assert settings.input_distributions == release_repo / "release-artifacts/dist"
-    assert isinstance(settings.input_distributions, Path)
-    assert isinstance(settings.output_changelog, Path)
+    assert settings.release_ref == "refs/tags/v0.1.0"
+    assert settings.release_sha
+
+    context = module["load_task_context"]()
+    assert (
+        context.input("distributions").path == release_repo / "release-artifacts/dist"
+    )
+    assert (
+        context.output("changelog").path
+        == release_repo / "release-artifacts/CHANGELOG.md"
+    )
 
 
 def test_copied_release_notes_entry_point_loads_utilities(release_repo):
@@ -178,15 +247,25 @@ def test_copied_release_notes_entry_point_loads_utilities(release_repo):
     assert (release_repo / "release-artifacts/CHANGELOG.md").read_text().strip()
 
 
-@pytest.mark.parametrize(
-    "variable", ["CROSSGRAIN_INPUT_DISTRIBUTIONS", "CROSSGRAIN_OUTPUT_CHANGELOG"]
-)
+@pytest.mark.parametrize("kind", ["input", "output"])
 def test_unsafe_paths_rejected_before_changelog_is_touched(
-    release_repo, monkeypatch, variable
+    release_repo, monkeypatch, kind
 ):
     output = release_repo / "release-artifacts/CHANGELOG.md"
     output.write_text("keep existing notes", newline="\n")
-    monkeypatch.setenv(variable, str(release_repo / "elsewhere"))
+    bad = str(release_repo / "elsewhere")
+    if kind == "input":
+        monkeypatch.setenv(
+            "CROSSGRAIN_INPUTS_JSON",
+            json.dumps(
+                {"distributions": {"path": bad, "producer": "crossgrain:build"}}
+            ),
+        )
+    else:
+        monkeypatch.setenv(
+            "CROSSGRAIN_OUTPUTS_JSON",
+            json.dumps({"changelog": {"path": bad}}),
+        )
     with pytest.raises(SystemExit, match="unexpected or unsafe"):
         run_notes(release_repo, monkeypatch)
     assert output.read_text() == "keep existing notes"

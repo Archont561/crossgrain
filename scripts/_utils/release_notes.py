@@ -7,6 +7,8 @@ import tomllib
 
 from pydantic import ValidationError
 
+from crossgrain.task_context import TaskContext, TaskContextError
+
 from .environment import ReleaseNotesEnvironment
 from .git import git
 
@@ -19,6 +21,13 @@ def load_release_settings() -> ReleaseNotesEnvironment:
             raise SystemExit("CROSSGRAIN_REHEARSAL must be true or false") from exc
         raise SystemExit("invalid release environment") from exc
     return settings
+
+
+def load_task_context() -> TaskContext:
+    try:
+        return TaskContext.from_env()
+    except TaskContextError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 def validate_release_ref(root: Path, settings: ReleaseNotesEnvironment) -> str:
@@ -63,10 +72,11 @@ def validate_release_ref(root: Path, settings: ReleaseNotesEnvironment) -> str:
     return head
 
 
-def validate_distributions(root: Path, settings: ReleaseNotesEnvironment) -> Path:
-    dist = settings.input_distributions
-    if dist is None:
-        raise SystemExit("CROSSGRAIN_INPUT_DISTRIBUTIONS is required")
+def validate_distributions(root: Path, context: TaskContext) -> Path:
+    try:
+        dist = context.input("distributions").path
+    except TaskContextError as exc:
+        raise SystemExit(str(exc)) from exc
     if (
         dist != root / "release-artifacts/dist"
         or dist.parent.is_symlink()
@@ -87,10 +97,11 @@ def validate_distributions(root: Path, settings: ReleaseNotesEnvironment) -> Pat
     return dist
 
 
-def validate_changelog_output(root: Path, settings: ReleaseNotesEnvironment) -> Path:
-    output = settings.output_changelog
-    if output is None:
-        raise SystemExit("CROSSGRAIN_OUTPUT_CHANGELOG is required")
+def validate_changelog_output(root: Path, context: TaskContext) -> Path:
+    try:
+        output = context.output("changelog").path
+    except TaskContextError as exc:
+        raise SystemExit(str(exc)) from exc
     if (
         output != root / "release-artifacts/CHANGELOG.md"
         or output.parent.is_symlink()
