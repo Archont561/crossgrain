@@ -89,14 +89,15 @@ def test_plan_unchanged_file_is_not_rewritten(tmp_path):
     plan = ScriptUtilsService(ws).plan(directory="scripts/crossgrain", lang="python")
     plan.apply()
     path = tmp_path / "scripts/crossgrain/task_context.py"
-    before = path.stat().st_mtime_ns
+    before = path.read_bytes()
 
     again = ScriptUtilsService(ws).plan(
         directory="scripts/crossgrain", lang="python", force=True
     )
     assert again.diff() == "(no file changes)\n"
+    assert again.mutation.edits == ()
     again.apply()
-    assert path.stat().st_mtime_ns == before
+    assert path.read_bytes() == before
 
 
 def test_plan_rejects_unsafe_or_invalid_paths(tmp_path):
@@ -287,6 +288,13 @@ def test_python_helper_task_script_integration(tmp_path, monkeypatch):
 
     pkg = tmp_path / "pkg"
     (pkg / "scripts").mkdir(parents=True, exist_ok=True)
+    (pkg / "scripts" / "build.py").write_text(
+        "from pathlib import Path\n"
+        "p = Path('dist/out.txt')\n"
+        "p.parent.mkdir(parents=True, exist_ok=True)\n"
+        "p.write_text('ok', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
     (pkg / "scripts" / "report.py").write_text(
         """from __future__ import annotations
 
@@ -316,7 +324,7 @@ out.write_text(
 name = "pkg"
 
 [tasks.build]
-command = "python -c \\"from pathlib import Path; p=Path('dist/out.txt'); p.parent.mkdir(parents=True, exist_ok=True); p.write_text('ok', encoding='utf-8')\\""
+command = "python scripts/build.py"
 
 [tasks.build.outputs.dist]
 path = "dist/out.txt"
@@ -344,7 +352,6 @@ format = "json"
     assert report["report"] == str((pkg / "out/report.json").resolve())
 
 
-@requires_sh
 def test_shell_helper_task_script_integration(tmp_path):
     ws = _ws(tmp_path)
     ScriptUtilsService(ws).plan(
