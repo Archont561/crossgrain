@@ -287,6 +287,45 @@ def build_environment(
     return environment
 
 
+class TemplateRenderer:
+    """Factory/renderer for sandboxed Jinja template strings."""
+
+    def __init__(
+        self,
+        *,
+        workspace_root: Path | None = None,
+        macro_dirs: list[str] | None = None,
+    ):
+        self.workspace_root = workspace_root
+        self.macro_dirs = tuple(macro_dirs or ())
+
+    @classmethod
+    def for_workspace(cls, workspace: Any) -> "TemplateRenderer":
+        """Build a renderer using workspace macro settings."""
+        return cls(
+            workspace_root=workspace.root,
+            macro_dirs=workspace.manifest.documentation.macro_dirs,
+        )
+
+    def render(
+        self,
+        source: str,
+        /,
+        *,
+        context: dict[str, Any],
+        error_label: str = "<template>",
+    ) -> str:
+        """Render a template source with the standard Crossgrain environment."""
+        environment = build_environment(
+            workspace_root=self.workspace_root,
+            macro_dirs=list(self.macro_dirs),
+        )
+        try:
+            return environment.from_string(source).render(**context)
+        except (TemplateError, ValueError, TypeError) as exc:
+            raise CrossgrainError(f"{error_label}: {exc}") from exc
+
+
 def render_template_source(
     source: str,
     *,
@@ -296,10 +335,6 @@ def render_template_source(
     template_name: str = "<template>",
 ) -> str:
     """Render a Jinja template source with the standard Crossgrain environment."""
-    environment = build_environment(
+    return TemplateRenderer(
         workspace_root=workspace_root, macro_dirs=macro_dirs
-    )
-    try:
-        return environment.from_string(source).render(**context)
-    except (TemplateError, ValueError, TypeError) as exc:
-        raise CrossgrainError(f"{template_name}: {exc}") from exc
+    ).render(source, context=context, error_label=template_name)

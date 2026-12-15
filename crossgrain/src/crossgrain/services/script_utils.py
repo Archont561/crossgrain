@@ -12,16 +12,8 @@ from pathlib import Path
 
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
-from .project_mutation import FileEdit, MutationPlan
-
-
-def _read(path: Path) -> str:
-    try:
-        with path.open("r", encoding="utf-8", newline="") as stream:
-            return stream.read()
-    except (OSError, UnicodeError) as exc:
-        raise CrossgrainError(f"{path}: {exc}") from exc
-
+from .generation import GenerationPlan, plan_file_write
+from .project_mutation import MutationPlan
 
 SCRIPT_UTILS_VERSION = "1"
 
@@ -186,24 +178,8 @@ _HELPERS = {
 
 
 @dataclass(frozen=True)
-class ScriptUtilsPlan:
-    mutation: MutationPlan
-    requires_force: tuple[str, ...]
+class ScriptUtilsPlan(GenerationPlan):
     files: tuple[tuple[str, str], ...]  # (label, workspace-relative path)
-
-    @property
-    def message(self) -> str:
-        return self.mutation.message
-
-    def diff(self) -> str:
-        return self.mutation.diff()
-
-    def apply(self) -> None:
-        if self.requires_force:
-            raise CrossgrainError(
-                "existing files require --force: " + ", ".join(self.requires_force)
-            )
-        self.mutation.apply()
 
 
 class ScriptUtilsService:
@@ -234,24 +210,19 @@ class ScriptUtilsService:
             raise CrossgrainError(f"target path is not a directory: {directory}")
 
         selected = ("python", "shell") if lang == "all" else (lang,)
-        edits: list[FileEdit] = []
-        requires_force: list[str] = []
-        files: list[tuple[str, str]] = []
+        edits = []
+        requires_force = []
+        files = []
         for kind in selected:
             filename, content = _HELPERS[kind]
             output = target_dir / filename
-            if output.is_symlink() or not output.resolve().is_relative_to(ws.root):
-                raise CrossgrainError(f"unsafe output path: {output}")
-            if output.exists() and output.is_dir():
-                raise CrossgrainError(f"output is a directory: {output}")
-            if output.exists() and not output.is_file():
-                raise CrossgrainError(f"output is not a regular file: {output}")
-            before = _read(output) if output.exists() else None
-            rel = output.resolve().relative_to(ws.root).as_posix()
-            if before is not None and not force:
-                requires_force.append(rel)
-            if before != content:
-                edits.append(FileEdit(output, before, content))
+            edit, forced, rel = plan_file_write(
+                output, content, root=ws.root, force=force
+            )
+            if edit is not None:
+                edits.append(edit)
+            if forced is not None:
+                requires_force.append(forced)
             files.append((kind, rel))
 
         mutation = MutationPlan(

@@ -12,20 +12,11 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
-from jinja2 import TemplateError
-
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
-from .project_mutation import FileEdit, MutationPlan
-from .template_engine import build_environment
-
-
-def _read(path: Path) -> str:
-    try:
-        with path.open("r", encoding="utf-8", newline="") as stream:
-            return stream.read()
-    except (OSError, UnicodeError) as exc:
-        raise CrossgrainError(f"{path}: {exc}") from exc
+from .generation import GenerationPlan, plan_file_write
+from .project_mutation import MutationPlan
+from .template_engine import TemplateRenderer
 
 
 @dataclass(frozen=True)
@@ -70,29 +61,10 @@ ALLOWED_DESTINATIONS = frozenset(spec.destination for spec in GITHUB_TEMPLATES.v
 
 
 @dataclass(frozen=True)
-class GitHubTemplatesPlan:
+class GitHubTemplatesPlan(GenerationPlan):
     """Preview/apply plan for selected GitHub templates."""
 
-    mutation: MutationPlan
-    requires_force: tuple[str, ...]
     sources: tuple[tuple[str, str, str], ...]  # (name, destination, source)
-
-    @property
-    def message(self) -> str:
-        """Human-readable summary of the plan."""
-        return self.mutation.message
-
-    def diff(self) -> str:
-        """Unified diff of planned file changes."""
-        return self.mutation.diff()
-
-    def apply(self) -> None:
-        """Apply the plan after enforcing overwrite protection."""
-        if self.requires_force:
-            raise CrossgrainError(
-                "existing files require --force: " + ", ".join(self.requires_force)
-            )
-        self.mutation.apply()
 
 
 def _expect_mapping(data: Any, *, destination: str, label: str) -> dict[str, Any]:
@@ -284,18 +256,12 @@ class GitHubTemplatesService:
 
     def _render(self, spec: GitHubTemplateSpec, context: dict[str, Any]) -> str:
         template_text = self.builtin(spec.name)
-        environment = build_environment(
-            workspace_root=self.workspace.root,
-            macro_dirs=self.workspace.manifest.documentation.macro_dirs,
+        renderer = TemplateRenderer.for_workspace(self.workspace)
+        rendered = renderer.render(
+            template_text,
+            context={**context, "template": spec.name},
+            error_label=f"GitHub template '{spec.name}' ({spec.builtin})",
         )
-        try:
-            rendered = environment.from_string(template_text).render(
-                **context, template=spec.name
-            )
-        except (TemplateError, ValueError, TypeError) as exc:
-            raise CrossgrainError(
-                f"GitHub template '{spec.name}' ({spec.builtin}): {exc}"
-            ) from exc
         _validate_rendered(spec, rendered)
         return rendered
 
@@ -318,18 +284,16 @@ class GitHubTemplatesService:
         *,
         context: dict[str, Any],
         force: bool,
-    ) -> tuple[FileEdit | None, str | None, tuple[str, str, str]]:
+    ) -> tuple[object | None, str | None, tuple[str, str, str]]:
         rendered = self._render(spec, context)
         output = self._destination_path(spec)
-        if output.is_symlink() or not output.resolve().is_relative_to(
-            self.workspace.root.resolve()
-        ):
-            raise CrossgrainError(f"unsafe output path: {spec.destination}")
-        if output.exists() and not output.is_file():
-            raise CrossgrainError(f"output is not a regular file: {spec.destination}")
-        before = _read(output) if output.exists() else None
-        requires_force = spec.destination if before is not None and not force else None
-        edit = None if before == rendered else FileEdit(output, before, rendered)
+        edit, requires_force, _ = plan_file_write(
+            output,
+            rendered,
+            root=self.workspace.root,
+            force=force,
+            display=spec.destination,
+        )
         return edit, requires_force, (spec.name, spec.destination, "builtin")
 
     def plan(
@@ -342,9 +306,9 @@ class GitHubTemplatesService:
         """Build a validated plan for selected GitHub templates."""
         selected = self._selected_specs(template=template, all_templates=all_templates)
         context = self._context()
-        edits: list[FileEdit] = []
-        requires_force: list[str] = []
-        sources: list[tuple[str, str, str]] = []
+        edits = []
+        requires_force = []
+        sources = []
         for spec in selected:
             edit, forced, source = self._plan_one(spec, context=context, force=force)
             if edit is not None:
