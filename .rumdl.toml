@@ -9,3 +9,5 @@ respect-gitignore = true
 ".vale/styles/write-good/README.md" = ["MD040", "MD041"]
 # Skill rule templates use frontmatter `title` plus an H1 body heading.
 ".agents/skills/clean-code-principles/rules/*.md" = ["MD025"]
+# GitHub PR templates are body fragments, not standalone documents.
+".github/pull_request_template.md" = ["MD041"]
