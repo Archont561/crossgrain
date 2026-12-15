@@ -38,7 +38,7 @@ Pattern fit: Value Object (`TaskKey`/`RunConfig`), Factory/Parser for task key/s
 - Added `TaskKey` value object in `crossgrain/src/crossgrain/domain.py` to centralize task identity formatting/parsing (`for_task`, `split`, `parse`, `resolve_dependency`) for `name` / `project:name` / `:name` forms.
 - Wired `TaskKey` into `crossgrain/src/crossgrain/services/workspace.py` for task key construction and dependency resolution, and into `crossgrain/src/crossgrain/services/selectors.py` for shared selector reference splitting while preserving selector semantics (`:name` remains any-project scope).
 - Added `RunOptions` in `crossgrain/src/crossgrain/services/execution.py` and `WatchOptions` in `crossgrain/src/crossgrain/services/watch.py`; CLI run/affected watch paths now build these options from resolved settings. `ExecutionService.run()`/`run()` accept `RunOptions`, and watch accepts watch config objects with compatible `fresh` handling.
-- Also removed dead deprecated compat aliases encountered during this session (`_task_env` in execution, `_drain_events` in watch) and recorded watch smoke behavior in `backlog/docs/doc-27 - Watch-mode-behavior-smoke-record.md` (no malfunction observed).
+- Also removed dead deprecated aliases encountered during this session (`_task_env` in execution, `_drain_events` in watch) and recorded watch smoke behavior in `backlog/docs/doc-27 - Watch-mode-behavior-smoke-record.md` (no malfunction observed).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
