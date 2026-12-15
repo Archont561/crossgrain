@@ -275,6 +275,10 @@ def test_python_helper_delegates_to_task_context_contract(tmp_path, monkeypatch)
         load()
 
 
+@pytest.mark.skipif(
+    os.name == "nt",
+    reason="POSIX shell/task-script integration not yet validated on Windows",
+)
 def test_python_helper_task_script_integration(tmp_path, monkeypatch):
     ws = _ws(tmp_path)
     ScriptUtilsService(ws).plan(
