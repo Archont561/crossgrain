@@ -7,7 +7,7 @@ import typer
 from ..services.changes import git_changes
 from ..services.impact import ImpactService
 from ._app import app
-from .common import checked, workspace
+from .common import app_context, checked
 
 
 @app.command()
@@ -19,9 +19,10 @@ def impact(
     as_json: bool = typer.Option(False, "--json", help="Output JSON."),
 ):
     """Explain affected projects, including project and task dependencies."""
-    ws = workspace()
+    ctx = app_context()
+    ws = ctx.workspace
     changes = git_changes(ws.root, base)
-    reasons = ImpactService(ws).project_reasons(changes)
+    reasons = ImpactService(ws, graph=ctx.graph).project_reasons(changes)
     result = [
         {"project": name, "reasons": reasons[name]}
         for name in sorted(reasons)
