@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "release",
   "platform": "linux-64",
-  "configuration-digest": "6d90059e100dbbd8d6d4962a352ac6574b98798ae09d10dfb9fec20138413c56",
+  "configuration-digest": "8dd949d875872795952308f126080b72e9686d49565a6b5214c762ea0013e753",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -53,11 +53,11 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "962619584b4328cad9e4b6188d2733d2ee097a50"
+    "commit": "1e3ba3427edc030df2a5fce37389af36bd9063ac"
   },
   "inputs": {
-    "pixi.lock": "eb2428cf420e446b137c330b00a342ea009e86afae344a57543fa3d946c586e8",
-    "pixi.toml": "2ce2ef46861a13f34bbaacb581aae6b6a2fbd909ec5966ed7f22b4cc230812a4"
+    "pixi.lock": "0c5f9bf36c7f02f9d2da72e7f5ad2ed7361e18fd1aacd52b52440add395a7557",
+    "pixi.toml": "27760a66235df6f78100ff8069d73cc980b9a2960b0261563ece54bb66ae7771"
   },
   "artifacts": [
     {
@@ -1047,9 +1047,7 @@
         "md5": "2fc17bec66fcb00b93fc4e133cb54b18",
         "name": "fastapi-core",
         "noarch": "python",
-        "purls": [
-          "pkg:pypi/fastapi?source=hash-mapping"
-        ],
+        "purls": [],
         "run_exports": {},
         "sha256": "a978e33f19406d5ab48143dacce5feff47e974730a0cc17d3f7387b0c3d73003",
         "size": 126647,
@@ -1150,6 +1148,7 @@
         "md5": "594fb7b91eb17c8e550547d180eed896",
         "name": "gitleaks",
         "platform": "linux",
+        "purls": [],
         "run_exports": {},
         "sha256": "85e94dc4f428d96c3af3813efcab698c59005f7b57678ce321e46f5486e58c74",
         "size": 7382324,
@@ -1806,6 +1805,7 @@
         "md5": "9e12552170bc715f779c1f6bd1be87f6",
         "name": "isolock",
         "platform": "linux",
+        "purls": [],
         "run_exports": {},
         "sha256": "b823a6ba074f855ae2f97b4425d9543cb807885a3f16a4222630c07940704fc1",
         "size": 5194786,
