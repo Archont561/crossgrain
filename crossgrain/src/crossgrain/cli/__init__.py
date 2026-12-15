@@ -12,5 +12,6 @@ from . import artifact as _artifact
 from . import check as _check
 from . import release as _release
 from . import impact as _impact
+from . import generate as _generate
 
 __all__ = ["app"]

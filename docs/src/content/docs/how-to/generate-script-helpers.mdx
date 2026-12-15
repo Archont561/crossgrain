@@ -1,0 +1,73 @@
+---
+title: Generate script helpers
+description: Generate versioned Python and POSIX shell helpers for reading Crossgrain task artifact metadata.
+---
+
+Crossgrain can generate small, versioned helper files for task scripts that read declared artifact paths from the Crossgrain execution environment. Generation is explicit: Crossgrain writes the files only when you run the command.
+
+## Generate helpers
+
+Choose a workspace-relative directory and generate both helpers:
+
+```sh
+crossgrain generate script-utils --dir scripts/crossgrain --dry-run
+crossgrain generate script-utils --dir scripts/crossgrain
+```
+
+The command generates:
+
+- `task_context.py`: a thin Python wrapper around the public `crossgrain.task_context` API.
+- `task_context.sh`: a POSIX shell helper that reads the flat `CROSSGRAIN_INPUT_<TOKEN>` / `CROSSGRAIN_OUTPUT_<TOKEN>` environment variables.
+
+To generate one language only, pass `--lang python` or `--lang shell`.
+
+Existing files are protected. Review the dry-run diff, then use `--force` to replace an existing generated file:
+
+```sh
+crossgrain generate script-utils --dir scripts/crossgrain --dry-run
+crossgrain generate script-utils --dir scripts/crossgrain --force
+```
+
+## Use the Python helper
+
+The Python helper delegates to `crossgrain.task_context` (the TASK-26 typed API). It requires Python 3.10+ and an environment where the `crossgrain` package is importable.
+
+```python
+from task_context import ensure_output_parent, input_path, load
+
+ctx = load()
+source = input_path("source", context=ctx)
+out = ensure_output_parent("report", context=ctx)
+out.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+```
+
+Import the generated file explicitly from your script. Do not place it where it shadows the installed `crossgrain` package.
+
+## Use the POSIX shell helper
+
+The shell helper is meant to be sourced. It uses standard POSIX utilities (`printenv`, `tr`, `sed`, `dirname`, `mkdir`) and does not require JSON tooling for the minimal path.
+
+```sh
+#!/usr/bin/env sh
+set -eu
+
+. scripts/crossgrain/task_context.sh
+
+input=$(cg_input_path "source")
+output=$(cg_ensure_output_parent "report")
+cp -- "$input" "$output"
+```
+
+The helper computes artifact tokens with the same rule as Crossgrain (`A-Z0-9`, other characters become `_`). Missing names or missing environment variables fail with a clear error that includes the expected variable name and available `CROSSGRAIN_INPUT_*` / `CROSSGRAIN_OUTPUT_*` variables.
+
+## Cache inputs
+
+Generated helpers are ordinary source files. If a task command imports or sources a generated helper, add that helper file to the task's `inputs` so cache invalidation sees helper changes:
+
+```toml
+[tasks.report]
+command = "python scripts/report.py"
+inputs = ["scripts/report.py", "scripts/crossgrain/task_context.py"]
+```
+
+The helpers read only the documented Crossgrain environment variables and do not add undeclared ambient state to task execution.
