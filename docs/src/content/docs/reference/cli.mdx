@@ -61,6 +61,7 @@ Project create/add/remove/link/unlink support `--dry-run`. See [Add and manage p
 - `crossgrain report SELECTOR --role ROLE` summarizes existing supported reports. Roles are `coverage`, `diagnostics`, and `tests`.
 - `crossgrain impact --base REV` explains affected projects; add `--json` for JSON output.
 - `crossgrain scaffold NAME --language {bash,python,typescript}` creates a script and prints a manifest snippet. It does not edit manifests; `--project NAME` places it in a project rather than the workspace root.
+- `crossgrain generate script-utils --dir DIR` generates versioned Python and POSIX shell helper files for task scripts. Use `--lang python|shell|all` to select files, `--dry-run` to preview, and `--force` to replace existing files.
 - `crossgrain workspace-docs` previews or writes workspace-root documentation. Use `--document` to select a document and `--force` to replace existing files.
 - `crossgrain project docs NAME` generates project README/AGENTS documents. Existing files require `--force`; `--dry-run` previews changes.
 

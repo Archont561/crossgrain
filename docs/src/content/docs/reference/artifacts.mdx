@@ -27,6 +27,8 @@ When a task depends on another task with declared outputs, Crossgrain passes the
 
 The complete direct-prerequisite input/output metadata is also made available as `CROSSGRAIN_INPUTS_JSON` and `CROSSGRAIN_OUTPUTS_JSON`. These variables provide paths and declared role/format metadata, not file contents.
 
+For scripts, `crossgrain generate script-utils --dir <dir>` can generate versioned Python and POSIX shell helpers for reading this contract. The Python helper delegates to the public `crossgrain.task_context` API; the shell helper reads the flat per-name environment variables without requiring JSON tooling. See [Generate script helpers](/docs/how-to/generate-script-helpers).
+
 ## Summarize reports
 
 Use `crossgrain report SELECTOR --role ROLE` to summarize supported report files that exist. The supported roles are `coverage`, `diagnostics`, and `tests`. For example:
