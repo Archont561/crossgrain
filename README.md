@@ -58,3 +58,13 @@ crossgrain workspace-docs --document readme --force
 ```
 
 The workspace manifest selects the custom template. `--force` replaces the complete README; preview changes first.
+
+## Generate GitHub templates
+
+```sh
+crossgrain generate github-templates --template pull-request --dry-run
+crossgrain generate github-templates --all --dry-run
+crossgrain generate github-templates --all --force
+```
+
+Built-in templates are rendered explicitly from trusted workspace metadata and written only to allowlisted `.github/` destinations. Existing files require `--force`; dry-run validates rendered YAML/Markdown before any write. Crossgrain only generates files — repository policy/checking (for example via `alint`) stays separate.
