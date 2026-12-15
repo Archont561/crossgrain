@@ -36,7 +36,7 @@ command = "python -m pytest -q"
 | `projects` | list of strings | Project paths or discovery globs; defaults to an empty list. |
 | `project_excludes` | list of strings | Exact project paths omitted from discovery. |
 
-`[settings]` accepts `jobs` (integer ≥ 1), `cache` (boolean), and `watch_interval` (number ≥ 0.1 seconds). Defaults are `1`, `true`, and `1.0`. CLI options take precedence over `CROSSGRAIN_*` environment settings, which take precedence over manifest settings.
+`[settings]` accepts `jobs` (integer ≥ 1), `cache` (boolean), `watch_interval` (number ≥ 0.1 seconds), and `watch_backend` (`poll`, `hybrid`, or `native`). Defaults are `1`, `true`, `1.0`, and `poll`. `hybrid` uses native file events when available and falls back to polling reconciliation; `native` uses native events without periodic polling reconciliation. CLI options take precedence over `CROSSGRAIN_*` environment settings, which take precedence over manifest settings.
 
 Root-level `[tasks.NAME]` tables use the task fields below and run from the workspace root.
 

@@ -29,9 +29,11 @@ def clean_env(monkeypatch):
         "CROSSGRAIN_JOBS",
         "CROSSGRAIN_CACHE",
         "CROSSGRAIN_WATCH_INTERVAL",
+        "CROSSGRAIN_WATCH_BACKEND",
         "crossgrain_jobs",
         "crossgrain_cache",
         "crossgrain_watch_interval",
+        "crossgrain_watch_backend",
     ):
         monkeypatch.delenv(k, raising=False)
 
@@ -51,24 +53,35 @@ def test_precedence_defaults_manifest_environment_and_cli(monkeypatch, clean_env
         "jobs": 1,
         "cache": True,
         "watch_interval": 1.0,
+        "watch_backend": "poll",
     }
-    m = ManifestSettings(jobs=3, cache=False, watch_interval=2.0)
+    m = ManifestSettings(
+        jobs=3, cache=False, watch_interval=2.0, watch_backend="hybrid"
+    )
     assert resolve_settings(m).model_dump() == {
         "jobs": 3,
         "cache": False,
         "watch_interval": 2.0,
+        "watch_backend": "hybrid",
     }
     monkeypatch.setenv("CROSSGRAIN_JOBS", "7")
     monkeypatch.setenv("CROSSGRAIN_CACHE", "true")
     monkeypatch.setenv("CROSSGRAIN_WATCH_INTERVAL", "0.25")
+    monkeypatch.setenv("CROSSGRAIN_WATCH_BACKEND", "native")
     assert resolve_settings(m).model_dump() == {
         "jobs": 7,
         "cache": True,
         "watch_interval": 0.25,
+        "watch_backend": "native",
     }
     assert resolve_settings(
-        m, jobs=2, cache=False, watch_interval=3.0
-    ).model_dump() == {"jobs": 2, "cache": False, "watch_interval": 3.0}
+        m, jobs=2, cache=False, watch_interval=3.0, watch_backend="poll"
+    ).model_dump() == {
+        "jobs": 2,
+        "cache": False,
+        "watch_interval": 3.0,
+        "watch_backend": "poll",
+    }
     assert resolve_settings(ManifestSettings()).jobs == 7  # no leaked workspace values
 
 
@@ -76,11 +89,13 @@ def test_legacy_crossgrain_environment_aliases_are_supported(monkeypatch, clean_
     monkeypatch.setenv("CROSSGRAIN_JOBS", "5")
     monkeypatch.setenv("CROSSGRAIN_CACHE", "false")
     monkeypatch.setenv("CROSSGRAIN_WATCH_INTERVAL", "0.5")
+    monkeypatch.setenv("CROSSGRAIN_WATCH_BACKEND", "hybrid")
     settings = resolve_settings(ManifestSettings())
     assert settings.model_dump() == {
         "jobs": 5,
         "cache": False,
         "watch_interval": 0.5,
+        "watch_backend": "hybrid",
     }
     monkeypatch.setenv("CROSSGRAIN_JOBS", "3")
     assert resolve_settings(ManifestSettings()).jobs == 3
@@ -125,6 +140,7 @@ def test_cli_settings_and_run_override(monkeypatch, demo):
         "jobs": 7,
         "cache": True,
         "watch_interval": 2.0,
+        "watch_backend": "poll",
     }
     calls = []
 

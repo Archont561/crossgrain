@@ -1,6 +1,7 @@
 """Resolve settings and translate validation errors into domain errors."""
 
 from pydantic import ValidationError
+
 from ..errors import CrossgrainError
 from ..settings import ManifestSettings, resolve_settings
 
@@ -13,6 +14,7 @@ def effective_settings(manifest: ManifestSettings, **cli_overrides):
             "CROSSGRAIN_JOBS": "jobs",
             "CROSSGRAIN_CACHE": "cache",
             "CROSSGRAIN_WATCH_INTERVAL": "watch_interval",
+            "CROSSGRAIN_WATCH_BACKEND": "watch_backend",
         }
         details = "; ".join(
             f"{'.'.join(field_names.get(str(part), str(part)) for part in error['loc'])}: {error['msg']}"

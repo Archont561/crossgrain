@@ -7,7 +7,7 @@ No dotenv, user-global, or secret-file sources are loaded implicitly.
 from __future__ import annotations
 
 from contextvars import ContextVar
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.fields import FieldInfo
@@ -26,10 +26,11 @@ class ManifestSettings(BaseModel):
     jobs: int | None = Field(default=None, ge=1)
     cache: bool | None = None
     watch_interval: float | None = Field(default=None, ge=0.1)
+    watch_backend: Literal["poll", "hybrid", "native"] | None = None
 
 
-_manifest_values: ContextVar[dict[str, Any]] = ContextVar(
-    "crossgrain_manifest_settings", default={}
+_manifest_values: ContextVar[dict[str, Any] | None] = ContextVar(
+    "crossgrain_manifest_settings", default=None
 )
 
 
@@ -39,10 +40,11 @@ class WorkspaceSettingsSource(PydanticBaseSettingsSource):
     def get_field_value(
         self, field: FieldInfo, field_name: str
     ) -> tuple[Any, str, bool]:
-        return _manifest_values.get().get(field_name), field_name, False
+        values = _manifest_values.get() or {}
+        return values.get(field_name), field_name, False
 
     def __call__(self) -> dict[str, Any]:
-        return _manifest_values.get()
+        return _manifest_values.get() or {}
 
 
 class CrossgrainSettings(BaseSettings):
@@ -60,6 +62,10 @@ class CrossgrainSettings(BaseSettings):
     )
     watch_interval: float = Field(
         default=1.0, ge=0.1, description="Watch polling interval in seconds"
+    )
+    watch_backend: Literal["poll", "hybrid", "native"] = Field(
+        default="poll",
+        description="Watch backend: poll (default), hybrid, or native",
     )
 
     @classmethod

@@ -33,7 +33,8 @@ A task selector only determines the initial tasks. `plan` and `run` include thei
 - `--jobs`, `-j N`: override concurrency; `N` must be at least 1.
 - `--fresh`: bypass cache hits but update eligible cache records.
 - `--cache` / `--no-cache`: override cache reads and writes.
-- `--watch`: poll declared inputs and project sources for changes.
+- `--watch`: watch declared inputs and project sources for changes.
+- `--watch-backend {poll|hybrid|native}`: choose the watch backend. `poll` is the default; `hybrid` uses native file events when available with polling reconciliation/fallback; `native` uses native events without periodic polling reconciliation. Unavailable native backends fall back to polling with a warning.
 - `--interval SECONDS`: set the watch polling interval; it must be at least 0.1 seconds.
 
 `crossgrain affected` requires `--base REV`. It also accepts `--tag`, `--run`, `--jobs`, `--fresh`, and `--cache` / `--no-cache`. The base is compared with the working tree, including staged and untracked changes.
