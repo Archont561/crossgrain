@@ -270,7 +270,7 @@ def test_python_helper_delegates_to_task_context_contract(tmp_path, monkeypatch)
 
     ctx = load()
     assert isinstance(ctx, TaskContext)
-    assert str(input_path("dist", context=ctx)) == "/tmp/dist.whl"
+    assert input_path("dist", context=ctx) == Path("/tmp/dist.whl")
     out = ensure_output_parent("report", context=ctx)
     assert out == tmp_path / "out" / "report.json"
     assert out.parent.is_dir()
