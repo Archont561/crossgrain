@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+from pathlib import Path
+from typing import Annotated
+
 import typer
+
+from ..services.scaffold import init_workspace
 from ._app import app
 from .common import checked, workspace
-from pathlib import Path
-from ..services.scaffold import init_workspace
 
 
 @app.command()
@@ -30,9 +33,12 @@ def settings():
     typer.echo(workspace().effective_settings().model_dump_json(indent=2))
 
 
+_DEFAULT_INIT_PATH = Path(".")
+
+
 @app.command()
 @checked
-def init(path: Path = typer.Argument(Path("."))):
+def init(path: Annotated[Path, typer.Argument()] = _DEFAULT_INIT_PATH):
     """Create a minimal workspace manifest without overwriting files."""
     f = init_workspace(path)
     typer.echo(f"Created {f}")

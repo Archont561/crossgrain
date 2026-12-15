@@ -1,6 +1,7 @@
 import subprocess
-from typer.testing import CliRunner
+
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_cli_affected_git(demo, monkeypatch):

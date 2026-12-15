@@ -1,6 +1,7 @@
 """Run task DAGs using the process adapter and cache service."""
 
 from __future__ import annotations
+
 import concurrent.futures
 import json
 import os
@@ -10,10 +11,10 @@ from ..adapters.processes import run_shell, shell_quote
 from ..domain import Task, WorkspaceView
 from ..domain_utils import token
 from ..errors import CrossgrainError
-from .settings import effective_settings
 from .cache import CacheService
-from .planning import PlanningService
 from .graph import GraphService
+from .planning import PlanningService
+from .settings import effective_settings
 
 
 class TaskCommandInvoker:
@@ -50,6 +51,38 @@ class ExecutionService:
         self.workspace = workspace
         self.invoker = invoker or TaskCommandInvoker()
 
+    def _task_env(self, task, runtime_env: dict[str, str] | None) -> dict[str, str]:
+        """Build the process environment for one task invocation."""
+        ws = self.workspace
+        env = os.environ.copy()
+        env.update(task.env)
+        env.update(runtime_env or {})
+        for name, out in task.outputs.items():
+            env["CROSSGRAIN_OUTPUT_" + token(name)] = str(out["absolute"])
+        inputs = {}
+        for dep in task.deps:
+            for name, out in ws.tasks[dep].outputs.items():
+                value = str(out["absolute"])
+                env["CROSSGRAIN_INPUT_" + token(name)] = value
+                inputs[name] = {
+                    "path": value,
+                    "producer": dep,
+                    "role": out.get("role"),
+                    "format": out.get("format"),
+                }
+        env["CROSSGRAIN_INPUTS_JSON"] = json.dumps(inputs)
+        env["CROSSGRAIN_OUTPUTS_JSON"] = json.dumps(
+            {
+                name: {
+                    "path": str(out["absolute"]),
+                    "role": out.get("role"),
+                    "format": out.get("format"),
+                }
+                for name, out in task.outputs.items()
+            }
+        )
+        return env
+
     def run(
         self,
         selected: list[str],
@@ -83,38 +116,7 @@ class ExecutionService:
 
         def run_task(t, ticket):
             k = t.key
-            env = os.environ.copy()
-            env.update(t.env)
-            env.update(runtime_env or {})
-            for n, o in t.outputs.items():
-                value = str(o["absolute"])
-                suffix = token(n)
-                env["CROSSGRAIN_OUTPUT_" + suffix] = value
-            inputs = {}
-            for d in t.deps:
-                for n, o in ws.tasks[d].outputs.items():
-                    value = str(o["absolute"])
-                    suffix = token(n)
-                    env["CROSSGRAIN_INPUT_" + suffix] = value
-                    inputs[n] = {
-                        "path": str(o["absolute"]),
-                        "producer": d,
-                        "role": o.get("role"),
-                        "format": o.get("format"),
-                    }
-            inputs_json = json.dumps(inputs)
-            outputs_json = json.dumps(
-                {
-                    n: {
-                        "path": str(o["absolute"]),
-                        "role": o.get("role"),
-                        "format": o.get("format"),
-                    }
-                    for n, o in t.outputs.items()
-                }
-            )
-            env["CROSSGRAIN_INPUTS_JSON"] = inputs_json
-            env["CROSSGRAIN_OUTPUTS_JSON"] = outputs_json
+            env = self._task_env(t, runtime_env)
             say(f"run     {k}")
             command = self.invoker.command_for(t)
             code = self.invoker.run(command, cwd=t.cwd, env=env)
@@ -173,8 +175,8 @@ class ExecutionService:
                         k = running.pop(f)
                         try:
                             states[k] = "success" if f.result() else "failed"
-                        except Exception as e:
-                            say(f"failed  {k}: {e}")
+                        except Exception as e:  # noqa: BLE001
+                            say(f"failed  {k}: {type(e).__name__}: {e}")
                             states[k] = "failed"
                 elif pending:
                     raise CrossgrainError("scheduler stalled")

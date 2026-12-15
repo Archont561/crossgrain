@@ -1,9 +1,9 @@
 """Verify complete-tree shell discovery and CI's actual ShellCheck invocation."""
 
-from pathlib import Path
-import runpy
 import importlib
+import runpy
 import subprocess
+from pathlib import Path
 
 ROOT = next(
     p
@@ -55,6 +55,7 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
 
 def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
     import sys
+
     import pytest
 
     if sys.platform == "win32":
@@ -74,6 +75,7 @@ def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
 
 def test_full_tree_rejects_shell_script_symlink(tmp_path, monkeypatch):
     import sys
+
     import pytest
 
     if sys.platform == "win32":

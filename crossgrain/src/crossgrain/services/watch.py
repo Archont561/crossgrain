@@ -333,6 +333,32 @@ class WatchService:
                 )
             return None
 
+    def _reconcile_interval_for(self, backend: str, config: Any) -> float:
+        """Return the reconciliation interval for the selected backend."""
+        if self._reconcile_interval is not None:
+            return self._reconcile_interval
+        if backend == "hybrid":
+            return max(float(config.watch_interval), 1.0)
+        # native: rely on OS events; overflow still forces rerun.
+        return float("inf")
+
+    def _rerun(
+        self,
+        workspace: WorkspaceView,
+        selector: str,
+        tags: list[str] | None,
+        config: Any,
+        fresh: bool,
+    ) -> tuple[bool, dict[str, str]]:
+        ok = self._run_selected(workspace, selector, tags, config, fresh)
+        return ok, self.snapshot(workspace, selector, tags)
+
+    @staticmethod
+    def _overflow_warning(changed: bool) -> str:
+        if changed:
+            return "watch: event overflow; running conservative rerun."
+        return "watch: event overflow or watcher loss; running conservative rerun."
+
     def _watch_events(
         self,
         workspace: WorkspaceView,
@@ -354,13 +380,7 @@ class WatchService:
         previous = self.snapshot(workspace, selector, tags)
         ok = initial_ok
         backoff = _MIN_BACKOFF_SECONDS
-        reconcile_interval = self._reconcile_interval
-        if reconcile_interval is None:
-            if backend == "hybrid":
-                reconcile_interval = max(float(config.watch_interval), 1.0)
-            else:
-                # native: rely on OS events; overflow still forces rerun.
-                reconcile_interval = float("inf")
+        reconcile_interval = self._reconcile_interval_for(backend, config)
         last_reconcile = self._now()
         pending: list[WatchEvent] = []
         try:
@@ -370,7 +390,6 @@ class WatchService:
 
                 now = self._now()
                 should_reconcile = (now - last_reconcile) >= reconcile_interval
-                # Coalesce a short burst before acting.
                 if pending and not should_reconcile:
                     self.sleep(self._debounce_seconds)
                     pending.extend(_drain_events(source))
@@ -387,30 +406,14 @@ class WatchService:
                     changed = current != previous
                     overflow = decision["overflow"]
 
-                    if overflow and not changed:
-                        # Lost precision but fingerprints look identical now;
-                        # force a conservative rerun of the selected scope.
-                        self.warn(
-                            "watch: event overflow or watcher loss; "
-                            "running conservative rerun."
-                        )
-                        self.emit("Change detected; rerunning.")
-                        workspace, config = updated, new_config
-                        ok = self._run_selected(
-                            workspace, selector, tags, config, fresh
-                        )
-                        previous = self.snapshot(workspace, selector, tags)
-                    elif changed or overflow:
+                    if overflow or changed:
                         if overflow:
-                            self.warn(
-                                "watch: event overflow; running conservative rerun."
-                            )
+                            self.warn(self._overflow_warning(changed))
                         self.emit("Change detected; rerunning.")
                         workspace, config = updated, new_config
-                        ok = self._run_selected(
+                        ok, previous = self._rerun(
                             workspace, selector, tags, config, fresh
                         )
-                        previous = self.snapshot(workspace, selector, tags)
                     else:
                         # Event noise (ignored path, duplicate, or non-input change).
                         config = new_config

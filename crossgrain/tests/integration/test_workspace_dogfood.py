@@ -4,10 +4,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from typer.testing import CliRunner
 from crossgrain.cli import app
 from crossgrain.services.planning import PlanningService
 from crossgrain.services.workspace import Workspace, WorkspaceService
+from typer.testing import CliRunner
 
 PROJECT = next(
     p
@@ -123,6 +123,7 @@ def test_dogfood_cli_validate_and_plan_are_nonrecursive(monkeypatch):
 def test_dogfood_module_entrypoint():
     process = subprocess.run(
         [sys.executable, "-m", "crossgrain", "plan", "check"],
+        check=False,
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -195,7 +196,7 @@ def test_watch_tracks_shared_script_utility_package(tmp_path):
 def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
     tmp_path, monkeypatch
 ):
-    import crossgrain.services.execution as execution
+    from crossgrain.services import execution
 
     project = workspace_copy(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -260,7 +261,7 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
 
 
 def test_dogfood_check_failure_blocks_test_and_aggregate(tmp_path, monkeypatch):
-    import crossgrain.services.execution as execution
+    from crossgrain.services import execution
 
     workspace_copy(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -333,7 +334,7 @@ def test_documentation_scaffold_is_separate_and_planned():
 
 
 def test_dogfood_policy_failure_blocks_check(tmp_path, monkeypatch):
-    import crossgrain.services.execution as execution
+    from crossgrain.services import execution
 
     workspace_copy(tmp_path)
     monkeypatch.chdir(tmp_path)

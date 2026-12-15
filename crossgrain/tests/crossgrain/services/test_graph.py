@@ -2,12 +2,14 @@
 
 from pathlib import Path
 from types import SimpleNamespace
+
 import pytest
-from hypothesis import given, strategies as st
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.graph import GraphService
 from crossgrain.services.planning import PlanningService
 from crossgrain.services.workspace import WorkspaceService
+from hypothesis import given
+from hypothesis import strategies as st
 
 ROOT = next(
     p

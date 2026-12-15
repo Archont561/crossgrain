@@ -2,6 +2,7 @@
 
 import fnmatch
 import os
+
 from ..domain import WorkspaceView
 from .graph import GraphService
 

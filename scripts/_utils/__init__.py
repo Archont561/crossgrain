@@ -11,8 +11,10 @@ from .lint import (
     lint_commands,
     lint_paths,
     markdown_files,
-    run_checks as run_checks,  # noqa: F401
     shell_scripts,
+)
+from .lint import (
+    run_checks as run_checks,
 )
 
 __all__ = [
@@ -20,7 +22,6 @@ __all__ = [
     "SKIP_DIRECTORIES",
     "changed_paths",
     "checked_output",
-    "validate_against_schema",
     "is_docs_only",
     "is_shell_script",
     "link_command",
@@ -31,4 +32,5 @@ __all__ = [
     "shell_scripts",
     "staged_link_target_changes",
     "staged_paths",
+    "validate_against_schema",
 ]

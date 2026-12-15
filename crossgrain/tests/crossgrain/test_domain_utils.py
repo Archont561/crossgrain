@@ -1,14 +1,14 @@
 """Properties of shared naming and workspace-boundary helpers."""
 
-from pathlib import Path
 import string
 import tempfile
+from pathlib import Path
 
-from hypothesis import example, given, strategies as st
 import pytest
-
 from crossgrain.domain_utils import safe_path, string_list, token
 from crossgrain.errors import CrossgrainError
+from hypothesis import example, given
+from hypothesis import strategies as st
 
 
 @given(st.text())

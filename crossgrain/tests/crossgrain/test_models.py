@@ -2,12 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
-from hypothesis import example, given, strategies as st
-from pydantic import ValidationError
-from typer.testing import CliRunner
-
 from crossgrain.cli import app
-from crossgrain.core import Workspace, CrossgrainError
+from crossgrain.core import CrossgrainError, Workspace
 from crossgrain.models import (
     ArtifactDefinition,
     ArtifactInstance,
@@ -25,6 +21,10 @@ from crossgrain.models import (
     WorkspaceManifest,
     WorkspaceOntology,
 )
+from hypothesis import example, given
+from hypothesis import strategies as st
+from pydantic import ValidationError
+from typer.testing import CliRunner
 
 ROOT = next(
     p

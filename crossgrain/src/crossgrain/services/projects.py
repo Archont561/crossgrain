@@ -1,6 +1,7 @@
 """Project queries on a validated workspace snapshot."""
 
 from pydantic import BaseModel
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from ..models import ProjectMetadata, ProjectNode

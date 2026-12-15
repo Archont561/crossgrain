@@ -1,5 +1,5 @@
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_report_fails_on_missing_artifact_then_summarizes(

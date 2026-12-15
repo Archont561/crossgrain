@@ -1,10 +1,9 @@
 import pytest
-from typer.testing import CliRunner
-
 from crossgrain.cli import app
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.documentation import DocumentationService
 from crossgrain.services.workspace import Workspace
+from typer.testing import CliRunner
 
 
 def run(*args):

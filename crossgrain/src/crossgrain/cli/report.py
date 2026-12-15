@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import typer
+
+from ..services.reports import ReportService
 from ._app import app
 from .common import checked, workspace
-from ..services.reports import ReportService
 
 
 @app.command()

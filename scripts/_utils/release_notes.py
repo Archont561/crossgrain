@@ -1,13 +1,12 @@
 """Validate release context and generate repository release notes."""
 
-from pathlib import Path
 import re
 import subprocess
 import tomllib
-
-from pydantic import ValidationError
+from pathlib import Path
 
 from crossgrain.task_context import TaskContext, TaskContextError
+from pydantic import ValidationError
 
 from .environment import ReleaseNotesEnvironment
 from .git import git

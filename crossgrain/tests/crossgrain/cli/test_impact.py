@@ -1,6 +1,7 @@
 import json
-from typer.testing import CliRunner
+
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def test_impact_json_uses_changed_paths_and_project_reasons(

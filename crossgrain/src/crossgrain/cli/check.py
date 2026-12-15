@@ -1,10 +1,12 @@
 """Checks are named aliases for explicitly configured root tasks."""
 
 from __future__ import annotations
+
 import typer
+
+from ..services.checks import CheckService
 from ._app import app
 from .common import checked, workspace
-from ..services.checks import CheckService
 
 check_app = typer.Typer(
     invoke_without_command=True, help="Run explicitly configured workspace check tasks."

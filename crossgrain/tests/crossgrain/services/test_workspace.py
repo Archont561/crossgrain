@@ -1,5 +1,5 @@
 import pytest
-from crossgrain.core import Workspace, CrossgrainError
+from crossgrain.core import CrossgrainError, Workspace
 
 
 def test_task_cycle(demo):

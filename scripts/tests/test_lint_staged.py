@@ -1,10 +1,10 @@
 """Exercise the actual staged-content lint gate in isolated Git repositories."""
 
-from pathlib import Path
 import os
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -31,6 +31,7 @@ def lint(root):
     env = {**os.environ, "PYTHONUTF8": "1"}
     return subprocess.run(
         [sys.executable, str(ROOT / "scripts/lint_staged.py")],
+        check=False,
         cwd=root,
         capture_output=True,
         text=True,

@@ -1,16 +1,16 @@
 import json
-from pathlib import Path
 import shutil
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
+import crossgrain.cli.tasks as cli_tasks
 import pytest
+from crossgrain.core import CrossgrainError, Workspace, run
+from crossgrain.settings import ManifestSettings, resolve_settings
 from pydantic import ValidationError
 from typer.testing import CliRunner
 
-import crossgrain.cli as cli
-import crossgrain.cli.tasks as cli_tasks
-from crossgrain.core import CrossgrainError, Workspace, run
-from crossgrain.settings import ManifestSettings, resolve_settings
+from crossgrain import cli
 
 DEMO = (
     next(

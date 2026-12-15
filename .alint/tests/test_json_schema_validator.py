@@ -1,8 +1,8 @@
 """Exercise the repository's standalone JSON Schema meta-validator."""
 
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = next(
     path
@@ -15,6 +15,7 @@ VALIDATOR = ROOT / "scripts/validate_json_schemas.py"
 def test_validator_accepts_repository_schemas():
     result = subprocess.run(
         [sys.executable, str(VALIDATOR)],
+        check=False,
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -31,6 +32,7 @@ def test_validator_rejects_invalid_schema_definitions(tmp_path):
     )
     result = subprocess.run(
         [sys.executable, str(VALIDATOR), str(tmp_path)],
+        check=False,
         cwd=ROOT,
         capture_output=True,
         text=True,

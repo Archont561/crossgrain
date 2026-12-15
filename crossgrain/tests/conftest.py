@@ -21,8 +21,8 @@ format = "junit"
 @pytest.fixture
 def demo(tmp_path):
     """Copy the runnable demo so tests can mutate it without touching examples."""
-    from pathlib import Path
     import shutil
+    from pathlib import Path
 
     project = next(
         p

@@ -1,11 +1,11 @@
 import tomllib
 
 import pytest
-from typer.testing import CliRunner
 from crossgrain.cli import app
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.project_mutation import ProjectMutationService
 from crossgrain.services.workspace import Workspace
+from typer.testing import CliRunner
 
 
 def invoke(*args):

@@ -1,15 +1,15 @@
-from pathlib import Path
 import os
 import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 import pytest
-from hypothesis import given, settings, strategies as st
-
 from crossgrain.core import Workspace, fingerprint
 from crossgrain.services.cache import CacheService
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 
 def test_source_deletion_changes_fingerprint(demo):

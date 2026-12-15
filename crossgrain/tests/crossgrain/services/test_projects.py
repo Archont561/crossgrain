@@ -1,6 +1,7 @@
 """Exercise reusable services on Crossgrain's own workspace."""
 
 from pathlib import Path
+
 import pytest
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.artifacts import ArtifactService

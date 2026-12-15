@@ -1,11 +1,14 @@
 """Inspect declared artifacts without executing tasks."""
 
 from __future__ import annotations
+
 import json
+
 import typer
+
+from ..services.artifacts import ArtifactService
 from ._app import app
 from .common import checked, workspace
-from ..services.artifacts import ArtifactService
 
 artifact_app = typer.Typer(
     no_args_is_help=True, help="Inspect declared task outputs; no freshness is implied."

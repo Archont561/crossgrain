@@ -1,8 +1,8 @@
 import json
 import subprocess
 
-from typer.testing import CliRunner
 from crossgrain.cli import app
+from typer.testing import CliRunner
 
 
 def invoke(*args):

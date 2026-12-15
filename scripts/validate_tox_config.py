@@ -1,9 +1,9 @@
 """Validate the repository's tox.ini against its targeted JSON Schema."""
 
 import configparser
+import sys
 from importlib import import_module
 from json import JSONDecodeError
-import sys
 from pathlib import Path
 
 from jsonschema.exceptions import ValidationError

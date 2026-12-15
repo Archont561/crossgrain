@@ -1,13 +1,17 @@
 """Project inspection and safe, validated project management."""
 
 from __future__ import annotations
+
 import json
 from pathlib import Path
+from typing import Annotated
+
 import typer
+
+from ..services.project_mutation import ProjectMutationService
+from ..services.projects import ProjectService
 from ._app import app
 from .common import checked, workspace
-from ..services.projects import ProjectService
-from ..services.project_mutation import ProjectMutationService
 
 project_app = typer.Typer(
     no_args_is_help=True, help="Inspect and manage workspace projects."
@@ -74,13 +78,16 @@ def _finish(plan, dry_run: bool):
 @checked
 def create_project(
     name: str,
-    template: str = typer.Option(..., "--template", help="Explicit template: minimal."),
-    path: Path | None = typer.Option(
-        None, "--path", help="Project path relative to workspace root."
-    ),
-    kind: str | None = typer.Option(None, "--kind"),
-    language: str | None = typer.Option(None, "--language"),
-    dry_run: bool = typer.Option(False, "--dry-run"),
+    template: Annotated[
+        str, typer.Option("--template", help="Explicit template: minimal.")
+    ],
+    path: Annotated[
+        Path | None,
+        typer.Option("--path", help="Project path relative to workspace root."),
+    ] = None,
+    kind: Annotated[str | None, typer.Option("--kind")] = None,
+    language: Annotated[str | None, typer.Option("--language")] = None,
+    dry_run: Annotated[bool, typer.Option("--dry-run")] = False,
 ):
     """Create and register a project from the minimal manifest-only template."""
     _finish(

@@ -1,6 +1,7 @@
 """The real workspace for read-only CLI inspection tests."""
 
 from pathlib import Path
+
 import pytest
 
 

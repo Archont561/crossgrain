@@ -2,7 +2,9 @@
 
 from functools import wraps
 from pathlib import Path
+
 import typer
+
 from ..errors import CrossgrainError
 from ..services.workspace import Workspace, WorkspaceService
 

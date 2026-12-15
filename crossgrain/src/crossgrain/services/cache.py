@@ -4,17 +4,17 @@ This cache is intentionally local and non-hermetic. See the tasks documentation
 for the completeness contract and the `cache = false` escape hatch.
 """
 
-from contextlib import contextmanager
-from dataclasses import dataclass
 import errno
 import glob
 import hashlib
 import json
 import os
-from pathlib import Path
 import tempfile
 import time
-from typing import Iterator
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
 
 from ..domain import Task, WorkspaceView
 from ..errors import CrossgrainError

@@ -1,7 +1,7 @@
 """Select initial tasks; prerequisites are planned separately."""
 
-from dataclasses import dataclass
 import fnmatch
+from dataclasses import dataclass
 from typing import Protocol
 
 from ..domain import WorkspaceView

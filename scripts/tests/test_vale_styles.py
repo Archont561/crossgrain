@@ -1,9 +1,9 @@
 """Exercise vendored Vale styles, scope, and severity without network access."""
 
 import json
-from pathlib import Path
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -26,6 +26,7 @@ def vale_tree(tmp_path):
 def vale(root, path, *args):
     return subprocess.run(
         ["vale", "--output=JSON", *args, str(path.relative_to(root))],
+        check=False,
         cwd=root,
         capture_output=True,
         text=True,
@@ -96,6 +97,7 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
     doc.write_text("# Example\n\nThis works well.\n", newline="\n")
     result = subprocess.run(
         ["crossgrain", "run", "docs:prose"],
+        check=False,
         cwd=vale_tree,
         capture_output=True,
         text=True,
@@ -107,6 +109,7 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
     doc.write_text("# Example\n\nThis works!\n", newline="\n")
     failed = subprocess.run(
         ["crossgrain", "run", "docs:prose"],
+        check=False,
         cwd=vale_tree,
         capture_output=True,
         text=True,

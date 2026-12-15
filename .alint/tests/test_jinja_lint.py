@@ -1,7 +1,7 @@
 """Keep the Jinja template lint gate in the workspace check task."""
 
-from pathlib import Path
 import tomllib
+from pathlib import Path
 
 ROOT = next(
     path

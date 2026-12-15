@@ -169,9 +169,10 @@ require-env="docs"
 
 def test_pixi_requirement_cli_hint_and_ontology(tmp_path, monkeypatch):
     import json
-    from typer.testing import CliRunner
+
     from crossgrain.cli import app
     from crossgrain.models import WorkspaceOntology
+    from typer.testing import CliRunner
 
     (tmp_path / "crossgrain.toml").write_text("""[workspace]
 projects=[]

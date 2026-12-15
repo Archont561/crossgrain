@@ -31,7 +31,7 @@ def staged_link_target_changes() -> list[str]:
         status = fields[index].decode("ascii")
         index += 1
         count = 2 if status.startswith("R") else 1
-        if not (status.startswith("D") or status.startswith("R")):
+        if not status.startswith(("D", "R")):
             raise ValueError(f"Unexpected staged path status: {status!r}")
         if index + count > len(fields):
             raise ValueError("Incomplete staged deletion/rename record")

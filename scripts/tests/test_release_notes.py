@@ -1,11 +1,11 @@
 """Release-ref safety using a real temporary Git repository and a stubbed convco."""
 
-from pathlib import Path
 import json
 import os
 import runpy
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
