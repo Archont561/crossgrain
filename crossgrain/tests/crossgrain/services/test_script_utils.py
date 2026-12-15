@@ -249,11 +249,21 @@ def test_python_helper_delegates_to_task_context_contract(tmp_path, monkeypatch)
     TaskContextNotAvailable = namespace["TaskContextNotAvailable"]
     TaskArtifactNotFound = namespace["TaskArtifactNotFound"]
 
+    out_path = tmp_path / "out" / "report.json"
     env = {
-        "CROSSGRAIN_INPUTS_JSON": '{"dist":{"path":"/tmp/dist.whl","producer":"pkg:build","role":"dist","format":"wheel"}}',
-        "CROSSGRAIN_OUTPUTS_JSON": '{"report":{"path":"'
-        + str(tmp_path / "out" / "report.json")
-        + '","role":"report","format":"json"}}',
+        "CROSSGRAIN_INPUTS_JSON": json.dumps(
+            {
+                "dist": {
+                    "path": "/tmp/dist.whl",
+                    "producer": "pkg:build",
+                    "role": "dist",
+                    "format": "wheel",
+                }
+            }
+        ),
+        "CROSSGRAIN_OUTPUTS_JSON": json.dumps(
+            {"report": {"path": str(out_path), "role": "report", "format": "json"}}
+        ),
     }
     monkeypatch.setenv("CROSSGRAIN_INPUTS_JSON", env["CROSSGRAIN_INPUTS_JSON"])
     monkeypatch.setenv("CROSSGRAIN_OUTPUTS_JSON", env["CROSSGRAIN_OUTPUTS_JSON"])
