@@ -24,7 +24,7 @@ Provide Python task scripts a small required-environment-variable helper aligned
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Implement the documented Python helper with injectable environment mapping and deterministic behavior for missing, empty, and present values.
+- [ ] #1 Implement the documented Python helper with a supplied environment mapping and deterministic behavior for missing, empty, and present values.
 - [ ] #2 Raise a typed/actionable error that names the missing variable but never includes its value or dumps unrelated environment state.
 - [ ] #3 Expose the helper through the appropriate public/generated Python API and align its contract with `cg_require_env` without breaking existing generated helpers.
 - [ ] #4 Add unit and task-script integration tests; document standalone use and the no-secret-leak behavior.

@@ -58,6 +58,32 @@ def commit(root, message):
     return git(root, "rev-parse", "HEAD")
 
 
+def test_changed_lint_skips_skills_pinned_by_lockfile(
+    change_module, tmp_path, monkeypatch, capsys
+):
+    import _utils.changes as changes
+
+    captured = {}
+
+    def fake_lint_paths(paths, **kwargs):
+        captured["paths"] = paths
+        captured["kwargs"] = kwargs
+        return 0
+
+    monkeypatch.setattr(changes, "lint_paths", fake_lint_paths)
+    paths = [
+        ".agents/skills/tdd/SKILL.md",
+        "backlog/tasks/task-example.md",
+    ]
+    assert changes.lint_changed_files(tmp_path, paths, False) == 0
+    assert captured["paths"] == ["backlog/tasks/task-example.md"]
+    assert captured["kwargs"] == {"root": tmp_path, "label": "changed"}
+    assert (
+        "Skipping style lint for 1 files pinned by skills-lock.json."
+        in capsys.readouterr().out
+    )
+
+
 def test_pull_request_and_push_identify_docs_only(change_module, repository):
     base = git(repository, "rev-parse", "HEAD")
     document = repository / "docs/content/docs/guide with spaces.mdx"

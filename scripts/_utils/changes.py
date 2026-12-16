@@ -73,11 +73,18 @@ def lint_changed_files(root: Path, paths: list[str] | None, docs_only: bool) -> 
             cwd=root,
             check=False,
         ).returncode
+    skill_paths = [path for path in paths if path.startswith(".agents/skills/")]
+    maintained_paths = [path for path in paths if path not in skill_paths]
+    if skill_paths:
+        print(
+            f"Skipping style lint for {len(skill_paths)} files pinned by skills-lock.json.",
+            flush=True,
+        )
     print(
-        f"Linting {len(paths)} changed paths; docs-only={str(docs_only).lower()}",
+        f"Linting {len(maintained_paths)} changed paths; docs-only={str(docs_only).lower()}",
         flush=True,
     )
-    return lint_paths(paths, root=root, label="changed")
+    return lint_paths(maintained_paths, root=root, label="changed")
 
 
 def write_docs_only(output: Path | None, docs_only: bool) -> None:
