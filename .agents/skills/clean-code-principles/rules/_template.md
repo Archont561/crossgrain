@@ -25,7 +25,6 @@ related: [{rule-id-1}, {rule-id-2}, {rule-id-3}]
 ```
 
 **Why This Is Wrong:**
-
 - {Consequence 1}
 - {Consequence 2}
 - {Consequence 3}
@@ -142,19 +141,15 @@ How this principle affects testing:
 ## Language-Specific Notes (Optional)
 
 ### TypeScript/JavaScript
-
 {Language-specific considerations}
 
 ### Python
-
 {Language-specific considerations}
 
 ### Java
-
 {Language-specific considerations}
 
 ### Go
-
 {Language-specific considerations}
 
 ---

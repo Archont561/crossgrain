@@ -1,6 +1,6 @@
 [workspace]
 name = "crossgrain"
-version = "0.1.0"
+version = "0.2.0"
 conda-pypi-map = false
 channels = ["conda-forge", "https://prefix.dev/archont561/archont561", "https://prefix.dev/github-releases"]
 platforms = ["linux-64", "osx-arm64", "win-64"]

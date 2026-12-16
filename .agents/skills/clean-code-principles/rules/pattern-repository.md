@@ -57,7 +57,6 @@ class OrderService {
 ```
 
 **Problems:**
-
 - Business logic mixed with SQL
 - Hard to test without real database
 - Changing database requires rewriting service
