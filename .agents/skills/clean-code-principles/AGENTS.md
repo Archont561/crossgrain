@@ -16,7 +16,6 @@ The clean-code-principles skill offers language-agnostic software design princip
 ## When to Use This Skill
 
 Activate this skill when:
-
 - Reviewing code architecture or design
 - Refactoring existing code
 - Making design decisions
@@ -28,7 +27,6 @@ Activate this skill when:
 ## Trigger Phrases
 
 The skill activates on:
-
 - "review architecture"
 - "check code quality"
 - "SOLID principles"
@@ -42,7 +40,7 @@ The skill activates on:
 
 ## Skill Structure
 
-```text
+```
 clean-code-principles/
 ├── SKILL.md              # Main skill definition
 ├── AGENTS.md             # This file - agent documentation
@@ -59,11 +57,9 @@ clean-code-principles/
 ## Rule Categories
 
 ### 1. SOLID Principles (CRITICAL - 10 rules)
-
 **Prefix:** `solid-`
 
 Five fundamental object-oriented design principles:
-
 - **S**ingle Responsibility: `solid-srp-class`, `solid-srp-function`
 - **O**pen/Closed: `solid-ocp-extension`, `solid-ocp-abstraction`
 - **L**iskov Substitution: `solid-lsp-contracts`, `solid-lsp-preconditions`
@@ -73,11 +69,9 @@ Five fundamental object-oriented design principles:
 **Use when:** Designing architecture, planning refactoring, discussing system design
 
 ### 2. Core Principles (CRITICAL - 12 rules)
-
 **Prefix:** `core-`
 
 Fundamental coding practices:
-
 - **DRY** (Don't Repeat Yourself): 3 rules
 - **KISS** (Keep It Simple): 2 rules
 - **YAGNI** (You Aren't Gonna Need It): 2 rules
@@ -86,17 +80,14 @@ Fundamental coding practices:
 **Use when:** Daily coding, code reviews, addressing duplication or complexity
 
 ### 3. Design Patterns (HIGH - 1 rule)
-
 **Prefix:** `pattern-`
 
 Common solutions to recurring problems:
-
 - Repository Pattern (data access abstraction)
 
 **Use when:** Solving architectural problems, abstracting infrastructure concerns
 
 ### 4-7. Future Categories
-
 - **Code Organization** (`org-`): Module structure, boundaries
 - **Naming & Readability** (`name-`): Identifier naming conventions
 - **Functions & Methods** (`func-`): Function-level best practices
@@ -107,20 +98,17 @@ Common solutions to recurring problems:
 ### Accessing Rules
 
 1. **By ID:** Reference specific rules using their ID
-
-   ```text
+   ```
    Check against solid-srp-class and core-dry
    ```
 
 2. **By Category:** Apply all rules in a category
-
-   ```text
+   ```
    Review this class against SOLID principles
    ```
 
 3. **By Scenario:** Choose relevant rules for the context
-
-   ```text
+   ```
    This has duplicated validation logic - check DRY rules
    ```
 
@@ -159,13 +147,12 @@ related: [{related-rule-ids}]
 
 When identifying violations, use:
 
-```text
+```
 file:line - [rule-id] Description of issue
 ```
 
 Example:
-
-```text
+```
 src/services/UserService.ts:15 - [solid-srp-class] Class handles validation, persistence, and notifications
 src/utils/helpers.ts:42 - [core-dry] Email validation duplicated from validators/email.ts
 src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for simple use case
@@ -178,7 +165,6 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 **Goal:** Assess overall system design
 
 **Approach:**
-
 1. Start with SOLID principles (highest impact)
 2. Identify violations of SRP, DIP, OCP
 3. Check for proper separation of concerns
@@ -192,7 +178,6 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 **Goal:** Find code quality issues in specific files
 
 **Approach:**
-
 1. Scan for duplication (DRY rules)
 2. Check complexity (KISS rules)
 3. Look for overengineering (YAGNI rules)
@@ -206,7 +191,6 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 **Goal:** Provide actionable refactoring steps
 
 **Approach:**
-
 1. Identify the primary issue (which rule violated)
 2. Reference the good example from that rule
 3. Suggest specific refactoring steps
@@ -220,7 +204,6 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 **Goal:** Help choose between design alternatives
 
 **Approach:**
-
 1. Analyze each option against relevant principles
 2. Consider YAGNI (simplest solution first)
 3. Evaluate against SOLID principles
@@ -234,7 +217,6 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 **Goal:** Suggest appropriate design patterns
 
 **Approach:**
-
 1. Identify the problem being solved
 2. Check if any patterns apply
 3. Verify pattern aligns with SOLID principles
@@ -245,8 +227,7 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 
 ## Best Practices for Agents
 
-### Do
-
+### Do:
 - Start with CRITICAL rules (SOLID, Core)
 - Provide specific line numbers when possible
 - Reference rule IDs in all findings
@@ -257,8 +238,7 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 - Show code examples from the rules
 - Mention related rules that apply together
 
-### Don't
-
+### Don't:
 - Don't cite every minor violation
 - Don't recommend patterns without clear need (YAGNI)
 - Don't ignore context (some violations may be acceptable)
@@ -270,7 +250,6 @@ src/models/Order.ts:28 - [core-kiss-simplicity] Overly complex abstraction for s
 ### Prioritization
 
 When multiple issues exist:
-
 1. **CRITICAL - SOLID violations:** Architecture-level problems
 2. **CRITICAL - Core violations:** Duplication, complexity, overengineering
 3. **HIGH - Pattern opportunities:** Where patterns genuinely help
@@ -284,15 +263,13 @@ When multiple issues exist:
 **User:** "Review the architecture of this OrderService class"
 
 **Agent Approach:**
-
 1. Check class responsibilities against `solid-srp-class`
 2. Evaluate dependencies against `solid-dip-injection`
 3. Look for data access against `pattern-repository`
 4. Check for proper separation against `core-separation-concerns`
 
 **Agent Output:**
-
-```text
+```
 Architecture Review - OrderService
 
 CRITICAL Issues:
@@ -323,14 +300,12 @@ See: solid-srp-class.md, solid-dip-injection.md, pattern-repository.md
 **User:** "Check this validation function for code quality issues"
 
 **Agent Approach:**
-
 1. Check for duplication (`core-dry`)
 2. Check complexity (`core-kiss-simplicity`)
 3. Check function responsibility (`solid-srp-function`)
 
 **Agent Output:**
-
-```text
+```
 Code Quality Issues:
 
 utils/validation.ts:
@@ -351,14 +326,12 @@ See: core-dry.md, core-dry-extraction.md, solid-srp-function.md
 **User:** "Should I use inheritance or composition for this User/Admin relationship?"
 
 **Agent Approach:**
-
 1. Apply `core-composition` principle
 2. Check LSP implications (`solid-lsp-contracts`)
 3. Consider YAGNI (`core-yagni-abstractions`)
 
 **Agent Output:**
-
-```text
+```
 Recommendation: Use Composition
 
 Analysis:
@@ -386,8 +359,7 @@ class User {
 ```
 
 See: core-composition.md, solid-lsp-contracts.md
-
-```text
+```
 
 ## Integration with Other Skills
 

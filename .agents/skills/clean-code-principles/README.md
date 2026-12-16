@@ -15,37 +15,29 @@ Language-agnostic guidelines covering SOLID principles, core coding principles (
 ## Categories (23 rules implemented)
 
 ### 1. SOLID Principles (Critical) — 10 rules
-
 Five fundamental object-oriented design principles: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
 
 ### 2. Core Principles (Critical) — 12 rules
-
 DRY (3 rules), KISS (2 rules), YAGNI (2 rules), Separation of Concerns, Composition over Inheritance, Law of Demeter, Fail Fast, Encapsulation.
 
 ### 3. Design Patterns (High) — 1 rule
-
 Repository pattern for data access abstraction.
 
 ### 4. Code Organization (High) — planned
-
 Feature folders, module boundaries, layered architecture, package cohesion, circular dependency prevention.
 
 ### 5. Naming & Readability (Medium) — planned
-
 Meaningful names, consistent conventions, no magic numbers, domain language.
 
 ### 6. Functions & Methods (Medium) — planned
-
 Small functions, single purpose, limited parameters, pure functions, command-query separation.
 
 ### 7. Comments & Documentation (Low) — planned
-
 Self-documenting code, explain why not what, avoid noise, document public APIs.
 
 ## Usage
 
 Ask Claude to:
-
 - "Review architecture" — triggers SOLID + Separation of Concerns analysis
 - "Check SOLID principles" — targeted SOLID review
 - "Check code quality" — DRY, KISS, YAGNI audit
@@ -55,7 +47,6 @@ Ask Claude to:
 ## Key Principles
 
 ### SOLID
-
 | Principle | Rule | Summary |
 |-----------|------|---------|
 | **S**ingle Responsibility | `solid-srp-class`, `solid-srp-function` | One reason to change |
@@ -76,13 +67,12 @@ Ask Claude to:
 
 When auditing code:
 
-```text
+```
 file:line - [rule-id] Description of issue
 ```
 
 Example:
-
-```text
+```
 src/services/UserService.ts:15 - [solid-srp-class] Class handles validation, persistence, and email
 src/utils/helpers.ts:42 - [core-dry] Email validation duplicated from validators/email.ts
 src/models/Order.ts:28 - [core-yagni-abstractions] Generic abstraction used in only one place

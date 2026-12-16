@@ -14,7 +14,6 @@ Fundamental software design principles, SOLID, design patterns, and clean code p
 ## When to Apply
 
 Reference these guidelines when:
-
 - Designing new features or systems
 - Reviewing code architecture
 - Refactoring existing code
@@ -164,13 +163,12 @@ if (user.age >= MINIMUM_AGE) { }
 
 When auditing code, output findings in this format:
 
-```text
+```
 file:line - [principle] Description of issue
 ```
 
 Example:
-
-```text
+```
 src/services/UserService.ts:15 - [solid-srp-class] Class handles validation, persistence, and notifications
 src/utils/helpers.ts:42 - [core-dry] Email validation duplicated from validators/email.ts
 src/models/Order.ts:28 - [core-kiss-readability] Variable 'x' should describe its purpose
@@ -180,7 +178,7 @@ src/models/Order.ts:28 - [core-kiss-readability] Variable 'x' should describe it
 
 Read individual rule files for detailed explanations:
 
-```text
+```
 rules/solid-srp-class.md
 rules/core-dry.md
 rules/pattern-repository.md
@@ -191,20 +189,17 @@ rules/pattern-repository.md
 This skill is built on established software engineering principles:
 
 ### Core Books
-
 - **Clean Code** by Robert C. Martin - Foundation for clean code practices
 - **Design Patterns** by Gang of Four - Classic design pattern catalog
 - **Refactoring** by Martin Fowler - Improving code structure
 - **The Pragmatic Programmer** by Hunt & Thomas - Practical wisdom
 
 ### Online Resources
-
 - [Refactoring Guru](https://refactoring.guru/) - Design patterns and code smells
 - [Martin Fowler's Refactoring Catalog](https://refactoring.com/catalog/) - Comprehensive refactoring techniques
 - [Uncle Bob's Clean Coder Blog](https://blog.cleancoder.com/) - Software craftsmanship articles
 
 ### Pattern Catalogs
-
 - [Refactoring Guru - Design Patterns](https://refactoring.guru/design-patterns)
 - [Martin Fowler - Enterprise Patterns](https://martinfowler.com/eaaCatalog/)
 
@@ -216,7 +211,7 @@ This skill is built on established software engineering principles:
 **Last Updated:** November 2026
 
 ### Rule Statistics
-
 - SOLID Principles: 10 rules
 - Core Principles: 12 rules
 - Design Patterns: 1 rule
+

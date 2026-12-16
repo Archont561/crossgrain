@@ -25,32 +25,26 @@ The five fundamental principles of object-oriented design that guide maintainabl
 ### Rules
 
 #### Single Responsibility Principle (SRP)
-
 - `solid-srp-class` - A class should have only one reason to change
 - `solid-srp-function` - A function should do one thing and do it well
 
 #### Open/Closed Principle (OCP)
-
 - `solid-ocp-extension` - Open for extension, closed for modification
 - `solid-ocp-abstraction` - Use abstractions to enable extension
 
 #### Liskov Substitution Principle (LSP)
-
 - `solid-lsp-contracts` - Subtypes must honor base type contracts
 - `solid-lsp-preconditions` - Cannot strengthen preconditions or weaken postconditions
 
 #### Interface Segregation Principle (ISP)
-
 - `solid-isp-clients` - Client-specific interfaces, not general-purpose
 - `solid-isp-interfaces` - Small, cohesive interfaces
 
 #### Dependency Inversion Principle (DIP)
-
 - `solid-dip-abstractions` - Depend on abstractions, not concretions
 - `solid-dip-injection` - Inject dependencies from outside
 
 **Key Concepts:**
-
 - Architectural soundness
 - Maintainability at scale
 - Testability through design
@@ -58,7 +52,6 @@ The five fundamental principles of object-oriented design that guide maintainabl
 - Reduced coupling
 
 **When to Apply:**
-
 - Designing new features or systems
 - Refactoring existing architecture
 - Addressing technical debt
@@ -78,23 +71,19 @@ Fundamental principles that apply to every line of code you write, regardless of
 ### Rules
 
 #### DRY (Don't Repeat Yourself)
-
 - `core-dry` - Every piece of knowledge should have a single representation
 - `core-dry-extraction` - Extract duplicated code into reusable functions
 - `core-dry-single-source` - Single source of truth for configuration and data
 
 #### KISS (Keep It Simple, Stupid)
-
 - `core-kiss-simplicity` - Choose the simplest solution that works
 - `core-kiss-readability` - Optimize for readability over cleverness
 
 #### YAGNI (You Aren't Gonna Need It)
-
 - `core-yagni-features` - Don't implement features before they're needed
 - `core-yagni-abstractions` - Don't create abstractions prematurely
 
 #### Other Core Principles
-
 - `core-separation-concerns` - Different concerns in different modules
 - `core-composition` - Favor composition over inheritance
 - `core-law-demeter` - Only talk to immediate friends
@@ -102,7 +91,6 @@ Fundamental principles that apply to every line of code you write, regardless of
 - `core-encapsulation` - Hide implementation details
 
 **Key Concepts:**
-
 - Code duplication elimination
 - Simplicity over complexity
 - Lean development
@@ -110,7 +98,6 @@ Fundamental principles that apply to every line of code you write, regardless of
 - Information hiding
 
 **When to Apply:**
-
 - Writing any new code
 - Code reviews
 - Refactoring sessions
@@ -134,7 +121,6 @@ Common design patterns that provide tested solutions to recurring software desig
 More patterns (factory, strategy, decorator, observer, adapter, facade) are planned and have no rule files yet.
 
 **Key Concepts:**
-
 - Proven solutions
 - Common vocabulary
 - Design reusability
@@ -142,7 +128,6 @@ More patterns (factory, strategy, decorator, observer, adapter, facade) are plan
 - Language-agnostic approaches
 
 **When to Apply:**
-
 - Solving common architectural problems
 - Improving code structure
 - Reducing coupling between components
@@ -168,7 +153,6 @@ Principles for organizing code into modules, packages, and directories for maint
 - `org-circular-dependencies` - Avoid circular imports
 
 **Key Concepts:**
-
 - Feature-based organization
 - Module boundaries
 - Layer separation
@@ -176,7 +160,6 @@ Principles for organizing code into modules, packages, and directories for maint
 - Discoverability
 
 **When to Apply:**
-
 - Starting new projects
 - Restructuring existing codebases
 - Scaling applications
@@ -202,7 +185,6 @@ Conventions and principles for naming variables, functions, classes, and other i
 - `name-domain-language` - Use ubiquitous domain language
 
 **Key Concepts:**
-
 - Intention revelation
 - Consistency
 - Searchability
@@ -210,7 +192,6 @@ Conventions and principles for naming variables, functions, classes, and other i
 - Avoid abbreviations
 
 **When to Apply:**
-
 - Creating new identifiers
 - Refactoring unclear names
 - Code reviews
@@ -236,7 +217,6 @@ Principles for writing clean, focused functions and methods.
 - `func-command-query` - Separate commands from queries
 
 **Key Concepts:**
-
 - Small functions
 - Single purpose
 - Few parameters
@@ -244,7 +224,6 @@ Principles for writing clean, focused functions and methods.
 - Predictable behavior
 
 **When to Apply:**
-
 - Writing new functions
 - Refactoring long methods
 - Improving testability
@@ -269,7 +248,6 @@ Guidelines for when and how to use comments and documentation effectively.
 - `doc-api-docs` - Document public APIs and interfaces
 
 **Key Concepts:**
-
 - Self-documenting code
 - Intent over implementation
 - Avoid redundancy
@@ -277,7 +255,6 @@ Guidelines for when and how to use comments and documentation effectively.
 - Living documentation
 
 **When to Apply:**
-
 - Complex business logic
 - Non-obvious algorithms
 - Public APIs
@@ -290,12 +267,11 @@ Guidelines for when and how to use comments and documentation effectively.
 
 All rules follow a consistent naming pattern:
 
-```text
+```
 {prefix}-{concept}-{specificity}
 ```
 
 Examples:
-
 - `solid-srp-class` - SOLID principle, SRP concept, class level
 - `core-dry-extraction` - Core principle, DRY concept, extraction technique
 - `pattern-repository` - Design pattern category, repository pattern
@@ -326,7 +302,6 @@ Examples:
 ## Cross-References
 
 Rules often relate to each other. The `related` field in each rule's frontmatter indicates:
-
 - Rules that commonly apply together
 - Rules that solve similar problems
 - Rules that complement each other
@@ -335,7 +310,6 @@ Rules often relate to each other. The `related` field in each rule's frontmatter
 ## Evolution
 
 This categorization will evolve as:
-
 - New rules are added
 - Patterns emerge from practice
 - Team feedback is incorporated
