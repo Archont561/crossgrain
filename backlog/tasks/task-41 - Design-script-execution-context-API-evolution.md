@@ -26,7 +26,7 @@ Design the next increment of Crossgrain's script-facing API without changing its
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Specify task identity and path fields useful to task scripts, including workspace-root and project-scoped tasks, and choose a backward-compatible transport usable from Python and POSIX shell.
-- [ ] #2 Define a Python `require_env`-style API with test injection and diagnostics that never reveal environment values; decide public module/helper placement and generated-helper versioning.
+- [ ] #2 Define a Python `require_env`-style API with a supplied test environment and diagnostics that never reveal environment values; decide public module/helper placement and generated-helper versioning.
 - [ ] #3 Specify API placement, compatibility, absent/malformed-context behavior, security boundaries, and migration/documentation requirements in doc-28.
 - [ ] #4 Keep subprocess wrappers and in-memory task-output transport out of scope; declared files remain the task-to-task boundary.
 - [ ] #5 Leave cross-language logging behavior to TASK-44; record any relevant context-identity constraints without committing to a logger.

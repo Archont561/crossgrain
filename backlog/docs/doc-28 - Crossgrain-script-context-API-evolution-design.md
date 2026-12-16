@@ -62,7 +62,7 @@ Crossgrain, paths with spaces, and malformed/absent context.
 ### Required environment helper
 
 The generated shell helper already has `cg_require_env`. Design a matching
-Python helper with an injectable environment mapping for tests. It should fail
+Python helper with an environment mapping supplied for tests. It should fail
 clearly when a variable is absent or empty, never include the variable's value
 in diagnostics, and avoid enumerating unrelated environment variables. Decide
 whether it belongs in `crossgrain.task_context`, a separate public script API
