@@ -9,7 +9,7 @@ pre-commit:
 commit-msg:
   jobs:
     - name: convco
-      run: "pixi run --locked crossgrain run lint-commit-message < {1}"
+      run: 'pixi run --locked crossgrain run lint-commit-message < "$(git rev-parse --git-path COMMIT_EDITMSG)"'
 
 pre-push:
   parallel: true

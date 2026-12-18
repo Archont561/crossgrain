@@ -618,10 +618,13 @@ def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):
     ), result.stdout + result.stderr
 
 
-def test_commit_hook_must_pipe_the_original_git_message_file(policy_tree):
+def test_commit_hook_must_pipe_the_git_managed_message_file(policy_tree):
     path = policy_tree / "lefthook.yml"
     contents = path.read_text()
-    command = "pixi run --locked crossgrain run lint-commit-message < {1}"
+    command = (
+        'pixi run --locked crossgrain run lint-commit-message < '
+        '"$(git rev-parse --git-path COMMIT_EDITMSG)"'
+    )
     assert command in contents
     path.write_text(
         contents.replace(
