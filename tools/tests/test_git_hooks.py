@@ -84,16 +84,27 @@ def hook_repo(tmp_path, monkeypatch):
     return root
 
 
-def test_commit_message_hook_checks_original_argument_without_shell_expansion(
+def test_commit_message_hook_uses_git_message_without_interpolating_argument(
     hook_repo, tmp_path
 ):
+    git = ["git", "-C", str(hook_repo)]
+    message_path = subprocess.run(
+        [*git, "rev-parse", "--git-path", "COMMIT_EDITMSG"],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    ).stdout.strip()
+    message_path = Path(message_path)
+    if not message_path.is_absolute():
+        message_path = hook_repo / message_path
+
+    message_path.write_text("feat: valid subject\n\n# Git comment\n", newline="\n")
     sentinel = tmp_path / "should-not-exist"
-    message = tmp_path / f"message $(touch {sentinel}) ' literal.txt"
-    message.parent.mkdir(parents=True, exist_ok=True)
-    message.write_text("feat: valid subject\n\n# Git comment\n", newline="\n")
+    argument = tmp_path / f"message $(touch {sentinel}) ' literal.txt"
     hook = hook_repo / ".git/hooks/commit-msg"
     valid = subprocess.run(
-        [str(hook), str(message)],
+        [str(hook), str(argument)],
         check=False,
         cwd=hook_repo,
         capture_output=True,
@@ -102,9 +113,11 @@ def test_commit_message_hook_checks_original_argument_without_shell_expansion(
         errors="replace",
     )
     assert valid.returncode == 0, valid.stdout + valid.stderr
-    message.write_text("a bad commit message\n", newline="\n")
+    assert not sentinel.exists()
+
+    message_path.write_text("a bad commit message\n", newline="\n")
     invalid = subprocess.run(
-        [str(hook), str(message)],
+        [str(hook), str(argument)],
         check=False,
         cwd=hook_repo,
         capture_output=True,
@@ -113,7 +126,6 @@ def test_commit_message_hook_checks_original_argument_without_shell_expansion(
         errors="replace",
     )
     assert invalid.returncode != 0, invalid.stdout + invalid.stderr
-    assert not sentinel.exists()
 
 
 def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo):
@@ -196,9 +208,22 @@ def test_pre_commit_blocks_staged_bad_markdown(hook_repo):
 
 
 def test_commit_message_hook_fails_when_file_is_missing(hook_repo):
+    git = ["git", "-C", str(hook_repo)]
+    message_path = subprocess.run(
+        [*git, "rev-parse", "--git-path", "COMMIT_EDITMSG"],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    ).stdout.strip()
+    message_path = Path(message_path)
+    if not message_path.is_absolute():
+        message_path = hook_repo / message_path
+    message_path.unlink(missing_ok=True)
+
     hook = hook_repo / ".git/hooks/commit-msg"
     result = subprocess.run(
-        [str(hook), "missing message.txt"],
+        [str(hook), "unused-argument.txt"],
         check=False,
         cwd=hook_repo,
         capture_output=True,
