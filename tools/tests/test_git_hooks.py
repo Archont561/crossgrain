@@ -15,9 +15,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 ROOT = next(
-    p
-    for p in Path(__file__).resolve().parents
-    if (p / "tools/scripts/commit-msg/convco.sh").is_file()
+    p for p in Path(__file__).resolve().parents if (p / "tools/__main__.py").is_file()
 )
 
 
@@ -36,8 +34,7 @@ def hook_repo(tmp_path, monkeypatch):
         ".rumdl.toml",
         "lychee.toml",
         ".vale.ini",
-        "tools/scripts/lint_staged.py",
-        "tools/scripts/commit-msg/convco.sh",
+        "tools/__main__.py",
         "crossgrain/crossgrain.toml",
         "docs/crossgrain.toml",
     ):
@@ -68,6 +65,12 @@ def hook_repo(tmp_path, monkeypatch):
     )
     shim.chmod(0o755)
     monkeypatch.setenv("PATH", str(bin_dir) + os.pathsep + os.environ["PATH"])
+    monkeypatch.setenv(
+        "PYTHONPATH",
+        os.pathsep.join(
+            [str(ROOT), str(ROOT / "tools/src"), os.environ.get("PYTHONPATH", "")]
+        ),
+    )
     result = subprocess.run(
         ["lefthook", "install"],
         check=False,

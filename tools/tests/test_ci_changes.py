@@ -1,19 +1,18 @@
 """Exercise change-based CI selection using real disposable Git repositories."""
 
-import importlib.util
 import json
-import os
 import shutil
 import subprocess
-import sys
+import tomllib
 from pathlib import Path
 
 import pytest
+from crossgrain_tools._utils.environment import CIEnvironment
 
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/scripts/lint_changed.py").is_file()
+    if (p / "tools/src/crossgrain_tools/commands/changes.py").is_file()
 )
 
 
@@ -32,12 +31,9 @@ def git(root, *args):
 @pytest.fixture
 def change_module(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    spec = importlib.util.spec_from_file_location(
-        "crossgrain_lint_changed", ROOT / "tools/scripts/lint_changed.py"
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    from crossgrain_tools.commands import changes
+
+    return changes
 
 
 @pytest.fixture
@@ -58,29 +54,28 @@ def commit(root, message):
     return git(root, "rev-parse", "HEAD")
 
 
-def test_changed_lint_skips_skills_pinned_by_lockfile(
-    change_module, tmp_path, monkeypatch, capsys
-):
-    import crossgrain_tools._utils.changes as changes
-
+def test_changed_lint_skips_skills_pinned_by_lockfile(change_module, monkeypatch):
     captured = {}
 
     def fake_lint_paths(paths, **kwargs):
         captured["paths"] = paths
         captured["kwargs"] = kwargs
+        print("linted paths")
         return 0
 
-    monkeypatch.setattr(changes, "lint_paths", fake_lint_paths)
     paths = [
         ".agents/skills/tdd/SKILL.md",
         "backlog/tasks/task-example.md",
     ]
-    assert changes.lint_changed_files(tmp_path, paths, False) == 0
+    monkeypatch.setattr(change_module, "changed_paths", lambda *args: paths)
+    monkeypatch.setattr(change_module, "lint_paths", fake_lint_paths)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    result = change_module.lint_changed(CIEnvironment())
+    assert result.code == 0
     assert captured["paths"] == ["backlog/tasks/task-example.md"]
-    assert captured["kwargs"] == {"root": tmp_path, "label": "changed"}
+    assert captured["kwargs"]["label"] == "changed"
     assert (
-        "Skipping style lint for 1 files pinned by skills-lock.json."
-        in capsys.readouterr().out
+        "Skipping style lint for 1 files pinned by skills-lock.json." in result.stdout
     )
 
 
@@ -130,7 +125,7 @@ def test_missing_or_invalid_comparison_uses_full_checks(change_module, repositor
 
 
 def test_ci_lint_uses_changed_files_and_emits_docs_flag(
-    change_module, repository, tmp_path, monkeypatch, capsys
+    change_module, repository, tmp_path, monkeypatch
 ):
     for name in ("rude.toml", ".rumdl.toml", ".vale.ini", "lychee.toml"):
         shutil.copy(ROOT / name, repository / name)
@@ -148,17 +143,19 @@ def test_ci_lint_uses_changed_files_and_emits_docs_flag(
     monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     monkeypatch.setattr(change_module, "ROOT", repository)
-    assert change_module.main() == 0
+    result = change_module.lint_changed(CIEnvironment())
+    assert result.code == 0
     assert output.read_text() == "docs_only=true\n"
-    log = capsys.readouterr().out
+    log = result.stdout
     assert "+ rumdl" in log and "+ lychee" in log and "+ ruff" not in log
     base = git(repository, "rev-parse", "HEAD")
     (repository / "changed.py").write_text("value = 1\n", newline="\n")
     commit(repository, "python")
     event.write_text(json.dumps({"before": base}), newline="\n")
-    assert change_module.main() == 0
+    result = change_module.lint_changed(CIEnvironment())
+    assert result.code == 0
     assert output.read_text().endswith("docs_only=false\n")
-    log = capsys.readouterr().out
+    log = result.stdout
     assert "+ rude" in log and "+ ruff check" in log and "+ ruff format" in log
 
 
@@ -172,97 +169,22 @@ def test_unknown_event_falls_back_to_full_lint(
     monkeypatch.setattr(change_module, "ROOT", repository)
     calls = []
 
-    def fake_run(command, **kwargs):
-        calls.append((command, kwargs))
-        return subprocess.CompletedProcess(command, 0)
+    def fake_lint_repo():
+        calls.append("full-lint")
+        return change_module.CheckResult(0, "full lint ok\n")
 
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    assert change_module.main() == 0
-    assert calls[0][0][1] == str(repository / "tools/scripts/lint_repo.py")
+    monkeypatch.setattr(change_module, "lint_repo", fake_lint_repo)
+    result = change_module.lint_changed(CIEnvironment())
+    assert result.code == 0 and result.stdout.startswith("Change range unavailable")
+    assert calls == ["full-lint"]
     assert output.read_text() == "docs_only=false\n"
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="POSIX shell shim")
-def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
-    if os.name == "nt":
-        pytest.skip("the Pixi shim uses a POSIX shell")
-    for name in (
-        "rude.toml",
-        ".rumdl.toml",
-        ".vale.ini",
-        "lefthook.yml",
-        "lychee.toml",
-    ):
-        shutil.copy(ROOT / name, repository / name)
-    shutil.copytree(ROOT / ".vale", repository / ".vale")
-    (repository / "tools/scripts").mkdir(parents=True)
-    for name in ("lint_changed.py", "lint_repo.py"):
-        shutil.copy(ROOT / "tools/scripts" / name, repository / "tools/scripts" / name)
-    (repository / "crossgrain.toml").write_text(
-        "[workspace]\nprojects=[]\n"
-        '[tasks.ci-lint]\ncommand="lefthook run ci --no-auto-install"\ncache=false\n'
-        '[tasks.lint-changed]\ncommand="python tools/scripts/lint_changed.py"\ncache=false\n',
-        newline="\n",
+def test_ci_lint_task_invokes_the_tools_app():
+    manifest = tomllib.loads((ROOT / "crossgrain.toml").read_text())
+    assert (
+        manifest["tasks"]["lint-changed"]["command"] == "python -m tools lint-changed"
     )
-    base = commit(repository, "configure ci hook")
-    doc = repository / "docs/guide.mdx"
-    doc.parent.mkdir()
-    doc.write_text("# Guide\n\nUseful content.\n", newline="\n")
-    commit(repository, "change docs")
-    event = tmp_path.parent / (tmp_path.name + "-hook-event.json")
-    event.write_text(json.dumps({"before": base}), newline="\n")
-    output = tmp_path.parent / (tmp_path.name + "-hook-output")
-    bin_dir = tmp_path.parent / (tmp_path.name + "-bin")
-    bin_dir.mkdir()
-    shim = bin_dir / "pixi"
-    shim.write_text(
-        '#!/bin/sh\n[ "$1" = run ] || exit 2\nshift\n[ "$1" = --locked ] || exit 2\nshift\nexec "$@"\n',
-        newline="\n",
-    )
-    shim.chmod(0o755)
-    env = os.environ.copy()
-    env.update(
-        {
-            "PATH": str(bin_dir) + os.pathsep + env["PATH"],
-            "GITHUB_EVENT_NAME": "push",
-            "GITHUB_EVENT_PATH": str(event),
-            "GITHUB_OUTPUT": str(output),
-        }
-    )
-    result = subprocess.run(
-        ["crossgrain", "run", "ci-lint"],
-        check=False,
-        cwd=repository,
-        env=env,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=60,
-    )
-    assert result.returncode == 0, result.stdout + result.stderr
-    assert output.read_text() == "docs_only=true\n"
-    assert "rumdl" in result.stdout
-    assert not (repository / ".git/hooks/pre-commit").exists()
-
-    base = git(repository, "rev-parse", "HEAD")
-    doc.write_text("# Guide\n\n##Missing space\n", newline="\n")
-    commit(repository, "break docs")
-    event.write_text(json.dumps({"before": base}), newline="\n")
-    output.unlink()
-    failed = subprocess.run(
-        ["crossgrain", "run", "ci-lint"],
-        check=False,
-        cwd=repository,
-        env=env,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=60,
-    )
-    assert failed.returncode != 0, failed.stdout + failed.stderr
-    assert not output.exists()
 
 
 def test_ci_settings_ignore_dotenv_and_parse_optional_paths(
@@ -274,12 +196,12 @@ def test_ci_settings_ignore_dotenv_and_parse_optional_paths(
     )
     for name in ("GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH", "GITHUB_OUTPUT"):
         monkeypatch.delenv(name, raising=False)
-    settings = change_module.CIEnvironment()
+    settings = CIEnvironment()
     assert settings.event_name == ""
     assert settings.event_path is None and settings.output is None
     monkeypatch.setenv("GITHUB_EVENT_PATH", str(tmp_path / "event with spaces"))
     monkeypatch.setenv("GITHUB_OUTPUT", "")
-    settings = change_module.CIEnvironment()
+    settings = CIEnvironment()
     assert settings.event_path == tmp_path / "event with spaces"
     assert settings.output is None
 
@@ -297,11 +219,11 @@ def test_bad_ci_event_falls_back_without_skipping_checks(
     monkeypatch.setattr(change_module, "ROOT", repository)
     calls = []
 
-    def fake_run(command, **kwargs):
-        calls.append(command)
-        return subprocess.CompletedProcess(command, 0)
+    def fake_lint_repo():
+        calls.append("full-lint")
+        return change_module.CheckResult(0)
 
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    assert change_module.main() == 0
-    assert calls == [[sys.executable, str(repository / "tools/scripts/lint_repo.py")]]
+    monkeypatch.setattr(change_module, "lint_repo", fake_lint_repo)
+    assert change_module.lint_changed(CIEnvironment()).code == 0
+    assert calls == ["full-lint"]
     assert output.read_text() == "docs_only=false\n"

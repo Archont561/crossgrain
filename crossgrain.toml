@@ -40,26 +40,26 @@ inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/**/*", "cr
 cache = false
 tags = ["test", "repository", "non-slow"]
 
-[tasks.scripts-test]
+[tasks.tools-test]
 command = "python -m pytest -q -c crossgrain/pyproject.toml tools/tests"
 inputs = ["tools/**/*", "crossgrain/pyproject.toml", "pixi.lock"]
 cache = false
 tags = ["test", "repository"]
 
-[tasks.scripts-test-fast]
+[tasks.tools-test-fast]
 command = "python -m pytest -q -m 'not slow' -c crossgrain/pyproject.toml tools/tests"
 inputs = ["tools/**/*", "crossgrain/pyproject.toml", "pixi.lock"]
 cache = false
 tags = ["test", "repository", "non-slow"]
 
 [tasks.json-schema-check]
-command = "crossgrain-tools json-schema-check"
+command = "python -m tools json-schema-check"
 inputs = ["tools/**/*", ".alint/schemas/**/*.json"]
 cache = false
 tags = ["check", "repository", "schemas"]
 
 [tasks.pixi-lock-check]
-command = "crossgrain-tools check-pixi-lock"
+command = "python -m tools check-pixi-lock"
 inputs = ["tools/**/*", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "repository", "environment"]
@@ -79,7 +79,7 @@ tags = ["check", "repository"]
 
 [tasks.test]
 command = "python -c \"print('Tests complete')\""
-depends = ["crossgrain:test", "scripts-test"]
+depends = ["crossgrain:test"]
 inputs = ["crossgrain.toml"]
 cache = false
 tags = ["test", "ci"]
@@ -101,14 +101,14 @@ environment = "gherkin"
 locked = true
 
 [tasks.jinja-lint]
-command = "crossgrain-tools lint-jinja"
+command = "python -m tools lint-jinja"
 inputs = ["tools/**/*", "**/*.j2", "pixi.lock"]
 cache = false
 tags = ["check", "lint", "templates"]
 
 
 [tasks.backlog-config-check]
-command = "crossgrain-tools backlog-config-check"
+command = "python -m tools backlog-config-check"
 inputs = ["tools/**/*", "backlog/config.yml", ".alint/schemas/backlog-config.schema.json"]
 cache = false
 tags = ["check", "repository", "config"]
@@ -120,7 +120,7 @@ cache = false
 tags = ["check", "repository", "config"]
 
 [tasks.tox-config-check]
-command = "crossgrain-tools tox-config-check"
+command = "python -m tools tox-config-check"
 inputs = ["tools/**/*", "tox.ini", ".alint/schemas/tox-config.schema.json"]
 cache = false
 tags = ["check", "repository", "config"]
@@ -153,7 +153,7 @@ cache = false
 
 # The staged gate reads the Git index, not unstaged working-tree content.
 [tasks.lint-staged]
-command = "crossgrain-tools lint-staged"
+command = "python -m tools lint-staged"
 inputs = ["tools/**/*", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml", "lefthook.yml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "lint"]
@@ -161,7 +161,7 @@ tags = ["check", "lint"]
 # Repository-owned build and changelog; publishing remains in the CI workflow.
 [tasks.release-build]
 require-env = "release"
-command = "crossgrain-tools release-notes"
+command = "python -m tools release-notes"
 depends = ["check", "crossgrain:build", "release-workflow-check"]
 inputs = ["tools/**/*", "crossgrain/src/crossgrain/task_context.py", "crossgrain/pyproject.toml", "pixi.toml", "pixi.lock"]
 cache = false
@@ -178,12 +178,12 @@ cache = false
 tags = ["check", "release"]
 
 [tasks.lint-repo]
-command = "crossgrain-tools lint-repo"
+command = "python -m tools lint-repo"
 inputs = ["*", "tools/**/*", "**/scripts/**/*", "**/*.sh", "**/*.bash", "crossgrain/**/*.py", ".alint/tests/**/*.py", "crossgrain/**/*.md", "docs/**/*.md", "docs/**/*.mdx", "backlog/docs/*.md", "backlog/tasks/*.md", "backlog/decisions/*.md", "README.md", ".github/workflows/*.yml", ".github/workflows/*.yaml", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml"]
 cache = false
 tags = ["check", "lint", "ci"]
 
-# GitHub Actions-specific glue lives in tools/scripts/, not workflow run blocks.
+# GitHub Actions-specific glue lives in the tools app, not workflow run blocks.
 [tasks.release-ci-install-docs-deps]
 command = "bun install"
 inputs = ["package.json", "docs/package.json", "bun.lock"]
@@ -195,7 +195,7 @@ environment = "docs"
 locked = true
 
 [tasks.release-ci-build]
-command = "crossgrain-tools release-ci output-commit"
+command = "python -m tools release-ci output-commit"
 depends = ["release-build"]
 inputs = ["tools/**/*", "crossgrain.toml", "pixi.toml", "pixi.lock"]
 cache = false
@@ -203,35 +203,35 @@ tags = ["release", "ci"]
 
 [tasks.release-ci-verify]
 require-env = "release"
-command = "crossgrain-tools release-ci verify"
+command = "python -m tools release-ci verify"
 inputs = ["tools/**/*", "crossgrain/pyproject.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-publish-github]
 require-env = "release"
-command = "crossgrain-tools release-ci publish-github"
+command = "python -m tools release-ci publish-github"
 inputs = ["tools/**/*", "crossgrain/pyproject.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-conda-build]
 require-env = "release"
-command = "crossgrain-tools release-ci conda-build"
+command = "python -m tools release-ci conda-build"
 inputs = ["tools/**/*", "crossgrain/recipe.yaml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-smoke]
 require-env = "release"
-command = "crossgrain-tools release-ci smoke"
+command = "python -m tools release-ci smoke"
 inputs = ["tools/**/*", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-publish-prefix]
 require-env = "release"
-command = "crossgrain-tools release-ci publish-prefix"
+command = "python -m tools release-ci publish-prefix"
 inputs = ["tools/**/*", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
@@ -245,7 +245,7 @@ tags = ["check", "commits"]
 
 # Network-dependent check; local links are also checked by staged and full lint.
 [tasks.links]
-command = "crossgrain-tools check-links"
+command = "python -m tools check-links"
 inputs = ["tools/**/*", "lychee.toml", "*.md", "docs/**/*.md", "docs/**/*.mdx", "crossgrain/**/*.md", "crossgrain/**/*.mdx", "backlog/docs/*.md", "pixi.lock"]
 cache = false
 tags = ["check", "links"]
@@ -271,7 +271,7 @@ cache = false
 tags = ["check", "lint", "ci"]
 
 [tasks.lint-changed]
-command = "crossgrain-tools lint-changed"
+command = "python -m tools lint-changed"
 inputs = ["tools/**/*", "lychee.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "lint", "ci"]

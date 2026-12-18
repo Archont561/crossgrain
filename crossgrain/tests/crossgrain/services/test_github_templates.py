@@ -16,17 +16,8 @@ def run(*args):
 
 
 @pytest.fixture
-def repo(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    (tmp_path / "crossgrain.toml").write_text(
-        """[workspace]
-name = "Harbor"
-projects = []
-[workspace.metadata]
-team = "Mariners"
-"""
-    )
-    return tmp_path
+def repo(harbor_workspace_factory):
+    return harbor_workspace_factory()
 
 
 def contents(root):

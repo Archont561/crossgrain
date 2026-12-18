@@ -10,4 +10,3 @@ source_modules =
     crossgrain_tools.commands
 forbidden_modules =
     crossgrain_tools.app
-    crossgrain_tools.__main__

@@ -48,6 +48,12 @@
                       "pattern": "--cov=crossgrain/src/crossgrain(?:\\s|$)"
                     },
                     {
+                      "pattern": "--cov=tools/src(?:\\s|$)"
+                    },
+                    {
+                      "pattern": "tools/tests(?:\\s|$)"
+                    },
+                    {
                       "pattern": "--cov-report=xml:coverage/python\\.xml(?:\\s|$)"
                     }
                   ]

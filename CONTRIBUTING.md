@@ -23,11 +23,18 @@ In a Git checkout, enable the hooks with `pixi run --locked lefthook install`. T
 
 The full check collects Python line coverage with pytest-cov and writes `coverage/python.xml`. Pre-push tests do not collect coverage. CI uses a Lefthook group to lint changed files: Markdown and MDX use rumdl, Vale, and local link checks; Python uses Rude, Ruff lint, and Ruff formatting checks. CI also runs repository policy and secret scanning. When every changed path is an MDX file under `docs/`, CI skips the full Python suite and coverage upload; all other changes run them. If the Git comparison is unavailable, CI falls back to full lint and tests. Full lint remains available with `pixi run --locked crossgrain run lint-repo`.
 
-CI uploads coverage to Codecov with the `python` flag; `codecov.yml` sets 90% project and patch targets. The repository must be enabled on Codecov and an upload token configured as the GitHub Actions secret `CODECOV_TOKEN` when required. Fork pull requests cannot access repository secrets; Codecov's support for fork uploads without a token depends on the repository's settings. Configure branch protection separately if Codecov statuses should block merges. A docs-only run does not upload coverage, so a required Codecov status may remain pending or absent on such pull requests; account for that in branch protection.
+CI uploads coverage for both Crossgrain and the tools app to Codecov with the `python` flag; `codecov.yml` includes `crossgrain/src/` and `tools/src/` and sets 90% project and patch targets. The repository must be enabled on Codecov and an upload token configured as the GitHub Actions secret `CODECOV_TOKEN` when required. Fork pull requests cannot access repository secrets; Codecov's support for fork uploads without a token depends on the repository's settings. Configure branch protection separately if Codecov statuses should block merges. A docs-only run does not upload coverage, so a required Codecov status may remain pending or absent on such pull requests; account for that in branch protection.
 
 ## Changes and review
 
-- Follow [AGENTS.md](AGENTS.md) and the relevant project guidance where applicable. Repository developer/CI app commands live in the root `tools/` Narthex package and are invoked through Crossgrain tasks as `crossgrain-tools COMMAND`. Shared helpers live in `tools/src/crossgrain_tools/_utils/`, shell tools in `tools/scripts/`, and tests in `tools/tests/`; do not promote every helper or hook into an app command. Repository-wide policy tests live in `.alint/tests/`, separate from Crossgrain project tests. `lychee.toml` configures link checks; `crossgrain/.importlinter` contains Python import contracts.
+- Follow [AGENTS.md](AGENTS.md) and the relevant project guidance where applicable.
+  Repository developer/CI app commands live in the root `tools/` Narthex package
+  and are invoked through Crossgrain tasks as `python -m tools COMMAND`. Shared
+  implementation lives in `tools/src/crossgrain_tools/` and tests in
+  `tools/tests/`; repository tools are exposed through the app rather than
+  standalone scripts. Repository-wide policy tests live in `.alint/tests/`,
+  separate from Crossgrain project tests. `lychee.toml` configures link checks;
+  `crossgrain/.importlinter` contains Python import contracts.
 - Add or update tests and documentation for behavior changes; feature specifications live outside `tests/`. Use Hypothesis for suitable property-based Python tests.
 - Use conventional commit messages, such as `fix: handle missing input`.
 - Review your diff and report the checks you ran when proposing a change.

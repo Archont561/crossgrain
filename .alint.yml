@@ -9,9 +9,9 @@ rules:
     kind: file_exists
     paths: pixi.toml
     level: error
-  - id: require-pixi-lock-check-script
+  - id: require-pixi-lock-check-command
     kind: file_exists
-    paths: tools/scripts/check_pixi_lock.py
+    paths: tools/src/crossgrain_tools/app.py
     level: error
   - id: require-pixi-lock
     kind: file_exists
@@ -105,9 +105,9 @@ rules:
     kind: file_exists
     paths: .alint/schemas/backlog-config.schema.json
     level: error
-  - id: require-backlog-config-validator
+  - id: require-backlog-config-command
     kind: file_exists
-    paths: tools/scripts/validate_backlog_config.py
+    paths: tools/src/crossgrain_tools/commands/validation.py
     level: error
   - id: require-tox-config
     kind: file_exists
@@ -117,9 +117,9 @@ rules:
     kind: file_exists
     paths: .alint/schemas/tox-config.schema.json
     level: error
-  - id: require-tox-config-validator
+  - id: require-tox-config-command
     kind: file_exists
-    paths: tools/scripts/validate_tox_config.py
+    paths: tools/src/crossgrain_tools/commands/validation.py
     level: error
   - id: codecov-config-schema
     kind: json_schema_passes
@@ -152,17 +152,17 @@ rules:
     kind: file_exists
     paths: .alint/schemas/release.schema.json
     level: error
-  - id: require-release-ci-script
+  - id: require-release-ci-command
     kind: file_exists
-    paths: tools/scripts/release_ci.py
+    paths: tools/src/crossgrain_tools/commands/release_ci.py
     level: error
-  - id: require-json-schema-validator-script
+  - id: require-json-schema-check-command
     kind: file_exists
-    paths: tools/scripts/validate_json_schemas.py
+    paths: tools/src/crossgrain_tools/commands/validation.py
     level: error
-  - id: require-jinja-lint-script
+  - id: require-jinja-lint-command
     kind: file_exists
-    paths: tools/scripts/lint_jinja.py
+    paths: tools/src/crossgrain_tools/commands/linting.py
     level: error
   - id: require-github-workflows-ci-yml
     kind: file_exists
@@ -172,17 +172,13 @@ rules:
     kind: file_exists
     paths: .github/workflows/release.yml
     level: error
-  - id: require-release-notes-script
+  - id: require-release-notes-command
     kind: file_exists
-    paths: tools/scripts/release_notes.py
+    paths: tools/src/crossgrain_tools/app.py
     level: error
   - id: require-crossgrain-build-script
     kind: file_exists
     paths: crossgrain/scripts/build.py
-    level: error
-  - id: require-commit-msg-hook-script
-    kind: file_exists
-    paths: tools/scripts/commit-msg/convco.sh
     level: error
   - id: require-lefthook-yml
     kind: file_exists
@@ -232,7 +228,12 @@ rules:
     kind: dir_absent
     paths: .github/scripts
     level: error
-    message: "Put repository automation in the tools/scripts/ directory."
+    message: "Put repository automation in tools/src/crossgrain_tools/."
+  - id: no-tools-scripts-directory
+    kind: dir_absent
+    paths: tools/scripts
+    level: error
+    message: "Put repository automation in the tools app package, not standalone scripts."
   - id: no-root-scripts-directory
     kind: dir_absent
     paths: scripts
@@ -247,6 +248,14 @@ rules:
   - id: require-narthex-tools-app-entrypoint
     kind: file_exists
     paths: tools/src/crossgrain_tools/app.py
+    level: error
+  - id: require-tools-module-entrypoint
+    kind: file_exists
+    paths: tools/__main__.py
+    level: error
+  - id: require-installed-tools-module
+    kind: file_exists
+    paths: tools/src/tools/__main__.py
     level: error
   - id: keep-agent-skills-out-of-repo-markdown-lint
     kind: file_content_forbidden

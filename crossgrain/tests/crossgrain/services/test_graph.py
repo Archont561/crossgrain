@@ -40,13 +40,32 @@ def test_services_share_graph_and_plan():
 @st.composite
 def acyclic_task_graphs(draw):
     size = draw(st.integers(min_value=1, max_value=15))
-    dependencies = []
-    for node in range(size):
-        candidates = list(range(node))
+    topological_order = draw(st.permutations(range(size)))
+    dependencies = {node: [] for node in range(size)}
+    for index, node in enumerate(topological_order):
+        candidates = list(topological_order[:index])
         chosen = draw(st.sets(st.sampled_from(candidates))) if candidates else set()
-        dependencies.append(sorted(chosen))
+        dependencies[node] = sorted(chosen)
     selected = draw(st.lists(st.integers(min_value=0, max_value=size - 1), max_size=25))
     return dependencies, selected
+
+
+@st.composite
+def cyclic_task_graphs(draw):
+    size = draw(st.integers(min_value=1, max_value=20))
+    cycle_size = draw(st.integers(min_value=1, max_value=size))
+    cycle = draw(
+        st.lists(
+            st.integers(min_value=0, max_value=size - 1),
+            min_size=cycle_size,
+            max_size=cycle_size,
+            unique=True,
+        )
+    )
+    dependencies = {node: [] for node in range(size)}
+    for index, node in enumerate(cycle):
+        dependencies[node] = [cycle[(index + 1) % cycle_size]]
+    return dependencies, cycle[0]
 
 
 @given(acyclic_task_graphs())
@@ -54,7 +73,7 @@ def test_task_order_is_unique_complete_and_topological(case):
     dependencies, selected = case
     tasks = {
         str(node): SimpleNamespace(deps=[str(dep) for dep in deps])
-        for node, deps in enumerate(dependencies)
+        for node, deps in dependencies.items()
     }
     order = GraphService(SimpleNamespace(tasks=tasks)).task_order(
         [str(node) for node in selected]
@@ -73,11 +92,13 @@ def test_task_order_is_unique_complete_and_topological(case):
         assert all(positions[dep] < positions[key] for dep in tasks[key].deps)
 
 
-@given(st.integers(min_value=1, max_value=20))
-def test_task_order_rejects_cycles(size):
+@given(cyclic_task_graphs())
+def test_task_order_rejects_cycles(case):
+    dependencies, selected = case
     tasks = {
-        str(node): SimpleNamespace(deps=[str((node + 1) % size)])
-        for node in range(size)
+        str(node): SimpleNamespace(deps=[str(dep) for dep in deps])
+        for node, deps in dependencies.items()
     }
+
     with pytest.raises(CrossgrainError, match="task cycle"):
-        GraphService(SimpleNamespace(tasks=tasks)).task_order(["0"])
+        GraphService(SimpleNamespace(tasks=tasks)).task_order([str(selected)])

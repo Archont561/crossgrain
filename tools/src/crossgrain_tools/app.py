@@ -18,6 +18,7 @@ from crossgrain_tools._utils.release_notes import (
 )
 
 from .commands.changes import lint_changed
+from .commands.isolation import restore_profiles
 from .commands.linting import check_links, lint_jinja, lint_repo, prose
 from .commands.release_ci import register_release_commands
 from .commands.staged import lint_staged
@@ -25,7 +26,7 @@ from .commands.validation import CheckResult, backlog_config, json_schemas, tox_
 
 ROOT = Path(__file__).resolve().parents[3]
 app = App(
-    "crossgrain-tools",
+    "tools",
     help="Repository automation commands orchestrated by Crossgrain.",
     mcp=False,
 )
@@ -58,6 +59,17 @@ def release_settings() -> ReleaseNotesEnvironment:
         if any(error.get("loc") == ("CROSSGRAIN_REHEARSAL",) for error in errors):
             raise SystemExit("CROSSGRAIN_REHEARSAL must be true or false") from exc
         raise SystemExit("invalid release environment") from exc
+
+
+@app.cmd("restore-isolock-profiles")
+def restore_isolock_profiles(
+    mode: str = Option(
+        "remote",
+        help="Use remote Git transport or the local cache: remote or offline.",
+    ),
+) -> None:
+    """Restore the default, docs, release, Gherkin, and Jinja Pixi profiles."""
+    restore_profiles(ROOT, mode)
 
 
 @app.cmd("release-notes")

@@ -3,16 +3,12 @@
   "title": "Lefthook delegates staged lint, commit messages and fast tests to Crossgrain",
   "type": "object",
   "required": [
-    "source_dir",
     "pre-commit",
     "commit-msg",
     "pre-push",
     "ci"
   ],
   "properties": {
-    "source_dir": {
-      "const": "tools/scripts"
-    },
     "pre-commit": {
       "type": "object",
       "required": [
@@ -166,18 +162,14 @@
                 "type": "object",
                 "required": [
                   "name",
-                  "script",
-                  "runner"
+                  "run"
                 ],
                 "properties": {
                   "name": {
                     "const": "convco"
                   },
-                  "script": {
-                    "const": "convco.sh"
-                  },
-                  "runner": {
-                    "const": "sh"
+                  "run": {
+                    "const": "pixi run --locked crossgrain run lint-commit-message < {1}"
                   }
                 },
                 "not": {
