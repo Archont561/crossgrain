@@ -622,7 +622,7 @@ def test_commit_hook_must_pipe_the_git_managed_message_file(policy_tree):
     path = policy_tree / "lefthook.yml"
     contents = path.read_text()
     command = (
-        'pixi run --locked crossgrain run lint-commit-message < '
+        "pixi run --locked crossgrain run lint-commit-message < "
         '"$(git rev-parse --git-path COMMIT_EDITMSG)"'
     )
     assert command in contents
