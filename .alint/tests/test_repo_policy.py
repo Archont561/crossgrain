@@ -684,7 +684,7 @@ def test_python_coverage_report_cannot_be_removed(policy_tree, fragment):
 
 
 @pytest.mark.parametrize(
-    "fragment", ["lefthook run ci --no-auto-install", "python scripts/lint_changed.py"]
+    "fragment", ["lefthook run ci --no-auto-install", "crossgrain-tools lint-changed"]
 )
 def test_ci_lint_tasks_cannot_be_bypassed(policy_tree, fragment):
     manifest = policy_tree / "crossgrain.toml"
