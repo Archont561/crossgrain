@@ -49,7 +49,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python scripts/lint_changed.py"
+              "const": "crossgrain-tools lint-changed"
             },
             "cache": {
               "const": false
@@ -64,7 +64,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python scripts/lint_repo.py"
+              "const": "crossgrain-tools lint-repo"
             },
             "cache": {
               "const": false
@@ -106,27 +106,11 @@
           "type": "object",
           "required": [
             "command",
-            "pixi",
             "cache"
           ],
           "properties": {
             "command": {
-              "const": "python scripts/lint_jinja.py"
-            },
-            "pixi": {
-              "type": "object",
-              "required": [
-                "environment",
-                "locked"
-              ],
-              "properties": {
-                "environment": {
-                  "const": "jinja"
-                },
-                "locked": {
-                  "const": true
-                }
-              }
+              "const": "crossgrain-tools lint-jinja"
             },
             "cache": {
               "const": false
@@ -141,7 +125,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python scripts/validate_backlog_config.py"
+              "const": "crossgrain-tools backlog-config-check"
             },
             "cache": {
               "const": false
@@ -171,7 +155,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python scripts/validate_tox_config.py"
+              "const": "crossgrain-tools tox-config-check"
             },
             "cache": {
               "const": false
@@ -186,7 +170,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python scripts/check_pixi_lock.py"
+              "const": "crossgrain-tools check-pixi-lock"
             },
             "cache": {
               "const": false
@@ -279,7 +263,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python scripts/validate_json_schemas.py"
+              "const": "crossgrain-tools json-schema-check"
             },
             "cache": {
               "const": false
