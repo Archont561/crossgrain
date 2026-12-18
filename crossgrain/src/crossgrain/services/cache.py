@@ -263,6 +263,7 @@ class WindowsLockAdapter:
 
         while True:
             try:
+                stream.flush()
                 stream.seek(0)
                 msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
                 return
@@ -303,9 +304,12 @@ class FileLock:
     def locked(self, path: Path) -> Iterator[None]:
         """Serialize identical cacheable tasks across processes; OS releases on exit."""
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a+b") as stream:
+        path.touch(exist_ok=True)
+        with path.open("r+b") as stream:
             stream.seek(0, os.SEEK_END)
             if stream.tell() == 0:
+                # The sentinel makes byte-range locking well-defined on Windows.
+                # Concurrent initializers write the same byte at offset zero.
                 stream.write(b"\0")
                 stream.flush()
             deadline = time.monotonic() + self.timeout_seconds
@@ -389,4 +393,4 @@ def _lock_contention(error: OSError) -> bool:
         errno.EAGAIN,
         errno.EDEADLK,
         13,  # Windows reports lock contention with errno 13 on some runtimes.
-    } or getattr(error, "winerror", None) in {33, 36}
+    } or getattr(error, "winerror", None) in {32, 33, 36}
