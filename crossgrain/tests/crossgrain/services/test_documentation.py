@@ -3,11 +3,11 @@ from crossgrain.cli import app
 from crossgrain.errors import CrossgrainError
 from crossgrain.services.documentation import DocumentationService
 from crossgrain.services.workspace import Workspace
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 
 def run(*args):
-    return CliRunner().invoke(app, list(args))
+    return NarthexTestRunner().invoke(app, list(args))
 
 
 @pytest.fixture

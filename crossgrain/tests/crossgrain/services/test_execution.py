@@ -172,7 +172,7 @@ def test_pixi_requirement_cli_hint_and_ontology(tmp_path, monkeypatch):
 
     from crossgrain.cli import app
     from crossgrain.models import WorkspaceOntology
-    from typer.testing import CliRunner
+    from narthex_cli import NarthexTestRunner
 
     (tmp_path / "crossgrain.toml").write_text("""[workspace]
 projects=[]
@@ -182,10 +182,10 @@ require-env="docs"
 """)
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("PIXI_ENVIRONMENT_NAME", raising=False)
-    result = CliRunner().invoke(app, ["run", "build"])
+    result = NarthexTestRunner().invoke(app, ["run", "build"])
     assert result.exit_code == 1
     assert "--environment=docs crossgrain run build" in result.output
-    result = CliRunner().invoke(app, ["ontology"])
+    result = NarthexTestRunner().invoke(app, ["ontology"])
     assert result.exit_code == 0, result.output
     assert json.loads(result.output)["tasks"][0]["definition"]["require_env"] == "docs"
     assert (

@@ -3,12 +3,12 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import crossgrain.cli.tasks as cli_tasks
 import pytest
+from crossgrain.cli.common import get_git_changes, get_sleep, get_task_executor
 from crossgrain.core import CrossgrainError, Workspace, run
 from crossgrain.settings import ManifestSettings, resolve_settings
+from narthex_cli import NarthexTestRunner
 from pydantic import ValidationError
-from typer.testing import CliRunner
 
 from crossgrain import cli
 
@@ -134,7 +134,7 @@ def test_cli_settings_and_run_override(monkeypatch, demo):
     monkeypatch.chdir(demo)
     monkeypatch.setenv("CROSSGRAIN_JOBS", "7")
     monkeypatch.setenv("CROSSGRAIN_CACHE", "true")
-    response = CliRunner().invoke(cli.app, ["settings"])
+    response = NarthexTestRunner().invoke(cli.app, ["settings"])
     assert response.exit_code == 0
     assert json.loads(response.stdout) == {
         "jobs": 7,
@@ -144,27 +144,23 @@ def test_cli_settings_and_run_override(monkeypatch, demo):
     }
     calls = []
 
-    def fake(ws, selected, jobs, fresh=False, emit=None, *, cache_enabled=None):
-        if hasattr(jobs, "jobs"):
-            options = jobs
-            calls.append((selected, options.jobs, options.fresh, options.cache_enabled))
-        else:
-            calls.append((selected, jobs, fresh, cache_enabled))
+    def fake(workspace, selected, options, emit=None):
+        calls.append((selected, options.jobs, options.fresh, options.cache_enabled))
         return True
 
-    monkeypatch.setattr(cli_tasks, "run", fake)
-    response = CliRunner().invoke(
+    monkeypatch.setitem(cli.app.dependency_overrides, get_task_executor, lambda: fake)
+    response = NarthexTestRunner().invoke(
         cli.app, ["run", "app:build", "--jobs", "2", "--no-cache", "--fresh"]
     )
     assert response.exit_code == 0, response.output
     assert calls == [(["app:build"], 2, True, False)]
     calls.clear()
-    response = CliRunner().invoke(cli.app, ["run", "app:build"])
+    response = NarthexTestRunner().invoke(cli.app, ["run", "app:build"])
     assert response.exit_code == 0 and calls[0][1:] == (7, False, True)
     monkeypatch.setenv("CROSSGRAIN_JOBS", "bad")
-    response = CliRunner().invoke(cli.app, ["run", "app:build", "--jobs", "4"])
+    response = NarthexTestRunner().invoke(cli.app, ["run", "app:build", "--jobs", "4"])
     assert response.exit_code == 0 and calls[-1][1] == 4
-    assert CliRunner().invoke(cli.app, ["settings"]).exit_code != 0
+    assert NarthexTestRunner().invoke(cli.app, ["settings"]).exit_code != 0
 
 
 def test_cache_setting_disables_reads_and_writes(demo):
@@ -226,15 +222,10 @@ def test_watch_reloads_settings_and_respects_cli_override(monkeypatch, demo):
         p.read_text() + "\n[settings]\njobs = 2\ncache = true\nwatch_interval = 0.2\n"
     )
     monkeypatch.chdir(demo)
-    calls = []
-    sleeps = []
+    calls, sleeps = [], []
 
-    def fake_run(ws, selected, jobs, fresh=False, emit=None, *, cache_enabled=None):
-        if hasattr(jobs, "jobs"):
-            options = jobs
-            calls.append((options.jobs, options.cache_enabled))
-        else:
-            calls.append((jobs, cache_enabled))
+    def fake(workspace, selected, options, emit=None):
+        calls.append((options.jobs, options.cache_enabled))
         return True
 
     def fake_sleep(seconds):
@@ -249,9 +240,9 @@ def test_watch_reloads_settings_and_respects_cli_override(monkeypatch, demo):
         else:
             raise KeyboardInterrupt
 
-    monkeypatch.setattr(cli_tasks, "run", fake_run)
-    monkeypatch.setattr(cli_tasks.time, "sleep", fake_sleep)
-    response = CliRunner().invoke(
+    monkeypatch.setitem(cli.app.dependency_overrides, get_task_executor, lambda: fake)
+    monkeypatch.setitem(cli.app.dependency_overrides, get_sleep, lambda: fake_sleep)
+    response = NarthexTestRunner().invoke(
         cli.app, ["run", "app:build", "--watch", "--jobs", "6"]
     )
     assert response.exit_code == 0, response.output
@@ -264,23 +255,23 @@ def test_affected_run_uses_resolved_settings(monkeypatch, demo):
     p = demo / "crossgrain.toml"
     p.write_text(p.read_text() + "\n[settings]\njobs = 3\ncache = false\n")
     monkeypatch.chdir(demo)
-    monkeypatch.setattr(
-        cli_tasks, "git_changes", lambda root, base: ["packages/core/src.txt"]
+    monkeypatch.setitem(
+        cli.app.dependency_overrides,
+        get_git_changes,
+        lambda: lambda root, base: ["packages/core/src.txt"],
     )
     calls = []
 
-    def fake(ws, selected, jobs, fresh=False, emit=None, *, cache_enabled=None):
-        if hasattr(jobs, "jobs"):
-            options = jobs
-            calls.append((selected, options.jobs, options.fresh, options.cache_enabled))
-        else:
-            calls.append((selected, jobs, fresh, cache_enabled))
+    def fake(workspace, selected, options, emit=None):
+        calls.append((selected, options.jobs, options.fresh, options.cache_enabled))
         return True
 
-    monkeypatch.setattr(cli_tasks, "run", fake)
-    response = CliRunner().invoke(
+    monkeypatch.setitem(cli.app.dependency_overrides, get_task_executor, lambda: fake)
+    response = NarthexTestRunner().invoke(
         cli.app,
         ["affected", ":test", "--base", "HEAD", "--run", "--jobs", "4", "--cache"],
     )
     assert response.exit_code == 0, response.output
     assert calls == [(["app:test", "core:test"], 4, False, True)]
+    with pytest.raises(ValidationError):
+        resolve_settings(ManifestSettings(), watch_interval=float("nan"))

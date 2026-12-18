@@ -7,7 +7,7 @@ from pathlib import Path
 from crossgrain.cli import app
 from crossgrain.services.planning import PlanningService
 from crossgrain.services.workspace import Workspace, WorkspaceService
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 PROJECT = next(
     p
@@ -104,7 +104,7 @@ def test_dogfood_workspace_plan_and_task_contracts():
 
 def test_dogfood_cli_validate_and_plan_are_nonrecursive(monkeypatch):
     monkeypatch.chdir(ROOT)
-    runner = CliRunner()
+    runner = NarthexTestRunner()
     valid = runner.invoke(app, ["validate"])
     assert valid.exit_code == 0, valid.output
     assert "2 projects" in valid.stdout
@@ -213,21 +213,21 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         return 0
 
     monkeypatch.setattr(execution, "run_shell", fake_shell)
-    result = CliRunner().invoke(app, ["check"])
+    result = NarthexTestRunner().invoke(app, ["check"])
     assert result.exit_code == 0, result.output
     assert [command for command, _ in commands] == [
         "python -m pytest -q -c crossgrain/pyproject.toml .alint/tests",
-        "python scripts/validate_json_schemas.py",
+        "crossgrain-tools json-schema-check",
         "alint check",
-        "python scripts/check_pixi_lock.py",
+        "crossgrain-tools check-pixi-lock",
         "validate-pyproject crossgrain/pyproject.toml",
-        "python scripts/lint_repo.py",
+        "crossgrain-tools lint-repo",
         "hadolint .devcontainer/Dockerfile",
         "/test/pixi run --locked --environment=gherkin -- gherlint lint crossgrain/features",
-        "/test/pixi run --locked --environment=jinja -- python scripts/lint_jinja.py",
-        "python scripts/validate_backlog_config.py",
+        "crossgrain-tools lint-jinja",
+        "crossgrain-tools backlog-config-check",
         "isolock config check",
-        "python scripts/validate_tox_config.py",
+        "crossgrain-tools tox-config-check",
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
@@ -274,21 +274,21 @@ def test_dogfood_check_failure_blocks_test_and_aggregate(tmp_path, monkeypatch):
         return 2 if command == "lint-imports .importlinter" else 0
 
     monkeypatch.setattr(execution, "run_shell", fail_boundary)
-    result = CliRunner().invoke(app, ["check"])
+    result = NarthexTestRunner().invoke(app, ["check"])
     assert result.exit_code == 1
     assert commands == [
         "python -m pytest -q -c crossgrain/pyproject.toml .alint/tests",
-        "python scripts/validate_json_schemas.py",
+        "crossgrain-tools json-schema-check",
         "alint check",
-        "python scripts/check_pixi_lock.py",
+        "crossgrain-tools check-pixi-lock",
         "validate-pyproject crossgrain/pyproject.toml",
-        "python scripts/lint_repo.py",
+        "crossgrain-tools lint-repo",
         "hadolint .devcontainer/Dockerfile",
         "/test/pixi run --locked --environment=gherkin -- gherlint lint crossgrain/features",
-        "/test/pixi run --locked --environment=jinja -- python scripts/lint_jinja.py",
-        "python scripts/validate_backlog_config.py",
+        "crossgrain-tools lint-jinja",
+        "crossgrain-tools backlog-config-check",
         "isolock config check",
-        "python scripts/validate_tox_config.py",
+        "crossgrain-tools tox-config-check",
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
@@ -347,7 +347,7 @@ def test_dogfood_policy_failure_blocks_check(tmp_path, monkeypatch):
         return 2 if command == "alint check" else 0
 
     monkeypatch.setattr(execution, "run_shell", fail_policy)
-    result = CliRunner().invoke(app, ["check"])
+    result = NarthexTestRunner().invoke(app, ["check"])
     assert result.exit_code == 1
     assert "alint check" in commands
     assert "blocked check" in result.output

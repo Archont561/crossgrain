@@ -1,45 +1,52 @@
-"""Checks are named aliases for explicitly configured root tasks."""
+"""Named aliases for explicitly configured root check tasks."""
 
 from __future__ import annotations
 
-import typer
+from narthex import CommandGroup, Depends, Option
 
 from ..services.checks import CheckService
-from ._app import app
-from .common import checked, workspace
+from ._app import CrossgrainContext, Text, app
+from .common import checked, get_check_service
 
-check_app = typer.Typer(
-    invoke_without_command=True, help="Run explicitly configured workspace check tasks."
+check_app = CommandGroup(
+    "check", help="Run explicitly configured workspace check tasks."
 )
-app.add_typer(check_app, name="check")
+app.include(check_app)
 
 
-def _run(kind: str, base: str | None = None):
-    if not CheckService(workspace()).run(kind, base=base, emit=typer.echo):
-        raise typer.Exit(1)
+def _run(
+    ctx: CrossgrainContext, service: CheckService, kind: str, base: str | None = None
+) -> None:
+    if not service.run(kind, base=base, emit=lambda line: ctx.output(Text(line))):
+        raise SystemExit(1)
 
 
-@check_app.callback()
+@check_app.cmd("")
 @checked
-def check_default(ctx: typer.Context):
+def check_default(
+    ctx: CrossgrainContext, service: CheckService = Depends(get_check_service)
+) -> None:
     """Run the configured root check task."""
-    if ctx.invoked_subcommand is None:
-        _run("all")
+    _run(ctx, service, "all")
 
 
-@check_app.command("boundaries")
+@check_app.cmd("boundaries")
 @checked
-def boundaries():
+def boundaries(
+    ctx: CrossgrainContext, service: CheckService = Depends(get_check_service)
+) -> None:
     """Run the configured boundary checker task."""
-    _run("boundaries")
+    _run(ctx, service, "boundaries")
 
 
-@check_app.command("commits")
+@check_app.cmd("commits")
 @checked
 def commits(
-    base: str | None = typer.Option(
-        None, "--base", help="Passed to the check task as CROSSGRAIN_CHECK_BASE."
+    ctx: CrossgrainContext,
+    service: CheckService = Depends(get_check_service),
+    base: str | None = Option(
+        None, help="Passed to the check task as CROSSGRAIN_CHECK_BASE."
     ),
-):
+) -> None:
     """Run the configured commit checker task."""
-    _run("commits", base)
+    _run(ctx, service, "commits", base)

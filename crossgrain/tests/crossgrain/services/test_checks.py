@@ -3,11 +3,11 @@ import os
 import sys
 
 from crossgrain.cli import app
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 
 def invoke(*args):
-    return CliRunner().invoke(app, list(args))
+    return NarthexTestRunner().invoke(app, list(args))
 
 
 def test_checks_delegate_fail_propagation_and_commit_base(repo):

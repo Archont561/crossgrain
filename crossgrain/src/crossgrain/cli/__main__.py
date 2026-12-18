@@ -1,5 +1,5 @@
-"""Allow `python -m crossgrain.cli` in addition to `python -m crossgrain`."""
+"""Allow ``python -m crossgrain.cli`` in addition to ``python -m crossgrain``."""
 
-from . import app
+from . import main
 
-app()
+main()

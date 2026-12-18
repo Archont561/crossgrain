@@ -1,77 +1,92 @@
+"""Workspace inspection and initialization commands."""
+
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
 
-import typer
+from narthex import Argument, Depends, Option
 
-from ..services.scaffold import init_workspace
-from ._app import app
-from .common import checked, workspace
+from ..services.documentation import DocumentationService
+from ..services.workspace import Workspace
+from ._app import CrossgrainContext, Text, app
+from .common import (
+    checked,
+    get_builtin_documentation_renderer,
+    get_documentation_service,
+    get_workspace,
+    get_workspace_initializer,
+)
 
 
-@app.command()
+@app.cmd
 @checked
-def validate():
+def validate(ctx: CrossgrainContext, ws: Workspace = Depends(get_workspace)) -> None:
     """Validate workspace projects, graph, paths and task declarations."""
-    ws = workspace()
     ws.effective_settings()
-    typer.echo(f"Valid: {len(ws.projects)} projects, {len(ws.tasks)} tasks")
+    ctx.output(Text(f"Valid: {len(ws.projects)} projects, {len(ws.tasks)} tasks"))
 
 
-@app.command()
+@app.cmd
 @checked
-def ontology():
+def ontology(ctx: CrossgrainContext, ws: Workspace = Depends(get_workspace)) -> None:
     """Print the validated workspace ontology and resolved edges as JSON."""
-    typer.echo(workspace().ontology().model_dump_json(indent=2, exclude_none=True))
+    ontology = ws.ontology()
+    if ctx.json:
+        ctx.output(ontology.model_dump(mode="json", exclude_none=True))
+    else:
+        ctx.output(Text(ontology.model_dump_json(indent=2, exclude_none=True)))
 
 
-@app.command()
+@app.cmd
 @checked
-def settings():
+def settings(ctx: CrossgrainContext, ws: Workspace = Depends(get_workspace)) -> None:
     """Print effective workspace and environment settings as JSON."""
-    typer.echo(workspace().effective_settings().model_dump_json(indent=2))
+    value = ws.effective_settings()
+    if ctx.json:
+        ctx.output(value.model_dump(mode="json"))
+    else:
+        ctx.output(Text(value.model_dump_json(indent=2)))
 
 
-_DEFAULT_INIT_PATH = Path(".")
-
-
-@app.command()
-@checked
-def init(path: Annotated[Path, typer.Argument()] = _DEFAULT_INIT_PATH):
+@app.cmd
+def init(
+    ctx: CrossgrainContext,
+    initializer=Depends(get_workspace_initializer),
+    path: list[Path] = Argument(),
+) -> None:
     """Create a minimal workspace manifest without overwriting files."""
-    f = init_workspace(path)
-    typer.echo(f"Created {f}")
+    if len(path) > 1:
+        raise ValueError("init takes at most one path")
+    target = path[0] if path else Path(".")
+    # Narthex's root dry-run flag must never create a manifest.
+    if ctx.dry:
+        ctx.output(Text(f"Would create {target / 'crossgrain.toml'}"))
+        return
+    ctx.output(Text(f"Created {initializer(target)}"))
 
 
-@app.command("workspace-docs")
+@app.cmd("workspace-docs")
 @checked
 def workspace_docs(
-    document: str = typer.Option(
+    ctx: CrossgrainContext,
+    service: DocumentationService = Depends(get_documentation_service),
+    document: str = Option(
         "all",
-        "--document",
         help="all (readme and agents), readme, agents, contributing, license, security, or code-of-conduct.",
     ),
-    readme_template: str | None = typer.Option(
-        None, "--readme-template", help="Workspace-relative template path or builtin."
+    readme_template: str | None = Option(
+        None, help="Workspace-relative template path or builtin."
     ),
-    agents_template: str | None = typer.Option(
-        None, "--agents-template", help="Workspace-relative template path or builtin."
+    agents_template: str | None = Option(
+        None, help="Workspace-relative template path or builtin."
     ),
-    template: str | None = typer.Option(
-        None, "--template", help="Template for one additional workspace document."
+    template: str | None = Option(
+        None, help="Template for one additional workspace document."
     ),
-    dry_run: bool = typer.Option(
-        False, "--dry-run", help="Show changes without writing."
-    ),
-    force: bool = typer.Option(
-        False, "--force", help="Allow replacing existing files."
-    ),
-):
+    force: bool = Option(False, help="Allow replacing existing files."),
+) -> None:
     """Generate workspace-root documentation from templates."""
-    from ..services.documentation import DocumentationService
-
-    plan = DocumentationService(workspace()).plan(
+    plan = service.plan(
         None,
         document=document,
         force=force,
@@ -79,23 +94,29 @@ def workspace_docs(
         agents_template=agents_template,
         template=template,
     )
-    typer.echo(plan.message)
-    for kind, source in plan.sources:
-        typer.echo(f"{kind} template: {source}")
-    if dry_run:
-        typer.echo("Dry run; no workspace files changed.")
+    lines = [
+        plan.message,
+        *(f"{kind} template: {source}" for kind, source in plan.sources),
+    ]
+    if ctx.dry:
+        lines.append("Dry run; no workspace files changed.")
         if plan.requires_force:
-            typer.echo("Requires --force to write: " + ", ".join(plan.requires_force))
-        typer.echo(plan.diff(), nl=False)
+            lines.append("Requires --force to write: " + ", ".join(plan.requires_force))
+        diff = plan.diff()
+        if diff:
+            lines.append(diff.rstrip("\n"))
     else:
         plan.apply()
-        typer.echo("Applied.")
+        lines.append("Applied.")
+    ctx.output(Text("\n".join(lines)))
 
 
-@app.command("workspace-template")
+@app.cmd("workspace-template")
 @checked
-def workspace_template(document: str):
+def workspace_template(
+    ctx: CrossgrainContext,
+    render_builtin=Depends(get_builtin_documentation_renderer),
+    document: str = Argument(),
+) -> None:
     """Print a built-in workspace Jinja2 template (readme or agents)."""
-    from ..services.documentation import DocumentationService
-
-    typer.echo(DocumentationService.builtin(document, scope="workspace"), nl=False)
+    ctx.output(Text(render_builtin(document, scope="workspace")))

@@ -3,14 +3,14 @@ root_package = crossgrain
 include_external_packages = True
 
 [importlinter:contract:1]
-name = Services never depend on presentation, compatibility facade, or CLI frameworks
+name = Services never depend on presentation or the Narthex CLI framework
 type = forbidden
 source_modules =
     crossgrain.services
 forbidden_modules =
     crossgrain.cli
     crossgrain.core
-    typer
+    narthex
 
 [importlinter:contract:2]
 name = Adapters do not depend on application or presentation layers
@@ -21,7 +21,7 @@ forbidden_modules =
     crossgrain.services
     crossgrain.cli
     crossgrain.core
-    typer
+    narthex
 
 [importlinter:contract:3]
 name = Domain and settings do not depend on services, adapters, or presentation
@@ -37,10 +37,10 @@ forbidden_modules =
     crossgrain.adapters
     crossgrain.cli
     crossgrain.core
-    typer
+    narthex
 
 [importlinter:contract:4]
-name = CLI uses services rather than adapters or compatibility facade directly
+name = CLI depends on Crossgrain services rather than adapters or subprocess directly
 type = forbidden
 source_modules =
     crossgrain.cli

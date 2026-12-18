@@ -1,7 +1,5 @@
-"""Typer CLI entry point and command registration."""
+"""Crossgrain's Narthex command-line application."""
 
-# Import command modules for side effects: their decorators register commands
-# and groups on the shared Typer app.
 from . import (
     artifact,
     check,
@@ -16,8 +14,15 @@ from . import (
 )
 from ._app import app
 
+
+def main() -> None:
+    """Run the installed Crossgrain CLI."""
+    app.run()
+
+
 __all__ = [
     "app",
+    "main",
     "artifact",
     "check",
     "generate",

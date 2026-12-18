@@ -1,162 +1,211 @@
+"""Task planning, execution, impact selection and script scaffolding."""
+
 from __future__ import annotations
 
-import json
-import time
+import signal
+import threading
 from typing import Annotated
 
-import typer
+from narthex import Argument, Depends, Option
 
-from ..services.changes import git_changes
-from ..services.execution import RunOptions, run
-from ..services.scaffold import scaffold_script
+from ..services.context import AppContext as ServiceContext
+from ..services.execution import RunOptions
 from ..services.watch import WatchOptions, WatchService
-from ._app import app
-from .common import app_context, checked, workspace
+from ..services.workspace import Workspace
+from ._app import CrossgrainContext, Text, app
+from .common import (
+    checked,
+    get_git_changes,
+    get_scaffold_script,
+    get_service_context,
+    get_task_executor,
+    get_watch_service,
+    get_workspace,
+)
 
 
-@app.command("list")
+def _positive(value):
+    if value is not None and value < 1:
+        raise ValueError("must be at least 1")
+    return value
+
+
+def _interval(value):
+    if value is not None and value < 0.1:
+        raise ValueError("must be at least 0.1")
+    return value
+
+
+@app.cmd("list")
 @checked
-def list_tasks():
+def list_tasks(ctx: CrossgrainContext, ws: Workspace = Depends(get_workspace)) -> None:
     """List project and root tasks."""
-    ws = workspace()
-    for k, t in sorted(ws.tasks.items()):
-        typer.echo(
-            f"{k}\t{ws.projects[t.project].path.relative_to(ws.root) if t.project else '.'}\t{','.join(t.tags)}"
-        )
+    rows = [
+        {
+            "task": key,
+            "path": str(ws.projects[task.project].path.relative_to(ws.root))
+            if task.project
+            else ".",
+            "tags": ",".join(task.tags),
+        }
+        for key, task in sorted(ws.tasks.items())
+    ]
+    ctx.output(rows, shape=list[dict])
 
 
-@app.command()
+@app.cmd
 @checked
 def plan(
-    selector: str,
+    ctx: CrossgrainContext,
+    services: ServiceContext = Depends(get_service_context),
+    selector: str = Argument(),
     tag: Annotated[
-        list[str] | None,
-        typer.Option("--tag", help="Filter initial selection; repeat for all tags."),
+        list[str] | None, Option(help="Filter initial selection; repeat for all tags.")
     ] = None,
-):
+) -> None:
     """Print the prerequisite-first task plan without running it."""
-    ctx = app_context()
-    task_plan = ctx.planning.plan(selector, tag)
+    task_plan = services.planning.plan(selector, tag)
     selected = task_plan.selected
-    for k in task_plan.order:
-        t = ctx.workspace.tasks[k]
-        typer.echo(
-            f"{k}"
-            + (" [selected]" if k in selected else "")
-            + (f" <- {', '.join(t.deps)}" if t.deps else "")
-        )
+    ws = services.workspace
+    lines = [
+        key
+        + (" [selected]" if key in selected else "")
+        + (f" <- {', '.join(ws.tasks[key].deps)}" if ws.tasks[key].deps else "")
+        for key in task_plan.order
+    ]
+    ctx.output(Text("\n".join(lines)))
 
 
-@app.command("run")
+@app.cmd("run")
 @checked
 def run_command(
-    selector: str,
-    tag: Annotated[list[str] | None, typer.Option("--tag")] = None,
-    jobs: int | None = typer.Option(
-        None, "--jobs", "-j", min=1, help="Override configured concurrency."
+    ctx: CrossgrainContext,
+    services: ServiceContext = Depends(get_service_context),
+    ws: Workspace = Depends(get_workspace),
+    execute_tasks=Depends(get_task_executor),
+    watcher: WatchService = Depends(get_watch_service),
+    selector: str = Argument(),
+    tag: Annotated[list[str] | None, Option()] = None,
+    jobs: int | None = Option(
+        None, validate=_positive, help="Override configured concurrency."
     ),
-    fresh: bool = typer.Option(
-        False, "--fresh", help="Bypass cache hits but update eligible cache records."
+    fresh: bool = Option(
+        False, help="Bypass cache hits but update eligible cache records."
     ),
-    cache: bool | None = typer.Option(
-        None, "--cache/--no-cache", help="Override configured cache reads and writes."
+    cache: bool | None = Option(
+        None, help="Override configured cache reads and writes."
     ),
-    watch: bool = typer.Option(
-        False, "--watch", help="Watch inputs/sources and rerun on change."
+    watch: bool = Option(False, help="Watch inputs/sources and rerun on change."),
+    interval: float | None = Option(
+        None, validate=_interval, help="Override watch polling interval."
     ),
-    interval: float | None = typer.Option(
-        None, "--interval", min=0.1, help="Override watch polling interval."
+    watch_backend: str | None = Option(
+        None, help="Watch backend: poll (default), hybrid, or native."
     ),
-    watch_backend: str | None = typer.Option(
-        None,
-        "--watch-backend",
-        help="Watch backend: poll (default), hybrid, or native.",
-    ),
-):
+) -> None:
     """Run a selector and its prerequisite closure."""
-    ctx = app_context()
-    ws = ctx.workspace
-    selected = list(ctx.planning.plan(selector, tag).selected)
+    selected = list(services.planning.plan(selector, tag).selected)
 
-    def resolved(w):
-        return w.effective_settings(
-            jobs=jobs,
-            cache=cache,
-            watch_interval=interval,
-            watch_backend=watch_backend,
+    def resolved(workspace):
+        return workspace.effective_settings(
+            jobs=jobs, cache=cache, watch_interval=interval, watch_backend=watch_backend
         )
 
     config = resolved(ws)
-    run_options = RunOptions.from_settings(config, fresh=fresh)
-    ok = run(ws, selected, run_options, emit=typer.echo)
+    options = RunOptions.from_settings(config, fresh=fresh)
+    if ctx.dry:
+        ctx.output({"selector": selector, "selected": selected, "dry_run": True})
+        return
+    emit = lambda line: ctx.output(Text(line))
+    ok = execute_tasks(ws, selected, options, emit=emit)
     if not watch:
         if not ok:
-            raise typer.Exit(1)
+            raise SystemExit(1)
         return
-    typer.echo("Watching inputs and project sources; Ctrl-C to stop.")
+    emit("Watching inputs and project sources; Ctrl-C to stop.")
     watch_options = WatchOptions.from_settings(config, fresh=fresh)
-    watcher = WatchService(
-        load=workspace,
-        execute=run,
-        sleep=time.sleep,
-        emit=typer.echo,
-        warn=lambda message: typer.echo(message, err=True),
-        planning=lambda ws: app_context(ws).planning,
-    )
-    if not watcher.watch(
-        ws, selector, tag, watch_options, resolved, ok, watch_options.fresh
-    ):
-        raise typer.Exit(1)
+    interrupted = threading.Event()
+    previous_handler = signal.getsignal(signal.SIGINT)
+    signal.signal(signal.SIGINT, lambda _signum, _frame: interrupted.set())
+
+    base_sleep = watcher.sleep
+
+    def interruptible_sleep(seconds: float) -> None:
+        base_sleep(seconds)
+        if interrupted.is_set():
+            raise KeyboardInterrupt
+
+    watcher.sleep = interruptible_sleep
+    try:
+        if not watcher.watch(
+            ws, selector, tag, watch_options, resolved, ok, watch_options.fresh
+        ):
+            raise SystemExit(1)
+    finally:
+        signal.signal(signal.SIGINT, previous_handler)
 
 
-@app.command()
+@app.cmd
 @checked
 def affected(
-    selector: str,
-    base: str = typer.Option(
-        ...,
-        "--base",
-        help="Git revision compared to working tree, including staged and untracked files.",
+    ctx: CrossgrainContext,
+    services: ServiceContext = Depends(get_service_context),
+    ws: Workspace = Depends(get_workspace),
+    execute_tasks=Depends(get_task_executor),
+    selector: str = Argument(),
+    base: str = Option(
+        help="Git revision compared to working tree, including staged and untracked files."
     ),
-    tag: Annotated[list[str] | None, typer.Option("--tag")] = None,
-    execute: bool = typer.Option(False, "--run"),
-    jobs: int | None = typer.Option(None, "--jobs", "-j", min=1),
-    fresh: bool = typer.Option(False, "--fresh"),
-    cache: bool | None = typer.Option(None, "--cache/--no-cache"),
-):
+    changes_reader=Depends(get_git_changes),
+    tag: Annotated[list[str] | None, Option()] = None,
+    run: bool = Option(False, help="Execute the affected tasks."),
+    jobs: int | None = Option(None, validate=_positive),
+    fresh: bool = Option(False),
+    cache: bool | None = Option(None),
+) -> None:
     """Explain conservative affected project selection and optionally run it."""
-    ctx = app_context()
-    ws = ctx.workspace
-    changes = git_changes(ws.root, base)
-    chosen, reasons = ctx.affected().affected(
-        ctx.selectors.select(selector, tag), changes
+    changes = changes_reader(ws.root, base)
+    chosen, reasons = services.affected().affected(
+        services.selectors.select(selector, tag), changes
     )
     if not chosen:
-        typer.echo("No selected tasks affected.")
+        ctx.output(Text("No selected tasks affected."))
         return
-    for k in chosen:
-        typer.echo(f"{k}:")
-        for why in reasons[k]:
-            typer.echo(f"  - {why}")
-    if execute:
-        config = ws.effective_settings(jobs=jobs, cache=cache)
-        options = RunOptions.from_settings(config, fresh=fresh)
-        if not run(ws, chosen, options, emit=typer.echo):
-            raise typer.Exit(1)
+    lines = []
+    for key in chosen:
+        lines.append(f"{key}:")
+        lines.extend(f"  - {reason}" for reason in reasons[key])
+    ctx.output(Text("\n".join(lines)))
+    if run:
+        if ctx.dry:
+            ctx.output({"selected": chosen, "dry_run": True})
+            return
+        options = RunOptions.from_settings(
+            ws.effective_settings(jobs=jobs, cache=cache), fresh=fresh
+        )
+        if not execute_tasks(
+            ws, chosen, options, emit=lambda line: ctx.output(Text(line))
+        ):
+            raise SystemExit(1)
 
 
-@app.command()
+@app.cmd
 @checked
 def scaffold(
-    name: str,
-    language: str = typer.Option(
-        ..., "--language", "-l", help="bash, python, or typescript"
-    ),
-    project: str = typer.Option("", "--project", help="Project name; omit for root."),
-):
+    ctx: CrossgrainContext,
+    ws: Workspace = Depends(get_workspace),
+    scaffold_operation=Depends(get_scaffold_script),
+    name: str = Argument(),
+    language: str = Option(help="bash, python, or typescript"),
+    project: str = Option("", help="Project name; omit for root."),
+) -> None:
     """Create a script and print a task snippet; never modify manifests."""
-    ws = workspace()
-    created = scaffold_script(ws, name, language, project)
-    typer.echo(
-        f'Created {created.script.relative_to(ws.root)}\nAdd to {created.manifest}:\n\n[tasks.{json.dumps(name)}]\ncommand = "{created.interpreter} scripts/{name}.{created.extension}"\ninputs = ["scripts/{name}.{created.extension}"]'
+    if ctx.dry:
+        ctx.output(Text(f"Would scaffold {name} ({language})"))
+        return
+    created = scaffold_operation(ws, name, language, project)
+    ctx.output(
+        Text(
+            f'Created {created.script.relative_to(ws.root)}\nAdd to {created.manifest}:\n\n[tasks.{name!r}]\ncommand = "{created.interpreter} scripts/{name}.{created.extension}"\ninputs = ["scripts/{name}.{created.extension}"]'
+        )
     )
