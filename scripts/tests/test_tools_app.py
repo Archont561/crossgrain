@@ -1,6 +1,9 @@
 """Narthex repository-tools integration tests."""
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 from crossgrain_tools import app as app_module
@@ -136,6 +139,26 @@ def test_narthex_help_lists_tools_without_exposing_mcp_commands():
     assert "release-ci" in result.out
     assert app_module.app.mcp is False
     assert app_module.ROOT == Path(__file__).resolve().parents[2]
+
+
+def test_tools_app_imports_repository_helpers_from_outside_checkout(tmp_path):
+    repository = app_module.ROOT.resolve()
+    tools_source = Path(app_module.__file__).resolve().parents[1]
+    inherited = os.environ.get("PYTHONPATH", "").split(os.pathsep)
+    search_path = [str(tools_source)] + [
+        entry for entry in inherited if entry and Path(entry).resolve() != repository
+    ]
+    environment = os.environ.copy()
+    environment["PYTHONPATH"] = os.pathsep.join(search_path)
+    result = subprocess.run(
+        [sys.executable, "-c", "import crossgrain_tools.app"],
+        cwd=tmp_path,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 def test_pixi_executable_is_an_explicit_narthex_environment_option(monkeypatch):
