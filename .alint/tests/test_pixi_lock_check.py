@@ -1,8 +1,14 @@
 """Exercise the Pixi lock check through Pixi's injected executable path."""
 
+import importlib.util
 import subprocess
+from pathlib import Path
 
-from scripts import check_pixi_lock
+SCRIPT = Path(__file__).resolve().parents[2] / "tools/scripts/check_pixi_lock.py"
+SPEC = importlib.util.spec_from_file_location("check_pixi_lock", SCRIPT)
+assert SPEC is not None and SPEC.loader is not None
+check_pixi_lock = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(check_pixi_lock)
 
 
 def test_pixi_lock_check_uses_injected_pixi_executable(monkeypatch, tmp_path):
