@@ -19,14 +19,14 @@ ordinal: 43000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Provide Python task scripts a small required-environment-variable helper aligned with the existing generated POSIX shell `cg_require_env` helper. Follow the public API placement and semantics decided in doc-28; keep access explicit and safe for standalone tests.
+Add a Crossgrain Python required-environment helper only if TASK-41 concludes it provides value beyond Narthex typed `Option(env=...)`/dependency providers and the existing POSIX shell `cg_require_env`. Follow the approved public API placement and keep access explicit and safe for standalone tests; close this follow-up as not needed if the existing surfaces suffice.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Implement the documented Python helper with a supplied environment mapping and deterministic behavior for missing, empty, and present values.
+- [ ] #1 If TASK-41 approves a Crossgrain helper, implement it with a supplied environment mapping and deterministic behavior for missing, empty, and present values.
 - [ ] #2 Raise a typed/actionable error that names the missing variable but never includes its value or dumps unrelated environment state.
-- [ ] #3 Expose the helper through the appropriate public/generated Python API and align its contract with `cg_require_env` without breaking existing generated helpers.
+- [ ] #3 Expose it through the approved public/generated Python API and align it with `cg_require_env` without breaking existing helpers; otherwise close as not needed.
 - [ ] #4 Add unit and task-script integration tests; document standalone use and the no-secret-leak behavior.
 <!-- AC:END -->
 

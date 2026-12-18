@@ -20,14 +20,14 @@ ordinal: 42000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Implement the task-identity context contract selected in doc-28 so task scripts can discover their stable task identity and relevant workspace/project roots without inferring them from the current directory. Keep the existing artifact contract unchanged and preserve first-class shell access.
+Implement task identity and workspace/project root context only if TASK-41 documents a concrete need that the current `TaskContext` plus Narthex `Depends` cannot meet. If the design recommends no new identity contract, close this follow-up as not needed rather than expanding the Crossgrain environment API speculatively.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Add the documented identity fields to Crossgrain task execution using the additive, versioned contract selected in doc-28; retain existing artifact environment variables and JSON shapes.
-- [ ] #2 Expose typed, read-only Python access and practical POSIX shell access through the generated utilities; define clear behavior when scripts run outside Crossgrain or context is malformed.
-- [ ] #3 Cover workspace-root and project-scoped tasks, spaces in paths, compatibility with prior helper files, and task invocation integration in tests.
+- [ ] #1 If TASK-41 recommends a new identity contract, add only the justified fields using an additive/versioned transport; retain existing artifact variables and JSON shapes.
+- [ ] #2 Expose typed, read-only Python and practical POSIX shell access only for the approved fields; define standalone and malformed-context behavior.
+- [ ] #3 If implemented, cover workspace-root/project tasks, spaces in paths, helper compatibility, and task invocation integration in tests.
 - [ ] #4 Treat context as untrusted input, avoid leaking environment values, and do not imply path provenance or security guarantees.
 - [ ] #5 Update script-helper and artifact reference documentation; advance generated helper version if required by the design and retain dry-run/overwrite protections.
 <!-- AC:END -->
