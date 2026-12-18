@@ -65,7 +65,7 @@ release notes consume `TaskContext` through `Depends`. MCP exposure is disabled.
 ## Architecture boundary
 
 ```text
-Crossgrain CLI / crossgrain-tools Narthex app
+Crossgrain CLI / python -m tools Narthex app
     -> Depends injects invocation context and Crossgrain service/adapters
        -> framework-independent service and task orchestration APIs
           -> ordinary file/process/Git adapters

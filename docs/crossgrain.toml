@@ -32,7 +32,7 @@ inputs = ["src/**/*", "tests/**/*", "scripts/**/*", "*.ts", "*.tsx", "*.mjs", "*
 cache = false
 
 [tasks.prose]
-command = "crossgrain-tools prose"
+command = "python -m tools prose"
 inputs = ["README.md", "src/content/**/*.md", "src/content/**/*.mdx", "../tools/**/*", "../.vale.ini", "../.vale/**/*"]
 cache = false
 tags = ["docs", "check", "prose"]

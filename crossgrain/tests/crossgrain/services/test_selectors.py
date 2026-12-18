@@ -8,6 +8,9 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 
+PROJECT_TAGS = ("library", "backend", "ci")
+
+
 def test_selectors_and_plan(demo):
     w = Workspace(demo)
     assert w.select("release") == ["release"]
@@ -34,8 +37,8 @@ def generated_selector_workspaces(draw):
     projects = {}
     tasks = {}
     for name in names:
-        project_tags = draw(st.sets(st.sampled_from(["library", "backend", "ci"])))
-        task_tags = draw(st.sets(st.sampled_from(["library", "backend", "ci"])))
+        project_tags = draw(st.sets(st.sampled_from(PROJECT_TAGS)))
+        task_tags = draw(st.sets(st.sampled_from(PROJECT_TAGS)))
         projects[name] = SimpleNamespace(
             path=root / "packages" / name, tags=project_tags
         )
@@ -52,7 +55,7 @@ def test_project_selectors_are_sorted_and_filter_on_project_or_task_tags(workspa
     for name in workspace.projects:
         assert selector.select(f"{name}:test") == [f"{name}:test"]
         assert selector.select(f"packages/{name}:test") == [f"{name}:test"]
-    for tag in ("library", "backend", "ci"):
+    for tag in PROJECT_TAGS:
         tagged = sorted(
             key
             for key, task in workspace.tasks.items()

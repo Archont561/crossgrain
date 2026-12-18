@@ -24,6 +24,7 @@ flags:
   python:
     paths:
       - crossgrain/src/
+      - tools/src/
     carryforward: false
 
 comment:

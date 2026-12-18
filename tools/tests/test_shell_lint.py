@@ -1,14 +1,13 @@
 """Verify complete-tree shell discovery and CI's actual ShellCheck invocation."""
 
 import importlib
-import runpy
 import subprocess
 from pathlib import Path
 
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/scripts/lint_repo.py").is_file()
+    if (p / "tools/src/crossgrain_tools/commands/linting.py").is_file()
 )
 
 
@@ -16,8 +15,9 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
     tmp_path, monkeypatch
 ):
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    module = runpy.run_path(str(ROOT / "tools/scripts/lint_repo.py"))
-    module["main"].__globals__["ROOT"] = tmp_path
+    from crossgrain_tools.commands import linting
+
+    monkeypatch.setattr(linting, "ROOT", tmp_path)
     for name in (
         "scripts/check.sh",
         "scripts/helper.bash",
@@ -42,7 +42,7 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
     monkeypatch.setattr(
         importlib.import_module("crossgrain_tools._utils.lint").subprocess, "run", run
     )
-    assert module["main"]() == 0
+    assert linting.lint_repo().code == 0
     shell = next(args for args in commands if args[0] == "shellcheck")
     assert set(shell[2:]) == {
         "./scripts/check.sh",
@@ -52,7 +52,7 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
     (tmp_path / "project/demo/scripts/run").write_text(
         "#!/bin/sh\nprintf '%s\\n' $1\n", newline="\n"
     )
-    assert module["main"]() == 1
+    assert linting.lint_repo().code == 1
 
 
 def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
@@ -63,16 +63,17 @@ def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
     if sys.platform == "win32":
         pytest.skip("symlink creation is not universally permitted on Windows")
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    module = runpy.run_path(str(ROOT / "tools/scripts/lint_repo.py"))
-    module["main"].__globals__["ROOT"] = tmp_path
-    module["main"].__globals__["run_checks"] = lambda checks, *, cwd, verbose: 0
+    from crossgrain_tools.commands import linting
+
+    monkeypatch.setattr(linting, "ROOT", tmp_path)
+    monkeypatch.setattr(linting, "run_checks", lambda checks, *, cwd, verbose: 0)
     (tmp_path / ".github/workflows").mkdir(parents=True)
     target = tmp_path / "target"
     target.write_text("#!/bin/sh\necho safe\n", newline="\n")
     generated_python = tmp_path / ".tox/platform/bin/python"
     generated_python.parent.mkdir(parents=True)
     generated_python.symlink_to(target)
-    assert module["main"]() == 0
+    assert linting.lint_repo().code == 0
 
 
 def test_full_tree_rejects_shell_script_symlink(tmp_path, monkeypatch):
@@ -83,9 +84,10 @@ def test_full_tree_rejects_shell_script_symlink(tmp_path, monkeypatch):
     if sys.platform == "win32":
         pytest.skip("symlink creation is not universally permitted on Windows")
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    module = runpy.run_path(str(ROOT / "tools/scripts/lint_repo.py"))
-    module["main"].__globals__["ROOT"] = tmp_path
+    from crossgrain_tools.commands import linting
+
+    monkeypatch.setattr(linting, "ROOT", tmp_path)
     (tmp_path / ".github/workflows").mkdir(parents=True)
     (tmp_path / "target").write_text("#!/bin/sh\necho safe\n", newline="\n")
     (tmp_path / "link.sh").symlink_to("target")
-    assert module["main"]() == 2
+    assert linting.lint_repo().code == 2

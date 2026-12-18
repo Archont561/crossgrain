@@ -13,7 +13,7 @@ ROOT = next(
 def test_jinja_lint_is_included_in_check():
     manifest = tomllib.loads((ROOT / "crossgrain.toml").read_text())
     tasks = manifest["tasks"]
-    assert tasks["jinja-lint"]["command"] == "crossgrain-tools lint-jinja"
+    assert tasks["jinja-lint"]["command"] == "python -m tools lint-jinja"
     assert "pixi" not in tasks["jinja-lint"]
     assert "jinja-lint" in tasks["check"]["depends"]
     assert tasks["jinja-lint"]["cache"] is False

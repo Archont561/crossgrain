@@ -49,7 +49,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools lint-changed"
+              "const": "python -m tools lint-changed"
             },
             "cache": {
               "const": false
@@ -64,7 +64,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools lint-repo"
+              "const": "python -m tools lint-repo"
             },
             "cache": {
               "const": false
@@ -110,7 +110,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools lint-jinja"
+              "const": "python -m tools lint-jinja"
             },
             "cache": {
               "const": false
@@ -125,7 +125,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools backlog-config-check"
+              "const": "python -m tools backlog-config-check"
             },
             "cache": {
               "const": false
@@ -155,7 +155,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools tox-config-check"
+              "const": "python -m tools tox-config-check"
             },
             "cache": {
               "const": false
@@ -170,7 +170,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools check-pixi-lock"
+              "const": "python -m tools check-pixi-lock"
             },
             "cache": {
               "const": false
@@ -263,7 +263,7 @@
           ],
           "properties": {
             "command": {
-              "const": "crossgrain-tools json-schema-check"
+              "const": "python -m tools json-schema-check"
             },
             "cache": {
               "const": false

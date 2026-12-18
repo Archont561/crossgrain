@@ -1,26 +1,23 @@
 """Test release verification and GitHub glue without contacting GitHub."""
 
 import os
-import runpy
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+from crossgrain_tools._utils import release_ci as operations
+from crossgrain_tools._utils.environment import CommitOutputEnvironment
 
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/scripts/release_ci.py").is_file()
+    if (p / "tools/src/crossgrain_tools/_utils/release_ci.py").is_file()
 )
 
 
 @pytest.fixture
 def release_ci(tmp_path, monkeypatch):
-    script = tmp_path / "tools/scripts/release_ci.py"
-    script.parent.mkdir(parents=True)
-    shutil.copyfile(ROOT / "tools/scripts/release_ci.py", script)
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
     monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
     monkeypatch.setenv(
@@ -73,9 +70,8 @@ def release_ci(tmp_path, monkeypatch):
         "GITHUB_REF_NAME": "v0.1.0",
     }.items():
         monkeypatch.setenv(key, value)
-    module = runpy.run_path(str(script))
-    utility_globals = module["output_commit"].__globals__
-    module["CommitOutputEnvironment"] = utility_globals["CommitOutputEnvironment"]
+    module = vars(operations)
+    module["CommitOutputEnvironment"] = CommitOutputEnvironment
     module["subprocess"] = subprocess
     calls = []
     real_run = subprocess.run
@@ -188,20 +184,8 @@ def test_commit_output_settings_ignore_dotenv_and_return_path(release_ci, monkey
     assert module["CommitOutputEnvironment"]().output == root / "path with spaces"
 
 
-def test_copied_release_entry_point_loads_utilities(release_ci, monkeypatch):
-    root, _, _ = release_ci
-    output = root / "ci-output"
-    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
-    result = subprocess.run(
-        [sys.executable, str(root / "tools/scripts/release_ci.py"), "output-commit"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
-    assert result.returncode == 0, result.stderr
+def test_release_ci_operations_live_in_the_tools_package():
     assert (
-        output.read_text() == f"commit={__import__('os').environ['EXPECTED_COMMIT']}\n"
+        "/tools/src/crossgrain_tools/_utils/release_ci.py"
+        in operations.__file__.replace("\\", "/")
     )

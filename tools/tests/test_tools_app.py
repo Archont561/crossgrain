@@ -136,6 +136,7 @@ def test_narthex_help_lists_tools_without_exposing_mcp_commands():
     assert "check-links" in result.out
     assert "prose" in result.out
     assert "lint-jinja" in result.out
+    assert "restore-isolock-profiles" in result.out
     assert "release-ci" in result.out
     assert app_module.app.mcp is False
     assert app_module.ROOT == Path(__file__).resolve().parents[2]
@@ -161,6 +162,16 @@ def test_tools_app_imports_repository_helpers_from_outside_checkout(tmp_path):
         check=False,
     )
     assert result.returncode == 0, result.stderr
+    module_result = subprocess.run(
+        [sys.executable, "-m", "tools", "--help"],
+        cwd=tmp_path,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert module_result.returncode == 0, module_result.stderr
+    assert "restore-isolock-profiles" in module_result.stdout
 
 
 def test_pixi_executable_is_an_explicit_narthex_environment_option(monkeypatch):
@@ -189,3 +200,40 @@ def test_pixi_lock_check_fails_with_actionable_error_when_run_outside_pixi():
     result = run(app_module.app, "check-pixi-lock", env={})
     assert result.code == 1
     assert "run this check through pixi" in result.err.lower()
+
+
+def test_restore_isolock_profiles_are_app_commands(monkeypatch, tmp_path):
+    seed = tmp_path / ".isolock/bin/isolock"
+    seed.parent.mkdir(parents=True)
+    seed.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    seed.chmod(0o755)
+    bootstrap = tmp_path / ".isolock/bootstrap.sh"
+    bootstrap.parent.mkdir(parents=True, exist_ok=True)
+    bootstrap.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append((args, kwargs))
+        return subprocess.CompletedProcess(args, 0)
+
+    monkeypatch.setattr(app_module, "ROOT", tmp_path)
+    monkeypatch.setattr(app_module.subprocess, "run", fake_run)
+    result = run(
+        app_module.app,
+        "restore-isolock-profiles",
+        "--mode",
+        "offline",
+        cwd=tmp_path,
+        env={},
+    )
+    assert result.code == 0, result.err
+    assert calls[0][0] == [
+        "sh",
+        str(bootstrap),
+        "--profile",
+        "default",
+        "--platform",
+        "linux-64",
+        "--offline",
+    ]
+    assert [call[0][1] for call in calls[1:]] == ["sync"] * 4

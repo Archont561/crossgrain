@@ -1,6 +1,3 @@
-# Install locally with: pixi run --locked lefthook install
-source_dir: tools/scripts
-
 pre-commit:
   parallel: true
   jobs:
@@ -12,8 +9,7 @@ pre-commit:
 commit-msg:
   jobs:
     - name: convco
-      script: convco.sh
-      runner: sh
+      run: "pixi run --locked crossgrain run lint-commit-message < {1}"
 
 pre-push:
   parallel: true

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Codecov policy for Crossgrain coverage uploads",
+  "title": "Codecov policy for Crossgrain and tools coverage uploads",
   "type": "object",
   "required": ["codecov", "coverage", "flags", "comment", "ignore"],
   "properties": {
@@ -36,7 +36,7 @@
           "type": "object",
           "required": ["paths", "carryforward"],
           "properties": {
-            "paths": { "const": ["crossgrain/src/"] },
+            "paths": { "const": ["crossgrain/src/", "tools/src/"] },
             "carryforward": { "const": false }
           }
         }

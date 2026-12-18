@@ -11,15 +11,9 @@ def run(*args):
 
 
 @pytest.fixture
-def repo(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    (tmp_path / "crossgrain.toml").write_text("""[workspace]
-name = "Harbor"
-projects = ["packages/*"]
-[workspace.metadata]
-team = "Mariners"
-""")
-    project = tmp_path / "packages" / "client"
+def repo(harbor_workspace_factory):
+    root = harbor_workspace_factory(projects=("packages/*",))
+    project = root / "packages" / "client"
     project.mkdir(parents=True)
     (project / "crossgrain.toml").write_text("""[project]
 name = "client"
@@ -37,7 +31,7 @@ SECRET_TOKEN = "do-not-publish"
 [tasks.build]
 command = "echo build"
 """)
-    return tmp_path
+    return root
 
 
 def contents(root):

@@ -2,12 +2,11 @@
 
 import json
 import os
-import runpy
-import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+from crossgrain_tools._utils import release_notes as notes
 
 ROOT = next(
     p
@@ -18,10 +17,7 @@ ROOT = next(
 
 @pytest.fixture
 def release_repo(tmp_path, monkeypatch):
-    script = tmp_path / "tools/scripts/release_notes.py"
-    script.parent.mkdir(parents=True)
-    shutil.copyfile(ROOT / "tools/scripts/release_notes.py", script)
-    # The release script uses the Crossgrain task-context API and tools package.
+    # Release operations use the Crossgrain task-context API in the tools package.
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
     monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
     monkeypatch.setenv(
@@ -109,7 +105,6 @@ def release_repo(tmp_path, monkeypatch):
 
 
 def run_notes(root, monkeypatch):
-    module = runpy.run_path(str(root / "tools/scripts/release_notes.py"))
     real_run = subprocess.run
 
     def fake_run(args, *a, **kw):
@@ -121,7 +116,13 @@ def run_notes(root, monkeypatch):
         return real_run(args, *a, **kw)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
-    module["main"]()
+    settings = notes.load_release_settings()
+    context = notes.load_task_context()
+    head = notes.validate_release_ref(root, settings)
+    assert head
+    notes.validate_distributions(root, context)
+    output = notes.validate_changelog_output(root, context)
+    notes.generate_changelog(root, output)
 
 
 def test_real_release_requires_matching_tag_and_sha(release_repo, monkeypatch):
@@ -215,13 +216,12 @@ def test_release_settings_are_typed_and_ignore_dotenv(release_repo, monkeypatch)
     monkeypatch.chdir(release_repo)
     (release_repo / ".env").write_text("CROSSGRAIN_REHEARSAL=maybe\n", newline="\n")
     monkeypatch.delenv("CROSSGRAIN_REHEARSAL")
-    module = runpy.run_path(str(release_repo / "tools/scripts/release_notes.py"))
-    settings = module["load_release_settings"]()
+    settings = notes.load_release_settings()
     assert settings.rehearsal == "true"
     assert settings.release_ref == "refs/tags/v0.1.0"
     assert settings.release_sha
 
-    context = module["load_task_context"]()
+    context = notes.load_task_context()
     assert (
         context.input("distributions").path == release_repo / "release-artifacts/dist"
     )
@@ -231,20 +231,11 @@ def test_release_settings_are_typed_and_ignore_dotenv(release_repo, monkeypatch)
     )
 
 
-def test_copied_release_notes_entry_point_loads_utilities(release_repo):
-    import sys
-
-    result = subprocess.run(
-        [sys.executable, str(release_repo / "tools/scripts/release_notes.py")],
-        cwd=release_repo,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
+def test_release_notes_operations_live_in_the_tools_package():
+    assert (
+        "/tools/src/crossgrain_tools/_utils/release_notes.py"
+        in notes.__file__.replace("\\", "/")
     )
-    assert result.returncode == 0, result.stdout + result.stderr
-    assert (release_repo / "release-artifacts/CHANGELOG.md").read_text().strip()
 
 
 @pytest.mark.parametrize("kind", ["input", "output"])

@@ -1,27 +1,20 @@
-"""Exercise the repository's standalone JSON Schema meta-validator."""
+"""Exercise JSON Schema meta-validation through the repository tools package."""
 
-import subprocess
-import sys
 from pathlib import Path
+
+from crossgrain_tools.commands.validation import json_schemas
 
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
-    if (path / "crossgrain.toml").is_file() and (path / "tools/scripts").is_dir()
+    if (path / "crossgrain.toml").is_file()
+    and (path / "tools/src/crossgrain_tools").is_dir()
 )
-VALIDATOR = ROOT / "tools/scripts/validate_json_schemas.py"
 
 
 def test_validator_accepts_repository_schemas():
-    result = subprocess.run(
-        [sys.executable, str(VALIDATOR)],
-        check=False,
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert result.returncode == 0, result.stdout + result.stderr
+    result = json_schemas(ROOT / ".alint/schemas")
+    assert result.code == 0, result.stderr
     assert "Validated" in result.stdout
 
 
@@ -30,13 +23,6 @@ def test_validator_rejects_invalid_schema_definitions(tmp_path):
     schema.write_text(
         '{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"not-a-json-type"}'
     )
-    result = subprocess.run(
-        [sys.executable, str(VALIDATOR), str(tmp_path)],
-        check=False,
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert result.returncode != 0
-    assert "broken.schema.json" in result.stdout + result.stderr
+    result = json_schemas(tmp_path)
+    assert result.code != 0
+    assert "broken.schema.json" in result.stderr

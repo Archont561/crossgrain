@@ -1,4 +1,4 @@
-"""Typed environment inputs for repository automation scripts."""
+"""Typed environment inputs for repository automation app commands."""
 
 from pathlib import Path
 from typing import Literal

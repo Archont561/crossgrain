@@ -24,6 +24,27 @@ format = "junit"
 
 
 @pytest.fixture
+def workspace_factory(tmp_path):
+    """Build a fresh task workspace from declarative tasks and workspace files."""
+    import tomlkit
+    from crossgrain.core import Workspace
+
+    def build(*, tasks, workspace=None, files=None):
+        manifest = {"workspace": {"projects": [], **(workspace or {})}, "tasks": tasks}
+        (tmp_path / "crossgrain.toml").write_text(tomlkit.dumps(manifest))
+        for relative_path, content in (files or {}).items():
+            path = tmp_path / relative_path
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if isinstance(content, bytes):
+                path.write_bytes(content)
+            else:
+                path.write_text(content)
+        return Workspace(tmp_path)
+
+    return build
+
+
+@pytest.fixture
 def demo(tmp_path):
     """Copy the runnable demo so tests can mutate it without touching examples."""
     import shutil
