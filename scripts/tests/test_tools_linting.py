@@ -3,6 +3,7 @@
 from types import SimpleNamespace
 
 from crossgrain_tools import app as app_module
+from crossgrain_tools.commands import linting as linting_module
 from crossgrain_tools.commands.validation import CheckResult
 from narthex.testing import run
 
@@ -48,6 +49,32 @@ def test_staged_lint_command_preserves_its_status_and_output(monkeypatch):
     result = run(app_module.app, "lint-staged")
     assert result.code == 0, result.err
     assert "linted index snapshot" in result.out
+
+
+def test_prose_lint_uses_invoking_workspace_from_narthex_context(monkeypatch, tmp_path):
+    (tmp_path / ".vale.ini").write_text("StylesPath = .vale/styles\\n")
+    project = tmp_path / "docs"
+    project.mkdir()
+    calls = []
+    monkeypatch.setattr(
+        linting_module,
+        "run_checks",
+        lambda checks, *, cwd, verbose: calls.append((checks, cwd, verbose)) or 0,
+    )
+
+    result = run(app_module.app, "prose", cwd=project)
+
+    assert result.code == 0, result.err
+    assert calls == [
+        (
+            [
+                ["vale", "--no-exit", "docs/README.md", "docs/src/content"],
+                ["vale", "--minAlertLevel=error", "docs/README.md", "docs/src/content"],
+            ],
+            tmp_path,
+            True,
+        )
+    ]
 
 
 def test_failed_check_preserves_output_error_channel_and_exit_status(monkeypatch):

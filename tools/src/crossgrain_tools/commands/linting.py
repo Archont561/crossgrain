@@ -55,8 +55,18 @@ def check_links() -> CheckResult:
     return CheckResult(code, stdout=output.getvalue())
 
 
-def prose() -> CheckResult:
-    """Show Vale prose guidance and gate on error-level alerts."""
+def prose(start: Path) -> CheckResult:
+    """Show Vale guidance and gate on errors in the invoking workspace."""
+    root = next(
+        (
+            candidate
+            for candidate in (start.resolve(), *start.resolve().parents)
+            if (candidate / ".vale.ini").is_file()
+        ),
+        None,
+    )
+    if root is None:
+        return CheckResult(2, stderr=f"Could not find .vale.ini above {start}.\n")
     targets = ["docs/README.md", "docs/src/content"]
     output = io.StringIO()
     with redirect_stdout(output):
@@ -65,7 +75,7 @@ def prose() -> CheckResult:
                 ["vale", "--no-exit", *targets],
                 ["vale", "--minAlertLevel=error", *targets],
             ],
-            cwd=ROOT,
+            cwd=root,
             verbose=True,
         )
     return CheckResult(code, stdout=output.getvalue())

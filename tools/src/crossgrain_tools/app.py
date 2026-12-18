@@ -142,7 +142,7 @@ def check_documentation_links(ctx: AppContext) -> str | None:
 @app.cmd("prose")
 def lint_prose(ctx: AppContext) -> str | None:
     """Show prose advice and fail on Vale error-level alerts."""
-    return _emit_check(ctx, prose())
+    return _emit_check(ctx, prose(ctx.cwd))
 
 
 @app.cmd("lint-jinja")
