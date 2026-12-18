@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
-    if (path / "crossgrain.toml").is_file() and (path / "scripts").is_dir()
+    if (path / "crossgrain.toml").is_file() and (path / "tools/scripts").is_dir()
 )
-VALIDATOR = ROOT / "scripts/validate_json_schemas.py"
+VALIDATOR = ROOT / "tools/scripts/validate_json_schemas.py"
 
 
 def test_validator_accepts_repository_schemas():

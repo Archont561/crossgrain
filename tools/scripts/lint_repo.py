@@ -3,10 +3,10 @@
 import sys
 from pathlib import Path
 
-from _utils import run_checks
-from _utils.lint import ShellDiscoveryError, repository_lint_commands
+from crossgrain_tools._utils import run_checks
+from crossgrain_tools._utils.lint import ShellDiscoveryError, repository_lint_commands
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> int:

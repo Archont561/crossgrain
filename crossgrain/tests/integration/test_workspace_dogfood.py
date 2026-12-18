@@ -173,7 +173,7 @@ def test_watch_tracks_shared_script_utility_package(tmp_path):
     from crossgrain.services.watch import WatchService
 
     workspace_copy(tmp_path)
-    utility = tmp_path / "scripts/_utils/changes.py"
+    utility = tmp_path / "tools/src/crossgrain_tools/_utils/changes.py"
     utility.parent.mkdir(parents=True)
     utility.write_text("original")
     ws = Workspace(tmp_path)
@@ -232,7 +232,7 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
         "cd .. && python -m pytest -q -c crossgrain/pyproject.toml crossgrain/tests crossgrain/scripts/tests --cov=crossgrain/src/crossgrain --cov-config=crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml",
-        "python -m pytest -q -c crossgrain/pyproject.toml scripts/tests",
+        "python -m pytest -q -c crossgrain/pyproject.toml tools/tests",
         "python -c \"print('Tests complete')\"",
         "python -c \"print('Crossgrain checks complete')\"",
     ]
@@ -292,7 +292,7 @@ def test_dogfood_check_failure_blocks_test_and_aggregate(tmp_path, monkeypatch):
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports .importlinter",
-        "python -m pytest -q -c crossgrain/pyproject.toml scripts/tests",
+        "python -m pytest -q -c crossgrain/pyproject.toml tools/tests",
     ]
     assert (
         "blocked crossgrain:test" in result.output and "blocked check" in result.output

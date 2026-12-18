@@ -11,7 +11,7 @@ import pytest
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "scripts/lint_staged.py").is_file()
+    if (p / "tools/scripts/lint_staged.py").is_file()
 )
 
 
@@ -30,7 +30,7 @@ def git(root, *args):
 def lint(root):
     env = {**os.environ, "PYTHONUTF8": "1"}
     return subprocess.run(
-        [sys.executable, str(ROOT / "scripts/lint_staged.py")],
+        [sys.executable, str(ROOT / "tools/scripts/lint_staged.py")],
         check=False,
         cwd=root,
         capture_output=True,

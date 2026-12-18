@@ -17,9 +17,9 @@
 
 - Developer and CI app commands live in the root `tools/` Narthex package and
   are invoked as `crossgrain-tools COMMAND` from Crossgrain tasks.
-- Keep ordinary shared helpers in `scripts/_utils/`, tests in their test
-  directories, and shell hooks as shell scripts. Do not turn every script into
-  an app command mechanically.
+- Keep ordinary shared helpers in `tools/src/crossgrain_tools/_utils/`, repository
+  automation tests in `tools/tests/`, and shell hooks in `tools/scripts/`. Do not
+  turn every script into an app command mechanically.
 - Commands consuming Crossgrain task artifacts use the public
   `crossgrain.task_context.TaskContext` API through Narthex `Depends`; they
   must not repurpose artifact context for other environment data or secrets.

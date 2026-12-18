@@ -1,5 +1,6 @@
 """Test release verification and GitHub glue without contacting GitHub."""
 
+import os
 import runpy
 import shutil
 import subprocess
@@ -11,21 +12,27 @@ import pytest
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "scripts/release_ci.py").is_file()
+    if (p / "tools/scripts/release_ci.py").is_file()
 )
 
 
 @pytest.fixture
 def release_ci(tmp_path, monkeypatch):
-    script = tmp_path / "scripts/release_ci.py"
+    script = tmp_path / "tools/scripts/release_ci.py"
     script.parent.mkdir(parents=True)
-    shutil.copyfile(ROOT / "scripts/release_ci.py", script)
-    shutil.copytree(
-        ROOT / "scripts/_utils",
-        script.parent / "_utils",
-        ignore=shutil.ignore_patterns("__pycache__"),
+    shutil.copyfile(ROOT / "tools/scripts/release_ci.py", script)
+    monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
+    monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
+    monkeypatch.setenv(
+        "PYTHONPATH",
+        os.pathsep.join(
+            [
+                str(ROOT / "tools/src"),
+                str(ROOT / "crossgrain/src"),
+                os.environ.get("PYTHONPATH", ""),
+            ]
+        ),
     )
-    monkeypatch.syspath_prepend(str(script.parent))
     project = tmp_path / "crossgrain"
     project.mkdir(parents=True)
     (project / "pyproject.toml").write_text(
@@ -186,7 +193,7 @@ def test_copied_release_entry_point_loads_utilities(release_ci, monkeypatch):
     output = root / "ci-output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     result = subprocess.run(
-        [sys.executable, str(root / "scripts/release_ci.py"), "output-commit"],
+        [sys.executable, str(root / "tools/scripts/release_ci.py"), "output-commit"],
         cwd=root,
         capture_output=True,
         text=True,

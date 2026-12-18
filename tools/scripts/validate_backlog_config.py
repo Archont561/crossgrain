@@ -8,11 +8,9 @@ from pathlib import Path
 import yaml
 from jsonschema.exceptions import ValidationError
 
-config_validation = import_module(
-    "scripts._utils.config_validation" if __package__ else "_utils.config_validation"
-)
+config_validation = import_module("crossgrain_tools._utils.config_validation")
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "backlog/config.yml"
 SCHEMA = ROOT / ".alint/schemas/backlog-config.schema.json"
 

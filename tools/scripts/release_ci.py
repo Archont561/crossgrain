@@ -4,7 +4,7 @@ import argparse
 import os
 from pathlib import Path
 
-from _utils.release_ci import (
+from crossgrain_tools._utils.release_ci import (
     conda_build,
     output_commit,
     publish_github,
@@ -13,7 +13,7 @@ from _utils.release_ci import (
     verify,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> None:

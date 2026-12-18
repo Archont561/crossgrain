@@ -15,8 +15,8 @@ ROOT = next(
 
 @pytest.fixture
 def utils(monkeypatch):
-    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    return importlib.import_module("_utils")
+    monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
+    return importlib.import_module("crossgrain_tools._utils")
 
 
 def test_shared_lint_commands_keep_groups_and_filenames(utils):

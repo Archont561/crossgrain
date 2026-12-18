@@ -146,7 +146,9 @@ def test_tools_app_imports_repository_helpers_from_outside_checkout(tmp_path):
     tools_source = Path(app_module.__file__).resolve().parents[1]
     inherited = os.environ.get("PYTHONPATH", "").split(os.pathsep)
     search_path = [str(tools_source)] + [
-        entry for entry in inherited if entry and Path(entry).resolve() != repository
+        str(Path(entry).resolve())
+        for entry in inherited
+        if entry and Path(entry).resolve() != repository
     ]
     environment = os.environ.copy()
     environment["PYTHONPATH"] = os.pathsep.join(search_path)

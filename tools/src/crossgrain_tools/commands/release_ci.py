@@ -9,7 +9,7 @@ from typing import Callable
 
 from narthex import AppContext, CommandGroup, Option
 
-from scripts._utils import release_ci as operations
+from crossgrain_tools._utils import release_ci as operations
 
 
 def invoke_release_operation(

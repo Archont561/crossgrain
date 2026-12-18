@@ -27,7 +27,7 @@ CI uploads coverage to Codecov with the `python` flag; `codecov.yml` sets 90% pr
 
 ## Changes and review
 
-- Follow [AGENTS.md](AGENTS.md) and the relevant project guidance where applicable. Repository developer/CI app commands live in the root `tools/` Narthex package and are invoked through Crossgrain tasks as `crossgrain-tools COMMAND`. Shared helpers, shell tools, and tests remain in `scripts/`; do not promote every helper or hook into an app command. Repository-wide policy tests live in `.alint/tests/`, separate from Crossgrain project tests. `lychee.toml` configures link checks; `crossgrain/.importlinter` contains Python import contracts.
+- Follow [AGENTS.md](AGENTS.md) and the relevant project guidance where applicable. Repository developer/CI app commands live in the root `tools/` Narthex package and are invoked through Crossgrain tasks as `crossgrain-tools COMMAND`. Shared helpers live in `tools/src/crossgrain_tools/_utils/`, shell tools in `tools/scripts/`, and tests in `tools/tests/`; do not promote every helper or hook into an app command. Repository-wide policy tests live in `.alint/tests/`, separate from Crossgrain project tests. `lychee.toml` configures link checks; `crossgrain/.importlinter` contains Python import contracts.
 - Add or update tests and documentation for behavior changes; feature specifications live outside `tests/`. Use Hypothesis for suitable property-based Python tests.
 - Use conventional commit messages, such as `fix: handle missing input`.
 - Review your diff and report the checks you ran when proposing a change.

@@ -1,7 +1,7 @@
 # Rude is a linter, not a formatter. Formatting is handled by Ruff.
 #
 # Policy (TASK-32 audit follow-up):
-# - CI runs rude for signal (`scripts/_utils/lint.py`, `--config rude.toml`) but
+# - CI runs rude for signal (`tools/src/crossgrain_tools/_utils/lint.py`, `--config rude.toml`) but
 #   rude currently exits 0 in this codebase even when it reports findings; do not
 #   add rude-count gates.
 # - Actionable when touching code: F* correctness findings and structural

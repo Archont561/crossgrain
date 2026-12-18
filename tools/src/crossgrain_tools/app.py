@@ -9,8 +9,8 @@ from crossgrain.task_context import TaskContext
 from narthex import App, AppContext, CommandGroup, Depends, Option
 from pydantic import ValidationError
 
-from scripts._utils.environment import CIEnvironment, ReleaseNotesEnvironment
-from scripts._utils.release_notes import (
+from crossgrain_tools._utils.environment import CIEnvironment, ReleaseNotesEnvironment
+from crossgrain_tools._utils.release_notes import (
     generate_changelog,
     validate_changelog_output,
     validate_distributions,

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from _utils.release_notes import (
+from crossgrain_tools._utils.release_notes import (
     generate_changelog,
     load_release_settings,
     load_task_context,
@@ -11,7 +11,7 @@ from _utils.release_notes import (
     validate_release_ref,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> None:

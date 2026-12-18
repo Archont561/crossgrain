@@ -8,7 +8,7 @@ import tempfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from scripts._utils import (
+from crossgrain_tools._utils import (
     checked_output,
     link_command,
     lint_paths,

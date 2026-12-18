@@ -5,14 +5,14 @@ from __future__ import annotations
 import io
 from contextlib import redirect_stdout
 
-from scripts._utils import lint_paths
-from scripts._utils.changes import (
+from crossgrain_tools._utils import lint_paths
+from crossgrain_tools._utils.changes import (
     changed_paths,
     is_docs_only,
     read_ci_event,
     write_docs_only,
 )
-from scripts._utils.environment import CIEnvironment
+from crossgrain_tools._utils.environment import CIEnvironment
 
 from .linting import ROOT, lint_repo
 from .validation import CheckResult

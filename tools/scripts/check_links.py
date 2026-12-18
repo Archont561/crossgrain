@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from _utils import link_command, markdown_files, run_checks
+from crossgrain_tools._utils import link_command, markdown_files, run_checks
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> int:

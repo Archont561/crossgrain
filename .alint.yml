@@ -11,7 +11,7 @@ rules:
     level: error
   - id: require-pixi-lock-check-script
     kind: file_exists
-    paths: scripts/check_pixi_lock.py
+    paths: tools/scripts/check_pixi_lock.py
     level: error
   - id: require-pixi-lock
     kind: file_exists
@@ -107,7 +107,7 @@ rules:
     level: error
   - id: require-backlog-config-validator
     kind: file_exists
-    paths: scripts/validate_backlog_config.py
+    paths: tools/scripts/validate_backlog_config.py
     level: error
   - id: require-tox-config
     kind: file_exists
@@ -119,7 +119,7 @@ rules:
     level: error
   - id: require-tox-config-validator
     kind: file_exists
-    paths: scripts/validate_tox_config.py
+    paths: tools/scripts/validate_tox_config.py
     level: error
   - id: codecov-config-schema
     kind: json_schema_passes
@@ -154,15 +154,15 @@ rules:
     level: error
   - id: require-release-ci-script
     kind: file_exists
-    paths: scripts/release_ci.py
+    paths: tools/scripts/release_ci.py
     level: error
   - id: require-json-schema-validator-script
     kind: file_exists
-    paths: scripts/validate_json_schemas.py
+    paths: tools/scripts/validate_json_schemas.py
     level: error
   - id: require-jinja-lint-script
     kind: file_exists
-    paths: scripts/lint_jinja.py
+    paths: tools/scripts/lint_jinja.py
     level: error
   - id: require-github-workflows-ci-yml
     kind: file_exists
@@ -174,7 +174,7 @@ rules:
     level: error
   - id: require-release-notes-script
     kind: file_exists
-    paths: scripts/release_notes.py
+    paths: tools/scripts/release_notes.py
     level: error
   - id: require-crossgrain-build-script
     kind: file_exists
@@ -182,7 +182,7 @@ rules:
     level: error
   - id: require-commit-msg-hook-script
     kind: file_exists
-    paths: scripts/commit-msg/convco.sh
+    paths: tools/scripts/commit-msg/convco.sh
     level: error
   - id: require-lefthook-yml
     kind: file_exists
@@ -195,6 +195,10 @@ rules:
   - id: require-crossgrain-pyproject
     kind: file_exists
     paths: crossgrain/pyproject.toml
+    level: error
+  - id: require-crossgrain-recipe
+    kind: file_exists
+    paths: crossgrain/recipe.yaml
     level: error
   - id: require-crossgrain-readme
     kind: file_exists
@@ -228,7 +232,12 @@ rules:
     kind: dir_absent
     paths: .github/scripts
     level: error
-    message: "Put repository automation in the root scripts/ directory."
+    message: "Put repository automation in the tools/scripts/ directory."
+  - id: no-root-scripts-directory
+    kind: dir_absent
+    paths: scripts
+    level: error
+    message: "Keep repository automation in tools/, not a root scripts/ directory."
   - id: require-narthex-tools-package
     kind: dir_contains
     select: tools
@@ -241,7 +250,7 @@ rules:
     level: error
   - id: keep-agent-skills-out-of-repo-markdown-lint
     kind: file_content_forbidden
-    paths: scripts/_utils/lint.py
+    paths: tools/src/crossgrain_tools/_utils/lint.py
     pattern: '\.agents'
     level: error
     message: "Keep .agents content out of repository-wide Markdown lint."
