@@ -8,7 +8,7 @@ updated_date: '2026-12-09T19:10:00Z'
 
 ## Crossgrain CLI command map
 
-The Typer CLI in `crossgrain/src/crossgrain/cli/` delegates to reusable services in `crossgrain/src/crossgrain/services/`; see [architecture](doc-1%20-%20Crossgrain-prototype-architecture.md). Run `crossgrain --help` or a group's `--help` for options. These APIs and formats remain experimental.
+The Narthex CLI in `crossgrain/src/crossgrain/cli/` delegates to reusable services in `crossgrain/src/crossgrain/services/`; Narthex `Depends` injects workspace-scoped services and adapters at the CLI boundary. See [architecture](doc-1%20-%20Crossgrain-prototype-architecture.md). Run `crossgrain --help` or a group's `--help` for options. These APIs and formats remain experimental.
 
 The Crossgrain repository dogfoods its runner via root `crossgrain.toml` tasks and `pixi run crossgrain check`. Its `crossgrain` project is discovered by the root manifest. Repository-specific `release-build` and `crossgrain:build` tasks support the GitHub release workflow; they do not implement the `crossgrain release` CLI scaffolds.
 
