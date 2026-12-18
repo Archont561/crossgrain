@@ -45,7 +45,11 @@ def run_contracts(root, lint):
 @pytest.mark.parametrize(
     ("module", "bad_import", "contract"),
     [
-        ("services/graph.py", "import typer", "Services never depend on presentation"),
+        (
+            "services/graph.py",
+            "import narthex",
+            "Services never depend on presentation",
+        ),
         ("services/cache.py", "import subprocess", "Services use process adapters"),
         (
             "adapters/git.py",
@@ -80,7 +84,7 @@ def test_each_contract_rejects_forbidden_imports(
 
 def test_services_cannot_reach_cli_framework_transitively(isolated_package):
     root, lint = isolated_package
-    (root / "src/crossgrain/helper_violation.py").write_text("import typer\n")
+    (root / "src/crossgrain/helper_violation.py").write_text("import narthex\n")
     with (root / "src/crossgrain/services/graph.py").open("a") as file:
         file.write("\nimport crossgrain.helper_violation\n")
     result = run_contracts(root, lint)
