@@ -11,7 +11,7 @@ updated_date: '2026-12-09T19:10:00Z'
 Crossgrain separates command presentation, reusable operations, and external process adapters. The CLI and service APIs remain experimental; release commands still explicitly fail without side effects. Project mutation and check delegation are implemented as prototype services.
 
 ```text
-Typer CLI (`crossgrain.cli`)
+Narthex CLI (`crossgrain.cli`)
     ↓
 Application services (`crossgrain.services`)
     ↓                        ↓
@@ -47,7 +47,7 @@ The domain consists of `domain.py`, `domain_utils.py`, `models.py`, `settings.py
 
 Project and task graphs remain **distinct**; a project dependency never automatically creates a task edge. `GraphService` is reused by graph presentation, validation, planning, affected analysis, cache source traversal, and scheduling. `Workspace`'s older `select`, `order`, and `affected` methods delegate to services for compatibility. `crossgrain.core` is a compatibility facade for earlier prototype imports; new internal code must not import it.
 
-Services do not import Typer or print status directly. The execution service accepts an event callback (status messages are still plain strings in this prototype); the task subprocess itself inherits standard output/error. The CLI handles presentation and exit codes. I/O adapters wrap Git and ordinary shell command execution. File-based workspace, cache, artifact, and report I/O currently resides in services; there is no claim of complete hexagonal isolation.
+Services do not import Narthex or print status directly. The execution service accepts an event callback (status messages are still plain strings in this prototype); the task subprocess itself inherits standard output/error. The Narthex CLI composes services and adapters through dependencies and owns presentation and exit codes. I/O adapters wrap Git and ordinary shell command execution. File-based workspace, cache, artifact, and report I/O currently resides in services; there is no claim of complete hexagonal isolation.
 
 Example API:
 
@@ -75,9 +75,9 @@ chosen, reasons = AffectedService(ws, graph).affected(
 
 The prototype uses **import-linter** as a Pixi development dependency; it is not a Crossgrain runtime dependency. Contracts are in `crossgrain/.importlinter`:
 
-1. Services cannot depend on the CLI, `crossgrain.core`, or Typer, including indirectly.
-2. Adapters cannot depend on services, the CLI, `crossgrain.core`, or Typer.
-3. Domain/models/settings cannot depend on services, adapters, the CLI, `crossgrain.core`, or Typer.
+1. Services cannot depend on the CLI, `crossgrain.core`, or Narthex, including indirectly.
+2. Adapters cannot depend on services, the CLI, `crossgrain.core`, or Narthex.
+3. Domain/models/settings cannot depend on services, adapters, the CLI, `crossgrain.core`, or Narthex.
 4. CLI modules cannot directly import adapters, `crossgrain.core`, or `subprocess`; indirect use through a service is permitted.
 5. Services cannot directly import `subprocess`; indirect use through an adapter is permitted.
 6. Domain and settings modules cannot directly or indirectly import `subprocess`.
