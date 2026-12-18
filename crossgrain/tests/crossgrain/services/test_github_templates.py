@@ -8,11 +8,11 @@ from crossgrain.services.github_templates import (
     GitHubTemplatesService,
 )
 from crossgrain.services.workspace import WorkspaceService
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 
 def run(*args):
-    return CliRunner().invoke(app, list(args))
+    return NarthexTestRunner().invoke(app, list(args))
 
 
 @pytest.fixture

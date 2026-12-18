@@ -5,8 +5,8 @@ from pathlib import Path
 
 from crossgrain.cli import app
 from crossgrain.services.workspace import Workspace
+from narthex_cli import NarthexTestRunner
 from pytest_bdd import given, parsers, scenarios, then, when
-from typer.testing import CliRunner
 
 ROOT = next(
     p
@@ -24,7 +24,7 @@ def workspace(monkeypatch):
 
 @when("I validate the workspace")
 def validate(state):
-    state["result"] = CliRunner().invoke(app, ["validate"])
+    state["result"] = NarthexTestRunner().invoke(app, ["validate"])
 
 
 @then("validation succeeds and discovers the Crossgrain project")
@@ -36,7 +36,7 @@ def valid(state):
 
 @when("I plan the check task")
 def plan(state):
-    state["result"] = CliRunner().invoke(app, ["plan", "check"])
+    state["result"] = NarthexTestRunner().invoke(app, ["plan", "check"])
 
 
 @then("the plan includes repository policy, import boundaries, and project tests")
@@ -61,7 +61,9 @@ def order(state):
 
 @when(parsers.parse('I inspect project "{name}"'))
 def inspect(state, name):
-    state["result"] = CliRunner().invoke(app, ["project", "show", name, "--json"])
+    state["result"] = NarthexTestRunner().invoke(
+        app, ["project", "show", name, "--json"]
+    )
 
 
 @then(parsers.parse('its project root is "{path}"'))
@@ -82,7 +84,7 @@ def selected(state, selector):
 
 @when("I preview the existing project README")
 def docs_preview(state):
-    state["result"] = CliRunner().invoke(
+    state["result"] = NarthexTestRunner().invoke(
         app, ["project", "docs", "crossgrain", "--document", "readme", "--dry-run"]
     )
 

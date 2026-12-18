@@ -1,1 +1,1 @@
-"""Reusable application services. This package never depends on the Typer CLI."""
+"""Reusable application services, independent of the Narthex CLI framework."""

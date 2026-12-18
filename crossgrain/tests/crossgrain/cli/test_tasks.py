@@ -1,7 +1,7 @@
 import subprocess
 
 from crossgrain.cli import app
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 
 def test_cli_affected_git(demo, monkeypatch):
@@ -16,7 +16,7 @@ def test_cli_affected_git(demo, monkeypatch):
     git("commit", "-m", "initial")
     (demo / "packages/core/src.txt").write_text("changed")
     monkeypatch.chdir(demo)
-    result = CliRunner().invoke(app, ["affected", ":test", "--base", "HEAD"])
+    result = NarthexTestRunner().invoke(app, ["affected", ":test", "--base", "HEAD"])
     assert (
         result.exit_code == 0
         and "app:test" in result.stdout

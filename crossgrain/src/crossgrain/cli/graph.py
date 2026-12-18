@@ -2,54 +2,59 @@
 
 from __future__ import annotations
 
-import json
+from narthex import CommandGroup, Depends
 
-import typer
+from ..services.context import AppContext as ServiceContext
+from ._app import CrossgrainContext, Text, app
+from .common import checked, get_service_context
 
-from ._app import app
-from .common import app_context, checked
-
-graph_app = typer.Typer(
-    no_args_is_help=True, help="Inspect project and task dependency graphs."
-)
-app.add_typer(graph_app, name="graph")
+graph_app = CommandGroup("graph", help="Inspect project and task dependency graphs.")
+app.include(graph_app)
 
 
-@graph_app.command("projects")
+@graph_app.cmd("projects")
 @checked
 def projects(
-    as_json: bool = typer.Option(
-        False, "--json", help="Output nodes and edges as JSON."
-    ),
-):
+    ctx: CrossgrainContext, services: ServiceContext = Depends(get_service_context)
+) -> None:
     """Show project -> prerequisite project edges (read-only)."""
-    ctx = app_context()
-    view = ctx.graph.project_graph()
+    view = services.graph.project_graph()
     nodes = list(view.nodes)
-    edges = [{"project": n, "prerequisite": d} for n, d in view.edges]
-    if as_json:
-        typer.echo(json.dumps({"nodes": nodes, "edges": edges}, indent=2))
+    edges = [{"project": node, "prerequisite": dep} for node, dep in view.edges]
+    if ctx.json:
+        ctx.output({"nodes": nodes, "edges": edges})
     else:
-        for n in nodes:
-            deps = [d for source, d in view.edges if source == n]
-            typer.echo(n + (f" -> {', '.join(deps)}" if deps else ""))
+        lines = [
+            node
+            + (
+                f" -> {', '.join(dep for source, dep in view.edges if source == node)}"
+                if any(source == node for source, _ in view.edges)
+                else ""
+            )
+            for node in nodes
+        ]
+        ctx.output(Text("\n".join(lines)))
 
 
-@graph_app.command("tasks")
+@graph_app.cmd("tasks")
 @checked
 def tasks(
-    as_json: bool = typer.Option(
-        False, "--json", help="Output nodes and edges as JSON."
-    ),
-):
+    ctx: CrossgrainContext, services: ServiceContext = Depends(get_service_context)
+) -> None:
     """Show task -> prerequisite task edges (read-only)."""
-    ctx = app_context()
-    view = ctx.graph.task_graph()
+    view = services.graph.task_graph()
     nodes = list(view.nodes)
-    edges = [{"task": n, "prerequisite": d} for n, d in view.edges]
-    if as_json:
-        typer.echo(json.dumps({"nodes": nodes, "edges": edges}, indent=2))
+    edges = [{"task": node, "prerequisite": dep} for node, dep in view.edges]
+    if ctx.json:
+        ctx.output({"nodes": nodes, "edges": edges})
     else:
-        for n in nodes:
-            deps = [d for source, d in view.edges if source == n]
-            typer.echo(n + (f" -> {', '.join(deps)}" if deps else ""))
+        lines = [
+            node
+            + (
+                f" -> {', '.join(dep for source, dep in view.edges if source == node)}"
+                if any(source == node for source, _ in view.edges)
+                else ""
+            )
+            for node in nodes
+        ]
+        ctx.output(Text("\n".join(lines)))

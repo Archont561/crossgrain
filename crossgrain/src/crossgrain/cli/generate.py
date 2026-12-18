@@ -2,97 +2,86 @@
 
 from __future__ import annotations
 
-import typer
+from narthex import Argument, CommandGroup, Depends, Option
 
-from ._app import app
-from .common import checked, workspace
+from ..services.github_templates import GitHubTemplatesService
+from ..services.script_utils import ScriptUtilsService
+from ._app import CrossgrainContext, Text, app
+from .common import checked, get_github_templates_service, get_script_utils_service
 
-generate_app = typer.Typer(
-    no_args_is_help=True, help="Generate explicit workspace helper files."
+generate_app = CommandGroup(
+    "generate", help="Generate explicit workspace helper files."
 )
-app.add_typer(generate_app, name="generate")
+app.include(generate_app)
 
 
-@generate_app.command("script-utils")
+@generate_app.cmd("script-utils")
 @checked
 def generate_script_utils(
-    directory: str = typer.Option(
-        ...,
-        "--dir",
-        help="Workspace-relative directory for generated helper files.",
+    ctx: CrossgrainContext,
+    service: ScriptUtilsService = Depends(get_script_utils_service),
+    dir: str = Option(help="Workspace-relative directory for generated helper files."),
+    lang: str = Option(
+        "all", help="Helper language to generate: all, python, or shell."
     ),
-    lang: str = typer.Option(
-        "all",
-        "--lang",
-        help="Helper language to generate: all, python, or shell.",
-    ),
-    dry_run: bool = typer.Option(
-        False, "--dry-run", help="Show changes without writing."
-    ),
-    force: bool = typer.Option(
-        False, "--force", help="Allow replacing existing files."
-    ),
-):
+    force: bool = Option(False, help="Allow replacing existing files."),
+) -> None:
     """Generate versioned Crossgrain task-script helper utilities."""
-    from ..services.script_utils import ScriptUtilsService
-
-    plan = ScriptUtilsService(workspace()).plan(
-        directory=directory, lang=lang, force=force
-    )
-    typer.echo(plan.message)
-    for kind, path in plan.files:
-        typer.echo(f"{kind} helper: {path}")
-    if dry_run:
-        typer.echo("Dry run; no workspace files changed.")
+    plan = service.plan(directory=dir, lang=lang, force=force)
+    lines = [plan.message, *(f"{kind} helper: {path}" for kind, path in plan.files)]
+    if ctx.dry:
+        lines.append("Dry run; no workspace files changed.")
         if plan.requires_force:
-            typer.echo("Requires --force to write: " + ", ".join(plan.requires_force))
-        typer.echo(plan.diff(), nl=False)
+            lines.append("Requires --force to write: " + ", ".join(plan.requires_force))
+        diff = plan.diff()
+        if diff:
+            lines.append(diff.rstrip("\n"))
     else:
         plan.apply()
-        typer.echo("Applied.")
+        lines.append("Applied.")
+    ctx.output(Text("\n".join(lines)))
 
 
-@generate_app.command("github-templates")
+@generate_app.cmd("github-templates")
 @checked
 def generate_github_templates(
-    template: str | None = typer.Option(
+    ctx: CrossgrainContext,
+    service: GitHubTemplatesService = Depends(get_github_templates_service),
+    template: str | None = Option(
         None,
-        "--template",
         help="Template name: bug-report, feature-request, config, or pull-request.",
     ),
-    all_templates: bool = typer.Option(
-        False, "--all", help="Generate all allowlisted GitHub templates."
-    ),
-    dry_run: bool = typer.Option(
-        False, "--dry-run", help="Show changes without writing."
-    ),
-    force: bool = typer.Option(
-        False, "--force", help="Allow replacing existing files."
-    ),
-):
+    all: bool = Option(False, help="Generate all allowlisted GitHub templates."),
+    force: bool = Option(False, help="Allow replacing existing files."),
+) -> None:
     """Generate allowlisted GitHub contribution templates under .github/."""
-    from ..services.github_templates import GitHubTemplatesService
-
-    plan = GitHubTemplatesService(workspace()).plan(
-        template=template, all_templates=all_templates, force=force
-    )
-    typer.echo(plan.message)
-    for name, destination, source in plan.sources:
-        typer.echo(f"{name} template: {source} -> {destination}")
-    if dry_run:
-        typer.echo("Dry run; no workspace files changed.")
+    plan = service.plan(template=template, all_templates=all, force=force)
+    lines = [
+        plan.message,
+        *(
+            f"{name} template: {source} -> {destination}"
+            for name, destination, source in plan.sources
+        ),
+    ]
+    if ctx.dry:
+        lines.append("Dry run; no workspace files changed.")
         if plan.requires_force:
-            typer.echo("Requires --force to write: " + ", ".join(plan.requires_force))
-        typer.echo(plan.diff(), nl=False)
+            lines.append("Requires --force to write: " + ", ".join(plan.requires_force))
+        diff = plan.diff()
+        if diff:
+            lines.append(diff.rstrip("\n"))
     else:
         plan.apply()
-        typer.echo("Applied.")
+        lines.append("Applied.")
+    ctx.output(Text("\n".join(lines)))
 
 
-@generate_app.command("github-template")
+@generate_app.cmd("github-template")
 @checked
-def github_template(name: str):
+def github_template(
+    ctx: CrossgrainContext,
+    service: GitHubTemplatesService = Depends(get_github_templates_service),
+    name: str = Argument(),
+) -> None:
     """Print a built-in GitHub template for review/customization."""
-    from ..services.github_templates import GitHubTemplatesService
-
-    typer.echo(GitHubTemplatesService.builtin(name), nl=False)
+    ctx.output(Text(service.builtin(name)))

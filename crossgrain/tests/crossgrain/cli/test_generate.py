@@ -1,5 +1,5 @@
 from crossgrain.cli import app
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 
 def test_generate_script_utils_dry_run_and_force(tmp_path, monkeypatch):
@@ -7,7 +7,7 @@ def test_generate_script_utils_dry_run_and_force(tmp_path, monkeypatch):
     (tmp_path / "crossgrain.toml").write_text(
         '[workspace]\nname = "demo"\n', encoding="utf-8"
     )
-    runner = CliRunner()
+    runner = NarthexTestRunner()
 
     result = runner.invoke(
         app, ["generate", "script-utils", "--dir", "scripts/crossgrain", "--dry-run"]
@@ -54,7 +54,7 @@ def test_generate_script_utils_rejects_bad_input(tmp_path, monkeypatch):
     (tmp_path / "crossgrain.toml").write_text(
         '[workspace]\nname = "demo"\n', encoding="utf-8"
     )
-    runner = CliRunner()
+    runner = NarthexTestRunner()
 
     result = runner.invoke(
         app,

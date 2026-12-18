@@ -1,41 +1,38 @@
 """Project-level conservative impact explanation."""
 
-import json
+from __future__ import annotations
 
-import typer
+from narthex import Depends, Option
 
-from ..services.changes import git_changes
 from ..services.impact import ImpactService
-from ._app import app
-from .common import app_context, checked
+from ._app import CrossgrainContext, Text, app
+from .common import checked, get_git_changes, get_impact_service
 
 
-@app.command()
+@app.cmd
 @checked
 def impact(
-    base: str = typer.Option(
-        ..., "--base", help="Git revision compared to working tree."
-    ),
-    as_json: bool = typer.Option(False, "--json", help="Output JSON."),
-):
+    ctx: CrossgrainContext,
+    service: ImpactService = Depends(get_impact_service),
+    base: str = Option(help="Git revision compared to working tree."),
+    changes_reader=Depends(get_git_changes),
+) -> None:
     """Explain affected projects, including project and task dependencies."""
-    ctx = app_context()
-    ws = ctx.workspace
-    changes = git_changes(ws.root, base)
-    reasons = ImpactService(ws, graph=ctx.graph).project_reasons(changes)
-    result = [
+    workspace = service.workspace
+    changes = changes_reader(workspace.root, base)
+    reasons = service.project_reasons(changes)
+    projects = [
         {"project": name, "reasons": reasons[name]}
         for name in sorted(reasons)
         if reasons[name]
     ]
-    if as_json:
-        typer.echo(
-            json.dumps({"base": base, "changes": changes, "projects": result}, indent=2)
-        )
-    elif not result:
-        typer.echo("No projects affected.")
+    if ctx.json:
+        ctx.output({"base": base, "changes": changes, "projects": projects})
+    elif not projects:
+        ctx.output(Text("No projects affected."))
     else:
-        for project in result:
-            typer.echo(f"{project['project']}:")
-            for reason in project["reasons"]:
-                typer.echo(f"  - {reason}")
+        lines = []
+        for project in projects:
+            lines.append(f"{project['project']}:")
+            lines.extend(f"  - {reason}" for reason in project["reasons"])
+        ctx.output(Text("\n".join(lines)))

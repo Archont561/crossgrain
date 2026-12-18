@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 from crossgrain.cli import app
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 ROOT = next(
     p
@@ -23,7 +23,7 @@ def repo(monkeypatch):
 
 
 def invoke(args):
-    return CliRunner().invoke(app, args)
+    return NarthexTestRunner().invoke(app, args)
 
 
 @pytest.mark.parametrize(

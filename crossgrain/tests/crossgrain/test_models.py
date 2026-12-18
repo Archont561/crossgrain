@@ -24,7 +24,7 @@ from crossgrain.models import (
 from hypothesis import example, given
 from hypothesis import strategies as st
 from pydantic import ValidationError
-from typer.testing import CliRunner
+from narthex_cli import NarthexTestRunner
 
 ROOT = next(
     p
@@ -93,7 +93,7 @@ def test_workspace_error_reports_file_and_field(tmp_path):
 
 def test_cli_ontology_matches_graph(monkeypatch):
     monkeypatch.chdir(ROOT)
-    response = CliRunner().invoke(app, ["ontology"])
+    response = NarthexTestRunner().invoke(app, ["ontology"])
     assert response.exit_code == 0, response.output
     result = json.loads(response.stdout)
     assert result["workspace"]["name"] == "crossgrain-workspace"
@@ -129,10 +129,10 @@ def test_lifecycle_models_and_json_round_trip():
 
 def test_init_uses_canonical_name(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    result = CliRunner().invoke(app, ["init"])
+    result = NarthexTestRunner().invoke(app, ["init"])
     assert result.exit_code == 0
     assert (tmp_path / "crossgrain.toml").is_file()
-    assert CliRunner().invoke(app, ["validate"]).exit_code == 0
+    assert NarthexTestRunner().invoke(app, ["validate"]).exit_code == 0
 
 
 def setup_cache_workspace(tmp_path):
