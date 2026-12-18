@@ -12,7 +12,7 @@ import yaml
 from jsonschema.exceptions import SchemaError, ValidationError
 from jsonschema.validators import validator_for
 
-from scripts._utils.config_validation import validate_against_schema
+from crossgrain_tools._utils.config_validation import validate_against_schema
 
 ROOT = Path(__file__).resolve().parents[4]
 

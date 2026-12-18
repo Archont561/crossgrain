@@ -3,11 +3,15 @@
 import sys
 from pathlib import Path
 
-from _utils import changed_paths, is_docs_only
-from _utils.changes import lint_changed_files, read_ci_event, write_docs_only
-from _utils.environment import CIEnvironment
+from crossgrain_tools._utils import changed_paths, is_docs_only
+from crossgrain_tools._utils.changes import (
+    lint_changed_files,
+    read_ci_event,
+    write_docs_only,
+)
+from crossgrain_tools._utils.environment import CIEnvironment
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> int:

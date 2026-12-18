@@ -243,7 +243,6 @@ def repository_lint_commands(root: Path) -> list[list[str]]:
             "crossgrain/examples",
             "crossgrain/scripts",
             ".alint/tests",
-            "scripts",
             "tools",
         )
         for p in (root / base).rglob("*.py")

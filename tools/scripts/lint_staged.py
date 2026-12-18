@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from _utils import (
+from crossgrain_tools._utils import (
     checked_output,
     link_command,
     lint_paths,

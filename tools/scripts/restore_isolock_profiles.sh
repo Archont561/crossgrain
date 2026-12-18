@@ -8,7 +8,7 @@ platform=linux-64
 mode=${1:---remote}
 case "$mode" in
     --remote|--offline) ;;
-    *) printf '%s\n' 'Usage: sh scripts/restore_isolock_profiles.sh [--remote|--offline]' >&2; exit 2 ;;
+    *) printf '%s\n' 'Usage: sh tools/scripts/restore_isolock_profiles.sh [--remote|--offline]' >&2; exit 2 ;;
 esac
 
 # The committed bootstrap script verifies the published Isolock and Pixi seeds before use.

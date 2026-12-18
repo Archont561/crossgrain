@@ -8,7 +8,7 @@ from pathlib import Path
 from jsonschema.exceptions import SchemaError
 from jsonschema.validators import validator_for
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHEMA_DIR = ROOT / ".alint/schemas"
 
 

@@ -18,21 +18,21 @@ ROOT = next(
 
 @pytest.fixture
 def release_repo(tmp_path, monkeypatch):
-    (tmp_path / "scripts").mkdir()
-    shutil.copyfile(
-        ROOT / "scripts/release_notes.py", tmp_path / "scripts/release_notes.py"
-    )
-    shutil.copytree(
-        ROOT / "scripts/_utils",
-        tmp_path / "scripts/_utils",
-        ignore=shutil.ignore_patterns("__pycache__"),
-    )
-    # The release script uses the Crossgrain task-context API.
+    script = tmp_path / "tools/scripts/release_notes.py"
+    script.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "tools/scripts/release_notes.py", script)
+    # The release script uses the Crossgrain task-context API and tools package.
+    monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
     monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
-    monkeypatch.syspath_prepend(str(tmp_path / "scripts"))
     monkeypatch.setenv(
         "PYTHONPATH",
-        str(ROOT / "crossgrain/src") + os.pathsep + os.environ.get("PYTHONPATH", ""),
+        os.pathsep.join(
+            [
+                str(ROOT / "tools/src"),
+                str(ROOT / "crossgrain/src"),
+                os.environ.get("PYTHONPATH", ""),
+            ]
+        ),
     )
     project = tmp_path / "crossgrain"
     project.mkdir(parents=True)
@@ -109,7 +109,7 @@ def release_repo(tmp_path, monkeypatch):
 
 
 def run_notes(root, monkeypatch):
-    module = runpy.run_path(str(root / "scripts/release_notes.py"))
+    module = runpy.run_path(str(root / "tools/scripts/release_notes.py"))
     real_run = subprocess.run
 
     def fake_run(args, *a, **kw):
@@ -215,7 +215,7 @@ def test_release_settings_are_typed_and_ignore_dotenv(release_repo, monkeypatch)
     monkeypatch.chdir(release_repo)
     (release_repo / ".env").write_text("CROSSGRAIN_REHEARSAL=maybe\n", newline="\n")
     monkeypatch.delenv("CROSSGRAIN_REHEARSAL")
-    module = runpy.run_path(str(release_repo / "scripts/release_notes.py"))
+    module = runpy.run_path(str(release_repo / "tools/scripts/release_notes.py"))
     settings = module["load_release_settings"]()
     assert settings.rehearsal == "true"
     assert settings.release_ref == "refs/tags/v0.1.0"
@@ -235,7 +235,7 @@ def test_copied_release_notes_entry_point_loads_utilities(release_repo):
     import sys
 
     result = subprocess.run(
-        [sys.executable, str(release_repo / "scripts/release_notes.py")],
+        [sys.executable, str(release_repo / "tools/scripts/release_notes.py")],
         cwd=release_repo,
         capture_output=True,
         text=True,

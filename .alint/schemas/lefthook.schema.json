@@ -11,7 +11,7 @@
   ],
   "properties": {
     "source_dir": {
-      "const": "scripts"
+      "const": "tools/scripts"
     },
     "pre-commit": {
       "type": "object",

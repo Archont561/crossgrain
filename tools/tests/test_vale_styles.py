@@ -13,11 +13,6 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".vale.ini").is_
 @pytest.fixture
 def vale_tree(tmp_path):
     shutil.copyfile(ROOT / ".vale.ini", tmp_path / ".vale.ini")
-    shutil.copytree(
-        ROOT / "scripts/_utils",
-        tmp_path / "scripts/_utils",
-        ignore=shutil.ignore_patterns("__pycache__"),
-    )
     shutil.copytree(ROOT / ".vale", tmp_path / ".vale")
     (tmp_path / "docs/src/content").mkdir(parents=True)
     return tmp_path
@@ -85,7 +80,7 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
         "crossgrain.toml",
         "docs/crossgrain.toml",
         "crossgrain/crossgrain.toml",
-        "scripts/prose.py",
+        "tools/scripts/prose.py",
     ):
         dest = vale_tree / name
         dest.parent.mkdir(parents=True, exist_ok=True)

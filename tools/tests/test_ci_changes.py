@@ -13,7 +13,7 @@ import pytest
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "scripts/lint_changed.py").is_file()
+    if (p / "tools/scripts/lint_changed.py").is_file()
 )
 
 
@@ -31,9 +31,9 @@ def git(root, *args):
 
 @pytest.fixture
 def change_module(monkeypatch):
-    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
     spec = importlib.util.spec_from_file_location(
-        "crossgrain_lint_changed", ROOT / "scripts/lint_changed.py"
+        "crossgrain_lint_changed", ROOT / "tools/scripts/lint_changed.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -61,7 +61,7 @@ def commit(root, message):
 def test_changed_lint_skips_skills_pinned_by_lockfile(
     change_module, tmp_path, monkeypatch, capsys
 ):
-    import _utils.changes as changes
+    import crossgrain_tools._utils.changes as changes
 
     captured = {}
 
@@ -178,7 +178,7 @@ def test_unknown_event_falls_back_to_full_lint(
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     assert change_module.main() == 0
-    assert calls[0][0][1] == str(repository / "scripts/lint_repo.py")
+    assert calls[0][0][1] == str(repository / "tools/scripts/lint_repo.py")
     assert output.read_text() == "docs_only=false\n"
 
 
@@ -195,18 +195,13 @@ def test_ci_lefthook_group_runs_changed_lint(repository, tmp_path):
     ):
         shutil.copy(ROOT / name, repository / name)
     shutil.copytree(ROOT / ".vale", repository / ".vale")
-    (repository / "scripts").mkdir()
+    (repository / "tools/scripts").mkdir(parents=True)
     for name in ("lint_changed.py", "lint_repo.py"):
-        shutil.copy(ROOT / "scripts" / name, repository / "scripts" / name)
-    shutil.copytree(
-        ROOT / "scripts/_utils",
-        repository / "scripts/_utils",
-        ignore=shutil.ignore_patterns("__pycache__"),
-    )
+        shutil.copy(ROOT / "tools/scripts" / name, repository / "tools/scripts" / name)
     (repository / "crossgrain.toml").write_text(
         "[workspace]\nprojects=[]\n"
         '[tasks.ci-lint]\ncommand="lefthook run ci --no-auto-install"\ncache=false\n'
-        '[tasks.lint-changed]\ncommand="python scripts/lint_changed.py"\ncache=false\n',
+        '[tasks.lint-changed]\ncommand="python tools/scripts/lint_changed.py"\ncache=false\n',
         newline="\n",
     )
     base = commit(repository, "configure ci hook")
@@ -308,5 +303,5 @@ def test_bad_ci_event_falls_back_without_skipping_checks(
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     assert change_module.main() == 0
-    assert calls == [[sys.executable, str(repository / "scripts/lint_repo.py")]]
+    assert calls == [[sys.executable, str(repository / "tools/scripts/lint_repo.py")]]
     assert output.read_text() == "docs_only=false\n"

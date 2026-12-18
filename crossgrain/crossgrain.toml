@@ -28,7 +28,6 @@ inputs = [
   "crossgrain.toml",
   "../pixi.toml",
   "../pixi.lock",
-  "../scripts/**/*",
   "../tools/**/*",
   "../.github/**/*",
   "../.alint/**/*",
@@ -47,7 +46,7 @@ format = "cobertura"
 [tasks.test-fast]
 depends = ["check-boundaries"]
 command = "python -m pytest -q -m 'not slow'"
-inputs = ["src/**/*.py", "src/**/*.j2", "tests/**/*.py", "features/**/*.feature", "scripts/**/*.py", "examples/**/*", ".importlinter", "pyproject.toml", "crossgrain.toml", "../pixi.toml", "../pixi.lock", "../scripts/**/*", "../tools/**/*", "../.github/**/*", "../.alint/**/*", "../.alint.yml", "../lefthook.yml", "../crossgrain.toml"]
+inputs = ["src/**/*.py", "src/**/*.j2", "tests/**/*.py", "features/**/*.feature", "scripts/**/*.py", "examples/**/*", ".importlinter", "pyproject.toml", "crossgrain.toml", "../pixi.toml", "../pixi.lock", "../tools/**/*", "../.github/**/*", "../.alint/**/*", "../.alint.yml", "../lefthook.yml", "../crossgrain.toml"]
 cache = false
 tags = ["test", "non-slow"]
 

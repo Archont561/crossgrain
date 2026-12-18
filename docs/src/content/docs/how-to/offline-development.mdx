@@ -14,7 +14,7 @@ This is not an operating-system network sandbox. Arbitrary tasks can still open 
 - Profile plans, reviewed seed manifests, and the POSIX bootstrap script live under `.isolock/`. The repository ignores CAS payloads, Git transport state, and materialized profiles.
 - The production storage configuration targets `https://github.com/Archont561/crossgrain.git`, ref `isolock/v1`. The `isolock/v1` ref already holds reviewed payloads and all five Linux profiles.
 - The docs profile restores Pixi tools **and** the reviewed npm closure from a derived v1 Bun lock + `isolock.catalog.json` (the root `bun.lock` v2 stays unchanged). Twelve `@types/*` tarballs use root-normalized repacks for Isolock 0.2.2 JS materializer compatibility (Archont561/isolock#185), with no dependency resolution changes.
-- A clean Linux checkout (cold HOME/caches) restored from the production Git ref with `sh scripts/restore_isolock_profiles.sh --remote`. All five profiles materialized with locked/offline sync. Under a no-network namespace (`unshare -rn`, no registry access), `crossgrain validate` reported `Valid: 2 projects, 43 tasks` and representative pytest tests passed (`crossgrain/tests/crossgrain/services/test_affected.py`, `test_cache.py`, `crossgrain/tests/crossgrain/cli/test__app.py`).
+- A clean Linux checkout (cold HOME/caches) restored from the production Git ref with `sh tools/scripts/restore_isolock_profiles.sh --remote`. All five profiles materialized with locked/offline sync. Under a no-network namespace (`unshare -rn`, no registry access), `crossgrain validate` reported `Valid: 2 projects, 43 tasks` and representative pytest tests passed (`crossgrain/tests/crossgrain/services/test_affected.py`, `test_cache.py`, `crossgrain/tests/crossgrain/cli/test__app.py`).
 - Docs offline verification (same restored checkout, no-network namespace): `bun run typecheck` (`tsc --noEmit`) and `bun run build` (`next build`, 26 static pages) succeeded with the restored docs profile and the materialized JS vendor `node_modules`.
 - Known Isolock 0.2.2 limitations tracked upstream: bun lockfile v2 rejection (Archont561/isolock#183) and duplicate-descriptor plan nondeterminism workaround (Archont561/isolock#184). Archont561/isolock#185 tracks the @types tarball root-name incompatibility.
 
@@ -23,7 +23,7 @@ This is not an operating-system network sandbox. Arbitrary tasks can still open 
 From a clean Linux x86-64 checkout with Git, `tar`, and a SHA-256 utility:
 
 ```sh
-sh scripts/restore_isolock_profiles.sh --remote
+sh tools/scripts/restore_isolock_profiles.sh --remote
 ```
 
 The bootstrap script provisions the verified Isolock and Pixi seed tools, fetches the locked default plan and payload closure from Git, and performs `sync --locked --offline`. The helper then fetches each remaining profile closure from Git and runs the same offline sync.
@@ -33,7 +33,7 @@ Git fallback transfers a broader storage snapshot, not a blob-selective pack. Is
 If the required plan objects and CAS payloads are already present locally, use:
 
 ```sh
-sh scripts/restore_isolock_profiles.sh --offline
+sh tools/scripts/restore_isolock_profiles.sh --offline
 ```
 
 This mode performs no Git fetch. It fails if any required plan or artifact is absent.

@@ -69,7 +69,7 @@ def lint_changed_files(root: Path, paths: list[str] | None, docs_only: bool) -> 
             flush=True,
         )
         return subprocess.run(
-            [sys.executable, str(root / "scripts/lint_repo.py")],
+            [sys.executable, str(root / "tools/scripts/lint_repo.py")],
             cwd=root,
             check=False,
         ).returncode

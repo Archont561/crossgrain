@@ -8,8 +8,8 @@ import subprocess
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from scripts._utils import link_command, markdown_files, run_checks
-from scripts._utils.lint import ShellDiscoveryError, repository_lint_commands
+from crossgrain_tools._utils import link_command, markdown_files, run_checks
+from crossgrain_tools._utils.lint import ShellDiscoveryError, repository_lint_commands
 
 from .validation import CheckResult
 

@@ -42,7 +42,7 @@ Pixi is optional. If you want Pixi to provision the repository's locked developm
 - `crossgrain` (`crossgrain`) — Workspace-aware task runner prototype
 - `docs` (`docs`) — Crossgrain documentation site
 - `crossgrain.toml` — workspace configuration and root tasks.
-- `scripts/` — shared repository automation.
+- `tools/` — repository automation package, scripts, and tests.
 
 Start with the [installation guide](docs/src/content/docs/how-to/install-crossgrain.mdx), the [first-workspace tutorial](docs/src/content/docs/tutorials/first-workspace.mdx), and [prototype limitations](docs/src/content/docs/explanation/limitations.mdx). Generic release commands are not implemented; the repository's CI release workflow is separate.
 

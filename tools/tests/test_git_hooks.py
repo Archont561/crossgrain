@@ -17,7 +17,7 @@ pytestmark = pytest.mark.skipif(
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "scripts/commit-msg/convco.sh").is_file()
+    if (p / "tools/scripts/commit-msg/convco.sh").is_file()
 )
 
 
@@ -36,19 +36,14 @@ def hook_repo(tmp_path, monkeypatch):
         ".rumdl.toml",
         "lychee.toml",
         ".vale.ini",
-        "scripts/lint_staged.py",
-        "scripts/commit-msg/convco.sh",
+        "tools/scripts/lint_staged.py",
+        "tools/scripts/commit-msg/convco.sh",
         "crossgrain/crossgrain.toml",
         "docs/crossgrain.toml",
     ):
         dest = root / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
-    shutil.copytree(
-        ROOT / "scripts/_utils",
-        root / "scripts/_utils",
-        ignore=shutil.ignore_patterns("__pycache__"),
-    )
     shutil.copytree(ROOT / ".vale", root / ".vale")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run(

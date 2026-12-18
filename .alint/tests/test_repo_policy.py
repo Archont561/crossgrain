@@ -15,7 +15,7 @@ REQUIRED = (
     "crossgrain.toml",
     "pixi.toml",
     "pixi.lock",
-    "scripts/check_pixi_lock.py",
+    "tools/scripts/check_pixi_lock.py",
     "tools/pyproject.toml",
     "tools/src/crossgrain_tools/__init__.py",
     "tools/src/crossgrain_tools/app.py",
@@ -40,12 +40,12 @@ REQUIRED = (
     ".alint/schemas/tox-config.schema.json",
     ".alint/schemas/ci.schema.json",
     ".alint/schemas/release.schema.json",
-    "scripts/release_ci.py",
-    "scripts/validate_json_schemas.py",
-    "scripts/validate_backlog_config.py",
-    "scripts/validate_tox_config.py",
-    "scripts/lint_jinja.py",
-    "scripts/_utils/lint.py",
+    "tools/scripts/release_ci.py",
+    "tools/scripts/validate_json_schemas.py",
+    "tools/scripts/validate_backlog_config.py",
+    "tools/scripts/validate_tox_config.py",
+    "tools/scripts/lint_jinja.py",
+    "tools/src/crossgrain_tools/_utils/lint.py",
     ".alint/schemas/lefthook.schema.json",
     ".alint/schemas/codecov.schema.json",
     ".alint/schemas/lychee-config.schema.json",
@@ -59,11 +59,12 @@ REQUIRED = (
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml",
     "lefthook.yml",
-    "scripts/release_notes.py",
-    "scripts/commit-msg/convco.sh",
+    "tools/scripts/release_notes.py",
+    "tools/scripts/commit-msg/convco.sh",
     "crossgrain/scripts/build.py",
     "crossgrain/crossgrain.toml",
     "crossgrain/pyproject.toml",
+    "crossgrain/recipe.yaml",
     "crossgrain/.importlinter",
     "lychee.toml",
     "rude.toml",
@@ -339,18 +340,29 @@ def test_fixture_directory_is_rejected(policy_tree):
     )
 
 
+def test_root_scripts_directory_is_rejected(policy_tree):
+    (policy_tree / "scripts").mkdir()
+    result = run_alint(policy_tree)
+    assert result.returncode != 0 and "no-root-scripts-directory" in result.stdout, (
+        result.stdout + result.stderr
+    )
+
+
 @pytest.mark.parametrize(
     ("path", "rule"),
     [
         ("renovate.json", "require-renovate-config"),
-        ("scripts/validate_json_schemas.py", "require-json-schema-validator-script"),
-        ("scripts/check_pixi_lock.py", "require-pixi-lock-check-script"),
-        ("scripts/lint_jinja.py", "require-jinja-lint-script"),
+        (
+            "tools/scripts/validate_json_schemas.py",
+            "require-json-schema-validator-script",
+        ),
+        ("tools/scripts/check_pixi_lock.py", "require-pixi-lock-check-script"),
+        ("tools/scripts/lint_jinja.py", "require-jinja-lint-script"),
         ("backlog/config.yml", "require-backlog-config"),
         (".alint/schemas/backlog-config.schema.json", "require-backlog-config-schema"),
         ("tox.ini", "require-tox-config"),
         (".alint/schemas/tox-config.schema.json", "require-tox-config-schema"),
-        ("scripts/validate_tox_config.py", "require-tox-config-validator"),
+        ("tools/scripts/validate_tox_config.py", "require-tox-config-validator"),
         ("package.json", "require-bun-workspace-manifest"),
         ("bun.lock", "require-bun-workspace-lock"),
         (".alint/schemas/codecov.schema.json", "require-codecov-schema"),
@@ -358,6 +370,7 @@ def test_fixture_directory_is_rejected(policy_tree):
         (".alint/schemas/rude-config.schema.json", "require-rude-config-schema"),
         (".alint/schemas/rumdl-config.schema.json", "require-rumdl-config-schema"),
         (".alint/schemas/vale-config.schema.json", "require-vale-config-schema"),
+        ("crossgrain/recipe.yaml", "require-crossgrain-recipe"),
         ("skills-lock.json", "require-agent-skills-lock"),
         (".agents/skills/bdd-scenarios", "require-agent-skills"),
         (".agents/skills/tdd", "require-agent-skills"),
@@ -579,7 +592,7 @@ def test_narthex_tools_app_is_required(policy_tree):
 
 
 def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):
-    path = policy_tree / "scripts/_utils/lint.py"
+    path = policy_tree / "tools/src/crossgrain_tools/_utils/lint.py"
     path.write_text(path.read_text() + "\n# include .agents markdown\n")
     result = run_alint(policy_tree)
     assert (

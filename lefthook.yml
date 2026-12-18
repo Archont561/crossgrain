@@ -1,5 +1,5 @@
 # Install locally with: pixi run --locked lefthook install
-source_dir: scripts
+source_dir: tools/scripts
 
 pre-commit:
   parallel: true

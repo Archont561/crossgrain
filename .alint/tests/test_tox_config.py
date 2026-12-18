@@ -3,7 +3,7 @@
 import pytest
 from jsonschema.exceptions import ValidationError
 
-from scripts.validate_tox_config import ROOT, validate_config
+from tools.scripts.validate_tox_config import ROOT, validate_config
 
 
 def test_repository_tox_config_matches_schema():

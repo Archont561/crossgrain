@@ -161,7 +161,7 @@ def conda_build(root: Path) -> None:
             "rattler-build",
             "build",
             "--recipe",
-            "recipe/recipe.yaml",
+            "crossgrain/recipe.yaml",
             "--output-dir",
             str(conda_dir),
             "-c",

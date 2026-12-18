@@ -4,7 +4,7 @@ import pytest
 import yaml
 from jsonschema.exceptions import ValidationError
 
-from scripts.validate_backlog_config import ROOT, validate_config
+from tools.scripts.validate_backlog_config import ROOT, validate_config
 
 
 def test_repository_backlog_config_is_valid():

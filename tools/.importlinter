@@ -1,0 +1,13 @@
+[importlinter]
+root_package = crossgrain_tools
+include_external_packages = True
+src_roots = src
+
+[importlinter:contract:1]
+name = Tool commands do not depend on application composition
+type = forbidden
+source_modules =
+    crossgrain_tools.commands
+forbidden_modules =
+    crossgrain_tools.app
+    crossgrain_tools.__main__
