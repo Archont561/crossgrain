@@ -229,11 +229,16 @@ rules:
     paths: .github/scripts
     level: error
     message: "Put repository automation in the root scripts/ directory."
-  - id: no-root-tools-directory
-    kind: dir_absent
-    paths: tools
+  - id: require-narthex-tools-package
+    kind: dir_contains
+    select: tools
+    require: [pyproject.toml, src]
     level: error
-    message: "Put root automation in scripts/."
+    message: "Keep repository automation in the dedicated Narthex tools package."
+  - id: require-narthex-tools-app-entrypoint
+    kind: file_exists
+    paths: tools/src/crossgrain_tools/app.py
+    level: error
   - id: keep-agent-skills-out-of-repo-markdown-lint
     kind: file_content_forbidden
     paths: scripts/_utils/lint.py

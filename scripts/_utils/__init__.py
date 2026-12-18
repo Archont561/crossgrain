@@ -1,36 +1,36 @@
-"""Reusable helpers shared by repository automation entry points."""
+"""Reusable helpers shared by repository automation entry points.
 
-from .changes import changed_paths, is_docs_only
-from .config_validation import validate_against_schema
-from .git import checked_output, staged_link_target_changes, staged_paths
-from .lint import (
-    SHELL_EXTENSIONS,
-    SKIP_DIRECTORIES,
-    is_shell_script,
-    link_command,
-    lint_commands,
-    lint_paths,
-    markdown_files,
-    shell_scripts,
-)
-from .lint import (
-    run_checks as run_checks,
-)
+Exports remain available from this package for existing callers, but importing
+one helper module does not eagerly load every optional validation dependency.
+"""
 
-__all__ = [
-    "SHELL_EXTENSIONS",
-    "SKIP_DIRECTORIES",
-    "changed_paths",
-    "checked_output",
-    "is_docs_only",
-    "is_shell_script",
-    "link_command",
-    "lint_commands",
-    "lint_paths",
-    "markdown_files",
-    "run_checks",
-    "shell_scripts",
-    "staged_link_target_changes",
-    "staged_paths",
-    "validate_against_schema",
-]
+from importlib import import_module
+
+_EXPORTS = {
+    "SHELL_EXTENSIONS": "lint",
+    "SKIP_DIRECTORIES": "lint",
+    "changed_paths": "changes",
+    "checked_output": "git",
+    "is_docs_only": "changes",
+    "is_shell_script": "lint",
+    "link_command": "lint",
+    "lint_commands": "lint",
+    "lint_paths": "lint",
+    "markdown_files": "lint",
+    "run_checks": "lint",
+    "shell_scripts": "lint",
+    "staged_link_target_changes": "git",
+    "staged_paths": "git",
+    "validate_against_schema": "config_validation",
+}
+
+__all__ = list(_EXPORTS)
+
+
+def __getattr__(name: str):
+    """Load a re-export only when a caller asks for it."""
+    try:
+        module = _EXPORTS[name]
+    except KeyError as exc:
+        raise AttributeError(name) from exc
+    return getattr(import_module(f"{__name__}.{module}"), name)

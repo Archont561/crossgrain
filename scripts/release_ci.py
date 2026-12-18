@@ -1,6 +1,7 @@
 """GitHub Actions release glue; actual build and changelog remain Crossgrain tasks."""
 
 import argparse
+import os
 from pathlib import Path
 
 from _utils.release_ci import (
@@ -28,15 +29,21 @@ def main() -> None:
             "publish-prefix",
         ),
     )
-    args = parser.parse_args()
+    operation = parser.parse_args().operation
+    if operation == "publish-prefix":
+        publish_prefix(
+            ROOT,
+            release_tag=os.environ.get("CROSSGRAIN_RELEASE_TAG"),
+            github_repository=os.environ.get("GITHUB_REPOSITORY"),
+        )
+        return
     {
         "output-commit": output_commit,
         "verify": verify,
         "publish-github": publish_github,
         "conda-build": conda_build,
         "smoke": smoke,
-        "publish-prefix": publish_prefix,
-    }[args.operation](ROOT)
+    }[operation](ROOT)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crossgrain-tools"
+version = "0.1.0"
+description = "Repository-local automation commands for Crossgrain"
+requires-python = ">=3.11"
+dependencies = [
+  "crossgrain>=0.2.0",
+  "jsonschema>=4.23,<5",
+  "narthex[rich,templates]==0.1.0",
+  "packaging>=24,<27",
+  "PyYAML>=6,<7",
+]
+
+[project.scripts]
+crossgrain-tools = "crossgrain_tools.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crossgrain_tools"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""

@@ -1,0 +1,166 @@
+"""Narthex repository-tools integration tests."""
+
+import json
+from pathlib import Path
+
+from crossgrain_tools import app as app_module
+from narthex.testing import run
+
+
+def _patch_release_side_effects(monkeypatch, tmp_path, seen=None):
+    output = tmp_path / "CHANGELOG.md"
+    monkeypatch.setattr(app_module, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        app_module, "validate_release_ref", lambda root, settings: "a" * 40
+    )
+
+    def validate_dist(root, context):
+        artifact = context.input("distributions")
+        if seen is not None:
+            seen["input-artifact"] = artifact
+        return artifact.path
+
+    def validate_output(root, context):
+        artifact = context.output("changelog")
+        if seen is not None:
+            seen["output-artifact"] = artifact
+        return artifact.path
+
+    monkeypatch.setattr(app_module, "validate_distributions", validate_dist)
+    monkeypatch.setattr(app_module, "validate_changelog_output", validate_output)
+    monkeypatch.setattr(
+        app_module,
+        "generate_changelog",
+        lambda root, path: path.write_text("# Release notes\n", encoding="utf-8"),
+    )
+    monkeypatch.delenv("CROSSGRAIN_REHEARSAL", raising=False)
+    monkeypatch.delenv("CROSSGRAIN_RELEASE_REF", raising=False)
+    monkeypatch.delenv("CROSSGRAIN_RELEASE_SHA", raising=False)
+    return output
+
+
+def test_release_notes_injects_crossgrain_artifact_context(monkeypatch, tmp_path):
+    output = _patch_release_side_effects(monkeypatch, tmp_path)
+    seen = {}
+
+    class FakeTaskContext:
+        def input(self, name):
+            seen["input"] = name
+            return type("Artifact", (), {"path": tmp_path / "dist"})()
+
+        def output(self, name):
+            seen["output"] = name
+            return type("Artifact", (), {"path": output})()
+
+    fake_context = FakeTaskContext()
+    result = run(
+        app_module.app,
+        "release-notes",
+        replace={app_module.task_context: lambda: fake_context},
+        cwd=tmp_path,
+        env={},
+    )
+
+    assert result.code == 0, result.err
+    assert "Generated release notes" in result.out
+    assert seen == {"input": "distributions", "output": "changelog"}
+    assert output.read_text(encoding="utf-8") == "# Release notes\n"
+
+
+def test_release_notes_reads_real_crossgrain_executor_artifact_metadata(
+    monkeypatch, tmp_path
+):
+    seen = {}
+    output = _patch_release_side_effects(monkeypatch, tmp_path, seen)
+    distribution = tmp_path / "release-artifacts/dist"
+    monkeypatch.setenv(
+        "CROSSGRAIN_INPUTS_JSON",
+        json.dumps(
+            {
+                "distributions": {
+                    "path": str(distribution),
+                    "role": "package",
+                    "format": "python-distributions",
+                    "producer": "crossgrain:build",
+                }
+            }
+        ),
+    )
+    monkeypatch.setenv(
+        "CROSSGRAIN_OUTPUTS_JSON",
+        json.dumps(
+            {
+                "changelog": {
+                    "path": str(output),
+                    "role": "release-notes",
+                    "format": "markdown",
+                }
+            }
+        ),
+    )
+    result = run(app_module.app, "release-notes", cwd=tmp_path, env={})
+    assert result.code == 0, result.err
+    assert "Generated release notes" in result.out
+    assert seen["input-artifact"].path == distribution
+    assert seen["input-artifact"].role == "package"
+    assert seen["input-artifact"].producer == "crossgrain:build"
+    assert seen["output-artifact"].path == output
+    assert seen["output-artifact"].format == "markdown"
+    assert output.exists()
+
+
+def test_release_notes_fails_closed_without_crossgrain_artifact_context(
+    monkeypatch, tmp_path
+):
+    monkeypatch.delenv("CROSSGRAIN_INPUTS_JSON", raising=False)
+    monkeypatch.delenv("CROSSGRAIN_OUTPUTS_JSON", raising=False)
+    result = run(app_module.app, "release-notes", cwd=tmp_path, env={})
+    assert result.code != 0
+    assert "task context is not available" in result.err.lower()
+
+
+def test_narthex_help_lists_tools_without_exposing_mcp_commands():
+    result = run(app_module.app, "--help")
+    assert result.code == 0, result.err
+    assert "release-notes" in result.out
+    assert "check-pixi-lock" in result.out
+    assert "json-schema-check" in result.out
+    assert "backlog-config-check" in result.out
+    assert "tox-config-check" in result.out
+    assert "lint-repo" in result.out
+    assert "lint-changed" in result.out
+    assert "lint-staged" in result.out
+    assert "check-links" in result.out
+    assert "prose" in result.out
+    assert "lint-jinja" in result.out
+    assert "release-ci" in result.out
+    assert app_module.app.mcp is False
+    assert app_module.ROOT == Path(__file__).resolve().parents[2]
+
+
+def test_pixi_executable_is_an_explicit_narthex_environment_option(monkeypatch):
+    calls = []
+
+    class Result:
+        returncode = 0
+
+    monkeypatch.setattr(
+        app_module.subprocess,
+        "run",
+        lambda args, **kwargs: calls.append((args, kwargs)) or Result(),
+    )
+    result = run(
+        app_module.app,
+        "check-pixi-lock",
+        env={"PIXI_EXE": "/opt/pixi"},
+    )
+    assert result.code == 0, result.err
+    assert calls == [
+        (["/opt/pixi", "lock", "--check"], {"cwd": app_module.ROOT, "check": False})
+    ]
+
+
+def test_pixi_lock_check_fails_with_actionable_error_when_run_outside_pixi():
+    result = run(app_module.app, "check-pixi-lock", env={})
+    assert result.code == 1
+    assert "run this check through pixi" in result.err.lower()

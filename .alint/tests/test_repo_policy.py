@@ -16,6 +16,10 @@ REQUIRED = (
     "pixi.toml",
     "pixi.lock",
     "scripts/check_pixi_lock.py",
+    "tools/pyproject.toml",
+    "tools/src/crossgrain_tools/__init__.py",
+    "tools/src/crossgrain_tools/app.py",
+    "tools/src/crossgrain_tools/__main__.py",
     "README.md",
     "codecov.yml",
     "backlog/config.yml",
@@ -564,12 +568,14 @@ def test_release_schema_rejects_inline_steps_even_alongside_required_tasks(polic
     )
 
 
-def test_root_tools_directory_is_rejected(policy_tree):
-    (policy_tree / "tools").mkdir()
+def test_narthex_tools_app_is_required(policy_tree):
+    path = policy_tree / "tools/src/crossgrain_tools/app.py"
+    path.unlink()
     result = run_alint(policy_tree)
-    assert result.returncode != 0 and "no-root-tools-directory" in result.stdout, (
-        result.stdout + result.stderr
-    )
+    assert (
+        result.returncode != 0
+        and "require-narthex-tools-app-entrypoint" in result.stdout
+    ), result.stdout + result.stderr
 
 
 def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):

@@ -212,12 +212,17 @@ def smoke(root: Path) -> None:
         )
 
 
-def publish_prefix(root: Path) -> None:
+def publish_prefix(
+    root: Path,
+    *,
+    release_tag: str | None = None,
+    github_repository: str | None = None,
+) -> None:
     conda_dir = root / "release-artifacts" / "conda"
     packages = sorted(p for p in conda_dir.rglob("*.conda") if p.is_file())
     if len(packages) != 1:
-        tag = os.environ.get("CROSSGRAIN_RELEASE_TAG", "").strip()
-        repository = os.environ.get("GITHUB_REPOSITORY", "").strip()
+        tag = (release_tag or "").strip()
+        repository = (github_repository or "").strip()
         if not tag or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
             raise SystemExit(
                 f"expected exactly one conda package, found {len(packages)}"
