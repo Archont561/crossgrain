@@ -110,12 +110,30 @@ helper internals.
 - Do not make logging alter task exit status or stdout.
 - Avoid shell interpolation in helpers; quote paths as data.
 
+## Narthex repository-tools integration
+
+The follow-on proposal in `backlog/docs/doc-29 - Narthex-integration-for-CLI-and-repository-tools.md` explores a repository-local Narthex app for Python developer/CI commands. Artifact-aware commands in that app can inject the
+existing `TaskContext.from_env()` through Narthex `Depends`; this is dependency
+wiring around the current artifact contract, not a reason to add task identity
+or arbitrary environment values to `TaskContext`. Commands that do not consume
+artifacts should remain usable without Crossgrain task context. Non-artifact CI
+inputs should use explicit Narthex options/providers and keep their own trust
+semantics.
+
+The app should use the stable `crossgrain.task_context` API rather than parse
+`CROSSGRAIN_*_JSON` itself. TASK-41 may evaluate whether task identity/roots,
+Python `require_env`, or logging are still needed for scripts after the Narthex
+app shape is designed; do not duplicate Narthex's dependency-injection behavior
+as a Crossgrain context API feature.
+
 ## Relationship to existing work
 
 - TASK-20 / TASK-26 define and implement the typed Python artifact context.
 - TASK-4 / TASK-29 define and implement generated Python/POSIX utilities.
 - TASK-17 / TASK-18 cover safe argv/placeholders and incremental file-scoped
   execution; keep those input concepts distinct from named artifact context.
+- TASK-45–TASK-48 cover Narthex adoption for repository automation and the
+  installed Crossgrain CLI; see doc-29 for their proposed boundaries.
 
 ## Open decisions
 

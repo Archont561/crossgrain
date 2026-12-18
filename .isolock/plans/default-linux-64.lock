@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "default",
   "platform": "linux-64",
-  "configuration-digest": "3ea659ba8f25259474b7f1e67a9386a96e58b49e4ceaf44970d012225a4f4e31",
+  "configuration-digest": "dd466778ce3f9bb736d11fffb68e738373bb84115bd8c540193128af0ce855cb",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -56,8 +56,8 @@
     "commit": "1e3ba3427edc030df2a5fce37389af36bd9063ac"
   },
   "inputs": {
-    "pixi.lock": "098fbb8a079202bd1f22ef31a7d60df8138ae01b2535f9739112cfdc606d5472",
-    "pixi.toml": "0967a2609c565b2925bcae01a7d1e1a0cee73fd67388496af6f3db8ed52f0215"
+    "pixi.lock": "00f2eb89ab829db94b5c1e9eb3d5c0d815bc7da1db01b034b934e0cd83e2730f",
+    "pixi.toml": "33edbe5ba59366d9bf2c4b39429900ab0236df7fd850ad28a4fae64de84323b6"
   },
   "artifacts": [
     {
@@ -4493,6 +4493,34 @@
     },
     {
       "kind": "wheel",
+      "name": "cffi",
+      "version": "2.1.1",
+      "platform": "linux-64",
+      "digest": "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2",
+      "filename": "cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/95/95/86342356ff5953b3fb06f7ef7c5bee212d45e770abc7218d451b9148313c/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "metadata": {
+        "requires-python": ">=3.10"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "platform": "linux-64",
+      "digest": "da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4",
+      "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/80/8f/a699c0a3342b6768ea37952b741634fc60bf541ded9da81ab92daba1f41a/cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "requires-python": "!=3.9.0, >=3.9, !=3.9.1"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "fastjsonschema",
       "version": "2.22.3",
       "platform": "linux-64",
@@ -4563,6 +4591,62 @@
     },
     {
       "kind": "wheel",
+      "name": "mcp",
+      "version": "2.3.0",
+      "platform": "linux-64",
+      "digest": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+      "filename": "mcp-2.3.0-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/20/d7/4a2878f128df729db3ca04e71bfce26405cc2e0c9ebe19c592feeb4c61b9/mcp-2.3.0-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.10"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "platform": "linux-64",
+      "digest": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d",
+      "filename": "mcp_types-2.3.0-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/ce/48/32583066b155bb5d4507e7887dc88ee23118cc4de8e2a12870c49719e2a8/mcp_types-2.3.0-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.10"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "narthex",
+      "version": "0.1.0",
+      "platform": "linux-64",
+      "digest": "4eda1063efc856eb0ad21396a61eaa5c46b30e06346ed9591d959d7923ca85d5",
+      "filename": "narthex-0.1.0-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/90/ff/0ebcfa8a7b94dab901811bbe5ac6d7ab034e689d434950f83f5ea077c6ee/narthex-0.1.0-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.11"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "narthex-tools",
+      "version": "0.1.0",
+      "platform": "linux-64",
+      "digest": "acb8a67e09cca63da39a3853306adde4f3dfe4781307ce0313b795ad1f2b23bf",
+      "filename": "narthex_tools-0.1.0-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/2e/9f/d763ba280700d804540dd3f6ef8d217dff6e8dec756a92161746e3332c55/narthex_tools-0.1.0-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.11"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "parse",
       "version": "1.22.4",
       "platform": "linux-64",
@@ -4597,6 +4681,34 @@
       "digest": "adc53396bfb206e6498d078ec2ab407f85799ecd819584ac36a8f80a2d4d762d",
       "filename": "py_cpuinfo2-10.1.1-py3-none-any.whl",
       "source": "https://files.pythonhosted.org/packages/23/0a/ba69d2dde1ae12ef1d389ea5a216384c5ff6ef7a1e7a48d1e9b6686f6790/py_cpuinfo2-10.1.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "pycparser",
+      "version": "3.12",
+      "platform": "linux-64",
+      "digest": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.11"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "platform": "linux-64",
+      "digest": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "filename": "pyjwt-2.15.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.9"
       },
@@ -4683,6 +4795,20 @@
       "source": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
       "metadata": {
         "requires-python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "sse-starlette",
+      "version": "4.0.1",
+      "platform": "linux-64",
+      "digest": "6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5",
+      "filename": "sse_starlette-4.0.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.11"
       },
       "integrity": null,
       "destinations": []

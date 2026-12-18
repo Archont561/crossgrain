@@ -10,6 +10,7 @@ dependencies:
   - TASK-41
 references:
   - backlog/docs/doc-28 - Crossgrain-script-context-API-evolution-design.md
+  - backlog/docs/doc-29 - Narthex-integration-for-CLI-and-repository-tools.md
   - backlog/tasks/task-29 - Implement-generated-script-utilities.md
 type: spike
 ordinal: 44000
@@ -18,7 +19,7 @@ ordinal: 44000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Evaluate whether Crossgrain should offer or standardize a small script logging convention for Python and POSIX shell tasks. The goal is useful task-prefixed diagnostics without compromising stdout, parallel-run readability, or secret handling—not a general logging framework.
+Evaluate whether Crossgrain needs a script logging convention after considering Narthex's context-aware stderr output for the repository-tools app. The goal is useful task-prefixed diagnostics without compromising stdout, parallel-run readability, or secret handling—not a general logging framework.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
