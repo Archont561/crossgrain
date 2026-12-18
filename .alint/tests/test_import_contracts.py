@@ -61,7 +61,11 @@ def run_contracts(root, lint):
             "import crossgrain.services.graph",
             "Domain and settings do not depend",
         ),
-        ("cli/project.py", "import crossgrain.adapters.git", "CLI uses services"),
+        (
+            "cli/project.py",
+            "import crossgrain.adapters.git",
+            "CLI depends on Crossgrain services",
+        ),
         (
             "domain.py",
             "import subprocess",
