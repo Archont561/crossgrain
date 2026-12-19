@@ -16,7 +16,7 @@ ROOT = next(
     for p in Path(__file__).resolve().parents
     if (p / "crossgrain" / "crossgrain.toml").is_file()
 )
-DEMO = ROOT / "crossgrain/examples/demo"
+DEMO = ROOT / "example"
 
 
 def test_services_share_graph_and_plan():

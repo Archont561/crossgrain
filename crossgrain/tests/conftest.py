@@ -46,18 +46,18 @@ def workspace_factory(tmp_path):
 
 @pytest.fixture
 def demo(tmp_path):
-    """Copy the runnable demo so tests can mutate it without touching examples."""
+    """Copy the runnable example so tests can mutate it safely."""
     import shutil
     from pathlib import Path
 
-    project = next(
+    root = next(
         p
         for p in Path(__file__).resolve().parents
-        if (p / "src/crossgrain").is_dir() and (p / "pyproject.toml").is_file()
+        if (p / "crossgrain/crossgrain.toml").is_file()
     )
     target = tmp_path / "demo"
     shutil.copytree(
-        project / "examples/demo",
+        root / "example",
         target,
         ignore=shutil.ignore_patterns("generated", ".crossgrain", "__pycache__"),
     )
