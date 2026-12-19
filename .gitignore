@@ -9,7 +9,7 @@ __pycache__/
 coverage/
 dist/
 
-crossgrain/examples/demo/packages/*/generated/
+example/packages/*/generated/
 
 # Isolock payloads and materialized profiles are fetched from the Git storage ref.
 .isolock/cas/

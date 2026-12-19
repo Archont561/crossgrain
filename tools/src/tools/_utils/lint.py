@@ -240,7 +240,7 @@ def repository_lint_commands(root: Path) -> list[list[str]]:
         for base in (
             "crossgrain/src",
             "crossgrain/tests",
-            "crossgrain/examples",
+            "example",
             "crossgrain/scripts",
             ".alint/tests",
             "tools",

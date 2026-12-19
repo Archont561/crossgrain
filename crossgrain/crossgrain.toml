@@ -5,7 +5,7 @@ description = "Workspace-aware task runner prototype"
 kind = "application"
 languages = ["python"]
 tags = ["python", "cli"]
-sources = ["src/**/*", "tests/**/*", "features/**/*", "examples/**/*", "scripts/**/*", ".importlinter", "pyproject.toml"]
+sources = ["src/**/*", "tests/**/*", "features/**/*", "scripts/**/*", ".importlinter", "pyproject.toml"]
 
 [tasks.check-boundaries]
 command = "lint-imports .importlinter"
@@ -21,7 +21,7 @@ inputs = [
   "src/**/*.j2",
   "tests/**/*.py",
   "scripts/**/*.py",
-  "examples/**/*",
+  "../example/**/*",
   "features/**/*.feature",
   ".importlinter",
   "pyproject.toml",
@@ -46,7 +46,7 @@ format = "cobertura"
 [tasks.test-fast]
 depends = ["check-boundaries"]
 command = "python -m pytest -q -m 'not slow'"
-inputs = ["src/**/*.py", "src/**/*.j2", "tests/**/*.py", "features/**/*.feature", "scripts/**/*.py", "examples/**/*", ".importlinter", "pyproject.toml", "crossgrain.toml", "../pixi.toml", "../pixi.lock", "../tools/**/*", "../.github/**/*", "../.alint/**/*", "../.alint.yml", "../lefthook.yml", "../crossgrain.toml"]
+inputs = ["src/**/*.py", "src/**/*.j2", "tests/**/*.py", "features/**/*.feature", "scripts/**/*.py", "../example/**/*", ".importlinter", "pyproject.toml", "crossgrain.toml", "../pixi.toml", "../pixi.lock", "../tools/**/*", "../.github/**/*", "../.alint/**/*", "../.alint.yml", "../lefthook.yml", "../crossgrain.toml"]
 cache = false
 tags = ["test", "non-slow"]
 
