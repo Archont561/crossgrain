@@ -7,7 +7,7 @@ import pytest
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
-    if (path / "tools/src/tools").is_dir()
+    if (path / "crossgrain.toml").is_file() and (path / "tools/src/tools").is_dir()
 )
 
 
