@@ -65,19 +65,39 @@ def test_manifest_models_and_defaults():
     assert WorkspaceManifest.model_json_schema()["properties"]["workspace"]
 
 
-def test_manifest_rejects_bad_data():
-    for data in [
-        {"project": {"name": "x", "language": "python"}},
-        {"project": {"name": "bad:name"}},
-        {"project": {"name": "x"}, "tasks": {"x": {"command": "  "}}},
-        {"project": {"name": "x"}, "tasks": {"x": {"command": "true", "cache": "yes"}}},
-        {
-            "project": {"name": "x"},
-            "tasks": {"x": {"command": "true", "outputs": {"a": {"role": "tests"}}}},
-        },
-    ]:
-        with pytest.raises(ValidationError):
-            ProjectManifest.model_validate(data)
+@pytest.mark.parametrize(
+    "data",
+    [
+        pytest.param(
+            {"project": {"name": "x", "language": "python"}},
+            id="singular-language-field",
+        ),
+        pytest.param({"project": {"name": "bad:name"}}, id="colon-in-name"),
+        pytest.param(
+            {"project": {"name": "x"}, "tasks": {"x": {"command": "  "}}},
+            id="blank-task-command",
+        ),
+        pytest.param(
+            {
+                "project": {"name": "x"},
+                "tasks": {"x": {"command": "true", "cache": "yes"}},
+            },
+            id="wrong-cache-type",
+        ),
+        pytest.param(
+            {
+                "project": {"name": "x"},
+                "tasks": {
+                    "x": {"command": "true", "outputs": {"a": {"role": "tests"}}}
+                },
+            },
+            id="missing-output-path",
+        ),
+    ],
+)
+def test_manifest_rejects_bad_data(data):
+    with pytest.raises(ValidationError):
+        ProjectManifest.model_validate(data)
 
 
 def test_workspace_error_reports_file_and_field(tmp_path):

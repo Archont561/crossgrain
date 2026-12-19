@@ -2,13 +2,13 @@
 
 from pathlib import Path
 
-from crossgrain_tools._utils.lint import markdown_files
+from tools._utils.lint import markdown_files
 
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
     if (path / "crossgrain.toml").is_file()
-    and (path / "tools/src/crossgrain_tools/commands/linting.py").is_file()
+    and (path / "tools/src/tools/commands/linting.py").is_file()
 )
 
 

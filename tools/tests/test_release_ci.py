@@ -6,13 +6,13 @@ import sys
 from pathlib import Path
 
 import pytest
-from crossgrain_tools._utils import release_ci as operations
-from crossgrain_tools._utils.environment import CommitOutputEnvironment
+from tools._utils import release_ci as operations
+from tools._utils.environment import CommitOutputEnvironment
 
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/src/crossgrain_tools/_utils/release_ci.py").is_file()
+    if (p / "tools/src/tools/_utils/release_ci.py").is_file()
 )
 
 
@@ -185,7 +185,6 @@ def test_commit_output_settings_ignore_dotenv_and_return_path(release_ci, monkey
 
 
 def test_release_ci_operations_live_in_the_tools_package():
-    assert (
-        "/tools/src/crossgrain_tools/_utils/release_ci.py"
-        in operations.__file__.replace("\\", "/")
+    assert "/tools/src/tools/_utils/release_ci.py" in operations.__file__.replace(
+        "\\", "/"
     )

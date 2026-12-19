@@ -7,12 +7,12 @@ import tomllib
 from pathlib import Path
 
 import pytest
-from crossgrain_tools._utils.environment import CIEnvironment
+from tools._utils.environment import CIEnvironment
 
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/src/crossgrain_tools/commands/changes.py").is_file()
+    if (p / "tools/src/tools/commands/changes.py").is_file()
 )
 
 
@@ -31,17 +31,14 @@ def git(root, *args):
 @pytest.fixture
 def change_module(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    from crossgrain_tools.commands import changes
+    from tools.commands import changes
 
     return changes
 
 
 @pytest.fixture
-def repository(tmp_path):
-    git(tmp_path, "init", "-q")
-    git(tmp_path, "config", "core.autocrlf", "false")
-    git(tmp_path, "config", "user.name", "Test")
-    git(tmp_path, "config", "user.email", "test@example.invalid")
+def repository(tmp_path, init_git_repo):
+    init_git_repo(tmp_path, autocrlf=False)
     (tmp_path / "initial.py").write_text("value = 1\n", newline="\n")
     git(tmp_path, "add", "initial.py")
     git(tmp_path, "commit", "-qm", "initial")

@@ -1,7 +1,7 @@
 """Narthex tests for the grouped, non-MCP release automation commands."""
 
-from crossgrain_tools import app as app_module
-from crossgrain_tools.commands import release_ci as release_commands
+from tools import app as app_module
+from tools.commands import release_ci as release_commands
 from narthex.testing import run
 
 

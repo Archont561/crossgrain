@@ -11,7 +11,7 @@ import pytest
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/src/crossgrain_tools/commands/staged.py").is_file()
+    if (p / "tools/src/tools/commands/staged.py").is_file()
 )
 
 
@@ -48,11 +48,8 @@ def lint(root):
 
 
 @pytest.fixture
-def repo(tmp_path):
-    git(tmp_path, "init", "-q")
-    git(tmp_path, "config", "core.autocrlf", "false")
-    git(tmp_path, "config", "user.name", "Test")
-    git(tmp_path, "config", "user.email", "test@example.com")
+def repo(tmp_path, init_git_repo):
+    init_git_repo(tmp_path, email="test@example.com", autocrlf=False)
     for name in ("rude.toml", ".rumdl.toml", ".vale.ini", "lychee.toml"):
         shutil.copy(ROOT / name, tmp_path / name)
     shutil.copytree(ROOT / ".vale", tmp_path / ".vale")

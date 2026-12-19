@@ -2,13 +2,13 @@
 
 from pathlib import Path
 
-from crossgrain_tools.commands.validation import json_schemas
+from tools.commands.validation import json_schemas
 
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
     if (path / "crossgrain.toml").is_file()
-    and (path / "tools/src/crossgrain_tools").is_dir()
+    and (path / "tools/src/tools").is_dir()
 )
 
 

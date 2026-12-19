@@ -49,39 +49,52 @@ def test_missing_builtin_macro_fails():
         env.from_string('{% import "builtin/nope.j2" as x %}{{ x }}').render()
 
 
-def test_bare_name_rejected():
+@pytest.mark.parametrize(
+    ("statement", "message"),
+    [
+        pytest.param(
+            "{% include 'README.md.j2' %}",
+            "allowlisted namespace",
+            id="bare-name",
+        ),
+        pytest.param(
+            "{% include '/etc/passwd.j2' %}",
+            "logical, not absolute",
+            id="absolute-path",
+        ),
+        pytest.param(
+            "{% include 'builtin/../README.md.j2' %}",
+            "unsafe template name",
+            id="parent-traversal",
+        ),
+        pytest.param(
+            r"{% include 'builtin\\foo.j2' %}",
+            "unsafe template name",
+            id="backslash",
+        ),
+        pytest.param(
+            "{% include 'builtin/common.txt' %}",
+            "must end with",
+            id="wrong-suffix",
+        ),
+    ],
+)
+def test_builtin_template_paths_are_rejected(statement, message):
     env = build_environment()
-    with pytest.raises(TemplateNotFound, match="allowlisted namespace"):
-        env.from_string('{% include "README.md.j2" %}').render()
+
+    with pytest.raises(TemplateNotFound, match=message):
+        env.from_string(statement).render()
 
 
-def test_absolute_path_rejected():
-    env = build_environment()
-    with pytest.raises(TemplateNotFound, match="logical, not absolute"):
-        env.from_string('{% include "/etc/passwd.j2" %}').render()
+@pytest.fixture
+def macro_dir(tmp_path: Path):
+    path = tmp_path / "templates" / "macros"
+    path.mkdir(parents=True)
+    return path
 
 
-def test_traversal_rejected():
-    env = build_environment()
-    with pytest.raises(TemplateNotFound, match="unsafe template name"):
-        env.from_string('{% include "builtin/../README.md.j2" %}').render()
-
-
-def test_backslash_rejected():
-    env = build_environment()
-    with pytest.raises(TemplateNotFound, match="unsafe template name"):
-        env.from_string('{% include "builtin\\\\foo.j2" %}').render()
-
-
-def test_non_j2_suffix_rejected():
-    env = build_environment()
-    with pytest.raises(TemplateNotFound, match="must end with"):
-        env.from_string('{% include "builtin/common.txt" %}').render()
-
-
-def test_workspace_macro_import_renders(tmp_path: Path):
-    macros = tmp_path / "templates" / "macros"
-    macros.mkdir(parents=True)
+def test_workspace_macro_import_renders(tmp_path: Path, macro_dir: Path):
+    macros = macro_dir
     (macros / "local.j2").write_text(
         "{% macro greet(name) %}Hello {{ name | markdown }}{% endmacro %}\n"
     )
@@ -98,39 +111,39 @@ def test_workspace_macro_not_configured_fails(tmp_path: Path):
         env.from_string('{% import "workspace/local.j2" as x %}').render()
 
 
-def test_workspace_macro_missing_file_fails(tmp_path: Path):
-    macros = tmp_path / "templates" / "macros"
-    macros.mkdir(parents=True)
+def test_workspace_macro_missing_file_fails(tmp_path: Path, macro_dir: Path):
     env = build_environment(workspace_root=tmp_path, macro_dirs=["templates/macros"])
     with pytest.raises(TemplateNotFound, match="local.j2"):
         env.from_string('{% import "workspace/local.j2" as x %}').render()
 
 
-def test_workspace_macro_traversal_rejected(tmp_path: Path):
-    macros = tmp_path / "templates" / "macros"
-    macros.mkdir(parents=True)
-    secret = tmp_path / "secret.j2"
-    secret.write_text("leak")
+@pytest.mark.parametrize(
+    ("statement", "message"),
+    [
+        pytest.param(
+            '{% include "workspace/../secret.j2" %}',
+            "unsafe template name|escapes macro root",
+            id="parent-traversal",
+        ),
+        pytest.param(
+            '{% include "workspace//etc/passwd.j2" %}',
+            "logical, not absolute|unsafe template name",
+            id="absolute-path",
+        ),
+    ],
+)
+def test_workspace_macro_paths_are_rejected(
+    tmp_path: Path, macro_dir: Path, statement, message
+):
+    (tmp_path / "secret.j2").write_text("leak")
     env = build_environment(workspace_root=tmp_path, macro_dirs=["templates/macros"])
-    with pytest.raises(
-        TemplateNotFound, match="unsafe template name|escapes macro root"
-    ):
-        env.from_string('{% include "workspace/../secret.j2" %}').render()
+
+    with pytest.raises(TemplateNotFound, match=message):
+        env.from_string(statement).render()
 
 
-def test_workspace_macro_absolute_rejected(tmp_path: Path):
-    macros = tmp_path / "templates" / "macros"
-    macros.mkdir(parents=True)
-    env = build_environment(workspace_root=tmp_path, macro_dirs=["templates/macros"])
-    with pytest.raises(
-        TemplateNotFound, match="logical, not absolute|unsafe template name"
-    ):
-        env.from_string('{% include "workspace//etc/passwd.j2" %}').render()
-
-
-def test_workspace_macro_symlink_escape_rejected(tmp_path: Path):
-    macros = tmp_path / "templates" / "macros"
-    macros.mkdir(parents=True)
+def test_workspace_macro_symlink_escape_rejected(tmp_path: Path, macro_dir: Path):
+    macros = macro_dir
     outside = tmp_path / "outside.j2"
     outside.write_text("SECRET={{ nope }}")
     link = macros / "leak.j2"
@@ -143,10 +156,8 @@ def test_workspace_macro_symlink_escape_rejected(tmp_path: Path):
         env.from_string('{% include "workspace/leak.j2" %}').render()
 
 
-def test_workspace_macro_outside_macro_root_rejected(tmp_path: Path):
+def test_workspace_macro_outside_macro_root_rejected(tmp_path: Path, macro_dir: Path):
     """A workspace macro root must not expose arbitrary workspace files."""
-    macros = tmp_path / "templates" / "macros"
-    macros.mkdir(parents=True)
     # file exists in workspace but outside macro root
     (tmp_path / "README.md.j2").write_text("TOP SECRET")
     env = build_environment(workspace_root=tmp_path, macro_dirs=["templates/macros"])
