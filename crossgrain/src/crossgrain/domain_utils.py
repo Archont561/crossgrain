@@ -12,7 +12,7 @@ def token(name: str) -> str:
 
 def safe_path(base: Path, text: str, root: Path) -> Path:
     p = (base / text).resolve()
-    if not p.is_relative_to(root):
+    if not p.is_relative_to(root.resolve()):
         raise CrossgrainError(f"path escapes workspace: {text}")
     return p
 
