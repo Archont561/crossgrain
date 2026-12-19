@@ -30,7 +30,7 @@ CI uploads coverage for both Crossgrain and the tools app to Codecov with the `p
 - Follow [AGENTS.md](AGENTS.md) and the relevant project guidance where applicable.
   Repository developer/CI app commands live in the root `tools/` Narthex package
   and are invoked through Crossgrain tasks as `python -m tools COMMAND`. Shared
-  implementation lives in `tools/src/crossgrain_tools/` and tests in
+  implementation lives in `tools/src/tools/` and tests in
   `tools/tests/`; repository tools are exposed through the app rather than
   standalone scripts. Repository-wide policy tests live in `.alint/tests/`,
   separate from Crossgrain project tests. `lychee.toml` configures link checks;

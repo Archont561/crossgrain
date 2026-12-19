@@ -20,7 +20,7 @@ ROOT = next(
 
 
 @pytest.fixture
-def hook_repo(tmp_path, monkeypatch):
+def hook_repo(tmp_path, monkeypatch, init_git_repo):
     if os.name == "nt":
         pytest.skip(
             "hook test uses a POSIX shell wrapper for the installed Pixi environment"
@@ -42,19 +42,7 @@ def hook_repo(tmp_path, monkeypatch):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
     shutil.copytree(ROOT / ".vale", root / ".vale")
-    subprocess.run(["git", "init", "-q", str(root)], check=True)
-    subprocess.run(
-        ["git", "-C", str(root), "config", "core.autocrlf", "false"], check=True
-    )
-    subprocess.run(["git", "-C", str(root), "config", "user.name", "Test"], check=True)
-    subprocess.run(
-        ["git", "-C", str(root), "config", "user.email", "test@example.invalid"],
-        check=True,
-    )
-    subprocess.run(
-        ["git", "-C", str(root), "commit", "--allow-empty", "-qm", "chore: baseline"],
-        check=True,
-    )
+    init_git_repo(root, autocrlf=False, empty_commit="chore: baseline")
     # The test already runs inside Pixi; the shim preserves the real Crossgrain/Convco binaries.
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()

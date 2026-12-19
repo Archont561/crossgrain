@@ -171,7 +171,7 @@ def test_watch_tracks_shared_script_utility_package(tmp_path):
     from crossgrain.services.watch import WatchService
 
     workspace_copy(tmp_path)
-    utility = tmp_path / "tools/src/crossgrain_tools/_utils/changes.py"
+    utility = tmp_path / "tools/src/tools/_utils/changes.py"
     utility.parent.mkdir(parents=True)
     utility.write_text("original")
     ws = Workspace(tmp_path)

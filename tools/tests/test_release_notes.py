@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from crossgrain_tools._utils import release_notes as notes
+from tools._utils import release_notes as notes
 
 ROOT = next(
     p
@@ -232,9 +232,8 @@ def test_release_settings_are_typed_and_ignore_dotenv(release_repo, monkeypatch)
 
 
 def test_release_notes_operations_live_in_the_tools_package():
-    assert (
-        "/tools/src/crossgrain_tools/_utils/release_notes.py"
-        in notes.__file__.replace("\\", "/")
+    assert "/tools/src/tools/_utils/release_notes.py" in notes.__file__.replace(
+        "\\", "/"
     )
 
 

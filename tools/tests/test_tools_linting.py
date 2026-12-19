@@ -2,9 +2,9 @@
 
 from types import SimpleNamespace
 
-from crossgrain_tools import app as app_module
-from crossgrain_tools.commands import linting as linting_module
-from crossgrain_tools.commands.validation import CheckResult
+from tools import app as app_module
+from tools.commands import linting as linting_module
+from tools.commands.validation import CheckResult
 from narthex.testing import run
 
 

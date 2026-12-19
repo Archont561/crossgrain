@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "tools/src/crossgrain_tools/commands/linting.py").is_file()
+    if (p / "tools/src/tools/commands/linting.py").is_file()
 )
 
 
@@ -15,7 +15,7 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
     tmp_path, monkeypatch
 ):
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    from crossgrain_tools.commands import linting
+    from tools.commands import linting
 
     monkeypatch.setattr(linting, "ROOT", tmp_path)
     for name in (
@@ -40,7 +40,7 @@ def test_full_tree_shellcheck_detects_nested_and_extensionless_scripts(
         return subprocess.CompletedProcess(args, 0)
 
     monkeypatch.setattr(
-        importlib.import_module("crossgrain_tools._utils.lint").subprocess, "run", run
+        importlib.import_module("tools._utils.lint").subprocess, "run", run
     )
     assert linting.lint_repo().code == 0
     shell = next(args for args in commands if args[0] == "shellcheck")
@@ -63,7 +63,7 @@ def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
     if sys.platform == "win32":
         pytest.skip("symlink creation is not universally permitted on Windows")
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    from crossgrain_tools.commands import linting
+    from tools.commands import linting
 
     monkeypatch.setattr(linting, "ROOT", tmp_path)
     monkeypatch.setattr(linting, "run_checks", lambda checks, *, cwd, verbose: 0)
@@ -84,7 +84,7 @@ def test_full_tree_rejects_shell_script_symlink(tmp_path, monkeypatch):
     if sys.platform == "win32":
         pytest.skip("symlink creation is not universally permitted on Windows")
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    from crossgrain_tools.commands import linting
+    from tools.commands import linting
 
     monkeypatch.setattr(linting, "ROOT", tmp_path)
     (tmp_path / ".github/workflows").mkdir(parents=True)

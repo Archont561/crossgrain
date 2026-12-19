@@ -1,1 +1,1 @@
-"""Workspace module entry point for the repository tools app."""
+"""Repository-local Crossgrain automation tools."""

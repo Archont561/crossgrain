@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from crossgrain_tools import app as app_module
+from tools import app as app_module
 from narthex.testing import run
 
 
@@ -154,7 +154,7 @@ def test_tools_app_imports_repository_helpers_from_outside_checkout(tmp_path):
     environment = os.environ.copy()
     environment["PYTHONPATH"] = os.pathsep.join(search_path)
     result = subprocess.run(
-        [sys.executable, "-c", "import crossgrain_tools.app"],
+        [sys.executable, "-c", "import tools.app"],
         cwd=tmp_path,
         env=environment,
         capture_output=True,

@@ -11,7 +11,7 @@ rules:
     level: error
   - id: require-pixi-lock-check-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/app.py
+    paths: tools/src/tools/app.py
     level: error
   - id: require-pixi-lock
     kind: file_exists
@@ -107,7 +107,7 @@ rules:
     level: error
   - id: require-backlog-config-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/commands/validation.py
+    paths: tools/src/tools/commands/validation.py
     level: error
   - id: require-tox-config
     kind: file_exists
@@ -119,7 +119,7 @@ rules:
     level: error
   - id: require-tox-config-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/commands/validation.py
+    paths: tools/src/tools/commands/validation.py
     level: error
   - id: codecov-config-schema
     kind: json_schema_passes
@@ -154,15 +154,15 @@ rules:
     level: error
   - id: require-release-ci-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/commands/release_ci.py
+    paths: tools/src/tools/commands/release_ci.py
     level: error
   - id: require-json-schema-check-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/commands/validation.py
+    paths: tools/src/tools/commands/validation.py
     level: error
   - id: require-jinja-lint-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/commands/linting.py
+    paths: tools/src/tools/commands/linting.py
     level: error
   - id: require-github-workflows-ci-yml
     kind: file_exists
@@ -174,7 +174,7 @@ rules:
     level: error
   - id: require-release-notes-command
     kind: file_exists
-    paths: tools/src/crossgrain_tools/app.py
+    paths: tools/src/tools/app.py
     level: error
   - id: require-crossgrain-build-script
     kind: file_exists
@@ -228,7 +228,7 @@ rules:
     kind: dir_absent
     paths: .github/scripts
     level: error
-    message: "Put repository automation in tools/src/crossgrain_tools/."
+    message: "Put repository automation in tools/src/tools/."
   - id: no-tools-scripts-directory
     kind: dir_absent
     paths: tools/scripts
@@ -247,7 +247,7 @@ rules:
     message: "Keep repository automation in the dedicated Narthex tools package."
   - id: require-narthex-tools-app-entrypoint
     kind: file_exists
-    paths: tools/src/crossgrain_tools/app.py
+    paths: tools/src/tools/app.py
     level: error
   - id: require-tools-module-entrypoint
     kind: file_exists
@@ -259,7 +259,7 @@ rules:
     level: error
   - id: keep-agent-skills-out-of-repo-markdown-lint
     kind: file_content_forbidden
-    paths: tools/src/crossgrain_tools/_utils/lint.py
+    paths: tools/src/tools/_utils/lint.py
     pattern: '\.agents'
     level: error
     message: "Keep .agents content out of repository-wide Markdown lint."

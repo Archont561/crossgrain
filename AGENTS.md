@@ -17,7 +17,7 @@
 
 - Developer and CI app commands live in the root `tools/` Narthex package and
   are invoked as `python -m tools COMMAND` from Crossgrain tasks.
-- Keep shared implementation in `tools/src/crossgrain_tools/` and tests in
+- Keep shared implementation in `tools/src/tools/` and tests in
   `tools/tests/`. Every repository tool is exposed through the tools app; do not
   retain standalone entry-point scripts under `tools/scripts/`.
 - Commands consuming Crossgrain task artifacts use the public

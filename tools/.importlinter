@@ -1,5 +1,5 @@
 [importlinter]
-root_package = crossgrain_tools
+root_package = tools
 include_external_packages = True
 src_roots = src
 
@@ -7,6 +7,6 @@ src_roots = src
 name = Tool commands do not depend on application composition
 type = forbidden
 source_modules =
-    crossgrain_tools.commands
+    tools.commands
 forbidden_modules =
-    crossgrain_tools.app
+    tools.app

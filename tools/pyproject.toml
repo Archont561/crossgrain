@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/crossgrain_tools", "src/tools"]
+packages = ["src/tools"]
 
 [tool.hatch.build.targets.wheel.sources]
 "src" = ""

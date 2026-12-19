@@ -1,7 +1,5 @@
 import json
-import shutil
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import pytest
 from crossgrain.cli.common import get_git_changes, get_sleep, get_task_executor
@@ -11,16 +9,6 @@ from narthex_cli import NarthexTestRunner
 from pydantic import ValidationError
 
 from crossgrain import cli
-
-DEMO = (
-    next(
-        p
-        for p in Path(__file__).resolve().parents
-        if (p / "src" / "crossgrain").is_dir() and (p / "pyproject.toml").is_file()
-    )
-    / "examples"
-    / "demo"
-)
 
 
 @pytest.fixture
@@ -36,16 +24,6 @@ def clean_env(monkeypatch):
         "crossgrain_watch_backend",
     ):
         monkeypatch.delenv(k, raising=False)
-
-
-@pytest.fixture
-def demo(tmp_path, clean_env):
-    shutil.copytree(
-        DEMO,
-        tmp_path / "demo",
-        ignore=shutil.ignore_patterns("generated", ".crossgrain", "__pycache__"),
-    )
-    return tmp_path / "demo"
 
 
 def test_precedence_defaults_manifest_environment_and_cli(monkeypatch, clean_env):
@@ -101,32 +79,55 @@ def test_legacy_crossgrain_environment_aliases_are_supported(monkeypatch, clean_
     assert resolve_settings(ManifestSettings()).jobs == 3
 
 
-def test_invalid_settings_and_unknown_fields(monkeypatch, demo):
-    p = demo / "crossgrain.toml"
-    p.write_text(p.read_text() + "\n[settings]\njobs = 0\n")
-    with pytest.raises(CrossgrainError, match="settings.jobs"):
+@pytest.mark.parametrize(
+    ("setting", "expected_field"),
+    [
+        pytest.param("jobs = 0", "settings.jobs", id="jobs-zero"),
+        pytest.param('jobs = "4"', "settings.jobs", id="jobs-string"),
+        pytest.param("workers = 4", "settings.workers", id="unknown-setting"),
+    ],
+)
+def test_invalid_manifest_settings_are_rejected(
+    demo, clean_env, setting, expected_field
+):
+    manifest = demo / "crossgrain.toml"
+    manifest.write_text(manifest.read_text() + f"\n[settings]\n{setting}\n")
+
+    with pytest.raises(CrossgrainError, match=expected_field):
         Workspace(demo)
-    p.write_text(p.read_text().replace("jobs = 0", 'jobs = "4"'))
-    with pytest.raises(CrossgrainError, match="settings.jobs"):
-        Workspace(demo)
-    p.write_text(p.read_text().replace('jobs = "4"', "workers = 4"))
-    with pytest.raises(CrossgrainError, match="settings.workers"):
-        Workspace(demo)
-    p.write_text(p.read_text().replace("workers = 4", "jobs = 4"))
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "field"),
+    [
+        pytest.param("CROSSGRAIN_JOBS", "bogus", "jobs", id="jobs-invalid"),
+        pytest.param("CROSSGRAIN_CACHE", "maybe", "cache", id="cache-invalid"),
+    ],
+)
+def test_invalid_environment_settings_are_rejected(
+    demo, clean_env, monkeypatch, name, value, field
+):
+    monkeypatch.setenv(name, value)
+    workspace = Workspace(demo)
+
+    with pytest.raises(CrossgrainError, match=f"invalid settings.*{field}"):
+        workspace.effective_settings()
+
+
+def test_cli_override_bypasses_invalid_environment_setting(
+    demo, clean_env, monkeypatch
+):
     monkeypatch.setenv("CROSSGRAIN_JOBS", "bogus")
-    w = Workspace(demo)
-    with pytest.raises(CrossgrainError, match="invalid settings.*jobs"):
-        w.effective_settings()
-    assert w.effective_settings(jobs=6).jobs == 6  # CLI overrides an invalid env value
-    monkeypatch.setenv("CROSSGRAIN_CACHE", "maybe")
-    monkeypatch.setenv("CROSSGRAIN_JOBS", "5")
-    with pytest.raises(CrossgrainError, match="invalid settings.*cache"):
-        w.effective_settings()
+
+    assert Workspace(demo).effective_settings(jobs=6).jobs == 6
+
+
+def test_non_finite_watch_interval_is_rejected():
     with pytest.raises(ValidationError):
         resolve_settings(ManifestSettings(), watch_interval=float("nan"))
 
 
-def test_cli_settings_and_run_override(monkeypatch, demo):
+def test_cli_settings_and_run_override(monkeypatch, demo, clean_env):
     p = demo / "crossgrain.toml"
     p.write_text(
         p.read_text() + "\n[settings]\njobs = 3\ncache = false\nwatch_interval = 2.0\n"
@@ -163,7 +164,7 @@ def test_cli_settings_and_run_override(monkeypatch, demo):
     assert NarthexTestRunner().invoke(cli.app, ["settings"]).exit_code != 0
 
 
-def test_cache_setting_disables_reads_and_writes(demo):
+def test_cache_setting_disables_reads_and_writes(demo, clean_env):
     w = Workspace(demo)
     log = []
     assert run(w, ["app:build"], 1, False, log.append)
@@ -179,14 +180,14 @@ def test_cache_setting_disables_reads_and_writes(demo):
     assert "cached  app:build" in log
 
 
-def test_no_cache_does_not_create_cache_directory(demo, monkeypatch):
+def test_no_cache_does_not_create_cache_directory(demo, monkeypatch, clean_env):
     monkeypatch.setenv("CROSSGRAIN_CACHE", "false")
     w = Workspace(demo)
     assert run(w, ["core:build"], 1, False, lambda _: None)
     assert not (demo / ".crossgrain").exists()
 
 
-def test_per_task_cache_false_wins_over_global_cache(demo):
+def test_per_task_cache_false_wins_over_global_cache(demo, clean_env):
     p = demo / "packages/core/crossgrain.toml"
     p.write_text(
         p.read_text().replace("[tasks.build]\n", "[tasks.build]\ncache = false\n")
@@ -216,7 +217,7 @@ def test_empty_env_is_invalid_and_dotenv_not_loaded(tmp_path, monkeypatch, clean
         resolve_settings(ManifestSettings())
 
 
-def test_watch_reloads_settings_and_respects_cli_override(monkeypatch, demo):
+def test_watch_reloads_settings_and_respects_cli_override(monkeypatch, demo, clean_env):
     p = demo / "crossgrain.toml"
     p.write_text(
         p.read_text() + "\n[settings]\njobs = 2\ncache = true\nwatch_interval = 0.2\n"
@@ -251,7 +252,7 @@ def test_watch_reloads_settings_and_respects_cli_override(monkeypatch, demo):
     assert "Change detected" in response.stdout
 
 
-def test_affected_run_uses_resolved_settings(monkeypatch, demo):
+def test_affected_run_uses_resolved_settings(monkeypatch, demo, clean_env):
     p = demo / "crossgrain.toml"
     p.write_text(p.read_text() + "\n[settings]\njobs = 3\ncache = false\n")
     monkeypatch.chdir(demo)

@@ -15,12 +15,11 @@ REQUIRED = (
     "crossgrain.toml",
     "pixi.toml",
     "pixi.lock",
-    "tools/src/crossgrain_tools/app.py",
+    "tools/src/tools/app.py",
     "tools/pyproject.toml",
     "tools/__main__.py",
     "tools/src/tools/__init__.py",
     "tools/src/tools/__main__.py",
-    "tools/src/crossgrain_tools/__init__.py",
     "README.md",
     "codecov.yml",
     "backlog/config.yml",
@@ -41,11 +40,11 @@ REQUIRED = (
     ".alint/schemas/tox-config.schema.json",
     ".alint/schemas/ci.schema.json",
     ".alint/schemas/release.schema.json",
-    "tools/src/crossgrain_tools/commands/release_ci.py",
-    "tools/src/crossgrain_tools/commands/validation.py",
-    "tools/src/crossgrain_tools/commands/linting.py",
-    "tools/src/crossgrain_tools/commands/isolation.py",
-    "tools/src/crossgrain_tools/_utils/lint.py",
+    "tools/src/tools/commands/release_ci.py",
+    "tools/src/tools/commands/validation.py",
+    "tools/src/tools/commands/linting.py",
+    "tools/src/tools/commands/isolation.py",
+    "tools/src/tools/_utils/lint.py",
     ".alint/schemas/lefthook.schema.json",
     ".alint/schemas/codecov.schema.json",
     ".alint/schemas/lychee-config.schema.json",
@@ -362,12 +361,12 @@ def test_tools_scripts_directory_is_rejected(policy_tree):
     [
         ("renovate.json", "require-renovate-config"),
         (
-            "tools/src/crossgrain_tools/commands/validation.py",
+            "tools/src/tools/commands/validation.py",
             "require-json-schema-check-command",
         ),
-        ("tools/src/crossgrain_tools/app.py", "require-pixi-lock-check-command"),
+        ("tools/src/tools/app.py", "require-pixi-lock-check-command"),
         (
-            "tools/src/crossgrain_tools/commands/linting.py",
+            "tools/src/tools/commands/linting.py",
             "require-jinja-lint-command",
         ),
         ("backlog/config.yml", "require-backlog-config"),
@@ -375,7 +374,7 @@ def test_tools_scripts_directory_is_rejected(policy_tree):
         ("tox.ini", "require-tox-config"),
         (".alint/schemas/tox-config.schema.json", "require-tox-config-schema"),
         (
-            "tools/src/crossgrain_tools/commands/validation.py",
+            "tools/src/tools/commands/validation.py",
             "require-tox-config-command",
         ),
         ("package.json", "require-bun-workspace-manifest"),
@@ -599,7 +598,7 @@ def test_release_schema_rejects_inline_steps_even_alongside_required_tasks(polic
 
 
 def test_narthex_tools_app_is_required(policy_tree):
-    path = policy_tree / "tools/src/crossgrain_tools/app.py"
+    path = policy_tree / "tools/src/tools/app.py"
     path.unlink()
     result = run_alint(policy_tree)
     assert (
@@ -609,7 +608,7 @@ def test_narthex_tools_app_is_required(policy_tree):
 
 
 def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):
-    path = policy_tree / "tools/src/crossgrain_tools/_utils/lint.py"
+    path = policy_tree / "tools/src/tools/_utils/lint.py"
     path.write_text(path.read_text() + "\n# include .agents markdown\n")
     result = run_alint(policy_tree)
     assert (
