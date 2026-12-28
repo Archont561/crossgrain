@@ -15,6 +15,9 @@ dependencies = [
   "PyYAML>=6,<7",
 ]
 
+[project.scripts]
+crossgrain-tools = "tools.app:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/tools"]
 

@@ -26,7 +26,7 @@ from .commands.validation import CheckResult, backlog_config, json_schemas, tox_
 
 ROOT = Path(__file__).resolve().parents[3]
 app = App(
-    "tools",
+    "crossgrain-tools",
     help="Repository automation commands orchestrated by Crossgrain.",
     mcp=False,
 )
