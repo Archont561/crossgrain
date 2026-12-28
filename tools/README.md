@@ -16,6 +16,9 @@ or typed settings. Running this command outside a Crossgrain task fails when no
 artifact context is available. Commands that do not consume artifacts do not
 require task context.
 
-Run from the repository root with `python -m tools COMMAND`. During local
-development before installing the Pixi environment, use
+The package exposes the unique `crossgrain-tools` console command for direct
+interactive use, for example `crossgrain-tools --help`. `python -m tools COMMAND`
+remains supported and is the form used by Crossgrain task declarations so they
+use the task environment's active Python. During local development before
+installing the Pixi environment, use
 `PYTHONPATH=.:tools/src python -m tools COMMAND`.

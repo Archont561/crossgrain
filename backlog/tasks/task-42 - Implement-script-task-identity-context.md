@@ -1,7 +1,7 @@
 ---
 id: TASK-42
 title: Implement script task identity context
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-13'
 updated_date: '2026-12-13'
@@ -20,18 +20,14 @@ ordinal: 42000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Implement task identity and workspace/project root context only if TASK-41 documents a concrete need that the current `TaskContext` plus Narthex `Depends` cannot meet. If the design recommends no new identity contract, close this follow-up as not needed rather than expanding the Crossgrain environment API speculatively.
+Closed as not needed by TASK-41. The current `TaskContext` artifact contract and the existing Crossgrain CLI composition context meet demonstrated in-repository needs; no concrete external task-script consumer justifies adding task identity, workspace-root, or project-root fields to the process environment.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 If TASK-41 recommends a new identity contract, add only the justified fields using an additive/versioned transport; retain existing artifact variables and JSON shapes.
-- [ ] #2 Expose typed, read-only Python and practical POSIX shell access only for the approved fields; define standalone and malformed-context behavior.
-- [ ] #3 If implemented, cover workspace-root/project tasks, spaces in paths, helper compatibility, and task invocation integration in tests.
-- [ ] #4 Treat context as untrusted input, avoid leaking environment values, and do not imply path provenance or security guarantees.
-- [ ] #5 Update script-helper and artifact reference documentation; advance generated helper version if required by the design and retain dry-run/overwrite protections.
+- [x] #1 Record the TASK-41 no-go decision in doc-28 and retain the existing artifact environment contract without adding speculative identity fields or transports.
 <!-- AC:END -->
 
 ## Implementation Notes
 
-- Depends on TASK-41's contract decision. Do not add subprocess execution or in-memory task outputs.
+- No code or environment variables were added. Reopen only when a concrete consumer and a reviewed additive/versioned contract exist.

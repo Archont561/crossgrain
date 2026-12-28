@@ -1,11 +1,14 @@
 """Narthex repository-tools integration tests."""
 
-import json
 import os
+import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
+from crossgrain.core import Workspace
+from crossgrain.services.execution import TaskInvocationBuilder
 from tools import app as app_module
 from narthex.testing import run
 
@@ -42,6 +45,21 @@ def _patch_release_side_effects(monkeypatch, tmp_path, seen=None):
     return output
 
 
+def test_repository_app_declares_distinct_console_entrypoint():
+    tools_project = tomllib.loads(
+        (app_module.ROOT / "tools/pyproject.toml").read_text(encoding="utf-8")
+    )["project"]
+    crossgrain_project = tomllib.loads(
+        (app_module.ROOT / "crossgrain/pyproject.toml").read_text(encoding="utf-8")
+    )["project"]
+    tools_scripts = tools_project["scripts"]
+    crossgrain_scripts = crossgrain_project["scripts"]
+
+    assert tools_scripts == {"crossgrain-tools": "tools.app:main"}
+    assert set(tools_scripts).isdisjoint(crossgrain_scripts)
+    assert "narthex" not in tools_scripts
+
+
 def test_release_notes_injects_crossgrain_artifact_context(monkeypatch, tmp_path):
     output = _patch_release_side_effects(monkeypatch, tmp_path)
     seen = {}
@@ -70,43 +88,46 @@ def test_release_notes_injects_crossgrain_artifact_context(monkeypatch, tmp_path
     assert output.read_text(encoding="utf-8") == "# Release notes\n"
 
 
-def test_release_notes_reads_real_crossgrain_executor_artifact_metadata(
-    monkeypatch, tmp_path
-):
+def test_release_notes_reads_executor_built_artifact_context(monkeypatch, tmp_path):
     seen = {}
     output = _patch_release_side_effects(monkeypatch, tmp_path, seen)
-    distribution = tmp_path / "release-artifacts/dist"
-    monkeypatch.setenv(
-        "CROSSGRAIN_INPUTS_JSON",
-        json.dumps(
-            {
-                "distributions": {
-                    "path": str(distribution),
-                    "role": "package",
-                    "format": "python-distributions",
-                    "producer": "crossgrain:build",
-                }
-            }
-        ),
+    manifest = """[workspace]
+name = "tools-test"
+projects = []
+
+[tasks.build]
+command = "python -c 'pass'"
+[tasks.build.outputs.distributions]
+path = "release-artifacts/dist"
+role = "package"
+format = "python-distributions"
+
+[tasks.release-notes]
+command = "python -m tools release-notes"
+depends = ["build"]
+[tasks.release-notes.outputs.changelog]
+path = "CHANGELOG.md"
+role = "release-notes"
+format = "markdown"
+"""
+    (tmp_path / "crossgrain.toml").write_text(manifest, encoding="utf-8")
+    workspace = Workspace(tmp_path)
+    invocation = TaskInvocationBuilder(workspace).build(
+        workspace.tasks["release-notes"]
     )
     monkeypatch.setenv(
-        "CROSSGRAIN_OUTPUTS_JSON",
-        json.dumps(
-            {
-                "changelog": {
-                    "path": str(output),
-                    "role": "release-notes",
-                    "format": "markdown",
-                }
-            }
-        ),
+        "CROSSGRAIN_INPUTS_JSON", invocation.env["CROSSGRAIN_INPUTS_JSON"]
     )
+    monkeypatch.setenv(
+        "CROSSGRAIN_OUTPUTS_JSON", invocation.env["CROSSGRAIN_OUTPUTS_JSON"]
+    )
+
     result = run(app_module.app, "release-notes", cwd=tmp_path, env={})
     assert result.code == 0, result.err
     assert "Generated release notes" in result.out
-    assert seen["input-artifact"].path == distribution
+    assert seen["input-artifact"].path == tmp_path / "release-artifacts/dist"
     assert seen["input-artifact"].role == "package"
-    assert seen["input-artifact"].producer == "crossgrain:build"
+    assert seen["input-artifact"].producer == "build"
     assert seen["output-artifact"].path == output
     assert seen["output-artifact"].format == "markdown"
     assert output.exists()
@@ -125,6 +146,7 @@ def test_release_notes_fails_closed_without_crossgrain_artifact_context(
 def test_narthex_help_lists_tools_without_exposing_mcp_commands():
     result = run(app_module.app, "--help")
     assert result.code == 0, result.err
+    assert "usage: crossgrain-tools" in result.out.lower()
     assert "release-notes" in result.out
     assert "check-pixi-lock" in result.out
     assert "json-schema-check" in result.out
@@ -140,6 +162,36 @@ def test_narthex_help_lists_tools_without_exposing_mcp_commands():
     assert "release-ci" in result.out
     assert app_module.app.mcp is False
     assert app_module.ROOT == Path(__file__).resolve().parents[2]
+
+
+def test_crossgrain_tools_console_entrypoint_runs_outside_checkout(tmp_path):
+    bin_dir = Path(sys.executable).parent
+    executable = next(
+        (
+            candidate
+            for candidate in (
+                bin_dir / "crossgrain-tools",
+                bin_dir / "crossgrain-tools.exe",
+            )
+            if candidate.is_file()
+        ),
+        None,
+    )
+    if executable is None:
+        found = shutil.which("crossgrain-tools")
+        executable = Path(found) if found else None
+    assert executable is not None, (
+        "crossgrain-tools must be installed in the test environment"
+    )
+    result = subprocess.run(
+        [str(executable), "--help"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "restore-isolock-profiles" in result.stdout
 
 
 def test_tools_app_imports_repository_helpers_from_outside_checkout(tmp_path):

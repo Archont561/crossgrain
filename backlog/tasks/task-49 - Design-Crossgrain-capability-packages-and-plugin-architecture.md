@@ -1,7 +1,7 @@
 ---
 id: TASK-49
 title: Design Crossgrain capability packages and plugin architecture
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-13'
 updated_date: '2026-12-13'
@@ -43,4 +43,4 @@ Design how Crossgrain's optional existing capabilities could become independentl
 - The root `tools/` location is an explicit constraint. `crossgrain-tools` may remain a distribution/app under that directory without becoming a `packages/crossgrain-*` plugin.
 - Release models are currently embedded in core models; docs and GitHub-template services share a renderer; script utilities depend on the artifact context contract. Treat these as migration seams, not trivial file moves.
 - The recommendations and migration sequence are recorded in doc-30. No implementation follow-ups were created because these proposed boundaries have not yet been approved; this spike made no code or package changes.
-- Keep this task In Progress until its prerequisite design tasks TASK-41 and TASK-45 are completed and their conclusions are reconciled with doc-30; then record the accepted direction and create only approved implementation follow-ups.
+- TASK-41 and TASK-45 are complete; doc-30 is reconciled with their decisions: artifact `TaskContext` stays narrow, Narthex remains an app framework rather than a plugin loader, and root `tools/` stays in place. The package/plugin recommendations remain design-only pending approval; no implementation follow-ups were created.

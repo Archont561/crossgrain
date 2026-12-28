@@ -7,149 +7,151 @@ created_date: '2026-12-13'
 
 ## Status and scope
 
-This proposal identifies incremental improvements to Crossgrain's script-facing
-API after TASK-26 and TASK-29 established the typed Python artifact context and
-generated Python/POSIX helpers. It is a design brief, not implemented behavior.
+This design resolves TASK-41 after the typed artifact API (TASK-26), generated
+Python/POSIX helpers (TASK-29), and the Narthex application-boundary design
+(doc-29). It recommends **no new task-identity context and no Python
+`require_env` helper at this time**. The design changes no runtime behavior.
 
-Crossgrain remains a command orchestrator. Scripts continue to run as ordinary
-processes, and declared files remain the task-to-task data boundary. This work
-must not turn the package into an in-process task framework or make the script
-API a security boundary.
+Crossgrain remains an ordinary-process task orchestrator. Declared files remain
+the task-to-task data boundary. Artifact context is convenience metadata from
+the process environment, not proof of provenance, a path-safety guarantee, or a
+security boundary.
 
-## Current behavior
+## Current contract
 
-- `crossgrain.task_context.TaskContext` reads the JSON artifact contract and
-  exposes named direct-prerequisite inputs and task outputs (`path`, `role`,
-  `format`, `producer`).
-- `crossgrain generate script-utils` generates Python and POSIX shell helpers.
-  The Python helper wraps `TaskContext`; the shell helper resolves flat
-  `CROSSGRAIN_INPUT_*` / `CROSSGRAIN_OUTPUT_*` variables and provides
-  `cg_require_env`.
-- The task context does not currently expose task identity, project/workspace
-  roots, or an API for logging or subprocess management.
-- Context values are environment-provided input. Parsing and validation improve
-  usability but do not prove provenance or path safety.
+- `crossgrain.task_context.TaskContext` exposes named direct-prerequisite inputs
+  and declared task outputs. Each `TaskArtifact` provides `path`, `role`,
+  `format`, and `producer` metadata.
+- `TaskContext.from_env()` reads `CROSSGRAIN_INPUTS_JSON` and
+  `CROSSGRAIN_OUTPUTS_JSON`; generated helpers v1 also support the established
+  flat `CROSSGRAIN_INPUT_*` / `CROSSGRAIN_OUTPUT_*` variables. The names and
+  JSON shapes are established compatibility contracts.
+- `TaskContext.from_env(environ=...)` accepts an explicit mapping for tests.
+  Missing variables raise `TaskContextNotAvailable`; malformed or invalid
+  payloads raise `TaskContextError`. `try_from_env()` returns `None` if either
+  variable is absent and still rejects malformed data when both are present.
+- Generated Python helpers are thin wrappers over the public task-context API.
+  Generated POSIX helpers resolve flat artifact variables and expose
+  `cg_require_env`, which checks one named variable, reports a missing/empty
+  variable on stderr without echoing its value, and prints a present value for
+  the caller to capture.
+- Context values are untrusted process input. Parsing improves diagnostics but
+  does not prove that a path exists, is inside a workspace, or came from the
+  declared producer.
 
-## Goals
+Do not confuse the Crossgrain task field `require-env` with a required
+operating-system environment variable: it selects a named Pixi environment for
+a task. It is not a Python or shell helper for checking arbitrary variables.
 
-- Make task identity and roots available to scripts through a stable, additive
-  execution-context contract.
-- Keep Python and shell access consistent where practical; do not require JSON
-  tooling for basic shell use.
-- Provide an ergonomic Python helper for required environment variables without
-  leaking values in errors.
-- Explore logging that remains useful for parallel tasks and preserves stdout
-  for task output.
-- Preserve ordinary process execution, declared file artifacts, and existing
-  scripts.
+## Decision: no task identity/root payload now
 
-## Candidate API and contract
+Do not add task name/key, project name, workspace root, or task working
+directory to `TaskContext`, flat variables, or a new JSON envelope. No current
+in-repository task script demonstrates a concrete need for these values.
+Crossgrain's command app can receive workspace/project context through its own
+Narthex providers, but that app context does not cross into child processes;
+Narthex `Depends` is not a reason to expand the script-process contract. Keep
+the task artifact API narrow and stable.
 
-### Task identity
+If a future external script demonstrates a specific unmet need, design that
+field separately with a versioned/additive transport, explicit workspace-root
+and project-task semantics, path-with-spaces coverage, standalone behavior, and
+compatibility tests. Do not reserve a speculative `CROSSGRAIN_TASK_CONTEXT_JSON`
+format now. Close TASK-42 as not needed; reopen only against a concrete
+consumer and accepted contract.
 
-Expose a stable task key/name, optional project name, workspace root, and
-project/task working directory. Decide whether these belong in a new structured
-`CROSSGRAIN_TASK_CONTEXT_JSON` payload, flat environment variables, or both.
-The selected representation must have explicit versioning/evolution rules and
-must not change the meanings or shapes of `CROSSGRAIN_INPUTS_JSON`,
-`CROSSGRAIN_OUTPUTS_JSON`, or the existing flat artifact variables.
+## Decision: no Python `require_env` helper now
 
-Python access should be typed and read-only. Shell access should use plain
-variables/helper functions rather than requiring a JSON parser. Define behavior
-for workspace-root tasks, project tasks, direct script invocation outside
-Crossgrain, paths with spaces, and malformed/absent context.
+Do not add a Crossgrain Python helper for arbitrary required environment
+variables. Ordinary Python scripts can use their normal environment API and
+validate the specific variable they consume. Narthex app commands should use
+explicit typed `Option(env=...)` declarations or narrowly scoped providers;
+these are suitable for command-line applications but do not imply a new
+Crossgrain task-script API. The existing generated POSIX `cg_require_env`
+remains available for shell scripts. There is no demonstrated cross-language
+need that outweighs another public helper and generated-helper versioning.
 
-### Required environment helper
+Keep diagnostics value-free: name the missing variable if useful, never print
+its supplied value or enumerate unrelated environment state. Close TASK-43 as
+not needed; reopen only if a concrete Python task-script consumer demonstrates
+that ordinary environment access and Narthex providers are insufficient.
 
-The generated shell helper already has `cg_require_env`. Design a matching
-Python helper with an environment mapping supplied for tests. It should fail
-clearly when a variable is absent or empty, never include the variable's value
-in diagnostics, and avoid enumerating unrelated environment variables. Decide
-whether it belongs in `crossgrain.task_context`, a separate public script API
-module, or only the generated helper surface.
+## Narthex and capability-plugin boundaries
 
-### Logging investigation
+Repository-tool commands that consume declared artifacts may receive the
+existing `TaskContext.from_env()` through Narthex `Depends`, as described in
+doc-29. Commands without artifact inputs remain directly invocable and must not
+require task context. CI event data, release settings, secrets, and other
+non-artifact inputs use their explicit Narthex options/providers and retain
+their own validation and trust semantics.
 
-Do not assume a logger API is needed. Evaluate a minimal Python/POSIX logging
-convention that writes diagnostics to stderr, prefixes messages with task
-identity when available, remains readable under parallel execution, respects
-quiet/verbose behavior, and never emits environment values automatically.
-Determine whether Crossgrain can support the same semantics for external scripts
-without wrapping/replacing their process. Keep stdout untouched for command or
-machine-readable output.
+A future Crossgrain capability plugin may use the artifact API when its command
+is artifact-aware, but plugin context and task-script `TaskContext` are
+separate contracts. Do not add repository services, task identity, arbitrary
+environment values, or plugin activation data to `TaskContext`.
 
-## Non-goals
+## Compatibility and security
 
-- No `ctx.run()` subprocess wrapper in this proposal; Crossgrain already executes
-  each task command as a process. Revisit only with a concrete need and a
-  security/streaming/cancellation design.
-- No in-memory or pickle task-output channel; declared files remain the
-  cross-task boundary.
-- No implicit cwd changes, output creation/deletion, or path trust based only on
-  context data.
-- No automatic secret discovery or environment dumping.
-- No requirement that every script import the Python package; shell and other
-  language integrations remain supported.
+- Do not change `CROSSGRAIN_INPUTS_JSON`, `CROSSGRAIN_OUTPUTS_JSON`, flat
+  artifact variables, or the generated `crossgrain-script-utils v1` contract.
+- Keep missing-context and malformed-context errors distinct and actionable;
+  direct invocation without a task context must not be mistaken for an empty
+  successful task context.
+- Keep `from_env(environ=...)` as the deterministic test seam. Do not expose or
+  log the full process environment.
+- Treat every context value and path as untrusted. Consumers retain
+  responsibility for expected-path checks and filesystem validation.
+- No implicit cwd changes, output creation/deletion, subprocess wrappers, or
+  in-memory/pickle task-output channels. Declared files remain the only
+  cross-task data boundary.
 
-## Compatibility and generated helpers
+## Logging recommendation (TASK-44)
 
-Existing artifact environment variables and their JSON shapes remain unchanged.
-Any added context variables are additive; consumers must tolerate missing
-optional identity data when run outside Crossgrain. If generated helper content
-or public API changes, document whether the helper version must advance from
-`crossgrain-script-utils v1`, and retain overwrite protection and explicit
-regeneration. The stable contract must be documented independently of generated
-helper internals.
+**No-go for a Crossgrain cross-language logging API or generated logger helper.**
+Use each language's native stderr primitive for diagnostics and reserve stdout
+for task results or machine-readable data:
 
-## Security and reliability constraints
+- Python: `print(message, file=sys.stderr)` or the standard `logging` module
+  configured explicitly by the script.
+- POSIX shell: `printf '%s\n' "$message" >&2`.
 
-- Treat all context/environment values as untrusted process input.
-- Do not echo secret values in errors or logs.
-- Do not claim that a context-provided path is safe, exists, belongs to the
-  workspace, or was produced by a real prerequisite.
-- Do not make logging alter task exit status or stdout.
-- Avoid shell interpolation in helpers; quote paths as data.
+These conventions need no Crossgrain runtime or helper dependency. A script may
+include an explicitly supplied display label, but it is caller-provided text,
+not verified task identity. `TaskContext` supplies artifact metadata only and
+must never automatically prefix logs with task/project identity or serialize
+its paths and values.
 
-## Narthex repository-tools integration
+The current runner executes child processes with inherited stdout/stderr.
+Lifecycle events are reported under a lock, but independent child output streams
+are not captured or serialized; with `jobs > 1`, their lines can interleave and
+ordering is nondeterministic. Crossgrain has no task-run `--quiet` or `--verbose`
+option whose behavior a script logger must mirror. Narthex's app console is
+command-level output and does not establish a cross-language logging contract
+for child task processes.
 
-The follow-on proposal in `backlog/docs/doc-29 - Narthex-integration-for-CLI-and-repository-tools.md` explores a repository-local Narthex app for Python developer/CI commands. Artifact-aware commands in that app can inject the
-existing `TaskContext.from_env()` through Narthex `Depends`; this is dependency
-wiring around the current artifact contract, not a reason to add task identity
-or arbitrary environment values to `TaskContext`. Commands that do not consume
-artifacts should remain usable without Crossgrain task context. Non-artifact CI
-inputs should use explicit Narthex options/providers and keep their own trust
-semantics.
-
-The app should use the stable `crossgrain.task_context` API rather than parse
-`CROSSGRAIN_*_JSON` itself. TASK-41 may evaluate whether task identity/roots,
-Python `require_env`, or logging are still needed for scripts after the Narthex
-app shape is designed; do not duplicate Narthex's dependency-injection behavior
-as a Crossgrain context API feature.
-
-## Relationship to capability plugins
-
-The package/plugin proposal is separately tracked by TASK-49 and doc-30. A
-plugin context for repository/project capabilities is not the same contract as
-the task-script artifact `TaskContext` described here. This proposal should keep
-`TaskContext` narrow and artifact-focused; TASK-49 may consume its stable public
-API where a plugin command is artifact-aware, but should not add arbitrary
-repository services or environment data to it.
+Do not promise atomic multi-line records, task-prefixed output, quiet-mode
+suppression, or secret redaction by a helper. Logging code must not enumerate or
+emit the process environment, and callers remain responsible for not logging
+secrets. If reliable per-task stream grouping or prefixes become a requirement,
+that is a runner-level output-capture/routing design with explicit buffering,
+ordering, and backpressure semantics—not a generic script logger—and should be
+proposed separately. Keep exit status and stdout semantics unchanged.
 
 ## Relationship to existing work
 
 - TASK-20 / TASK-26 define and implement the typed Python artifact context.
 - TASK-4 / TASK-29 define and implement generated Python/POSIX utilities.
 - TASK-17 / TASK-18 cover safe argv/placeholders and incremental file-scoped
-  execution; keep those input concepts distinct from named artifact context.
-- TASK-45–TASK-48 cover Narthex adoption for repository automation and the
-  installed Crossgrain CLI; see doc-29 for their proposed boundaries.
-- TASK-49 / doc-30 cover capability packages and optional plugins. They must
-  reuse the artifact API only where needed and must not broaden it by default.
+  execution; keep those inputs distinct from named artifact context.
+- TASK-45 documents Narthex app boundaries and `Depends` usage in doc-29.
+- TASK-49 / doc-30 define the separate capability-package/plugin proposal; its
+  plugin context must not broaden this artifact contract by default.
 
-## Open decisions
+## Resolved decisions
 
-- Exact task-identity fields and whether to expose task name/key separately.
-- Flat environment variables vs a versioned JSON envelope for identity.
-- Python API placement and generated-helper versioning for `require_env`.
-- Whether a cross-language logging API is feasible/useful or should remain an
-  implementation convention for individual scripts.
+- Task identity and roots: **no-go** without a concrete external-script use-case.
+- Python required-environment helper: **no-go**; use normal Python validation,
+  Narthex options/providers for apps, or existing POSIX helper as appropriate.
+- Cross-language logging: **no-go for a shared helper/API**; use native stderr
+  output, and treat any caller-supplied prefix as unverified presentation data.
+- Artifact variables and generated helper v1: **keep unchanged**.
