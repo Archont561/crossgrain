@@ -1,0 +1,173 @@
+---
+id: doc-30
+title: Crossgrain capability packages and plugin architecture design
+type: design
+created_date: '2026-12-13'
+---
+
+## Status and intent
+
+This is the design target for TASK-49, not an implementation decision. It explores moving Crossgrain's optional capabilities into independently packaged extensions while keeping task orchestration in the Crossgrain core. The repository-local Narthex app remains at the repository root in `tools/`; it is not one of the relocated Crossgrain capability packages.
+
+## Candidate repository layout
+
+```text
+.
+├── crossgrain.toml                 # Monorepo workspace coordinator
+├── packages/
+│   ├── crossgrain/                 # Core workspace and task orchestrator
+│   ├── crossgrain-release/         # Version groups and release commands
+│   ├── crossgrain-docs/            # Project/workspace documentation generation
+│   ├── crossgrain-github/          # GitHub contribution-template generation
+│   └── crossgrain-templates/       # Optional shared rendering library, if justified
+├── tools/                          # Keep repository-local Narthex app here
+├── docs/
+└── example/
+```
+
+Each package under `packages/` should own Python packaging metadata, a Crossgrain project manifest (`crossgrain.toml`), an `.importlinter` contract, source, and tests. The root `crossgrain.toml` remains the workspace coordinator and lists package paths as projects. A package-local `crossgrain.toml` describes that package's monorepo project tasks; it is distinct from plugin activation/configuration in a consuming repository.
+
+`tools/` remains at the repository root, with its existing `pyproject.toml` and `.importlinter`. Its task declarations may remain in the root workspace manifest or move into `tools/crossgrain.toml`; that choice must not move the directory into `packages/`.
+
+## Candidate feature boundaries
+
+| Current Crossgrain functionality | Candidate disposition | Boundary notes |
+| --- | --- | --- |
+| Workspace parsing, project/task models, graph, planning, execution, cache, adapters, artifact context, core CLI | Keep in `packages/crossgrain` | Core owns orchestration and a small stable plugin API; plugins must not import its private CLI/services. |
+| `services/release.py`, release CLI, `ReleaseUnit`/`VersionManifest` configuration | `crossgrain-release` plugin | Release models currently live in core models; move/replace them with plugin-owned config so core does not import the release plugin. |
+| `services/documentation.py`, docs CLI, built-in README/AGENTS/workspace templates | `crossgrain-docs` plugin | Uses workspace/project facts and the shared rendering/generation surface. |
+| `services/github_templates.py`, GitHub template CLI/assets | `crossgrain-github` plugin | Keep destination allowlisting and planned-write/overwrite protections in the capability package. |
+| `services/template_engine.py` and shared generation helpers | Decide whether to keep as a small public core surface or extract `crossgrain-templates` | Docs and GitHub generation share these facilities. Avoid a separate package unless there is a real independent reuse boundary. |
+| Project/workspace validation, graph, project registration/mutation, task-script utilities | Initially keep in core | These are closely coupled to core manifest and artifact contracts; reassess only with a concrete consumer. |
+| Root `tools/` app: repo lint/validation, Pixi/Isolock, release-CI glue | Keep in root `tools/` | It is repository automation using Narthex, not an automatically enabled Crossgrain plugin. |
+
+This list is a candidate map, not a commitment to create a package for every row. In particular, the repository's release-CI glue in `tools/` is distinct from the reusable Crossgrain release/version capability.
+
+## Plugin and task-graph boundary
+
+- A capability package may register an explicitly named `crossgrain.plugins` entry point. Core discovers installed entry-point metadata but loads code only for plugins explicitly enabled by the consuming repository.
+- Plugin identity, API compatibility semantics, duplicate-name behavior, load failures, and command namespace/collision rules must be specified before implementation.
+- The plugin context should be small and public. Artifact `TaskContext` remains the declared-artifact contract; it must not be conflated with arbitrary process environment, repository identity, or a security boundary.
+- CLI commands and graph tasks are separate contributions. A plugin's command decorator must not implicitly create a graph task. Task contributions, if supported, must be explicit declarations consumed by Crossgrain's existing planner/executor; plugins must not implement a second task runner.
+- Plugin import contracts should permit public core APIs while forbidding imports of private core CLI/service internals and unintended plugin-to-plugin implementation imports.
+- The consumer configuration location remains a design decision: the proposal's `[tool.crossgrain]` in `pyproject.toml` is Python-specific, while Crossgrain also supports non-Python workspaces configured by `crossgrain.toml`. Do not confuse consumer plugin configuration with package-local monorepo task manifests.
+
+## Relationship to Narthex
+
+Narthex remains the command-app framework used by the installed CLI and root `tools/` app where those choices are approved. Crossgrain's plugin system is a separate distribution/activation mechanism for optional Crossgrain capabilities. The plugin API should not duplicate Narthex's argument parsing or application lifecycle, and the Narthex tools app should not be moved or reclassified as a plugin package as part of this design.
+
+## Design findings and recommendation (TASK-49)
+
+These recommendations are grounded in the current source tree and are not code
+moves or an implementation authorization.
+
+### Feature boundaries
+
+- **Core:** Keep workspace/project/task parsing, the public workspace view,
+  planning, graph construction, execution, cache, adapters, artifact context,
+  task-script utilities, and generic project mutation/validation in core. These
+  establish contracts used across commands and tasks; do not split them merely
+  to achieve small package sizes.
+- **Release/version:** Keep the current implementation in core until a public
+  plugin configuration seam exists. `ReleaseUnit` and `VersionManifest` are
+  currently parsed as core models, and `ReleaseService` consumes them directly.
+  If release/version is extracted, make its schema and models plugin-owned (or
+  provide a versioned extension-data contract); core must not import the
+  optional release package. This is a later candidate, not the first pilot.
+- **Documentation and GitHub templates:** Treat these as separate opt-in
+  capabilities (`crossgrain-docs` and `crossgrain-github`) if extraction is
+  approved. Both currently consume `WorkspaceView`, generation plans, mutation
+  plans, and `TemplateRenderer`; the docs capability also depends on project
+  manifest validation. Keep those dependencies behind stable public core
+  facades rather than importing private services across packages.
+- **Shared template rendering:** Do not create a standalone
+  `crossgrain-templates` distribution in the first migration. First identify a
+  small supported rendering/resource API and keep it in core; it is shared by
+  docs and GitHub templates, while a new package would add another release and
+  activation dependency. Reconsider extraction only if external consumers or
+  other plugins demonstrate independent reuse.
+- **Project mutation and script utilities:** Keep in core. Mutation planning
+  must remain centralized for safety and conflict handling. Generated script
+  helpers are part of the artifact contract and should not be coupled to the
+  general plugin context.
+
+The candidate package names in the layout are therefore staged targets, not a
+requirement to create three packages at once. Do not make Crossgrain's current
+core install depend on the capability distributions once they are genuinely
+optional.
+
+### Plugin API and activation
+
+- Discover `crossgrain.plugins` entry-point metadata without importing plugin
+  modules. Read activation and plugin-owned settings from the root consumer
+  `crossgrain.toml`, using a shape such as:
+
+  ```toml
+  [plugins]
+  enabled = ["github"]
+
+  [plugins.github]
+  # capability-specific settings
+  ```
+
+  This works for non-Python workspaces as well as Python projects; a
+  `pyproject.toml` location must not be the sole configuration source. Keep
+  plugin settings as raw per-plugin mappings in core and validate them only
+  when that plugin is enabled. Import and initialize only enabled plugins.
+  Package-local manifests remain monorepo task configuration, not activation.
+- Give each plugin a stable ID and declared major plugin-API version. Load
+  enabled plugins deterministically by ID; reject duplicate IDs, incompatible
+  API majors, and command collisions with a clear error naming the plugin.
+  Missing/broken enabled plugins fail the Crossgrain invocation with actionable
+  diagnostics; disabled plugins must have no import-time effect or optional
+  dependency requirement.
+- Use a small immutable public `PluginContext` containing the workspace root,
+  parsed public workspace view, that plugin's configuration mapping, and
+  narrowly scoped registration functions. Do not expose arbitrary environment
+  values, private CLI/service modules, or claim that the context is a security
+  boundary. Keep artifact `TaskContext` separate.
+- Put plugin commands under a plugin-owned namespace. Let each enabled plugin
+  contribute a command group through a small Crossgrain registrar adapter around
+  the supported Narthex public API; do not expose Crossgrain's private Narthex
+  app object or build a second command framework. Command registration is not
+  task registration: adding a command must never mutate the task graph.
+
+### Task-graph contributions
+
+Do not enable dynamic plugin task contributions in the first plugin pilot; no
+current candidate requires a second task-execution mechanism. If a concrete
+capability later needs tasks, define an explicit declarative contribution
+contract consumed before planning: task IDs are namespaced by plugin ID,
+contributions are deterministic, and duplicate IDs or invalid dependencies are
+configuration errors. The existing planner validates the combined graph and
+the existing executor runs it. Plugins do not get a custom runner, and
+registration/import side effects do not implicitly add tasks.
+
+### Migration and pilot
+
+1. **Stabilize seams in place:** publish the minimal workspace, command
+   registration, template/resource, and safe generation-plan APIs while the
+   current package paths remain unchanged. Keep compatibility imports for
+   existing public APIs.
+2. **Move core path only:** relocate the core project to `packages/crossgrain`
+   as a path-only change, preserving the `crossgrain` import name, CLI behavior,
+   root workspace coordination, and existing tests. Keep repository-local
+   `tools/` rooted.
+3. **Pilot GitHub templates:** it is the most contained candidate: an
+   allowlisted template set, resource assets, and planned writes, without the
+   release models embedded in core. Extract only after the public generation
+   facade is available; preserve command aliases during a documented
+   deprecation window.
+4. **Evaluate documentation next:** extract only after its project-manifest
+   validation and workspace facts dependencies are supported through public
+   core APIs. Keep shared rendering in core initially.
+5. **Evaluate release/version last:** first move release configuration ownership
+   out of core models and define backwards-compatible manifest migration. Do
+   not make core import or require `crossgrain-release`.
+6. **Remove compatibility aliases only in a planned breaking release** after
+   consumers have explicit plugin activation and dependencies. Do not bundle
+   these steps into the core path relocation.
+
+No package moves, entry-point API implementation, or feature extraction is
+approved by this design note. Create implementation tasks only after the
+recommendations are reviewed and the corresponding boundary is accepted.

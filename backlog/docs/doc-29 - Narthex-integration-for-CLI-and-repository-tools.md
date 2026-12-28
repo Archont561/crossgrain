@@ -75,3 +75,19 @@ The Narthex app owns command declaration, argument parsing, dependency
 resolution, output rendering, JSON/pipe behavior, help and invocation. It does
 not own business rules or task orchestration; those remain in Crossgrain's
 framework-independent services.
+
+## Relationship to capability packages and plugins
+
+The separate packaging/plugin proposal is tracked by TASK-49 and doc-30. It is
+not an instruction to move the repository-tools app: `tools/` stays at the
+repository root. Narthex is the command-app framework; Crossgrain plugins are a
+separate mechanism for distributing and selectively enabling optional
+Crossgrain capabilities.
+
+TASK-49 will evaluate moving the Crossgrain core to `packages/crossgrain` and
+extracting existing capabilities such as release/version management,
+documentation generation, and GitHub template generation into justified
+`packages/crossgrain-*` projects. Shared template rendering, plugin context,
+activation config, and explicit task-graph contributions remain design
+questions. Each package's `crossgrain.toml` is its monorepo project/task
+manifest; it is not automatically the consuming repository's plugin config.

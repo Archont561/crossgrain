@@ -30,9 +30,11 @@ Gradually replace eligible executable Python automation entrypoints in `scripts/
 - [ ] #4 Relocate or update tests with migrated commands and cover direct command invocation, dependency overrides, Crossgrain task integration, and declared artifact paths.
 - [ ] #5 Remove obsolete Python entrypoints only after all callers and task input declarations are updated; ensure caching observes the new command/helper sources.
 - [ ] #6 Update contributor docs, agent guidance, and repository policy to describe `tools/` as the automation app and the remaining purpose of `scripts/`.
+- [ ] #7 Keep `tools/` at the repository root. Do not migrate these repository-specific commands into `packages/crossgrain-*`; classify candidate reusable Crossgrain capabilities under TASK-49 instead.
 <!-- AC:END -->
 
 ## Implementation Notes
 
 - Depends on the Narthex app pilot in TASK-46.
 - Do not mechanically turn every file under `scripts/` into a command. Shared `_utils` modules remain library code; tests and shell hooks remain in appropriate locations.
+- Reusable Crossgrain features such as release/version and template generation are a separate package/plugin design concern (TASK-49), not a reason to move root `tools/`.

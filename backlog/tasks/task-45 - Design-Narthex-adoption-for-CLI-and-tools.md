@@ -13,6 +13,8 @@ references:
   - backlog/tasks/task-26 - Implement-typed-Python-task-context-API.md
   - backlog/tasks/task-29 - Implement-generated-script-utilities.md
   - backlog/tasks/task-41 - Design-script-execution-context-API-evolution.md
+  - backlog/docs/doc-30 - Crossgrain-capability-packages-and-plugin-architecture-design.md
+  - backlog/tasks/task-49 - Design-Crossgrain-capability-packages-and-plugin-architecture.md
 type: spike
 ordinal: 45000
 ---
@@ -30,9 +32,11 @@ Evaluate and finalize the proposed use of Narthex in two distinct places: as a p
 - [ ] #3 Classify current `scripts/` files into executable Python commands, shared modules, tests, shell scripts, hooks, and exclusions; map eligible commands and task invocation changes.
 - [ ] #4 Specify a Narthex `Depends` provider for `crossgrain.task_context.TaskContext` on artifact-aware tools only; define standalone behavior and keep CI variables/secrets distinct from artifact metadata.
 - [ ] #5 Document root `tools/` policy changes, task input/cache updates, migration/test plan, CLI compatibility requirements, MCP safety exclusions, and a go/no-go recommendation for each of the two Narthex adoption tracks in doc-29.
+- [ ] #6 Record that `tools/` remains at the repository root and that Narthex app adoption is distinct from the Crossgrain capability-package/plugin design tracked by TASK-49; do not move repository tools into `packages/`.
 <!-- AC:END -->
 
 ## Implementation Notes
 
 - Design only; do not migrate scripts or replace Typer in this spike.
 - The installed CLI migration and repository-tools app are separable. Either may proceed without requiring the other.
+- The separate package/plugin architecture is TASK-49; this task must preserve root `tools/` and avoid treating Narthex as the Crossgrain plugin loader.

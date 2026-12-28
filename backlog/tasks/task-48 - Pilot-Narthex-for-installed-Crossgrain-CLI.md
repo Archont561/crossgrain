@@ -13,6 +13,8 @@ references:
   - backlog/tasks/task-33 - Add-composition-root-for-service-wiring.md
   - backlog/tasks/task-39 - Introduce-task-key-and-run-config-value-objects.md
   - backlog/tasks/task-45 - Design-Narthex-adoption-for-CLI-and-tools.md
+  - backlog/docs/doc-30 - Crossgrain-capability-packages-and-plugin-architecture-design.md
+  - backlog/tasks/task-49 - Design-Crossgrain-capability-packages-and-plugin-architecture.md
 type: spike
 ordinal: 48000
 ---
@@ -31,6 +33,7 @@ Pilot Narthex at the installed `crossgrain` CLI boundary with one read-only comm
 - [ ] #4 Keep Crossgrain core services independent of Narthex; translate `CrossgrainError` intentionally and ensure unexpected failures remain failures.
 - [ ] #5 Record dependency/runtime cost, pinned prototype-version risks, compatibility findings, and a go/no-go recommendation for broader migration in doc-29.
 - [ ] #6 Keep MCP disabled or expose no commands in this pilot; task execution, release/publish, and workspace-mutation commands require a separate authorization design.
+- [ ] #7 Keep plugin discovery and capability extraction out of this pilot; record any Narthex/plugin composition findings for TASK-49 without coupling core services to Narthex.
 <!-- AC:END -->
 
 ## Implementation Notes
