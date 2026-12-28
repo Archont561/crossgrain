@@ -45,6 +45,7 @@ def repository(tmp_path):
     for name in (
         "crossgrain.toml",
         "packages/crossgrain/crossgrain.toml",
+        "packages/crossgrain-github/crossgrain.toml",
         "docs/crossgrain.toml",
     ):
         dest = tmp_path / name
