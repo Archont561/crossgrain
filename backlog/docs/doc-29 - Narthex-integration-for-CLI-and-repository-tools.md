@@ -5,89 +5,162 @@ type: proposal
 created_date: '2026-12-13'
 ---
 
-## Status and intent
+## Decision summary
 
-Narthex adoption is now the selected direction at both application boundaries:
+Adopt Narthex at two separate application boundaries, with an explicit
+compatibility and prototype-risk policy:
 
-1. The installed `crossgrain` CLI is declared directly as a Narthex app. Its
-   command handlers receive Crossgrain contexts, services, and process/file
-   adapters through typed parameters and Narthex `Depends`.
-2. Repository automation lives in the separately packaged Narthex app under
-   `tools/`, replacing eligible executable Python task entrypoints while
-   retaining ordinary helpers, tests, shell scripts, and hooks in their native
-   locations.
+1. **Installed Crossgrain CLI — GO.** The `crossgrain` console app uses Narthex
+directly. Narthex is confined to the CLI composition layer; domain, task
+orchestration, and services remain framework-independent. Keep the existing
+`crossgrain` command and command/option behavior covered by CLI tests. Do not
+retain a Typer compatibility adapter.
+2. **Repository automation app — GO.** Use the Narthex app under the root
+`tools/` directory for repository-specific developer and CI commands. Migrate
+eligible Python entrypoints to named commands, retain shared code as importable
+modules, and invoke commands through Crossgrain task declarations. `tools/`
+remains rooted here; it is not a Crossgrain capability package or plugin.
 
-Artifact-aware tools consume only the public
-`crossgrain.task_context.TaskContext` API through Narthex `Depends`. Crossgrain
-services and task orchestration remain independent of Narthex; the CLI is the
-composition boundary, not a service-layer dependency.
+These are separate decisions: either app can use Narthex without requiring the
+other. Crossgrain capability plugins proposed in TASK-49/doc-30 are a third,
+separate mechanism for distributing and activating reusable Crossgrain
+features; Narthex does not load those plugins.
 
-Narthex is pinned at the selected non-zero release `0.1.0` in the app
-metadata and Pixi environment. This is a reproducibility pin, not a claim of
-API stability.
+## Narthex version, support, and dependency policy
 
-## Adoption progress
+The selected upstream distributions are [`narthex`](https://pypi.org/project/narthex/0.1.0/)
+and [`narthex-tools`](https://pypi.org/project/narthex-tools/0.1.0/), both pinned
+to `0.1.0`. The project metadata describes this release as Alpha/a prototype,
+not as a stable API. Its published metadata requires Python `>=3.11`, lists
+Python 3.11–3.13 classifiers, and publishes pure-Python `py3-none-any` wheels.
+Crossgrain's Pixi environments constrain the supported development/test range
+to Python `>=3.11,<3.14`; maintain that range until CI deliberately validates a
+new interpreter minor.
 
-The installed CLI migration is implemented without a Typer compatibility
-adapter. `crossgrain/src/crossgrain/cli/_app.py` owns a direct Narthex `App`,
-its renderers, and the custom Narthex context. Command modules register with
-`App.cmd` and `CommandGroup.cmd`; workspace services and operations are provided
-by explicit dependencies. Text records and structured mappings have Narthex
-renderers, while Narthex handles JSON/pipe output, help, parsing, and invocation.
-The `crossgrain` console script and both `python -m crossgrain` entrypoints run
-the Narthex app.
+Pinning policy:
 
-The repository-tools app is established under `tools/` as the separately
-packaged `crossgrain-tools` Narthex app. It includes release notes, Pixi lock
-checking, repository lint and validation commands, changed/staged-file lint,
-link and prose checks, and the release workflow operations. Artifact-aware
-release notes consume `TaskContext` through `Depends`. MCP exposure is disabled.
+- `crossgrain/pyproject.toml` declares the runtime dependency
+  `narthex[rich,templates]==0.1.0`; it does not depend on `narthex-tools`.
+- `tools/pyproject.toml` declares Narthex as an app runtime dependency alongside
+  the Crossgrain API it consumes. The workspace Pixi environment pins both
+  `narthex==0.1.0` and `narthex-tools==0.1.0`; the latter is a developer-tool
+  dependency, not a Crossgrain runtime dependency.
+- Keep the exact direct pins and committed lockfile while upstream identifies
+  this as a prototype. Upgrade both distributions deliberately in one reviewed
+  change; run CLI, repository-tool, import-boundary, and Python-version tests.
+  Do not infer API stability from the matching version numbers or widen the
+  pin without that review.
+- The runtime and developer tools may use separate dependency environments.
+  Do not add Narthex developer commands to the installed Crossgrain runtime or
+  make the repository app depend on Crossgrain's private CLI implementation.
 
-## Current architecture
+The app declarations set `mcp=False`. Installing an upstream developer package
+that includes MCP-related dependencies does not authorize or expose Crossgrain
+commands over MCP; both apps remain MCP-disabled unless a separate safety design
+and explicit approval changes that policy.
 
-- `crossgrain/pyproject.toml` exposes `crossgrain.cli:main` and pins
-  `narthex[rich,templates]==0.1.0`; Typer is no longer a runtime dependency.
-- `crossgrain/src/crossgrain/cli/` declares the user-facing command tree and
-  Narthex text renderers. `common.py` composes workspace-scoped services and
-  adapters through `Depends`.
-- `crossgrain/src/crossgrain/services/context.py` remains the framework-neutral
-  composition root. No service or domain module imports Narthex.
-- `crossgrain.task_context.TaskContext` is a public, typed reader for named
-  declared output artifacts: direct-prerequisite inputs and the current task's
-  outputs. The executor injects `CROSSGRAIN_INPUTS_JSON` and
-  `CROSSGRAIN_OUTPUTS_JSON` for each task process.
-- Repository automation is hosted under `tools/`. Shared modules remain in
-  `scripts/_utils/`, migration tests in `scripts/tests/`, and shell helpers and
-  hooks remain in their existing shell-native form.
-- Repository policy deliberately allows the root Narthex `tools/` app and
-  checks its entrypoint and command behavior.
+## Application entrypoints and boundaries
 
-## Architecture boundary
+- The installed package owns the unique `crossgrain` console entrypoint
+  (`crossgrain.cli:main`) and `python -m crossgrain` forms. Narthex owns command
+  parsing, help, invocation, and output rendering at this boundary.
+- The repository app is the `crossgrain-tools` distribution, currently invoked
+  from the checkout as `python -m tools`. Add the distinct `crossgrain-tools`
+  console entrypoint as specified by TASK-46 when packaging that executable;
+  do not claim or use Narthex's `narthex` executable name for this app.
+- Crossgrain CLI services and adapters are composed through typed Narthex
+  `Depends` providers in CLI modules. The framework-neutral service composition
+  root remains available to non-CLI callers. Neither app moves under
+  `packages/`; in particular, the repository app stays at `tools/`.
+- The root `crossgrain.toml` remains the workspace coordinator. Repository task
+  declarations invoke the root app with `python -m tools <command>` or
+  `python -m tools release-ci <command>`; the installed user CLI remains
+  `crossgrain <command>`.
 
-```text
-Crossgrain CLI / python -m tools Narthex app
-    -> Depends injects invocation context and Crossgrain service/adapters
-       -> framework-independent service and task orchestration APIs
-          -> ordinary file/process/Git adapters
+## Repository script inventory and migration mapping
+
+The former root `scripts/` tree has already been migrated; there is no root
+`scripts/` directory in the current layout. The inventory at the migration
+baseline is classified as follows:
+
+| Previous material | Disposition / current location |
+| --- | --- |
+| Executable Python commands (`check_links`, `check_pixi_lock`, `lint_changed`, `lint_jinja`, `lint_repo`, `lint_staged`, `prose`, `release_ci`, `release_notes`, and the backlog/schema/tox validators) | Named Narthex commands in `tools/src/tools/commands/` and `tools/src/tools/app.py`; Crossgrain tasks invoke those commands. |
+| Shared Python helpers (`scripts/_utils/`) | Importable library modules under `tools/src/tools/_utils/`; keep these out of command handlers when reusable logic is shared. |
+| Python tests (`scripts/tests/`) | Migrated to `tools/tests/`; retain test modules as tests, not app commands. |
+| `scripts/commit-msg/convco.sh` | Removed as a separate wrapper; Lefthook invokes the locked Crossgrain task directly. |
+| `scripts/restore_isolock_profiles.sh` | Replaced by the explicit `restore-isolock-profiles` tools command. Keep `.isolock/bootstrap.sh` as shell-native environment bootstrap infrastructure. |
+| Generated/third-party content, test-only helpers, and files not intended as user commands | Keep in their owning data, test, or tooling locations; do not mechanically expose them as Narthex commands. |
+
+The current root task graph names the `tools/` command inputs, tests, manifests,
+lockfiles, schemas, templates, and relevant policy files so that changes
+invalidate the appropriate tasks. Repository lint discovery still includes
+maintained `**/scripts/**/*` patterns for project-local scripts while policy
+forbids reintroducing a root `scripts/` app, `tools/scripts/`, or
+`.github/scripts/`. The tools import contract ensures command modules do not
+reach back into app composition.
+
+## Artifact context and environment inputs
+
+An artifact-aware repository command may receive the existing public
+`crossgrain.task_context.TaskContext` through Narthex `Depends`:
+
+```python
+def task_context() -> TaskContext:
+    return TaskContext.from_env()
+
+@app.cmd("release-notes")
+def release_notes(context: TaskContext = Depends(task_context)) -> str:
+    ...
 ```
 
-The Narthex app owns command declaration, argument parsing, dependency
-resolution, output rendering, JSON/pipe behavior, help and invocation. It does
-not own business rules or task orchestration; those remain in Crossgrain's
-framework-independent services.
+Use this provider only for commands that consume declared task artifacts.
+`TaskContext` exposes the declared input/output artifact contract; it is not a
+container for task identity, arbitrary environment variables, CI state, or
+secrets, and it is not a security boundary. A direct invocation of an
+artifact-aware command without the Crossgrain variables should fail clearly
+with the existing `TaskContextNotAvailable` guidance. Commands that do not
+consume artifacts must remain independently usable.
 
-## Relationship to capability packages and plugins
+Read non-artifact inputs through narrowly scoped Narthex `Option` values or
+separate typed providers such as `CIEnvironment` and `ReleaseNotesEnvironment`.
+Do not merge those values into `TaskContext`, log environment dumps, or include
+secret values in validation errors. Do not trust context-provided paths without
+the command's own expected-path and filesystem checks.
 
-The separate packaging/plugin proposal is tracked by TASK-49 and doc-30. It is
-not an instruction to move the repository-tools app: `tools/` stays at the
-repository root. Narthex is the command-app framework; Crossgrain plugins are a
-separate mechanism for distributing and selectively enabling optional
-Crossgrain capabilities.
+## Compatibility, safety, and validation plan
 
-TASK-49 will evaluate moving the Crossgrain core to `packages/crossgrain` and
-extracting existing capabilities such as release/version management,
-documentation generation, and GitHub template generation into justified
-`packages/crossgrain-*` projects. Shared template rendering, plugin context,
-activation config, and explicit task-graph contributions remain design
-questions. Each package's `crossgrain.toml` is its monorepo project/task
-manifest; it is not automatically the consuming repository's plugin config.
+- Preserve the installed `crossgrain` command name, public flags/options,
+  documented exit behavior, and human/JSON output intent. There is no Typer
+  compatibility shim; compatibility is enforced by Narthex CLI tests and
+  integration tests for command help and invocation.
+- Keep repository task names and declared artifact names stable while changing
+  the command implementation. Verify task inputs/cache keys include every
+  relevant tool module, test, configuration, lock, schema, and template file.
+- Run the Crossgrain CLI and service suites, `tools/tests`, import-boundary
+  checks, repository policy tests, and representative task invocations in the
+  locked Pixi environment. Preserve separate Python-version coverage from
+  Narthex's developer CLI installation.
+- Both Narthex apps remain `mcp=False`. Do not expose shell execution, task
+  execution, workspace mutation, release/publish, or secret-bearing
+  repository commands through MCP. Any future MCP surface requires a separate
+  authorization, auditing, and threat-model design.
+- Narthex performs command lifecycle and parsing; Crossgrain's existing planner
+  and executor remain the only task orchestration mechanism. This command-app
+  adoption adds no capability-plugin discovery or implicit graph tasks.
+
+## Current implementation status and follow-ups
+
+The installed CLI currently declares a direct Narthex `App`; its service and
+adapter wiring remains in CLI composition modules, while services do not import
+Narthex. The repository `tools/` app is packaged as `crossgrain-tools`, its
+commands and tests are under `tools/`, and the prior root `scripts/` tree has
+been removed. Task-level migration and app completeness are tracked separately
+by TASK-46–TASK-48; this design does not silently close those implementation
+items. The dedicated `crossgrain-tools` console script remains an explicit
+TASK-46 acceptance item; `python -m tools` is the current checkout invocation.
+
+The package/plugin architecture is tracked separately by TASK-49/doc-30. It
+must preserve root `tools/`, keep Narthex out of the Crossgrain plugin loader,
+and distinguish each package's monorepo `crossgrain.toml` from a consuming
+repository's plugin activation configuration.
