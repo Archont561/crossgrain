@@ -115,17 +115,20 @@ optional.
   plugin settings as raw per-plugin mappings in core and validate them only
   when that plugin is enabled. Import and initialize only enabled plugins.
   Package-local manifests remain monorepo task configuration, not activation.
+
 - Give each plugin a stable ID and declared major plugin-API version. Load
   enabled plugins deterministically by ID; reject duplicate IDs, incompatible
   API majors, and command collisions with a clear error naming the plugin.
   Missing/broken enabled plugins fail the Crossgrain invocation with actionable
   diagnostics; disabled plugins must have no import-time effect or optional
   dependency requirement.
+
 - Use a small immutable public `PluginContext` containing the workspace root,
   parsed public workspace view, that plugin's configuration mapping, and
   narrowly scoped registration functions. Do not expose arbitrary environment
   values, private CLI/service modules, or claim that the context is a security
   boundary. Keep artifact `TaskContext` separate.
+
 - Put plugin commands under a plugin-owned namespace. Let each enabled plugin
   contribute a command group through a small Crossgrain registrar adapter around
   the supported Narthex public API; do not expose Crossgrain's private Narthex
