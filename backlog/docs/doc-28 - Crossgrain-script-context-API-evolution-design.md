@@ -126,6 +126,15 @@ Python `require_env`, or logging are still needed for scripts after the Narthex
 app shape is designed; do not duplicate Narthex's dependency-injection behavior
 as a Crossgrain context API feature.
 
+## Relationship to capability plugins
+
+The package/plugin proposal is separately tracked by TASK-49 and doc-30. A
+plugin context for repository/project capabilities is not the same contract as
+the task-script artifact `TaskContext` described here. This proposal should keep
+`TaskContext` narrow and artifact-focused; TASK-49 may consume its stable public
+API where a plugin command is artifact-aware, but should not add arbitrary
+repository services or environment data to it.
+
 ## Relationship to existing work
 
 - TASK-20 / TASK-26 define and implement the typed Python artifact context.
@@ -134,6 +143,8 @@ as a Crossgrain context API feature.
   execution; keep those input concepts distinct from named artifact context.
 - TASK-45–TASK-48 cover Narthex adoption for repository automation and the
   installed Crossgrain CLI; see doc-29 for their proposed boundaries.
+- TASK-49 / doc-30 cover capability packages and optional plugins. They must
+  reuse the artifact API only where needed and must not broaden it by default.
 
 ## Open decisions
 

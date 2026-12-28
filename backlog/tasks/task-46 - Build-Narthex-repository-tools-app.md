@@ -31,6 +31,7 @@ Create the repository-local Narthex app selected by TASK-45 under `tools/`, with
 - [ ] #4 For an artifact-aware command, inject `TaskContext.from_env()` using Narthex `Depends`; test dependency overrides and real executor-provided artifact metadata. Commands not requiring artifacts remain usable without task context.
 - [ ] #5 Revise the `no-root-tools-directory` alint rule and its regression test intentionally; update affected task inputs, CI, tests, and docs for the pilot.
 - [ ] #6 Keep shared logic in importable helper/service modules, not command handlers; preserve environment trust boundaries and do not expose secret values.
+- [ ] #7 Keep the app physically under the repository-root `tools/` directory. Do not move it into `packages/` or couple its Narthex commands to the future Crossgrain plugin loader.
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -38,3 +39,4 @@ Create the repository-local Narthex app selected by TASK-45 under `tools/`, with
 - Depends on TASK-45's package and migration decisions.
 - The pilot does not migrate every script or replace the installed Crossgrain Typer CLI.
 - Narthex `TaskContext` supplies artifact metadata only. Use explicit Narthex environment options or separate providers for non-artifact inputs.
+- `tools/` stays at the repository root; capability-package/plugin design is handled separately by TASK-49.
