@@ -83,7 +83,7 @@ rules:
     message: "Keep Rude's rule selection and exceptions explicit."
   - id: require-importlinter-config
     kind: file_exists
-    paths: crossgrain/.importlinter
+    paths: packages/crossgrain/.importlinter
     level: error
   - id: require-readme-md
     kind: file_exists
@@ -178,7 +178,7 @@ rules:
     level: error
   - id: require-crossgrain-build-script
     kind: file_exists
-    paths: crossgrain/scripts/build.py
+    paths: packages/crossgrain/scripts/build.py
     level: error
   - id: require-lefthook-yml
     kind: file_exists
@@ -186,27 +186,27 @@ rules:
     level: error
   - id: require-crossgrain-project-manifest
     kind: file_exists
-    paths: crossgrain/crossgrain.toml
+    paths: packages/crossgrain/crossgrain.toml
     level: error
   - id: require-crossgrain-pyproject
     kind: file_exists
-    paths: crossgrain/pyproject.toml
+    paths: packages/crossgrain/pyproject.toml
     level: error
   - id: require-crossgrain-recipe
     kind: file_exists
-    paths: crossgrain/recipe.yaml
+    paths: packages/crossgrain/recipe.yaml
     level: error
   - id: require-crossgrain-readme
     kind: file_exists
-    paths: crossgrain/README.md
+    paths: packages/crossgrain/README.md
     level: error
   - id: require-crossgrain-package-init
     kind: file_exists
-    paths: crossgrain/src/crossgrain/__init__.py
+    paths: packages/crossgrain/src/crossgrain/__init__.py
     level: error
   - id: require-crossgrain-dogfood-feature
     kind: file_exists
-    paths: crossgrain/features/dogfood.feature
+    paths: packages/crossgrain/features/dogfood.feature
     level: error
   - id: require-docs-crossgrain-toml
     kind: file_exists
@@ -286,19 +286,19 @@ rules:
     message: "Keep staged and history secret scans uncached and redacted."
   - id: crossgrain-import-boundaries-enforced
     kind: json_schema_passes
-    paths: crossgrain/crossgrain.toml
+    paths: packages/crossgrain/crossgrain.toml
     schema_path: .alint/schemas/crossgrain-import-boundaries.schema.json
     expect_matches: true
     level: error
     message: "Run import-linter before tests and generate Python coverage in the full suite."
   - id: no-crossgrain-fixtures
     kind: dir_absent
-    paths: crossgrain/fixtures
+    paths: packages/crossgrain/fixtures
     level: error
     message: "Use executable Gherkin features and isolated test data instead."
   - id: crossgrain-feature-specs
     kind: dir_contains
-    select: crossgrain/features
+    select: packages/crossgrain/features
     require: ["*.feature"]
     level: error
   - id: require-agent-skills-lock
@@ -320,14 +320,19 @@ rules:
     message: "Every installed project skill must include SKILL.md."
   - id: required-crossgrain-files
     kind: dir_contains
-    select: "crossgrain"
+    select: "packages/crossgrain"
     require: [crossgrain.toml, README.md]
+    level: error
+  - id: required-crossgrain-github-scaffold
+    kind: dir_contains
+    select: "packages/crossgrain-github"
+    require: [crossgrain.toml, README.md, pyproject.toml, .importlinter]
     level: error
   - id: no-root-python-manifest
     kind: file_absent
     paths: pyproject.toml
     level: error
-    message: "Python metadata belongs to crossgrain/pyproject.toml."
+    message: "Python metadata belongs to packages/crossgrain/pyproject.toml."
   - id: ci-uses-crossgrain
     kind: json_schema_passes
     paths: .github/workflows/ci.yml
@@ -357,7 +362,7 @@ rules:
     level: error
   - id: project-source-and-tests-layout
     kind: for_each_dir
-    select: "crossgrain"
+    select: "packages/crossgrain"
     require:
       - kind: file_exists
         paths: "{path}/crossgrain.toml"
@@ -377,15 +382,29 @@ rules:
   - id: python-source-has-mirrored-test
     kind: for_each_file
     select:
-      - "crossgrain/src/**/*.py"
-      - "!crossgrain/src/**/__*__.py"
+      - "packages/crossgrain/src/**/*.py"
+      - "!packages/crossgrain/src/**/__*__.py"
     require:
       - kind: file_graph
         nodes: "{path}"
         edges:
           derive_target:
-            from: '^crossgrain/src/(.*/)?([^/]+)\.py$'
-            to: 'crossgrain/tests/${1}test_${2}.py'
+            from: '^packages/crossgrain/src/(.*/)?([^/]+)\.py$'
+            to: 'packages/crossgrain/tests/${1}test_${2}.py'
+        require: no_dangling
+    level: error
+  - id: github-capability-source-has-mirrored-test
+    kind: for_each_file
+    select:
+      - "packages/crossgrain-github/src/**/*.py"
+      - "!packages/crossgrain-github/src/**/__*__.py"
+    require:
+      - kind: file_graph
+        nodes: "{path}"
+        edges:
+          derive_target:
+            from: '^packages/crossgrain-github/src/(.*/)?([^/]+)\.py$'
+            to: 'packages/crossgrain-github/tests/${1}test_${2}.py'
         require: no_dangling
     level: error
   - id: require-devcontainer-config

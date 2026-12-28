@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 
 ROOT = next(
-    p / "crossgrain"
+    p / "packages/crossgrain"
     for p in Path(__file__).resolve().parents
-    if (p / "crossgrain/src/crossgrain").is_dir()
+    if (p / "packages/crossgrain/src/crossgrain").is_dir()
 )
 
 

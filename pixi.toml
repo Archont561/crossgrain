@@ -15,7 +15,7 @@ hypothesis = ">=6,<7"
 pytest-cov = ">=6,<8"
 
 [feature.python.pypi-dependencies]
-crossgrain = { path = "crossgrain", editable = true }
+crossgrain = { path = "packages/crossgrain", editable = true }
 crossgrain-tools = { path = "tools", editable = true }
 narthex = { version = "==0.1.0", extras = ["rich", "templates"] }
 pytest-bdd = ">=8.1,<9"

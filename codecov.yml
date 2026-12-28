@@ -23,7 +23,7 @@ coverage:
 flags:
   python:
     paths:
-      - crossgrain/src/
+      - packages/crossgrain/src/
       - tools/src/
     carryforward: false
 

@@ -7,7 +7,7 @@ import yaml
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "crossgrain/crossgrain.toml").is_file()
+    if (p / "packages/crossgrain/crossgrain.toml").is_file()
 )
 
 

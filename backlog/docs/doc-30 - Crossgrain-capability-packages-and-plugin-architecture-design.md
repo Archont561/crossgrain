@@ -7,7 +7,7 @@ created_date: '2026-12-13'
 
 ## Status and intent
 
-This is the design target for TASK-49, not an implementation decision. It explores moving Crossgrain's optional capabilities into independently packaged extensions while keeping task orchestration in the Crossgrain core. The repository-local Narthex app remains at the repository root in `tools/`; it is not one of the relocated Crossgrain capability packages.
+This is the design target for TASK-49 and the implementation guide for staged follow-ups. Decision-11 authorizes TASK-50's path-only move of the core to `packages/crossgrain` and an inert `crossgrain-github` scaffold. That authorization does not enable plugin discovery or extract GitHub-template behavior; TASK-51 tracks the immutable public context, API compatibility/lifecycle contract, and GitHub pilot. Crossgrain's optional capabilities remain separate from task orchestration. The repository-local Narthex app stays at root `tools/`; it is not a Crossgrain capability package.
 
 ## Candidate repository layout
 
@@ -24,6 +24,10 @@ This is the design target for TASK-49, not an implementation decision. It explor
 ├── docs/
 └── example/
 ```
+
+The initial implementation has `packages/crossgrain` plus the inert
+`packages/crossgrain-github` scaffold. The other directories shown are staged
+candidates, not empty packages to create preemptively.
 
 Each package under `packages/` should own Python packaging metadata, a Crossgrain project manifest (`crossgrain.toml`), an `.importlinter` contract, source, and tests. The root `crossgrain.toml` remains the workspace coordinator and lists package paths as projects. A package-local `crossgrain.toml` describes that package's monorepo project tasks; it is distinct from plugin activation/configuration in a consuming repository.
 
@@ -148,29 +152,32 @@ registration/import side effects do not implicitly add tasks.
 
 ### Migration and pilot
 
-1. **Stabilize seams in place:** publish the minimal workspace, command
-   registration, template/resource, and safe generation-plan APIs while the
-   current package paths remain unchanged. Keep compatibility imports for
-   existing public APIs.
-2. **Move core path only:** relocate the core project to `packages/crossgrain`
-   as a path-only change, preserving the `crossgrain` import name, CLI behavior,
-   root workspace coordination, and existing tests. Keep repository-local
-   `tools/` rooted.
-3. **Pilot GitHub templates:** it is the most contained candidate: an
-   allowlisted template set, resource assets, and planned writes, without the
-   release models embedded in core. Extract only after the public generation
-   facade is available; preserve command aliases during a documented
-   deprecation window.
-4. **Evaluate documentation next:** extract only after its project-manifest
-   validation and workspace facts dependencies are supported through public
-   core APIs. Keep shared rendering in core initially.
+1. **Relocate the core and create the inert scaffold (TASK-50):** move the
+   project to `packages/crossgrain` as a path-only change, preserving the
+   `crossgrain` import name, distribution name, project ID, CLI behavior, root
+   workspace coordination, and tests. Add only the independently buildable
+   `packages/crossgrain-github` scaffold. Keep root `tools/` rooted and do not
+   register plugins or extract behavior in this stage.
+2. **Stabilize extension seams (TASK-51):** publish a genuinely immutable
+   workspace snapshot/plugin context, immutable plugin settings, an explicit
+   host/plugin API compatibility rule, deterministic registration and failure
+   semantics, and the smallest supported template/resource and safe
+   generation-plan APIs. Keep compatibility imports for existing public APIs.
+3. **Pilot GitHub templates:** move the allowlisted template set, resource
+   assets, and planned-write behavior into `crossgrain-github` only after the
+   public facades are available. Preserve existing command behavior through
+   explicit aliases and a documented deprecation window. Keep the package
+   optional for core-only installations and enabled only by consumer config.
+4. **Evaluate documentation next:** extract only after project-manifest
+   validation and workspace facts are supported through public core APIs. Keep
+   shared rendering in core initially.
 5. **Evaluate release/version last:** first move release configuration ownership
    out of core models and define backwards-compatible manifest migration. Do
    not make core import or require `crossgrain-release`.
 6. **Remove compatibility aliases only in a planned breaking release** after
    consumers have explicit plugin activation and dependencies. Do not bundle
-   these steps into the core path relocation.
+   capability extraction into the core path relocation.
 
-No package moves, entry-point API implementation, or feature extraction is
-approved by this design note. Create implementation tasks only after the
-recommendations are reviewed and the corresponding boundary is accepted.
+Decision-11 accepts only the initial path move and inert GitHub scaffold. Plugin
+API implementation and feature extraction require the separate TASK-51 scope;
+documentation and release package boundaries remain later decisions.

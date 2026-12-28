@@ -238,10 +238,12 @@ def repository_lint_commands(root: Path) -> list[list[str]]:
     python = sorted(
         p.relative_to(root).as_posix()
         for base in (
-            "crossgrain/src",
-            "crossgrain/tests",
+            "packages/crossgrain/src",
+            "packages/crossgrain/tests",
             "example",
-            "crossgrain/scripts",
+            "packages/crossgrain/scripts",
+            "packages/crossgrain-github/src",
+            "packages/crossgrain-github/tests",
             ".alint/tests",
             "tools",
         )

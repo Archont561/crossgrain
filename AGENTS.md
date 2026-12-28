@@ -11,7 +11,8 @@
 ## Projects
 
 - `docs`: `docs`
-- `crossgrain`: `crossgrain`
+- `crossgrain`: `packages/crossgrain`
+- `crossgrain-github`: `packages/crossgrain-github`
 
 ## Repository automation
 
@@ -32,6 +33,7 @@
 - `docs-build`
 - `docs-typecheck`
 - `docs:css-test`
+- `github-pyproject-check`
 - `gherkin-lint`
 - `jinja-lint`
 - `json-schema-check`
