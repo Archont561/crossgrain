@@ -23,7 +23,7 @@ Linux CI. The platform matrix focuses on Python/CLI behavior.
   shell environment for shell-heavy task definitions.
 - **Symlinks/permissions:** some filesystem behaviors (symlinks, executable bits) differ on
   Windows; tests that depend on POSIX semantics may be skipped or behave differently.
-- **Pixi/tooling availability:** full dev tooling (shellcheck, hadolint, gitleaks, etc.) is
+- **Pixi/tooling availability:** full dev tooling (the `shellcheck` and `hadolint` commands, Gitleaks, etc.) is
   provisioned through Pixi environments and is primarily validated on Linux CI.
 - **Unsupported/untested:** native Windows PowerShell-only task scripts, ARM64 Linux, and
   other OS/Python combinations beyond the matrix above.
