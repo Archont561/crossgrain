@@ -45,7 +45,7 @@
                   "type": "string",
                   "allOf": [
                     {
-                      "pattern": "--cov=crossgrain/src/crossgrain(?:\\s|$)"
+                      "pattern": "--cov=packages/crossgrain/src/crossgrain(?:\\s|$)"
                     },
                     {
                       "pattern": "--cov=tools/src(?:\\s|$)"
@@ -73,7 +73,7 @@
                       ],
                       "properties": {
                         "path": {
-                          "const": "../coverage/python.xml"
+                          "const": "../../coverage/python.xml"
                         },
                         "role": {
                           "const": "coverage"

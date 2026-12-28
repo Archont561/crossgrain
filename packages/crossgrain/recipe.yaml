@@ -1,0 +1,51 @@
+schema_version: 1
+
+context:
+  name: crossgrain
+  version: "0.2.0"
+  python_min: "3.11"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  path: ../..
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install ./packages/crossgrain -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - narthex ==0.1.0
+    - pydantic >=2.7,<3
+    - pydantic-settings >=2.2,<3
+    - tomlkit >=0.13,<1
+    - jinja2 >=3.1,<4
+
+tests:
+  - python:
+      imports:
+        - crossgrain
+  - script:
+      - crossgrain --help
+
+about:
+  summary: Experimental workspace-aware task runner for coordinating project work
+  description: |
+    Crossgrain is an experimental, workspace-aware task runner for coordinating
+    ordinary commands across projects. Define projects and tasks in
+    crossgrain.toml; Crossgrain plans prerequisites and runs the resulting task
+    graph. It does not install or manage environments.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/Archont561/crossgrain
+  repository: https://github.com/Archont561/crossgrain
+  documentation: https://github.com/Archont561/crossgrain/tree/main/docs/src/content/docs

@@ -35,7 +35,8 @@ def hook_repo(tmp_path, monkeypatch, init_git_repo):
         "lychee.toml",
         ".vale.ini",
         "tools/__main__.py",
-        "crossgrain/crossgrain.toml",
+        "packages/crossgrain/crossgrain.toml",
+        "packages/crossgrain-github/crossgrain.toml",
         "docs/crossgrain.toml",
     ):
         dest = root / name
@@ -152,7 +153,7 @@ def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo)
 
 
 def test_non_slow_task_excludes_only_slow_tests(tmp_path):
-    manifest = tomllib.loads((ROOT / "crossgrain/crossgrain.toml").read_text())
+    manifest = tomllib.loads((ROOT / "packages/crossgrain/crossgrain.toml").read_text())
     task = manifest["tasks"]["test-fast"]
     assert "non-slow" in task["tags"] and task["cache"] is False
     (tmp_path / "pytest.ini").write_text(

@@ -11,7 +11,7 @@ from tools._utils import release_notes as notes
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "crossgrain/crossgrain.toml").is_file()
+    if (p / "packages/crossgrain/crossgrain.toml").is_file()
 )
 
 
@@ -19,18 +19,18 @@ ROOT = next(
 def release_repo(tmp_path, monkeypatch):
     # Release operations use the Crossgrain task-context API in the tools package.
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
+    monkeypatch.syspath_prepend(str(ROOT / "packages/crossgrain/src"))
     monkeypatch.setenv(
         "PYTHONPATH",
         os.pathsep.join(
             [
                 str(ROOT / "tools/src"),
-                str(ROOT / "crossgrain/src"),
+                str(ROOT / "packages/crossgrain/src"),
                 os.environ.get("PYTHONPATH", ""),
             ]
         ),
     )
-    project = tmp_path / "crossgrain"
+    project = tmp_path / "packages/crossgrain"
     project.mkdir(parents=True)
     (project / "pyproject.toml").write_text(
         '[project]\nname="crossgrain"\nversion="0.1.0"\n', newline="\n"

@@ -53,7 +53,7 @@ def validate_release_ref(root: Path, settings: ReleaseNotesEnvironment) -> str:
             raise SystemExit(
                 "checked-out commit does not match the requested release commit"
             )
-    version = tomllib.loads((root / "crossgrain/pyproject.toml").read_text())[
+    version = tomllib.loads((root / "packages/crossgrain/pyproject.toml").read_text())[
         "project"
     ]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):

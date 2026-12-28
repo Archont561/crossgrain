@@ -22,6 +22,7 @@
         "tox-config-check",
         "pixi-lock-check",
         "pyproject-check",
+        "github-pyproject-check",
         "lint-repo",
         "check"
       ],
@@ -80,7 +81,7 @@
           ],
           "properties": {
             "command": {
-              "const": "gherlint lint crossgrain/features"
+              "const": "gherlint lint packages/crossgrain/features"
             },
             "pixi": {
               "type": "object",
@@ -185,7 +186,22 @@
           ],
           "properties": {
             "command": {
-              "const": "validate-pyproject crossgrain/pyproject.toml"
+              "const": "validate-pyproject packages/crossgrain/pyproject.toml"
+            },
+            "cache": {
+              "const": false
+            }
+          }
+        },
+        "github-pyproject-check": {
+          "type": "object",
+          "required": [
+            "command",
+            "cache"
+          ],
+          "properties": {
+            "command": {
+              "const": "validate-pyproject packages/crossgrain-github/pyproject.toml"
             },
             "cache": {
               "const": false
@@ -239,6 +255,11 @@
                 {
                   "contains": {
                     "const": "pyproject-check"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "github-pyproject-check"
                   }
                 },
                 {
@@ -305,7 +326,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m pytest -q -c crossgrain/pyproject.toml .alint/tests"
+              "const": "python -m pytest -q -c packages/crossgrain/pyproject.toml .alint/tests"
             },
             "cache": {
               "const": false
@@ -320,7 +341,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m pytest -q -m 'not slow' -c crossgrain/pyproject.toml .alint/tests"
+              "const": "python -m pytest -q -m 'not slow' -c packages/crossgrain/pyproject.toml .alint/tests"
             },
             "cache": {
               "const": false

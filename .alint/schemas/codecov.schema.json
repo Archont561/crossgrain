@@ -36,7 +36,7 @@
           "type": "object",
           "required": ["paths", "carryforward"],
           "properties": {
-            "paths": { "const": ["crossgrain/src/", "tools/src/"] },
+            "paths": { "const": ["packages/crossgrain/src/", "tools/src/"] },
             "carryforward": { "const": false }
           }
         }

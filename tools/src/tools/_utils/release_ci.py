@@ -49,7 +49,7 @@ def validate_release_context(settings: ReleaseEnvironment) -> None:
 
 def project_metadata(root: Path, settings: ReleaseEnvironment) -> dict:
     metadata = tomllib.loads(
-        (root / "crossgrain/pyproject.toml").read_text(encoding="utf-8")
+        (root / "packages/crossgrain/pyproject.toml").read_text(encoding="utf-8")
     )["project"]
     if settings.github_ref_name != f"v{metadata['version']}":
         raise SystemExit("tag does not match the package version")
@@ -161,7 +161,7 @@ def conda_build(root: Path) -> None:
             "rattler-build",
             "build",
             "--recipe",
-            "crossgrain/recipe.yaml",
+            "packages/crossgrain/recipe.yaml",
             "--output-dir",
             str(conda_dir),
             "-c",

@@ -1,0 +1,11 @@
+[importlinter]
+root_package = crossgrain_github
+include_external_packages = True
+
+[importlinter:contract:1]
+name = Capability avoids private Crossgrain application layers
+type = forbidden
+source_modules =
+    crossgrain_github
+forbidden_modules =
+    crossgrain

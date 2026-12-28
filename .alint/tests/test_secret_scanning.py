@@ -11,7 +11,7 @@ import pytest
 ROOT = next(
     p
     for p in Path(__file__).resolve().parents
-    if (p / "crossgrain/crossgrain.toml").is_file()
+    if (p / "packages/crossgrain/crossgrain.toml").is_file()
 )
 
 
@@ -44,7 +44,7 @@ def repository(tmp_path):
     )
     for name in (
         "crossgrain.toml",
-        "crossgrain/crossgrain.toml",
+        "packages/crossgrain/crossgrain.toml",
         "docs/crossgrain.toml",
     ):
         dest = tmp_path / name

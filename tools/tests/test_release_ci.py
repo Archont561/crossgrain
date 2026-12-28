@@ -19,18 +19,18 @@ ROOT = next(
 @pytest.fixture
 def release_ci(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "tools/src"))
-    monkeypatch.syspath_prepend(str(ROOT / "crossgrain/src"))
+    monkeypatch.syspath_prepend(str(ROOT / "packages/crossgrain/src"))
     monkeypatch.setenv(
         "PYTHONPATH",
         os.pathsep.join(
             [
                 str(ROOT / "tools/src"),
-                str(ROOT / "crossgrain/src"),
+                str(ROOT / "packages/crossgrain/src"),
                 os.environ.get("PYTHONPATH", ""),
             ]
         ),
     )
-    project = tmp_path / "crossgrain"
+    project = tmp_path / "packages/crossgrain"
     project.mkdir(parents=True)
     (project / "pyproject.toml").write_text(
         '[project]\nname="crossgrain"\nversion="0.1.0"\n', newline="\n"

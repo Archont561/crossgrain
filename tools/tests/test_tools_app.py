@@ -50,7 +50,9 @@ def test_repository_app_declares_distinct_console_entrypoint():
         (app_module.ROOT / "tools/pyproject.toml").read_text(encoding="utf-8")
     )["project"]
     crossgrain_project = tomllib.loads(
-        (app_module.ROOT / "crossgrain/pyproject.toml").read_text(encoding="utf-8")
+        (app_module.ROOT / "packages/crossgrain/pyproject.toml").read_text(
+            encoding="utf-8"
+        )
     )["project"]
     tools_scripts = tools_project["scripts"]
     crossgrain_scripts = crossgrain_project["scripts"]
