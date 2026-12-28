@@ -80,7 +80,7 @@ that ordinary environment access and Narthex providers are insufficient.
 
 Repository-tool commands that consume declared artifacts may receive the
 existing `TaskContext.from_env()` through Narthex `Depends`, as described in
-doc-29. Commands without artifact inputs remain directly invocable and must not
+doc-29. Commands without artifact inputs remain callable directly and must not
 require task context. CI event data, release settings, secrets, and other
 non-artifact inputs use their explicit Narthex options/providers and retain
 their own validation and trust semantics.
