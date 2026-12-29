@@ -1,0 +1,705 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization",
+      "version": "0.0.5",
+      "sha256": "b03d388cd15ef80ae29f56bb427e6466eab565f0131bfb31c26d03617fdc566a",
+      "filename": "safe-image-optimization-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization/-/safe-image-optimization-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-linux-arm64-musl",
+      "version": "0.0.5",
+      "sha256": "719b3d5200b0db86be22a3884442e14d61ce135e8f67749bebf6e4a877cff822",
+      "filename": "safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-arm64-musl/-/safe-image-optimization-linux-arm64-musl-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-linux-riscv64-gnu",
+      "version": "0.0.5",
+      "sha256": "0b429007fda7e9934df8b43578b0ba4393e167c9ca9fc9cb4e0d13d4b433997b",
+      "filename": "safe-image-optimization-linux-riscv64-gnu-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-riscv64-gnu/-/safe-image-optimization-linux-riscv64-gnu-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-linux-x64-gnu",
+      "version": "0.0.5",
+      "sha256": "c9bc974b0e3140ce54c33b88555ef94c440837f11f8c225ef89d6b2fe770bafb",
+      "filename": "safe-image-optimization-linux-x64-gnu-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-x64-gnu/-/safe-image-optimization-linux-x64-gnu-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-linux-x64-musl",
+      "version": "0.0.5",
+      "sha256": "1c5e32513794468d6a530c06d72b0c4ab0cebb84d58c50891909ebbcd27f9bed",
+      "filename": "safe-image-optimization-linux-x64-musl-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-x64-musl/-/safe-image-optimization-linux-x64-musl-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-webcontainers-wasm",
+      "version": "0.0.5",
+      "sha256": "e8b412e973c53ccef1702998949d0d937404df332cb8368ebb59595df71d4b82",
+      "filename": "safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-webcontainers-wasm/-/safe-image-optimization-webcontainers-wasm-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-win32-arm64-msvc",
+      "version": "0.0.5",
+      "sha256": "fdf32b41eee23d31306d83bc9742814368a90793a131f87b9b815a3a6a10a5f1",
+      "filename": "safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-win32-arm64-msvc/-/safe-image-optimization-win32-arm64-msvc-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-win32-x64-msvc",
+      "version": "0.0.5",
+      "sha256": "0eaaeb9a0a181cd66ca19b665f800d09abaaec4cc53e367ae7f52c8ec4b2c422",
+      "filename": "safe-image-optimization-win32-x64-msvc-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-win32-x64-msvc/-/safe-image-optimization-win32-x64-msvc-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-darwin-arm64",
+      "version": "16.5.1",
+      "sha256": "9d6b1950e2c45cd02304e415ebf0742cd9338b7f0e53104c2aa27cd39034f25a",
+      "filename": "swc-darwin-arm64-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-darwin-x64",
+      "version": "16.5.1",
+      "sha256": "0672b9f3ada00cf14692be2462a4ace6bfdf2b522299c1d8f3c7b585aec9ab68",
+      "filename": "swc-darwin-x64-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-linux-arm64-gnu",
+      "version": "16.5.1",
+      "sha256": "8b4948756a1c2db3b538c6c8e949ad83a2adf4a88f78f58a127baa9dbba5d5fb",
+      "filename": "swc-linux-arm64-gnu-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-linux-arm64-musl",
+      "version": "16.5.1",
+      "sha256": "9bb8296c6ad7e2471d6755e4534fc18bdc9edbdad52d355d86c1ed56a9bbb3e4",
+      "filename": "swc-linux-arm64-musl-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-linux-x64-gnu",
+      "version": "16.5.1",
+      "sha256": "e9ac880ec97d743f592dd6d8d0b05463e5a2a051f17cce99cc86c49113f86e92",
+      "filename": "swc-linux-x64-gnu-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-linux-x64-musl",
+      "version": "16.5.1",
+      "sha256": "80902ffb8ce46adbc653690dc24a66d79aaec1302c019491dd855b5dd5608915",
+      "filename": "swc-linux-x64-musl-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-win32-arm64-msvc",
+      "version": "16.5.1",
+      "sha256": "1f82eec65b41ac96f5b7ce644fe539f872d0f4d36f987f7bdf0270a26c1396f1",
+      "filename": "swc-win32-arm64-msvc-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.5.1",
+      "sha256": "c20fe26643867a54cf8708ea52e7ce24c839d1a1fcb5e3982c0ccbd46fdb94a3",
+      "filename": "swc-win32-x64-msvc-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-android-arm-eabi",
+      "version": "0.153.0",
+      "sha256": "21a3c36e79ff323fff2e269566e34b5b2ba299432b865b527448723b3fb62fd0",
+      "filename": "binding-android-arm-eabi-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-android-arm-eabi/-/binding-android-arm-eabi-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-android-arm64",
+      "version": "0.153.0",
+      "sha256": "a26ddbf85d9b646bb02ad68b88b7b44ad565fa9943f59a006d75ef391445bbed",
+      "filename": "binding-android-arm64-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-android-arm64/-/binding-android-arm64-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-darwin-arm64",
+      "version": "0.153.0",
+      "sha256": "418e21dde37a8bf915be358be2f383da07498ebe0b498e4b243f5b71cc28ad4c",
+      "filename": "binding-darwin-arm64-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-darwin-arm64/-/binding-darwin-arm64-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-darwin-x64",
+      "version": "0.153.0",
+      "sha256": "e1481df68febdbe5c1e61a40523e7d556d61c53d4794db3edb612a797d9db6e8",
+      "filename": "binding-darwin-x64-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-darwin-x64/-/binding-darwin-x64-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-freebsd-x64",
+      "version": "0.153.0",
+      "sha256": "8fc6952e4a252e7fcad4bc52d8b325a35007ab89267dbaf5959e92a2a14d1f8c",
+      "filename": "binding-freebsd-x64-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-freebsd-x64/-/binding-freebsd-x64-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-arm-gnueabihf",
+      "version": "0.153.0",
+      "sha256": "ef29213743ac27137e8c56b3b8ad97da7bd954f61f3c2ff345f5e8c79c0471b7",
+      "filename": "binding-linux-arm-gnueabihf-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-arm-musleabihf",
+      "version": "0.153.0",
+      "sha256": "dea7ac9bf6649fe144dd122a977e0fcbb680eec6f271c187f8ebce056f91c20f",
+      "filename": "binding-linux-arm-musleabihf-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-arm64-gnu",
+      "version": "0.153.0",
+      "sha256": "9f1794ffcc56cdbb34fdf0af18d66146a806a0c557fadcd73d334cf5719e9dd5",
+      "filename": "binding-linux-arm64-gnu-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-arm64-musl",
+      "version": "0.153.0",
+      "sha256": "ed7eb64270124cb763de5b7d67c910e73ce7b4b7e9b5533bae15b69c9fb777af",
+      "filename": "binding-linux-arm64-musl-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm64-musl/-/binding-linux-arm64-musl-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-ppc64-gnu",
+      "version": "0.153.0",
+      "sha256": "80bb5bff91410ae12dbc91d75194ef430ec55f52e05eb2d4720bb08dc84416e6",
+      "filename": "binding-linux-ppc64-gnu-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-riscv64-gnu",
+      "version": "0.153.0",
+      "sha256": "7aece8fdafc471d6ad5d19e3ef7ec833805b875b373674414762efd379970d3a",
+      "filename": "binding-linux-riscv64-gnu-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-riscv64-musl",
+      "version": "0.153.0",
+      "sha256": "f8f2704010be8a969f36dfaf63ef238dbd934c30463afdb3b76cde33812f5cd5",
+      "filename": "binding-linux-riscv64-musl-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-musl/-/binding-linux-riscv64-musl-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-s390x-gnu",
+      "version": "0.153.0",
+      "sha256": "82c0243b9edc3443bfb7f87da0c54b90d04f4856ecf0040aa84b38abdb7606f3",
+      "filename": "binding-linux-s390x-gnu-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-x64-gnu",
+      "version": "0.153.0",
+      "sha256": "3c06cd85252c41dd02db33aa65878f8a3385d16794f78383335c1a4fc31eb019",
+      "filename": "binding-linux-x64-gnu-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-linux-x64-musl",
+      "version": "0.153.0",
+      "sha256": "35daa4b0f4dd75f69b9e8918b8a2c6d77aca18befb733c514341a71de6ad7cb9",
+      "filename": "binding-linux-x64-musl-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-musl/-/binding-linux-x64-musl-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-openharmony-arm64",
+      "version": "0.153.0",
+      "sha256": "ef58caa845cee4b0a41520d86acf21ba2e4b0694ba22d2f9f3f89d3b24bc5d4f",
+      "filename": "binding-openharmony-arm64-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-openharmony-arm64/-/binding-openharmony-arm64-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-win32-arm64-msvc",
+      "version": "0.153.0",
+      "sha256": "77beb17a9b8b500114ad75f21dea98a8b43b3bb83fca8537e4bbd608c89881cf",
+      "filename": "binding-win32-arm64-msvc-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-win32-ia32-msvc",
+      "version": "0.153.0",
+      "sha256": "c852160a7fd440eb298f8bd385c168728e3b7ee932f02d289e11289ae1df3f61",
+      "filename": "binding-win32-ia32-msvc-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-parser/binding-win32-x64-msvc",
+      "version": "0.153.0",
+      "sha256": "bb2481029de63375187c46a276f170fc7b9ef97dd1f993addcccfe673e63bb72",
+      "filename": "binding-win32-x64-msvc-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-parser/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-project/types",
+      "version": "0.153.0",
+      "sha256": "7e1105c4141537ea62f08aafb0aa108f8f0626868a9ffdc8087cdb9b29b4d389",
+      "filename": "types-0.153.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-project/types/-/types-0.153.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@oxc-project/types",
+      "version": "0.161.0",
+      "sha256": "87367a71ea639bb1a55dd16f4a1c94c83ec4e08ec0b45c024a114e783a929350",
+      "filename": "types-0.161.0.tgz",
+      "source": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@quansync/fs",
+      "version": "1.1.0",
+      "sha256": "b42e8610d6452858e02ed0a8cc625daad161d1d4af02441a93b9f6d421d7d74a",
+      "filename": "fs-1.1.0.tgz",
+      "source": "https://registry.npmjs.org/@quansync/fs/-/fs-1.1.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-accordion",
+      "version": "1.3.4",
+      "sha256": "64bb010c2cee3f5cc4d125759bf302fd9fe35cda01c73a6f4898428a39a6d08c",
+      "filename": "react-accordion-1.3.4.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-accordion/-/react-accordion-1.3.4.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-arrow",
+      "version": "1.1.20",
+      "sha256": "749c0e9901fa923f38a084b212feeabbfbf25c0488a050c31b99122859c15ffa",
+      "filename": "react-arrow-1.1.20.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.20.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-collapsible",
+      "version": "1.2.4",
+      "sha256": "c6620a1863c3a2871af4026b1973a2edbf7e9769d767375b883e118df76fb081",
+      "filename": "react-collapsible-1.2.4.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-collapsible/-/react-collapsible-1.2.4.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-collection",
+      "version": "1.2.3",
+      "sha256": "25c8a1880131654f904084649f9c0fe260bbf579e5437c404300127a01211836",
+      "filename": "react-collection-1.2.3.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-collection/-/react-collection-1.2.3.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-compose-refs",
+      "version": "1.1.7",
+      "sha256": "214d68ac137488746e25b05c43874bded7c2ac0df160b362333c8e8c34817039",
+      "filename": "react-compose-refs-1.1.7.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-context",
+      "version": "1.3.2",
+      "sha256": "cf1be4991c7aa464d87e72c72151192ea56469e65d9922aaba2348d10390b1f7",
+      "filename": "react-context-1.3.2.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.2.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-dialog",
+      "version": "1.3.4",
+      "sha256": "acc4b45c50ff87fd5181d757b6e929d805f24e6b4586bfdc3b3fdffda92fe9d6",
+      "filename": "react-dialog-1.3.4.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.4.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-direction",
+      "version": "1.2.2",
+      "sha256": "8789df499f4642ba6a42ecb1467d57870b8bd5f9ec968342d2ee37aa3d60d946",
+      "filename": "react-direction-1.2.2.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-direction/-/react-direction-1.2.2.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-dismissable-layer",
+      "version": "1.2.4",
+      "sha256": "6d3bacd9c74fbb978db4a869f7936cd79e81e01ec94c10edaa242ee3e013a24a",
+      "filename": "react-dismissable-layer-1.2.4.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-focus-guards",
+      "version": "1.2.2",
+      "sha256": "3083bd28832815638e368b0d402a584a68c5b411965df0936bf7187933d10ece",
+      "filename": "react-focus-guards-1.2.2.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-focus-scope",
+      "version": "1.3.4",
+      "sha256": "417c55a36af453b7ad3cc67c6e3870ccd746e44e6bb361780b847d43e6b78f4b",
+      "filename": "react-focus-scope-1.3.4.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@radix-ui/react-id",
+      "version": "1.1.6",
+      "sha256": "a718da6a2dee0fd0eacea6d79ae2aca556b12b45c519a0d1c56ff9bfef1dadf9",
+      "filename": "react-id-1.1.6.tgz",
+      "source": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}
