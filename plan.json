@@ -3695,6 +3695,60 @@
       "version": "5.3.1",
       "registry": "Pypi",
       "digest": "d7732a9952b1c4a4a32277adc693739126eab37afc3a711847f53805ccadc020"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "registry": "Pypi",
+      "digest": "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "registry": "Pypi",
+      "digest": "da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4"
+    },
+    {
+      "name": "mcp",
+      "version": "2.3.0",
+      "registry": "Pypi",
+      "digest": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "registry": "Pypi",
+      "digest": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d"
+    },
+    {
+      "name": "narthex",
+      "version": "0.1.0",
+      "registry": "Pypi",
+      "digest": "4eda1063efc856eb0ad21396a61eaa5c46b30e06346ed9591d959d7923ca85d5"
+    },
+    {
+      "name": "narthex-tools",
+      "version": "0.1.0",
+      "registry": "Pypi",
+      "digest": "acb8a67e09cca63da39a3853306adde4f3dfe4781307ce0313b795ad1f2b23bf"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "registry": "Pypi",
+      "digest": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "registry": "Pypi",
+      "digest": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+    },
+    {
+      "name": "sse-starlette",
+      "version": "4.0.1",
+      "registry": "Pypi",
+      "digest": "6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5"
     }
   ],
   "artifact_metadata": [
@@ -7390,6 +7444,60 @@
     },
     {
       "filename": "pytest_benchmark-5.3.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mcp-2.3.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "mcp_types-2.3.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "narthex-0.1.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "narthex_tools-0.1.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "pyjwt-2.15.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "sse_starlette-4.0.1-py3-none-any.whl",
       "subdir": null,
       "registry_metadata": null,
       "requires_python": null

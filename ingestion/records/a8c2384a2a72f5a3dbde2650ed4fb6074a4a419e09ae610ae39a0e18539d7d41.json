@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "narthex-tools",
+  "version": "0.1.0",
+  "sha256": "acb8a67e09cca63da39a3853306adde4f3dfe4781307ce0313b795ad1f2b23bf",
+  "filename": "narthex_tools-0.1.0-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/2e/9f/d763ba280700d804540dd3f6ef8d217dff6e8dec756a92161746e3332c55/narthex_tools-0.1.0-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

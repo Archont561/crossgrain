@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "narthex",
+  "version": "0.1.0",
+  "sha256": "4eda1063efc856eb0ad21396a61eaa5c46b30e06346ed9591d959d7923ca85d5",
+  "filename": "narthex-0.1.0-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/90/ff/0ebcfa8a7b94dab901811bbe5ac6d7ab034e689d434950f83f5ea077c6ee/narthex-0.1.0-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
