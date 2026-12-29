@@ -1,0 +1,705 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "npm",
+      "name": "@antfu/install-pkg",
+      "version": "2.1.0",
+      "sha256": "aca612ba75936c58179a6c7c89fc5e4b71a7b53f26dfc4bd3d3709b3c51b21f4",
+      "filename": "install-pkg-2.1.0.tgz",
+      "source": "https://registry.npmjs.org/@antfu/install-pkg/-/install-pkg-2.1.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "sha256": "e6eb8913a08b551436d65f9a5cfbdcc8006f58e6798226d24e695c25679b5e49",
+      "filename": "runtime-1.11.3.tgz",
+      "source": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@floating-ui/core",
+      "version": "1.8.0",
+      "sha256": "c86371bdb19948a71591d36f23ec33d2b54e06503bd5c2e00a2dbbfa389622fd",
+      "filename": "core-1.8.0.tgz",
+      "source": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@floating-ui/dom",
+      "version": "1.8.0",
+      "sha256": "b9511cc8fd8898c7c67143ff8dd93a3d427108632c801a546ae72ab1df3cd6a5",
+      "filename": "dom-1.8.0.tgz",
+      "source": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@floating-ui/react-dom",
+      "version": "2.1.9",
+      "sha256": "c60ae5915affc398222f7c24350069f2e4a3a18dd2ef641bc45ad6e0d4148739",
+      "filename": "react-dom-2.1.9.tgz",
+      "source": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@floating-ui/utils",
+      "version": "0.2.12",
+      "sha256": "fe0800a3de3d9c819bf63e525bf26080ce692969dda400c715780141a187928f",
+      "filename": "utils-0.2.12.tgz",
+      "source": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@fuma-translate/react",
+      "version": "1.0.2",
+      "sha256": "8b00f1e24e2bc03216f1f868d417db358b2cb5000a2a3c2435c086fa3a72ac38",
+      "filename": "react-1.0.2.tgz",
+      "source": "https://registry.npmjs.org/@fuma-translate/react/-/react-1.0.2.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@fumadocs/tailwind",
+      "version": "0.1.5",
+      "sha256": "32fb8099ca3ce63636092fa9f35473f984f01781b80352aa780383de104b73a3",
+      "filename": "tailwind-0.1.5.tgz",
+      "source": "https://registry.npmjs.org/@fumadocs/tailwind/-/tailwind-0.1.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@fumari/image-size",
+      "version": "0.1.1",
+      "sha256": "fdb7d642f5b3aec21518b7bb9044629a4c8af93886ed32a7265b910c94e95368",
+      "filename": "image-size-0.1.1.tgz",
+      "source": "https://registry.npmjs.org/@fumari/image-size/-/image-size-0.1.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@fumari/oxc-wasm",
+      "version": "0.1.0",
+      "sha256": "30023faa597c140838f15e6e8f8e4486541c0a8ccd6832e9bb59ca8dec37b98a",
+      "filename": "oxc-wasm-0.1.0.tgz",
+      "source": "https://registry.npmjs.org/@fumari/oxc-wasm/-/oxc-wasm-0.1.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@iconify/types",
+      "version": "2.0.0",
+      "sha256": "5f7e04471bc860469083c4678e531de379a74dcf569c2715052e40cc8b25fce4",
+      "filename": "types-2.0.0.tgz",
+      "source": "https://registry.npmjs.org/@iconify/types/-/types-2.0.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@iconify/utils",
+      "version": "3.1.8",
+      "sha256": "841576152ed8fa5f8cf89de22875c77a6dd3d1ebd0604ac5b46dff4e4c0fec20",
+      "filename": "utils-3.1.8.tgz",
+      "source": "https://registry.npmjs.org/@iconify/utils/-/utils-3.1.8.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "sha256": "6c2df3ac33d4b8647191ad8942a579e6004be00c25846677eab85f04702d85b1",
+      "filename": "colour-1.1.0.tgz",
+      "source": "https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-darwin-arm64",
+      "version": "0.35.6",
+      "sha256": "eced7e4ac797fbd5010a5f79f65db13baf4e0dc82815df63a2a17051667463aa",
+      "filename": "sharp-darwin-arm64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-darwin-x64",
+      "version": "0.35.6",
+      "sha256": "ade99fc9cd018cb229d2fbaf39b75ea8b3031ccea4a3cc69cdf45cdaad003c5e",
+      "filename": "sharp-darwin-x64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.6",
+      "sha256": "78bdb0bf89937cc6b97ee9ab98157f47d077702fead38ee598296716cc83f5b1",
+      "filename": "sharp-freebsd-wasm32-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "sha256": "621dcd7e48eabaa250f822f6cba9aabc77fc1349c448e1c2e46837c9049f4e70",
+      "filename": "sharp-libvips-darwin-arm64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "sha256": "7738f7ad3b97c4ff5bbb9ccc272e71717ba7b55c224fdd30fedfbf5a3ede20d4",
+      "filename": "sharp-libvips-darwin-x64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "sha256": "c91d56b600270fc6d8e04d9f48ace7c19f396223c51701a6b6f14637df585219",
+      "filename": "sharp-libvips-linux-arm-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm/-/sharp-libvips-linux-arm-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "sha256": "f84ec2e063e030d8aaa223f6461b01788544a8aac4b989d7e33b0c6e3797bc1b",
+      "filename": "sharp-libvips-linux-arm64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "sha256": "29baae2bbcfc9925479c78c217d6b627d35abcf616d414193712d97c3865abce",
+      "filename": "sharp-libvips-linux-ppc64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64/-/sharp-libvips-linux-ppc64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "sha256": "48cad5a9fe74f8c42e34d450046f8590054065e5a9e15938351c3b681845c055",
+      "filename": "sharp-libvips-linux-riscv64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "sha256": "7a54b969b7566cbf453f55197b590be66815a4f535647cda22442cfd461fd8ca",
+      "filename": "sharp-libvips-linux-s390x-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x/-/sharp-libvips-linux-s390x-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "sha256": "608d489355053a22215a3f6cf0f5741f907c3b5ff38b7fb5c9f4e84e8298e008",
+      "filename": "sharp-libvips-linux-x64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "sha256": "25dcf22711d68d794b89a424e5c9e765527ed5bc8d641ba45d3868c6a84026f7",
+      "filename": "sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64/-/sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "sha256": "477d52ada4f4eb410c65d38c4593c998c0f85d3433d574ae55d0d9130cb1649e",
+      "filename": "sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linux-arm",
+      "version": "0.35.6",
+      "sha256": "e35509949b7258f221a2138533666276164a6b6bba9d7dc32325424ca05e2595",
+      "filename": "sharp-linux-arm-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-arm/-/sharp-linux-arm-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linux-arm64",
+      "version": "0.35.6",
+      "sha256": "5e0db562d3aa96cabed71d41bf9b527f60140923096b91014565e298e34c1493",
+      "filename": "sharp-linux-arm64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linux-ppc64",
+      "version": "0.35.6",
+      "sha256": "290fe3c6b6615fa5d1ac60f977306e4b47570b85f1a245c3c2a4afeda4df4915",
+      "filename": "sharp-linux-ppc64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-ppc64/-/sharp-linux-ppc64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linux-riscv64",
+      "version": "0.35.6",
+      "sha256": "90c333e5a2694d5a8702a4dc235f68e040bb2215333110c1c31b26bc63147782",
+      "filename": "sharp-linux-riscv64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-riscv64/-/sharp-linux-riscv64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linux-s390x",
+      "version": "0.35.6",
+      "sha256": "9fb27c5aa0132217475840c5b6379536ff45d4d43f9c5421e7151bd3881512c7",
+      "filename": "sharp-linux-s390x-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-s390x/-/sharp-linux-s390x-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "sha256": "30e90ad87be175bfa95d0b4ad0fc787967d0636724a8fec12d99254fadf3ccd5",
+      "filename": "sharp-linux-x64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.6",
+      "sha256": "b73a3d8c93e984da914dfdc8ec442b4839e590f613ee4b9ac153d98847a04466",
+      "filename": "sharp-linuxmusl-arm64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64/-/sharp-linuxmusl-arm64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6",
+      "sha256": "f2eec07c3ae0d9f3b12ee16bb62a62e7fb439d8c1ce4d14e48614201356c5adf",
+      "filename": "sharp-linuxmusl-x64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "sha256": "011130ad2328435c4bedb619466518ea5429150b5ae20eed9db8d5a40d65d5d9",
+      "filename": "sharp-wasm32-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.6",
+      "sha256": "8cc67371999100aa3505c4e5bbac7bfd3a475dbc7aec57d9290f98e52bd28ccc",
+      "filename": "sharp-webcontainers-wasm32-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-webcontainers-wasm32/-/sharp-webcontainers-wasm32-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "sha256": "50ea8a6132c239ca0d5a86649a8bd6882ad5bc148eeda91db8e5eb17253aac16",
+      "filename": "sharp-win32-arm64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-win32-arm64/-/sharp-win32-arm64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "sha256": "701cabe127252cefabef259ab0438aa5f8e61ade231f8202b671bdb81a528b06",
+      "filename": "sharp-win32-ia32-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-win32-ia32/-/sharp-win32-ia32-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "sha256": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37",
+      "filename": "sharp-win32-x64-0.35.6.tgz",
+      "source": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "sha256": "bc16f658c1f6d63e0c8738ab881d03f49f1955d8f853cdcb8f7d315cf62f0082",
+      "filename": "gen-mapping-0.3.13.tgz",
+      "source": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "sha256": "70b16782a39ad16672e47c33473559a25bff9640214df91cb9dd153005d71a02",
+      "filename": "remapping-2.3.5.tgz",
+      "source": "https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "sha256": "09e2fd7a6d33bac00b0f2d8a40701c941fcc25c968be108568650f6a06b8fb22",
+      "filename": "resolve-uri-3.1.3.tgz",
+      "source": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "sha256": "f30a35f6af8c347d01b8ff2f8662272f7d986cf21b916704d86c249a90b97e25",
+      "filename": "sourcemap-codec-1.6.0.tgz",
+      "source": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "sha256": "c64c71a119630d5abe8246889edf334b2ca9ddad094e20d623332956b1453ccf",
+      "filename": "trace-mapping-0.3.31.tgz",
+      "source": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@mdx-js/mdx",
+      "version": "3.1.1",
+      "sha256": "e075dc0b89256c396a6862d67c77afb5d8d2e649fb0d7e076d56fefb69b5fae3",
+      "filename": "mdx-3.1.1.tgz",
+      "source": "https://registry.npmjs.org/@mdx-js/mdx/-/mdx-3.1.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/env",
+      "version": "16.5.1",
+      "sha256": "27e7eb955a08dce98f1c881b4adf9afc1afa2f015c409a49707659fbbc3a2364",
+      "filename": "env-16.5.1.tgz",
+      "source": "https://registry.npmjs.org/@next/env/-/env-16.5.1.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-darwin-arm64",
+      "version": "0.0.5",
+      "sha256": "0670b50812febdbcf44090bc3202894d8caaa84fa3b348ce4b5eef6ab4ce9036",
+      "filename": "safe-image-optimization-darwin-arm64-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-arm64/-/safe-image-optimization-darwin-arm64-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-darwin-x64",
+      "version": "0.0.5",
+      "sha256": "923263fb731cc752670fa2f7d5a169f0dda8f867429ee29784115f9c45e9939b",
+      "filename": "safe-image-optimization-darwin-x64-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-x64/-/safe-image-optimization-darwin-x64-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-freebsd-wasm",
+      "version": "0.0.5",
+      "sha256": "be9cf385d85c543b004e4236b25ca72ef4f925f479416dc860afd77004551a1a",
+      "filename": "safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-freebsd-wasm/-/safe-image-optimization-freebsd-wasm-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "npm",
+      "name": "@next/safe-image-optimization-linux-arm64-gnu",
+      "version": "0.0.5",
+      "sha256": "6edb3c9686a4256d13f928e1fe1f44168c4a418d962fd6904d76942eb0f03ef9",
+      "filename": "safe-image-optimization-linux-arm64-gnu-0.0.5.tgz",
+      "source": "https://registry.npmjs.org/@next/safe-image-optimization-linux-arm64-gnu/-/safe-image-optimization-linux-arm64-gnu-0.0.5.tgz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}
