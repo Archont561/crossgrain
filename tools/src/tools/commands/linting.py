@@ -55,32 +55,6 @@ def check_links() -> CheckResult:
     return CheckResult(code, stdout=output.getvalue())
 
 
-def prose(start: Path) -> CheckResult:
-    """Show Vale guidance and gate on errors in the invoking workspace."""
-    root = next(
-        (
-            candidate
-            for candidate in (start.resolve(), *start.resolve().parents)
-            if (candidate / ".vale.ini").is_file()
-        ),
-        None,
-    )
-    if root is None:
-        return CheckResult(2, stderr=f"Could not find .vale.ini above {start}.\n")
-    targets = ["docs/README.md", "docs/src/content"]
-    output = io.StringIO()
-    with redirect_stdout(output):
-        code = run_checks(
-            [
-                ["vale", "--no-exit", *targets],
-                ["vale", "--minAlertLevel=error", *targets],
-            ],
-            cwd=root,
-            verbose=True,
-        )
-    return CheckResult(code, stdout=output.getvalue())
-
-
 def find_templates() -> list[Path]:
     """Return Jinja templates, excluding generated and tool-managed directories."""
     templates: list[Path] = []

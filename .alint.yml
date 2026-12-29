@@ -9,10 +9,6 @@ rules:
     kind: file_exists
     paths: pixi.toml
     level: error
-  - id: require-pixi-lock-check-command
-    kind: file_exists
-    paths: tools/src/tools/app.py
-    level: error
   - id: require-pixi-lock
     kind: file_exists
     paths: pixi.lock

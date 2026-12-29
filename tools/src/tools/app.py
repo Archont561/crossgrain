@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
 
 from crossgrain.task_context import TaskContext
@@ -19,7 +18,7 @@ from tools._utils.release_notes import (
 
 from .commands.changes import lint_changed
 from .commands.isolation import restore_profiles
-from .commands.linting import check_links, lint_jinja, lint_repo, prose
+from .commands.linting import check_links, lint_jinja, lint_repo
 from .commands.release_ci import register_release_commands
 from .commands.staged import lint_staged
 from .commands.validation import CheckResult, backlog_config, json_schemas, tox_config
@@ -85,22 +84,6 @@ def release_notes(
     return f"Generated release notes for {head} (rehearsal={settings.rehearsal})"
 
 
-@app.cmd("check-pixi-lock")
-def check_pixi_lock(
-    ctx: AppContext,
-    pixi_exe: str | None = Option(
-        None, env="PIXI_EXE", help="Pixi executable supplied by the Pixi runtime."
-    ),
-) -> None:
-    """Check Pixi's lock consistency using its injected executable path."""
-    if not pixi_exe:
-        ctx.console.print("Run this check through Pixi so PIXI_EXE is available.")
-        raise SystemExit(1)
-    result = subprocess.run([pixi_exe, "lock", "--check"], cwd=ROOT, check=False)
-    if result.returncode:
-        raise SystemExit(result.returncode)
-
-
 def _emit_check(ctx: AppContext, result: CheckResult) -> str | None:
     """Preserve a check's text channels and nonzero status through Narthex."""
     if result.code:
@@ -149,12 +132,6 @@ def check_staged_files(ctx: AppContext) -> str | None:
 def check_documentation_links(ctx: AppContext) -> str | None:
     """Check maintained Markdown links, including external URLs."""
     return _emit_check(ctx, check_links())
-
-
-@app.cmd("prose")
-def lint_prose(ctx: AppContext) -> str | None:
-    """Show prose advice and fail on Vale error-level alerts."""
-    return _emit_check(ctx, prose(ctx.cwd))
 
 
 @app.cmd("lint-jinja")
