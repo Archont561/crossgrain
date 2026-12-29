@@ -371,7 +371,6 @@ def test_tools_scripts_directory_is_rejected(policy_tree):
             "tools/src/tools/commands/validation.py",
             "require-json-schema-check-command",
         ),
-        ("tools/src/tools/app.py", "require-pixi-lock-check-command"),
         (
             "tools/src/tools/commands/linting.py",
             "require-jinja-lint-command",

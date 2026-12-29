@@ -81,7 +81,6 @@ def test_docs_prose_crossgrain_task_reports_warning_and_fails_on_error(vale_tree
         "docs/crossgrain.toml",
         "packages/crossgrain/crossgrain.toml",
         "packages/crossgrain-github/crossgrain.toml",
-        "tools/__main__.py",
     ):
         dest = vale_tree / name
         dest.parent.mkdir(parents=True, exist_ok=True)

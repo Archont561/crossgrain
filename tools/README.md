@@ -6,9 +6,8 @@ installed `crossgrain` user CLI is a separate application and is not provided by
 this package.
 
 The app provides repository lint and validation commands (`lint-changed`,
-`lint-repo`, `lint-staged`, `lint-jinja`, `check-links`, `prose`,
-`backlog-config-check`, `tox-config-check`, and `json-schema-check`), Pixi lock
-checking, Isolock profile restoration, and a `release-ci` group for release
+`lint-repo`, `lint-staged`, `lint-jinja`, `check-links`,
+`backlog-config-check`, `tox-config-check`, and `json-schema-check`), Isolock profile restoration, and a `release-ci` group for release
 workflow operations. The artifact-aware `release-notes` command receives
 Crossgrain's public `TaskContext` through Narthex `Depends`. It reads only declared task artifacts;
 release workflow variables continue to come from explicit environment options

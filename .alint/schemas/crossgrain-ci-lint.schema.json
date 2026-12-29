@@ -171,7 +171,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools check-pixi-lock"
+              "const": "pixi lock --check"
             },
             "cache": {
               "const": false

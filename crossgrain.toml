@@ -59,8 +59,8 @@ cache = false
 tags = ["check", "repository", "schemas"]
 
 [tasks.pixi-lock-check]
-command = "python -m tools check-pixi-lock"
-inputs = ["tools/**/*", "pixi.toml", "pixi.lock"]
+command = "pixi lock --check"
+inputs = ["pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "repository", "environment"]
 

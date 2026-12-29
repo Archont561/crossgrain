@@ -9,8 +9,10 @@ from pathlib import Path
 
 from crossgrain.core import Workspace
 from crossgrain.services.execution import TaskInvocationBuilder
-from tools import app as app_module
 from narthex.testing import run
+from tools.commands import isolation as isolation_module
+
+from tools import app as app_module
 
 
 def _patch_release_side_effects(monkeypatch, tmp_path, seen=None):
@@ -150,7 +152,6 @@ def test_narthex_help_lists_tools_without_exposing_mcp_commands():
     assert result.code == 0, result.err
     assert "usage: crossgrain-tools" in result.out.lower()
     assert "release-notes" in result.out
-    assert "check-pixi-lock" in result.out
     assert "json-schema-check" in result.out
     assert "backlog-config-check" in result.out
     assert "tox-config-check" in result.out
@@ -158,7 +159,6 @@ def test_narthex_help_lists_tools_without_exposing_mcp_commands():
     assert "lint-changed" in result.out
     assert "lint-staged" in result.out
     assert "check-links" in result.out
-    assert "prose" in result.out
     assert "lint-jinja" in result.out
     assert "restore-isolock-profiles" in result.out
     assert "release-ci" in result.out
@@ -228,34 +228,6 @@ def test_tools_app_imports_repository_helpers_from_outside_checkout(tmp_path):
     assert "restore-isolock-profiles" in module_result.stdout
 
 
-def test_pixi_executable_is_an_explicit_narthex_environment_option(monkeypatch):
-    calls = []
-
-    class Result:
-        returncode = 0
-
-    monkeypatch.setattr(
-        app_module.subprocess,
-        "run",
-        lambda args, **kwargs: calls.append((args, kwargs)) or Result(),
-    )
-    result = run(
-        app_module.app,
-        "check-pixi-lock",
-        env={"PIXI_EXE": "/opt/pixi"},
-    )
-    assert result.code == 0, result.err
-    assert calls == [
-        (["/opt/pixi", "lock", "--check"], {"cwd": app_module.ROOT, "check": False})
-    ]
-
-
-def test_pixi_lock_check_fails_with_actionable_error_when_run_outside_pixi():
-    result = run(app_module.app, "check-pixi-lock", env={})
-    assert result.code == 1
-    assert "run this check through pixi" in result.err.lower()
-
-
 def test_restore_isolock_profiles_are_app_commands(monkeypatch, tmp_path):
     seed = tmp_path / ".isolock/bin/isolock"
     seed.parent.mkdir(parents=True)
@@ -271,7 +243,7 @@ def test_restore_isolock_profiles_are_app_commands(monkeypatch, tmp_path):
         return subprocess.CompletedProcess(args, 0)
 
     monkeypatch.setattr(app_module, "ROOT", tmp_path)
-    monkeypatch.setattr(app_module.subprocess, "run", fake_run)
+    monkeypatch.setattr(isolation_module.subprocess, "run", fake_run)
     result = run(
         app_module.app,
         "restore-isolock-profiles",
