@@ -6,21 +6,17 @@ for the completeness contract and the `cache = false` escape hatch.
 
 from __future__ import annotations
 
-import errno
 import glob
 import hashlib
 import json
-import os
-import tempfile
-import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
 
 from ..domain import Task, WorkspaceView
 from ..errors import CrossgrainError
+from .atomic_write import atomic_write_bytes
 from .graph import GraphService
 
 
@@ -203,121 +199,49 @@ class CacheRecordStore:
             },
             sort_keys=True,
         )
-        descriptor, temporary_name = tempfile.mkstemp(
-            prefix=f".{ticket.path.name}.", suffix=".tmp", dir=self.directory
+        return atomic_write_bytes(
+            ticket.path,
+            payload.encode("utf-8"),
+            prefix=f".{ticket.path.name}.",
+            suffix=".tmp",
+            commit_check=lambda: (
+                self._fingerprints.fingerprint(task) == ticket.fingerprint
+            ),
         )
-        temporary = Path(temporary_name)
-        try:
-            with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
-                stream.write(payload)
-                stream.flush()
-                os.fsync(stream.fileno())
-            if self._fingerprints.fingerprint(task) != ticket.fingerprint:
-                return False
-            os.replace(temporary, ticket.path)
-            return True
-        finally:
-            temporary.unlink(missing_ok=True)
-
-
-class LockAdapter(Protocol):
-    """Platform lock primitive for an open lock file."""
-
-    def acquire(self, stream, lock_path: Path, deadline: float) -> None:
-        """Acquire the lock or raise on timeout/error."""
-
-    def release(self, stream) -> None:
-        """Release the lock."""
-
-
-class PosixLockAdapter:
-    """fcntl-based file lock adapter."""
-
-    def acquire(self, stream, lock_path: Path, deadline: float) -> None:
-        import fcntl
-
-        while True:
-            try:
-                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return
-            except OSError as error:
-                if not _lock_contention(error):
-                    raise
-                if time.monotonic() >= deadline:
-                    raise CrossgrainError(
-                        f"timed out waiting for task cache lock: {lock_path}"
-                    ) from error
-                time.sleep(0.05)
-
-    def release(self, stream) -> None:
-        import fcntl
-
-        fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
-
-
-class WindowsLockAdapter:
-    """msvcrt-based file lock adapter."""
-
-    def acquire(self, stream, lock_path: Path, deadline: float) -> None:
-        import msvcrt
-
-        while True:
-            try:
-                stream.flush()
-                stream.seek(0)
-                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
-                return
-            except OSError as error:
-                if not _lock_contention(error):
-                    raise
-                if time.monotonic() >= deadline:
-                    raise CrossgrainError(
-                        f"timed out waiting for task cache lock: {lock_path}"
-                    ) from error
-                time.sleep(0.05)
-
-    def release(self, stream) -> None:
-        import msvcrt
-
-        stream.seek(0)
-        msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
-
-
-def _default_lock_adapter() -> LockAdapter:
-    if os.name == "nt":
-        return WindowsLockAdapter()
-    return PosixLockAdapter()
 
 
 class FileLock:
-    """Serialize work across processes with a portable lock file."""
+    """Serialize work across processes with filelock's portable OS lock."""
 
     def __init__(
         self,
         timeout_seconds: float = 60.0,
-        adapter: LockAdapter | None = None,
+        *,
+        before_acquire: Callable[[Path], None] | None = None,
     ):
         self.timeout_seconds = timeout_seconds
-        self._adapter = adapter or _default_lock_adapter()
+        self._before_acquire = before_acquire
 
     @contextmanager
     def locked(self, path: Path) -> Iterator[None]:
-        """Serialize identical cacheable tasks across processes; OS releases on exit."""
+        """Serialize identical cacheable tasks across processes."""
+        from filelock import FileLock as OSFileLock
+        from filelock import Timeout
+
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.touch(exist_ok=True)
-        with path.open("r+b") as stream:
-            stream.seek(0, os.SEEK_END)
-            if stream.tell() == 0:
-                # The sentinel makes byte-range locking well-defined on Windows.
-                # Concurrent initializers write the same byte at offset zero.
-                stream.write(b"\0")
-                stream.flush()
-            deadline = time.monotonic() + self.timeout_seconds
-            self._adapter.acquire(stream, path, deadline)
-            try:
-                yield
-            finally:
-                self._adapter.release(stream)
+        if self._before_acquire is not None:
+            self._before_acquire(path)
+        lock = OSFileLock(str(path), preserve_lock_file=True)
+        try:
+            lock.acquire(timeout=self.timeout_seconds)
+        except Timeout as error:
+            raise CrossgrainError(
+                f"timed out waiting for task cache lock: {path}"
+            ) from error
+        try:
+            yield
+        finally:
+            lock.release()
 
 
 class CacheService:
@@ -385,12 +309,3 @@ class CacheService:
     def store(self, ticket: CacheTicket, task: Task) -> bool:
         """Atomically replace a record only if inputs stayed stable during execution."""
         return self._store.store(ticket, task)
-
-
-def _lock_contention(error: OSError) -> bool:
-    return error.errno in {
-        errno.EACCES,
-        errno.EAGAIN,
-        errno.EDEADLK,
-        13,  # Windows reports lock contention with errno 13 on some runtimes.
-    } or getattr(error, "winerror", None) in {32, 33, 36}
