@@ -9,7 +9,7 @@ source_modules =
     crossgrain_github
 forbidden_modules =
     crossgrain
-allowed_imports =
+ignore_imports =
     crossgrain_github.plugin -> crossgrain
     crossgrain_github.service -> crossgrain
 allow_indirect_imports = True
