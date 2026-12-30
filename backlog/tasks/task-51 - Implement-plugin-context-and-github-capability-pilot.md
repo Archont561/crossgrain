@@ -9,6 +9,7 @@ labels: []
 dependencies:
   - TASK-50
 references:
+  - backlog/milestones/milestone-1 - Plugin-foundation.md
   - backlog/decisions/decision-11 - Stage-core-package-move-and-github-capability-scaffold.md
   - backlog/docs/doc-30 - Crossgrain-capability-packages-and-plugin-architecture-design.md
   - backlog/decisions/decision-10 - Use-Narthex-at-Crossgrain-application-boundaries.md

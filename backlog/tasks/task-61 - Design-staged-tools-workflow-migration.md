@@ -11,6 +11,7 @@ dependencies:
   - TASK-58
   - TASK-60
 references:
+  - backlog/milestones/milestone-4 - Staged-adoption-and-maintainer-review.md
   - backlog/tasks/task-55 - Reconcile-native-workflow-trigger-and-context-designs.md
   - backlog/docs/doc-30 - Crossgrain-capability-packages-and-plugin-architecture-design.md
   - backlog/docs/doc-31 - Workflow-proposal-disposition-and-staged-backlog.md

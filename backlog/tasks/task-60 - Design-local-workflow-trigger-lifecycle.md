@@ -11,6 +11,7 @@ dependencies:
   - TASK-56
   - TASK-57
 references:
+  - backlog/milestones/milestone-3 - Workflow-extensions-and-local-dispatch.md
   - backlog/tasks/task-55 - Reconcile-native-workflow-trigger-and-context-designs.md
   - backlog/docs/doc-31 - Workflow-proposal-disposition-and-staged-backlog.md
   - backlog/docs/doc-9 - Native-Git-hook-integration-proposal.md

@@ -10,6 +10,7 @@ dependencies:
   - TASK-17
   - TASK-19
 references:
+  - backlog/milestones/milestone-2 - Workflow-core-design.md
   - backlog/tasks/task-55 - Reconcile-native-workflow-trigger-and-context-designs.md
   - backlog/docs/doc-31 - Workflow-proposal-disposition-and-staged-backlog.md
   - backlog/docs/doc-12 - Safe-task-argv-and-placeholders-design.md

@@ -11,6 +11,7 @@ dependencies:
   - TASK-51
   - TASK-56
 references:
+  - backlog/milestones/milestone-3 - Workflow-extensions-and-local-dispatch.md
   - backlog/tasks/task-55 - Reconcile-native-workflow-trigger-and-context-designs.md
   - backlog/tasks/task-51 - Implement-plugin-context-and-github-capability-pilot.md
   - backlog/docs/doc-30 - Crossgrain-capability-packages-and-plugin-architecture-design.md
