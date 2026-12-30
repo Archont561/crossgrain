@@ -83,7 +83,7 @@ gh workflow run isolock.yml \
   -f manifest=isolock.ingest.json
 ```
 
-Repeat for each reviewed Conda, PyPI, npm, Cargo, or generic batch. For HTTPS pins (including generic tool seeds), select `generic_source=download`. For generic `file://` project inputs such as `pixi.toml` and `pixi.lock`, use `generic_source=workspace`; the workflow supplies the checked-out originals and does not download them. Commit the manifest and selected pins on the default code branch first.
+Repeat for each reviewed Conda, PyPI, npm, Cargo, or generic batch. For HTTPS pins (including generic tool seeds), select `generic_source=download`. For generic `file://` project inputs such as `pixi.toml`, `pixi.lock`, and nested docs lock inputs, select `generic_source=workspace`. Set each source to its workspace-relative path; the workflow stages the tracked originals into a temporary artifacts directory and verifies their pinned digests without downloading them. Commit the manifest and selected pins on the default code branch first.
 
 The payload runs call `isolock ingest` and then `isolock push --manifest ... --remote origin`. Isolock uses non-force, linear Git publication to the ref configured by `isolock.toml`; the workflow checks that the configured destination is this repository and the configured ref is exactly `isolock/v1`.
 
