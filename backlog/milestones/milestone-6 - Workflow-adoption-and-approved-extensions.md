@@ -1,9 +1,9 @@
 ---
 id: MILESTONE-6
 title: Workflow adoption and approved follow-on extensions
-status: To Do
-created_date: '2026-12-30'
-updated_date: '2026-12-30'
+status: In Progress
+created_date: '2026-12-13'
+updated_date: '2026-12-13'
 type: milestone
 ordinal: 6000
 ---
@@ -14,7 +14,7 @@ Advance the approved post-core work in bounded, parity-gated slices: exercise br
 
 ## Included tasks
 
-- [ ] [TASK-65](../tasks/task-65%20-%20Add-root-check-workflow-composition-parity-pilot.md)
+- [x] [TASK-65](../tasks/task-65%20-%20Add-root-check-workflow-composition-parity-pilot.md)
 - [ ] [TASK-66](../tasks/task-66%20-%20Add-foreground-workflow-watch.md)
 - [ ] [TASK-67](../tasks/task-67%20-%20Add-opt-in-Lefthook-workflow-trigger-dispatch.md)
 - [ ] [TASK-68](../tasks/task-68%20-%20Implement-typed-workflow-plugin-actions.md)
@@ -37,4 +37,4 @@ TASK-65 starts from the completed manual core and docs pilot. TASK-66 reuses the
 
 ## Progress evidence
 
-Created from the accepted staged dispositions in TASK-55/doc-31 at the user's request. TASK-65–TASK-71 are planned work only; no implementation, hook configuration change, tools migration, or Lua runtime is authorized by this milestone record alone.
+Created from the accepted staged dispositions in TASK-55/doc-31 at the user's request. TASK-65 is complete: the additive root-check pilot reuses the existing `check` task and its DAG, with plan/dry-run parity and deterministic executor status/output parity verified. TASK-66–TASK-71 remain open; their scoped gates still apply. No root-check/CI caller change, hook installation/replacement, tools migration, or Lua runtime change was made.

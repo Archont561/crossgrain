@@ -49,8 +49,12 @@ source.
 
 The repository includes an additive `docs-readonly` manual workflow for the
 existing `docs:css-test` and `docs:typecheck` tasks. Try
-`crossgrain workflow plan docs-readonly` before running it. Existing task
-commands and hosted CI remain independently owned and unchanged.
+`crossgrain workflow plan docs-readonly` before running it. The broader
+`root-check-pilot` workflow references the existing root `check` task directly,
+so it reuses that task's prerequisite closure without nesting another Crossgrain
+runner. Compare it with `crossgrain plan check` using
+`crossgrain workflow plan root-check-pilot`. Neither pilot replaces existing
+task commands or hosted CI ownership.
 
 ## Documentation
 
