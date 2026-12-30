@@ -545,6 +545,7 @@ def execute_workflow(
     options: RunOptions,
     *,
     emit=None,
+    runtime_env: dict[str, str] | None = None,
 ) -> bool:
     """Preflight then execute the compiled nodes through ExecutionService."""
     invoker = WorkflowTaskCommandInvoker(compiled.shell_steps)
@@ -553,4 +554,5 @@ def execute_workflow(
         list(compiled.selected),
         options,
         emit=emit,
+        runtime_env=runtime_env,
     )

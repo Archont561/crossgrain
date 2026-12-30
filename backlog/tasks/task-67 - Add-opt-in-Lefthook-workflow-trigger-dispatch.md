@@ -1,7 +1,7 @@
 ---
 id: TASK-67
 title: Add opt-in Lefthook workflow trigger dispatch
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
 updated_date: '2026-12-13T00:00:00Z'
@@ -28,12 +28,12 @@ Add explicit opt-in workflow trigger dispatch that can be called by the existing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Define a closed trigger request and explicit workflow/trigger match for the approved local hook events; ambiguous or invalid matches fail before task execution.
-- [ ] #2 Keep dispatch opt-in through existing Lefthook callers; preserve every current hook command, task, and order unless a separate parity review explicitly approves an additive caller.
-- [ ] #3 Preserve arguments, stdin, environment, cancellation, exit status, and lifecycle failure propagation; plans and diagnostics redact sensitive values.
-- [ ] #4 A pre-commit workflow requires verified exact staged-index provenance, including partially staged blobs; if the existing path cannot provide it, fail closed and retain the existing staged checker rather than reading worktree bytes.
-- [ ] #5 Add integration tests for explicit opt-in, unchanged default hook behavior, no dispatch on discovery/plan, hook arguments/stdin/exit propagation, and staged-index failure cases.
-- [ ] #6 Do not implement native hook install/status/update/uninstall, ownership transfer, Lefthook replacement/removal, hosted triggers, or a new scheduler. Any such work must separately pass all doc-15 gates and explicit approval.
+- [x] #1 Define a closed trigger request and explicit workflow/trigger match for the approved local hook events; ambiguous or invalid matches fail before task execution.
+- [x] #2 Keep dispatch opt-in through existing Lefthook callers; preserve every current hook command, task, and order unless a separate parity review explicitly approves an additive caller.
+- [x] #3 Preserve arguments, stdin, environment, cancellation, exit status, and lifecycle failure propagation; plans and diagnostics redact sensitive values.
+- [x] #4 A pre-commit workflow requires verified exact staged-index provenance, including partially staged blobs; if the existing path cannot provide it, fail closed and retain the existing staged checker rather than reading worktree bytes.
+- [x] #5 Add integration tests for explicit opt-in, unchanged default hook behavior, no dispatch on discovery/plan, hook arguments/stdin/exit propagation, and staged-index failure cases.
+- [x] #6 Do not implement native hook install/status/update/uninstall, ownership transfer, Lefthook replacement/removal, hosted triggers, or a new scheduler. Any such work must separately pass all doc-15 gates and explicit approval.
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -44,4 +44,10 @@ Add explicit opt-in workflow trigger dispatch that can be called by the existing
 
 ## Completion Evidence
 
-_Not started._
+- Added the closed `git-hook` trigger schema for `git-hook.pre-commit`, `prepare-commit-msg`, `commit-msg`, and `pre-push`, with a fixed, event-specific context. Added an immutable request carrying source, UTC observation time, resolved workspace identity, explicit workflow target, event/context, and validated ordered hook arguments.
+- Added opt-in `crossgrain workflow dispatch NAME --event ...`; it matches exactly one declared trigger on the explicit target and fails invalid/missing/ambiguous matches before execution. Discovery, plan, and `--dry-run` remain side-effect free.
+- Hook arguments are passed as JSON in additive `CROSSGRAIN_HOOK_ARGUMENTS_JSON`; hook name/context and the recursion guard use `CROSSGRAIN_` variables. Existing Git environment is retained; subprocess stdin remains inherited; runtime overrides disable cache reuse. Failures return non-zero through the existing workflow executor path.
+- Pre-commit dispatch always fails closed with a clear diagnostic because this implementation has no verified exact staged-index/partial-staging provider. Existing Lefthook staged checks remain unchanged and are not replaced with worktree reads.
+- Integration tests cover explicit dispatch, hook argument round-trip, trigger/schema validation, ambiguity/mismatch, discovery/plan/dry-run non-execution, inherited stdin adapter behavior, executor environment forwarding, failure status, staged-index refusal, and unchanged Lefthook hook names/order.
+- Validation: Crossgrain tests `364 passed, 3 skipped`; Ruff check/format, rumdl on the updated README, and `git diff --check` passed.
+- No Lefthook caller/config, hook installer, ownership transfer, `tools/`, hosted CI, or second scheduler was added or changed.

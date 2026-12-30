@@ -20,7 +20,8 @@
       "items": {
         "oneOf": [
           { "$ref": "#/$defs/manualTrigger" },
-          { "$ref": "#/$defs/watchTrigger" }
+          { "$ref": "#/$defs/watchTrigger" },
+          { "$ref": "#/$defs/gitHookTrigger" }
         ]
       }
     },
@@ -110,6 +111,38 @@
       "type": "string",
       "minLength": 1,
       "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*\\$\\{\\{).+$"
+    },
+    "gitHookTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "event", "context"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "const": "git-hook" },
+        "event": {
+          "enum": [
+            "git-hook.pre-commit",
+            "git-hook.prepare-commit-msg",
+            "git-hook.commit-msg",
+            "git-hook.pre-push"
+          ]
+        },
+        "context": { "enum": ["git-index", "commit-message", "working-tree"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "event": { "const": "git-hook.pre-commit" } }, "required": ["event"] },
+          "then": { "properties": { "context": { "const": "git-index" } } }
+        },
+        {
+          "if": { "properties": { "event": { "enum": ["git-hook.prepare-commit-msg", "git-hook.commit-msg"] } }, "required": ["event"] },
+          "then": { "properties": { "context": { "const": "commit-message" } } }
+        },
+        {
+          "if": { "properties": { "event": { "const": "git-hook.pre-push" } }, "required": ["event"] },
+          "then": { "properties": { "context": { "const": "working-tree" } } }
+        }
+      ]
     },
     "job": {
       "type": "object",

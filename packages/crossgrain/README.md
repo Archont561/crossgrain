@@ -65,6 +65,15 @@ coalesces matching file changes and runs the workflow serially. Overflow forces
 a conservative full run. `crossgrain run --watch` retains its existing
 task-selector behavior.
 
+Hook workflows are invoked only by an explicit caller, for example
+`crossgrain workflow dispatch audit --event git-hook.commit-msg --hook-arg
+".git/COMMIT_EDITMSG"`. The workflow must declare one matching `git-hook` trigger
+and an event-specific context. Hook arguments are passed to child tasks as JSON in
+`CROSSGRAIN_HOOK_ARGUMENTS_JSON`; Git environment and stdin remain inherited.
+Pre-commit workflow dispatch currently fails closed because Crossgrain does not
+provide verified exact staged-index provenance. Existing Lefthook commands remain
+authoritative and unchanged; no hook installation or replacement is performed.
+
 The repository includes an additive `docs-readonly` manual workflow for the
 existing `docs:css-test` and `docs:typecheck` tasks. Try
 `crossgrain workflow plan docs-readonly` before running it. The broader
