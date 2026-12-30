@@ -1,7 +1,7 @@
-"""Optional GitHub capabilities for Crossgrain.
+"""Optional GitHub capability plugin for Crossgrain.
 
-The initial package contains only the independently buildable scaffold. Plugin
-registration and GitHub-template implementation are introduced in a later step.
+The package is discovered by the ``crossgrain.plugins`` Pluggy entry-point
+contract and remains unloaded unless explicitly enabled by a workspace.
 """
 
 __version__ = "0.1.0"

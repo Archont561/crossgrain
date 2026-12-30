@@ -1,3 +1,4 @@
+from crossgrain import api
 from crossgrain.task_context import (
     INPUTS_ENV,
     OUTPUTS_ENV,
@@ -7,8 +8,6 @@ from crossgrain.task_context import (
     TaskContextError,
     TaskContextNotAvailable,
 )
-
-from crossgrain import api
 
 
 def test_api_reexports_canonical_task_context_symbols():
@@ -22,7 +21,18 @@ def test_api_reexports_canonical_task_context_symbols():
 
 
 def test_api_all_matches_reexports():
-    assert api.__all__ == [
+    expected = {
+        "CrossgrainError",
+        "GenerationPlan",
+        "MutationPlan",
+        "PluginCommandGroup",
+        "PluginContext",
+        "PluginInfo",
+        "PluginWorkspaceSnapshot",
+        "TemplateRenderer",
+        "hookimpl",
+        "plan_file_write",
+        "safe_load_yaml",
         "INPUTS_ENV",
         "OUTPUTS_ENV",
         "TaskArtifact",
@@ -30,4 +40,6 @@ def test_api_all_matches_reexports():
         "TaskContext",
         "TaskContextError",
         "TaskContextNotAvailable",
-    ]
+    }
+    assert set(api.__all__) == expected
+    assert all(hasattr(api, name) for name in api.__all__)

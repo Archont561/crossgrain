@@ -1,5 +1,17 @@
 """Stable public API re-exports for Crossgrain integrations."""
 
+from .errors import CrossgrainError
+from .plugins import (
+    PluginCommandGroup,
+    PluginContext,
+    PluginInfo,
+    PluginWorkspaceSnapshot,
+    hookimpl,
+)
+from .services.generation import GenerationPlan, plan_file_write
+from .services.project_mutation import MutationPlan
+from .services.template_engine import TemplateRenderer
+from .services.yaml_loader import safe_load as safe_load_yaml
 from .task_context import (
     INPUTS_ENV,
     OUTPUTS_ENV,
@@ -13,9 +25,20 @@ from .task_context import (
 __all__ = [
     "INPUTS_ENV",
     "OUTPUTS_ENV",
+    "CrossgrainError",
+    "GenerationPlan",
+    "MutationPlan",
+    "PluginCommandGroup",
+    "PluginContext",
+    "PluginInfo",
+    "PluginWorkspaceSnapshot",
     "TaskArtifact",
     "TaskArtifactNotFound",
     "TaskContext",
     "TaskContextError",
     "TaskContextNotAvailable",
+    "TemplateRenderer",
+    "hookimpl",
+    "plan_file_write",
+    "safe_load_yaml",
 ]

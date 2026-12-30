@@ -290,18 +290,10 @@ projects = []
     assert "- `b`" in plan.mutation.edits[0].after
 
 
-def test_github_template_service_exposes_yaml_quote(tmp_path: Path):
-    # Existing github template uses yaml_quote filter; rendering should still work.
-    from crossgrain.services.github_templates import GitHubTemplatesService
-    from crossgrain.services.workspace import Workspace
-
-    (tmp_path / "crossgrain.toml").write_text(
-        '[workspace]\nname = "Demo"\nprojects = []\n'
-    )
-    ws = Workspace(tmp_path)
-    plan = GitHubTemplatesService(ws).plan(template="bug-report")
-    edit = plan.mutation.edits[0]
-    assert "name: Bug report" in edit.after
+def test_yaml_quote_filter_renders():
+    env = build_environment()
+    rendered = env.from_string("{{ value | yaml_quote }}").render(value="Bug report")
+    assert rendered == '"Bug report"'
 
 
 def test_multiple_workspace_macro_roots(tmp_path: Path):

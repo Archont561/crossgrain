@@ -7,19 +7,30 @@ load. Writes are non-destructive by default and use atomic replacement.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
 import yaml
+from crossgrain.api import (
+    CrossgrainError,
+    GenerationPlan,
+    MutationPlan,
+    PluginWorkspaceSnapshot,
+    TemplateRenderer,
+    plan_file_write,
+    safe_load_yaml,
+)
 
-from ..domain import WorkspaceView
-from ..errors import CrossgrainError
-from .generation import GenerationPlan, plan_file_write
-from .project_mutation import MutationPlan
-from .template_engine import TemplateRenderer
-from .yaml_loader import safe_load as strict_yaml_load
+
+def _thaw(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return {key: _thaw(item) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return [_thaw(item) for item in value]
+    return value
 
 
 @dataclass(frozen=True)
@@ -174,7 +185,7 @@ def _validate_rendered(spec: GitHubTemplateSpec, rendered: str) -> None:
             raise CrossgrainError(f"{spec.destination}: rendered template is empty")
         return
     try:
-        data = strict_yaml_load(rendered)
+        data = safe_load_yaml(rendered)
     except yaml.YAMLError as exc:
         raise CrossgrainError(f"{spec.destination}: invalid YAML: {exc}") from exc
     if spec.kind == "issue-form":
@@ -188,7 +199,7 @@ def _validate_rendered(spec: GitHubTemplateSpec, rendered: str) -> None:
 class GitHubTemplatesService:
     """Plan explicit generation of allowlisted .github templates."""
 
-    def __init__(self, workspace: WorkspaceView):
+    def __init__(self, workspace: PluginWorkspaceSnapshot):
         self.workspace = workspace
 
     @staticmethod
@@ -206,8 +217,8 @@ class GitHubTemplatesService:
             )
         try:
             return (
-                files("crossgrain")
-                .joinpath("templates", "github", spec.builtin)
+                files("crossgrain_github")
+                .joinpath("templates", spec.builtin)
                 .read_text(encoding="utf-8")
             )
         except (OSError, UnicodeError) as exc:
@@ -217,23 +228,10 @@ class GitHubTemplatesService:
 
     def _context(self) -> dict[str, Any]:
         ws = self.workspace
-        projects = []
-        for p in sorted(ws.projects.values(), key=lambda p: p.name):
-            data = p.metadata.model_dump(mode="json")
-            data["root"] = p.path.relative_to(ws.root).as_posix()
-            projects.append(data)
-        tasks = []
-        for task in sorted(
-            (t for t in ws.tasks.values() if t.project is None),
-            key=lambda t: t.name,
-        ):
-            data = task.definition.model_dump(mode="json", exclude={"env"})
-            data.update(name=task.name, selector=task.key)
-            tasks.append(data)
         return {
-            "workspace": ws.manifest.workspace.model_dump(mode="json"),
-            "projects": projects,
-            "tasks": tasks,
+            "workspace": _thaw(ws.metadata),
+            "projects": [_thaw(project) for project in ws.projects],
+            "tasks": [_thaw(task) for task in ws.tasks],
         }
 
     def _destination_path(self, spec: GitHubTemplateSpec) -> Path:
@@ -257,7 +255,10 @@ class GitHubTemplatesService:
 
     def _render(self, spec: GitHubTemplateSpec, context: dict[str, Any]) -> str:
         template_text = self.builtin(spec.name)
-        renderer = TemplateRenderer.for_workspace(self.workspace)
+        renderer = TemplateRenderer(
+            workspace_root=self.workspace.root,
+            macro_dirs=list(self.workspace.macro_dirs),
+        )
         rendered = renderer.render(
             template_text,
             context={**context, "template": spec.name},

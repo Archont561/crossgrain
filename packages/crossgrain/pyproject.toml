@@ -18,6 +18,7 @@ dependencies = [
   "jinja2>=3.1,<4",
   "PyYAML>=6,<7",
   "filelock>=4.4.2,<5",
+  "pluggy>=1,<2",
 ]
 
 keywords = ["task-runner", "workspace", "monorepo", "automation", "cli"]

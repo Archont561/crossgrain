@@ -15,7 +15,6 @@ from ..services.context import AppContext as ServiceContext
 from ..services.documentation import DocumentationService
 from ..services.execution import RunOptions
 from ..services.execution import run as execute_tasks
-from ..services.github_templates import GitHubTemplatesService
 from ..services.impact import ImpactService
 from ..services.project_mutation import ProjectMutationService
 from ..services.projects import ProjectService
@@ -142,12 +141,6 @@ def get_documentation_service(
 def get_builtin_documentation_renderer():
     """Provide workspace-independent built-in template rendering."""
     return DocumentationService.builtin
-
-
-def get_github_templates_service(
-    workspace: Workspace = Depends(get_workspace),
-) -> GitHubTemplatesService:
-    return GitHubTemplatesService(workspace)
 
 
 def get_script_utils_service(
