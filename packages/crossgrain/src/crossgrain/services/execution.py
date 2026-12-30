@@ -45,8 +45,17 @@ class TaskCommandInvoker:
             )
         return command
 
-    def run(self, command: str, *, cwd, env: dict[str, str]) -> int:
-        return run_shell(command, cwd=cwd, env=env)
+    def run(
+        self,
+        command: str,
+        *,
+        cwd,
+        env: dict[str, str],
+        stdin: bytes | None = None,
+    ) -> int:
+        if stdin is None:
+            return run_shell(command, cwd=cwd, env=env)
+        return run_shell(command, cwd=cwd, env=env, stdin=stdin)
 
 
 @dataclass(frozen=True)
@@ -234,6 +243,7 @@ class ExecutionService:
         *,
         cache_enabled: bool | None = None,
         runtime_env: dict[str, str] | None = None,
+        hook_stdin: bytes | None = None,
         reporter: ExecutionReporter | None = None,
     ) -> bool:
         if isinstance(jobs, RunOptions):
@@ -269,9 +279,20 @@ class ExecutionService:
             k = t.key
             invocation = self._builder.build(t, runtime_env)
             report(TaskEvent(TaskEventKind.RUN, k, started_at=started_at))
-            code = self.invoker.run(
-                invocation.command, cwd=invocation.cwd, env=invocation.env
-            )
+            hook_dispatch = (runtime_env or {}).get(
+                "CROSSGRAIN_HOOK_STDIN_POLICY"
+            ) == "opt-in"
+            if hook_dispatch:
+                task_stdin = hook_stdin if t.definition.hook_stdin else b""
+            else:
+                task_stdin = hook_stdin if t.definition.hook_stdin else None
+            run_kwargs = {"cwd": invocation.cwd, "env": invocation.env}
+            if task_stdin is None:
+                code = self.invoker.run(invocation.command, **run_kwargs)
+            else:
+                code = self.invoker.run(
+                    invocation.command, **run_kwargs, stdin=task_stdin
+                )
             if code:
                 report(
                     TaskEvent(
@@ -485,8 +506,16 @@ def run(
     emit=None,
     *,
     cache_enabled: bool | None = None,
+    runtime_env: dict[str, str] | None = None,
+    hook_stdin: bytes | None = None,
 ) -> bool:
     """Functional service entry point for callers and the compatibility facade."""
     return ExecutionService(ws).run(
-        selected, jobs, fresh, emit, cache_enabled=cache_enabled
+        selected,
+        jobs,
+        fresh,
+        emit,
+        cache_enabled=cache_enabled,
+        runtime_env=runtime_env,
+        hook_stdin=hook_stdin,
     )

@@ -13,10 +13,23 @@ def shell_quote(value: str) -> str:
     return shlex.quote(value)
 
 
-def run_shell(command: str, cwd: Path, env: dict[str, str]) -> int:
-    return subprocess.run(command, cwd=cwd, env=env, shell=True, check=False).returncode
+def run_shell(
+    command: str,
+    cwd: Path,
+    env: dict[str, str],
+    *,
+    stdin: bytes | None = None,
+) -> int:
+    return subprocess.run(
+        command, cwd=cwd, env=env, shell=True, input=stdin, check=False
+    ).returncode
 
 
-def run_argv(argv: list[str], cwd: Path, env: dict[str, str]) -> int:
+def run_argv(
+    argv: list[str], cwd: Path, env: dict[str, str], *, stdin: bytes | None = None
+) -> int:
     """Run an explicit argument vector without invoking a shell."""
-    return subprocess.run(argv, cwd=cwd, env=env, check=False).returncode
+    kwargs = {"cwd": cwd, "env": env}
+    if stdin is not None:
+        kwargs["input"] = stdin
+    return subprocess.run(argv, check=False, **kwargs).returncode

@@ -1,25 +1,5 @@
-pre-commit:
-  parallel: true
-  jobs:
-    - name: lint-staged
-      run: pixi run --locked crossgrain run lint-staged
-    - name: secrets-staged
-      run: pixi run --locked crossgrain run secrets-staged
-
-commit-msg:
-  jobs:
-    - name: convco
-      run: 'pixi run --locked crossgrain run lint-commit-message < "$(git rev-parse --git-path COMMIT_EDITMSG)"'
-
-pre-push:
-  parallel: true
-  jobs:
-    - name: non-slow-tests
-      run: "pixi run --locked crossgrain run ':test-fast' --tag non-slow"
-    - name: non-slow-repo-policy-tests
-      run: pixi run --locked crossgrain run repo-policy-test-fast
-
-# GitHub Actions runs this group using its base commit from the event payload.
+# CI remains an independent hosted check; native Crossgrain dispatch owns the
+# modeled client hooks (pre-commit, prepare-commit-msg, commit-msg, pre-push).
 ci:
   jobs:
     - name: lint-changed

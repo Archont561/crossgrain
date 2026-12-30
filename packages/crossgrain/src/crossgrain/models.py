@@ -106,8 +106,45 @@ class PixiTaskOptions(CrossgrainModel):
         return value
 
 
+GitHookEvent = Literal[
+    "git-hook.pre-commit",
+    "git-hook.prepare-commit-msg",
+    "git-hook.commit-msg",
+    "git-hook.pre-push",
+]
+GitHookContext = Literal["git-index", "commit-message", "working-tree"]
+
+
+class TaskGitHookTrigger(CrossgrainModel):
+    """Explicit event/context subscription for one task."""
+
+    type: Literal["git-hook"] = "git-hook"
+    event: GitHookEvent
+    context: GitHookContext
+
+    @model_validator(mode="after")
+    def check_context(self) -> TaskGitHookTrigger:
+        required_context = {
+            "git-hook.pre-commit": "git-index",
+            "git-hook.prepare-commit-msg": "commit-message",
+            "git-hook.commit-msg": "commit-message",
+            "git-hook.pre-push": "working-tree",
+        }[self.event]
+        if self.context != required_context:
+            raise ValueError(
+                f"{self.event} trigger requires context {required_context!r}"
+            )
+        return self
+
+
 class TaskDefinition(CrossgrainModel):
     command: NonEmpty
+    triggers: list[TaskGitHookTrigger] = Field(default_factory=list)
+    hook_stdin: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("hook-stdin", "hook_stdin"),
+        serialization_alias="hook-stdin",
+    )
     depends: list[NonEmpty] = Field(default_factory=list)
     inputs: list[NonEmpty] | None = None
     outputs: dict[NonEmpty, NonEmpty | ArtifactDefinition] = Field(default_factory=dict)
@@ -137,6 +174,11 @@ class TaskDefinition(CrossgrainModel):
     def validate_environment_mode(self):
         if self.require_env is not None and self.pixi is not None:
             raise ValueError("require-env and pixi options cannot be combined")
+        trigger_keys = [(item.event, item.context) for item in self.triggers]
+        if len(trigger_keys) != len(set(trigger_keys)):
+            raise ValueError("task hook triggers must be unique by event and context")
+        if self.hook_stdin and not self.triggers:
+            raise ValueError("hook-stdin requires at least one task hook trigger")
         return self
 
     @field_validator("command")

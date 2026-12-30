@@ -65,14 +65,26 @@ coalesces matching file changes and runs the workflow serially. Overflow forces
 a conservative full run. `crossgrain run --watch` retains its existing
 task-selector behavior.
 
-Hook workflows are invoked only by an explicit caller, for example
-`crossgrain workflow dispatch audit --event git-hook.commit-msg --hook-arg
-".git/COMMIT_EDITMSG"`. The workflow must declare one matching `git-hook` trigger
-and an event-specific context. Hook arguments are passed to child tasks as JSON in
-`CROSSGRAIN_HOOK_ARGUMENTS_JSON`; Git environment and stdin remain inherited.
-Pre-commit workflow dispatch currently fails closed because Crossgrain does not
-provide verified exact staged-index provenance. Existing Lefthook commands remain
-authoritative and unchanged; no hook installation or replacement is performed.
+Native Git-hook dispatch is explicit and opt-in. Inspect the effective hook files
+with `crossgrain hooks status`, then install the four modeled client dispatchers
+with `crossgrain hooks install`. The installer refuses foreign hooks unless they
+are reviewed and `--replace` is supplied; replaced files are saved for
+`crossgrain hooks uninstall`. Linked-worktree/shared hook paths require the
+separate `--shared` flag. No hooks are installed during normal workspace commands.
+
+Each hook invokes `crossgrain trigger git-hook.<name>`. Crossgrain discovers every
+matching task and task-only workflow, merges their task edges, and executes the
+resulting prerequisite-first graph through its normal planner/executor. Ordered Git
+arguments are exposed as JSON in `CROSSGRAIN_HOOK_ARGUMENTS_JSON`; Git environment
+is retained. Hook stdin is buffered once (up to 1 MiB) and replayed only to tasks
+that explicitly opt in with `hook-stdin = true`. `commit-msg` tasks receive the
+message-file bytes only when opted in. The repository's staged lint task materializes
+index contents and its secret scanner uses `--staged`; arbitrary pre-commit
+subscribers and prerequisites must explicitly declare the `git-index` context or
+dispatch fails closed. Do not use that context for a task that reads working-tree
+content instead of the index.
+
+Lefthook no longer owns the four client hooks; its CI group remains unchanged.
 
 The repository includes an additive `docs-readonly` manual workflow for the
 existing `docs:css-test` and `docs:typecheck` tasks. Try

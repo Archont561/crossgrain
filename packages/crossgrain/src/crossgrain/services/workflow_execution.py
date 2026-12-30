@@ -489,9 +489,18 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
                 )
             self.executables[key] = resolved
 
-    def run(self, command: str, *, cwd: Path, env: dict[str, str]) -> int:
+    def run(
+        self,
+        command: str,
+        *,
+        cwd: Path,
+        env: dict[str, str],
+        stdin: bytes | None = None,
+    ) -> int:
         if not command.startswith(_SHELL_MARKER):
-            return super().run(command, cwd=cwd, env=env)
+            if stdin is None:
+                return super().run(command, cwd=cwd, env=env)
+            return super().run(command, cwd=cwd, env=env, stdin=stdin)
         key = command.removeprefix(_SHELL_MARKER)
         invocation = self.shell_steps.get(key)
         executable = self.executables.get(key)
@@ -507,7 +516,9 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
                 script_file.write(invocation.script)
             assert script_path is not None
             argv = _shell_argv(invocation.shell, executable, str(script_path))
-            return run_argv(argv, cwd=cwd, env=env)
+            if stdin is None:
+                return run_argv(argv, cwd=cwd, env=env)
+            return run_argv(argv, cwd=cwd, env=env, stdin=stdin)
         finally:
             if script_path is not None:
                 script_path.unlink(missing_ok=True)
