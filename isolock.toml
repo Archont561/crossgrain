@@ -14,7 +14,7 @@ platforms = ["linux-64"]
 environment = "default"
 pixi-lock = "pixi.lock"
 pixi-manifest = "pixi.toml"
-omitted-workspace-packages = ["crossgrain"]
+omitted-workspace-packages = ["crossgrain", "crossgrain-tools"]
 
 [profiles.default.platform-tools.linux-64.seeds.isolock]
 version = "0.2.2"
@@ -45,7 +45,7 @@ pixi-manifest = "pixi.toml"
 # records the npm tarballs (sha256 + SRI) for the resolved linux-64 docs closure.
 javascript-lock = ".isolock/npm/docs/bun.lock"
 catalog = "isolock.catalog.json"
-omitted-workspace-packages = ["crossgrain"]
+omitted-workspace-packages = ["crossgrain", "crossgrain-tools"]
 
 [profiles.docs.platform-tools.linux-64.seeds.isolock]
 version = "0.2.2"
@@ -70,7 +70,7 @@ platforms = ["linux-64"]
 environment = "release"
 pixi-lock = "pixi.lock"
 pixi-manifest = "pixi.toml"
-omitted-workspace-packages = ["crossgrain"]
+omitted-workspace-packages = ["crossgrain", "crossgrain-tools"]
 
 [profiles.release.platform-tools.linux-64.seeds.isolock]
 version = "0.2.2"

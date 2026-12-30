@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "default",
   "platform": "linux-64",
-  "configuration-digest": "dd466778ce3f9bb736d11fffb68e738373bb84115bd8c540193128af0ce855cb",
+  "configuration-digest": "c34e72f9397a2e6ba57b1cb6db153f1d2e7784b2b35dcf27a85a61d22066ed84",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -45,7 +45,8 @@
     },
     "cargo-git": [],
     "omitted-workspace-packages": [
-      "crossgrain"
+      "crossgrain",
+      "crossgrain-tools"
     ],
     "platform-tools": {}
   },
@@ -53,11 +54,11 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "1e3ba3427edc030df2a5fce37389af36bd9063ac"
+    "commit": "d3310e25f337a2418db8f06260d781869aeab8ad"
   },
   "inputs": {
-    "pixi.lock": "00f2eb89ab829db94b5c1e9eb3d5c0d815bc7da1db01b034b934e0cd83e2730f",
-    "pixi.toml": "33edbe5ba59366d9bf2c4b39429900ab0236df7fd850ad28a4fae64de84323b6"
+    "pixi.lock": "bb3331d7a59e08dd1e8a743e805ae9e54b1122f4dd88d0ae0c80acee73a79a51",
+    "pixi.toml": "5dbb1327335ae183ccfa848e4de5f724b9a595cf5ae4a1db6d5e378fb2de808c"
   },
   "artifacts": [
     {
@@ -4521,6 +4522,48 @@
     },
     {
       "kind": "wheel",
+      "name": "cssbeautifier",
+      "version": "2.0.3",
+      "platform": "linux-64",
+      "digest": "14650d9c8a47adcb80a7697a866a3921fe0332ef74a92e1039d09086aa0c5001",
+      "filename": "cssbeautifier-2.0.3-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/b5/a5/36ebf05de5ae042cc10923f8d78189364076ed5c3f58f0dfe1e639d3ef10/cssbeautifier-2.0.3-py3-none-any.whl",
+      "metadata": {
+        "requires-python": null
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "djlint",
+      "version": "1.54.9",
+      "platform": "linux-64",
+      "digest": "ff57444dad629cbb2066f85fa63590f464bf3426dedaa26606eb569a3aaad44e",
+      "filename": "djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/5b/19/784302381ab4ae3ad92d3ad36784fd748e1704852abbe8bd1ef83769d7b7/djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "requires-python": ">=3.11"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "editorconfig",
+      "version": "0.17.1",
+      "platform": "linux-64",
+      "digest": "1eda9c2c0db8c16dbd50111b710572a5e6de934e39772de1959d41f64fc17c82",
+      "filename": "editorconfig-0.17.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/96/fd/a40c621ff207f3ce8e484aa0fc8ba4eb6e3ecf52e15b42ba764b457a9550/editorconfig-0.17.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "fastjsonschema",
       "version": "2.22.3",
       "platform": "linux-64",
@@ -4557,6 +4600,34 @@
       "source": "https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl",
       "metadata": {
         "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "jsbeautifier",
+      "version": "2.0.3",
+      "platform": "linux-64",
+      "digest": "f0190e279a2cdb827556ada63f41c9c63c11f8116ee06e264b24aa50311cbee3",
+      "filename": "jsbeautifier-2.0.3-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/51/0b/607e06204b207c29a86759c763624aabbdd16613844564536847d71ad461/jsbeautifier-2.0.3-py3-none-any.whl",
+      "metadata": {
+        "requires-python": null
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "json5",
+      "version": "0.17.3",
+      "platform": "linux-64",
+      "digest": "2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a",
+      "filename": "json5-0.17.3-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.8.0"
       },
       "integrity": null,
       "destinations": []
@@ -4675,6 +4746,20 @@
     },
     {
       "kind": "wheel",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "platform": "linux-64",
+      "digest": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+      "filename": "pathspec-1.1.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.9"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "py-cpuinfo2",
       "version": "10.1.1",
       "platform": "linux-64",
@@ -4739,6 +4824,20 @@
       "source": "https://files.pythonhosted.org/packages/78/75/919ac85ad3f762e45aa369d2f68d40390e316474b6bb8434aeb6e3c8bf8b/pytest_benchmark-5.3.1-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.10"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "regex",
+      "version": "2026.12.10",
+      "platform": "linux-64",
+      "digest": "a8abbac4b1665dbdf20b8bce25e70aa75f4b2b9d6bb74b38e5a87811b12bb74a",
+      "filename": "regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/3c/65/b73be335bde18643a5f07f5e959c8f5573dfda48f8b247c676b4afc7edd5/regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "requires-python": ">=3.11"
       },
       "integrity": null,
       "destinations": []
