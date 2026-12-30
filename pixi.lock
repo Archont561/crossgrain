@@ -5805,13 +5805,6 @@ packages:
   run_exports: {}
   size: 7573572
   timestamp: 1774118976882
-- pypi: ./packages/crossgrain-github
-  name: crossgrain-github
-  requires_dist:
-  - crossgrain>=0.2,<0.3
-  - narthex[rich,templates]==0.1.0
-  - pyyaml>=6,<7
-  requires_python: '>=3.11'
 - pypi: ./packages/crossgrain
   name: crossgrain
   requires_dist:
@@ -5824,6 +5817,13 @@ packages:
   - filelock>=4.4.2,<5
   - pluggy>=1,<2
   - watchdog>=4,<6 ; extra == 'watch'
+  requires_python: '>=3.11'
+- pypi: ./packages/crossgrain-github
+  name: crossgrain-github
+  requires_dist:
+  - crossgrain>=0.2,<0.3
+  - narthex[rich,templates]==0.1.0
+  - pyyaml>=6,<7
   requires_python: '>=3.11'
 - pypi: ./tools
   name: crossgrain-tools
