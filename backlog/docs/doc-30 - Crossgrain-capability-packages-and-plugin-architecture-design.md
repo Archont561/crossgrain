@@ -150,6 +150,28 @@ configuration errors. The existing planner validates the combined graph and
 the existing executor runs it. Plugins do not get a custom runner, and
 registration/import side effects do not implicitly add tasks.
 
+### Proposed workflow-action extension (TASK-58; design only)
+
+Workflow actions are a proposed extension to TASK-51's plugin API, not part of the GitHub-template pilot and not an implementation authorization. They reuse the existing `crossgrain.plugins` entry-point group, activation table, API-major negotiation, immutable context, and enabled-only loading. Do not add a second plugin loader or a plugin-contributed task graph.
+
+A workflow action is neither a Narthex CLI command nor a Crossgrain task declaration. It is a versioned, typed operation that a workflow author explicitly invokes; a GitHub `uses:` action or arbitrary local script is not a Crossgrain plugin action.
+
+Each enabled plugin may register stable action IDs scoped by its plugin ID. IDs must be deterministic and unique within that plugin. The host rejects duplicate descriptors, missing/broken enabled plugins, API-major mismatch, unsupported platform, invalid schemas, and ambiguous action references before any workflow operation. The workflow reference is a `(plugin_id, action_id)` pair; plans and diagnostics include that identity and the action descriptor version.
+
+The proposed descriptor contract includes:
+
+| Descriptor field | Contract |
+|---|---|
+| Identity/version | Stable action ID, descriptor version, and required Crossgrain plugin API major. Namespaced by plugin ID; no implicit alias or last-registration-wins behavior. |
+| Inputs/outputs | Closed typed schemas using the workflow type vocabulary; required/default semantics are explicit. Outputs are validated against the descriptor and the workflow job's declared outputs before dependents consume them. |
+| Platform | Explicit supported OS/architecture constraints. An incompatible host fails during preflight, before side effects. |
+| Effects | Declared workspace reads/writes and any external-process or network effects. These declarations aid validation, plans, and cache decisions; they are not OS permission enforcement. |
+| Cache policy | Disabled by default. Reuse is permitted only with a versioned, complete deterministic fingerprint contract covering action/distribution version, resolved inputs, relevant context/read data, environment and dependency outputs. Unknown or undeclared effects force opt-out. |
+
+Only a step that explicitly names a registered action becomes a static invocation node. The workflow compiler validates its typed bindings and explicit `needs`/step-order edges and records workflow/job/step provenance. Action code cannot add nodes, hidden dependencies, arbitrary scheduling, or a second executor; it runs through the existing Crossgrain planning/execution lifecycle and returns only declared outputs. Cache identity includes the stable action identity and descriptor version. A plan shows the resolved action identity, compatibility/platform result, effects, cache mode, and provenance without echoing sensitive values.
+
+Plugins remain trusted local code with the caller's OS permissions. `PluginContext`, action contexts, and effect declarations are not a sandbox and do not confer or restrict secrets, GitHub API access, network access, process creation, or filesystem permissions. Crossgrain supplies no implicit secrets facility, hosted runner, remote downloading, or network service. The exact Python registration method names, descriptor JSON Schema, effect vocabulary, and fingerprint API remain implementation-ticket details after TASK-55 disposition.
+
 ### Migration and pilot
 
 1. **Relocate the core and create the inert scaffold (TASK-50):** move the
