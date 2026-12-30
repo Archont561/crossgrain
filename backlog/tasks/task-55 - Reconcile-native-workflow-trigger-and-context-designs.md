@@ -14,6 +14,7 @@ dependencies:
   - TASK-60
   - TASK-61
 references:
+  - backlog/milestones/milestone-4 - Staged-adoption-and-maintainer-review.md
   - backlog/decisions/decision-12 - Stage-workflow-proposal-and-preserve-existing-design-boundaries.md
   - backlog/docs/doc-31 - Workflow-proposal-disposition-and-staged-backlog.md
   - backlog/tasks/task-56 - Design-native-workflow-discovery-schema-and-planning.md
