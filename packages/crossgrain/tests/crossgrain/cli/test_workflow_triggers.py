@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -8,6 +10,19 @@ import tomlkit
 import yaml
 from crossgrain.cli import app
 from narthex_cli import NarthexTestRunner
+
+_HOOK_ENVIRONMENT_NAMES = (
+    "CROSSGRAIN_HOOK_NAME",
+    "CROSSGRAIN_HOOK_CONTEXT",
+    "CROSSGRAIN_HOOK_ARGUMENTS_JSON",
+    "CROSSGRAIN_HOOK_RUNNING",
+)
+
+
+def _clear_hook_environment(monkeypatch):
+    """Model a fresh dispatch while tests themselves may run inside a hook."""
+    for name in _HOOK_ENVIRONMENT_NAMES:
+        monkeypatch.delenv(name, raising=False)
 
 
 def _hook_workflow(demo: Path, *, event: str, context: str, duplicates: int = 1):
@@ -37,6 +52,9 @@ jobs:
 
 
 def test_git_hook_dispatch_is_explicit_and_passes_closed_context(demo, monkeypatch):
+    # Exercise a fresh dispatch, not the outer hook environment if the test suite
+    # itself is running as a hook task.
+    _clear_hook_environment(monkeypatch)
     _hook_workflow(demo, event="git-hook.commit-msg", context="commit-message")
     monkeypatch.chdir(demo)
     captured = {}
@@ -70,6 +88,36 @@ def test_git_hook_dispatch_is_explicit_and_passes_closed_context(demo, monkeypat
     ]
     assert env["CROSSGRAIN_HOOK_RUNNING"] == "commit-msg"
     assert captured["compiled"].workflow.name == "hook-check"
+
+
+def test_nested_git_hook_dispatch_fails_before_execution(demo, monkeypatch):
+    _clear_hook_environment(monkeypatch)
+    _hook_workflow(demo, event="git-hook.commit-msg", context="commit-message")
+    monkeypatch.chdir(demo)
+    monkeypatch.setenv("CROSSGRAIN_HOOK_RUNNING", "pre-push")
+    from crossgrain.cli import workflows as workflow_cli
+
+    calls = []
+    monkeypatch.setattr(
+        workflow_cli,
+        "execute_workflow",
+        lambda *args, **kwargs: calls.append((args, kwargs)) or True,
+    )
+    result = NarthexTestRunner().invoke(
+        app,
+        [
+            "workflow",
+            "dispatch",
+            "hook-check",
+            "--event",
+            "git-hook.commit-msg",
+            "--hook-arg",
+            "message-file",
+        ],
+    )
+    assert result.exit_code != 0
+    assert "nested workflow hook dispatch is not permitted" in result.err
+    assert calls == []
 
 
 def test_workflow_discovery_plan_and_dry_dispatch_do_not_execute(demo, monkeypatch):
@@ -204,6 +252,87 @@ def test_hook_failure_propagates_nonzero_exit(demo, monkeypatch):
     assert result.exit_code == 1
 
 
+@pytest.mark.parametrize(
+    ("event", "context", "hook_args", "payload"),
+    [
+        (
+            "git-hook.commit-msg",
+            "commit-message",
+            [".git/COMMIT_EDITMSG with spaces"],
+            b"feat: caf\xc3\xa9\n\nBody\xc2\xa3\n",
+        ),
+        (
+            "git-hook.pre-push",
+            "working-tree",
+            ["origin", "file:///tmp/remote.git"],
+            b"refs/heads/main " + b"a" * 40 + b" refs/heads/main " + b"b" * 40 + b"\n",
+        ),
+    ],
+)
+def test_hook_dispatch_preserves_protocol_stdin_and_ordered_arguments(
+    demo, monkeypatch, event, context, hook_args, payload
+):
+    """Exercise the real CLI/task subprocess path, including inherited stdin.
+
+    For commit-msg, opening the Git message file as CLI stdin models the
+    existing Lefthook file-to-stdin redirection. For pre-push, input is a Git
+    ref-record stream; the one task consumes it so byte preservation is clear.
+    """
+    # These cases model a fresh parent invocation; nested-dispatch refusal is
+    # covered separately above.
+    _clear_hook_environment(monkeypatch)
+    _hook_workflow(demo, event=event, context=context)
+    manifest_path = demo / "crossgrain.toml"
+    manifest = tomlkit.parse(manifest_path.read_text(encoding="utf-8"))
+    manifest["tasks"]["hook-marker"]["command"] = "python capture_hook.py"
+    manifest_path.write_text(tomlkit.dumps(manifest), encoding="utf-8")
+    (demo / "capture_hook.py").write_text(
+        """import os\nimport pathlib\nimport sys\npathlib.Path('captured-hook-stdin.bin').write_bytes(sys.stdin.buffer.read())\npathlib.Path('captured-hook-arguments.json').write_text(\n    os.environ['CROSSGRAIN_HOOK_ARGUMENTS_JSON'], encoding='utf-8'\n)\n""",
+        encoding="utf-8",
+    )
+
+    argv = [
+        sys.executable,
+        "-m",
+        "crossgrain",
+        "workflow",
+        "dispatch",
+        "hook-check",
+        "--event",
+        event,
+    ]
+    for argument in hook_args:
+        argv.extend(["--hook-arg", argument])
+
+    if event == "git-hook.commit-msg":
+        message_file = demo / ".git/COMMIT_EDITMSG with spaces"
+        message_file.parent.mkdir(parents=True, exist_ok=True)
+        message_file.write_bytes(payload)
+        with message_file.open("rb") as message_stream:
+            result = subprocess.run(
+                argv,
+                cwd=demo,
+                stdin=message_stream,
+                capture_output=True,
+                check=False,
+            )
+    else:
+        result = subprocess.run(
+            argv,
+            cwd=demo,
+            input=payload,
+            capture_output=True,
+            check=False,
+        )
+
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+    assert (demo / "captured-hook-stdin.bin").read_bytes() == payload
+    assert (
+        json.loads((demo / "captured-hook-arguments.json").read_text(encoding="utf-8"))
+        == hook_args
+    )
+
+
 def test_git_hook_trigger_schema_is_closed_and_context_typed():
     from crossgrain.services.workflows import (
         WorkflowValidationError,
@@ -251,16 +380,24 @@ def test_git_hook_trigger_schema_is_closed_and_context_typed():
             validate_workflow_data(data)
 
 
-def test_existing_lefthook_callers_and_order_remain_unchanged():
+def test_native_hooks_replace_lefthook_ownership_but_preserve_ci():
     repo = Path(__file__).resolve().parents[5]
     config = yaml.safe_load((repo / "lefthook.yml").read_text(encoding="utf-8"))
-    assert [job["name"] for job in config["pre-commit"]["jobs"]] == [
-        "lint-staged",
-        "secrets-staged",
-    ]
-    assert [job["name"] for job in config["commit-msg"]["jobs"]] == ["convco"]
-    assert [job["name"] for job in config["pre-push"]["jobs"]] == [
-        "non-slow-tests",
-        "non-slow-repo-policy-tests",
-    ]
+    assert set(config) == {"ci"}
     assert [job["name"] for job in config["ci"]["jobs"]] == ["lint-changed"]
+
+    manifest = tomlkit.parse((repo / "crossgrain.toml").read_text(encoding="utf-8"))
+    assert manifest["tasks"]["lint-staged"]["triggers"] == [
+        {"type": "git-hook", "event": "git-hook.pre-commit", "context": "git-index"}
+    ]
+    assert manifest["tasks"]["secrets-staged"]["triggers"] == [
+        {"type": "git-hook", "event": "git-hook.pre-commit", "context": "git-index"}
+    ]
+    assert manifest["tasks"]["lint-commit-message"]["triggers"] == [
+        {
+            "type": "git-hook",
+            "event": "git-hook.commit-msg",
+            "context": "commit-message",
+        }
+    ]
+    assert manifest["tasks"]["lint-commit-message"]["hook-stdin"] is True

@@ -171,40 +171,10 @@ def test_pixi_tasks_are_rejected(policy_tree, addition):
             "ci-uses-crossgrain",
         ),
         (
-            "lefthook.yml",
-            "pixi run --locked crossgrain run secrets-staged",
-            "echo bypass",
-            "hooks-use-crossgrain",
-        ),
-        (
-            "lefthook.yml",
-            "pixi run --locked crossgrain run lint-changed",
-            "echo bypass",
-            "hooks-use-crossgrain",
-        ),
-        (
-            "lefthook.yml",
-            "pixi run --locked crossgrain run lint-staged",
-            "pixi run lint",
-            "hooks-use-crossgrain",
-        ),
-        (
             ".github/workflows/release.yml",
             "pixi run --locked -e release crossgrain run release-ci-verify",
             "echo bypass",
             "release-uses-crossgrain",
-        ),
-        (
-            "lefthook.yml",
-            "pixi run --locked crossgrain run ':test-fast' --tag non-slow",
-            "pixi run test",
-            "hooks-use-crossgrain",
-        ),
-        (
-            "lefthook.yml",
-            "pixi run --locked crossgrain run repo-policy-test-fast",
-            "echo bypass",
-            "hooks-use-crossgrain",
         ),
     ],
 )
@@ -411,120 +381,19 @@ def test_policy_assets_are_required(policy_tree, path, rule):
     )
 
 
-def test_lefthook_runs_crossgrain_and_propagates_failure(tmp_path, monkeypatch):
-    import os
+def test_lefthook_is_ci_only_after_native_hook_ownership():
+    config = (ROOT / "lefthook.yml").read_text(encoding="utf-8")
+    assert "ci:" in config
+    assert "lint-changed" in config
+    for hook in ("pre-commit:", "prepare-commit-msg:", "commit-msg:", "pre-push:"):
+        assert hook not in config
 
-    if os.name == "nt":
-        pytest.skip("test uses a POSIX fake pixi executable")
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True, timeout=30)
-    shutil.copyfile(ROOT / "lefthook.yml", tmp_path / "lefthook.yml")
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    fake = bin_dir / "pixi"
-    fake.write_text(
-        '#!/bin/sh\nprintf "%s\\n" "$*" >> "$HOOK_LOG"\nexit "${HOOK_EXIT:-0}"\n'
-    )
-    fake.chmod(0o755)
-    monkeypatch.setenv("PATH", str(bin_dir) + os.pathsep + os.environ["PATH"])
-    log = tmp_path / "hook.log"
-    monkeypatch.setenv("HOOK_LOG", str(log))
-    install = subprocess.run(
-        ["lefthook", "install"],
-        check=False,
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert install.returncode == 0, install.stdout + install.stderr
-    subprocess.run(["git", "add", "lefthook.yml"], cwd=tmp_path, check=True, timeout=30)
-    hook = tmp_path / ".git/hooks/pre-commit"
-    ok = subprocess.run(
-        [str(hook)],
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=30,
-        check=False,
-    )
-    assert ok.returncode == 0, ok.stdout + ok.stderr
-    assert set(log.read_text().splitlines()) == {
-        "run --locked crossgrain run lint-staged",
-        "run --locked crossgrain run secrets-staged",
-    }
-    subprocess.run(
-        [
-            "git",
-            "-c",
-            "core.hooksPath=/dev/null",
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@example.invalid",
-            "commit",
-            "-qm",
-            "initial",
-        ],
-        cwd=tmp_path,
-        check=True,
-    )
-    push = tmp_path / ".git/hooks/pre-push"
-    pushed = subprocess.run(
-        [str(push), "origin", "unused"],
-        check=False,
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert pushed.returncode == 0, pushed.stdout + pushed.stderr
-    assert (
-        "run --locked crossgrain run :test-fast --tag non-slow"
-        in log.read_text().splitlines()
-    )
-    assert (
-        "run --locked crossgrain run repo-policy-test-fast"
-        in log.read_text().splitlines()
-    )
-    # A failure in the separate repository-policy command must block the push.
-    fake.write_text(
-        '#!/bin/sh\ncase "$*" in *repo-policy-test-fast*) exit 9;; esac\nexit 0\n'
-    )
-    policy_failed_push = subprocess.run(
-        [str(push), "origin", "unused"],
-        check=False,
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert policy_failed_push.returncode != 0, (
-        policy_failed_push.stdout + policy_failed_push.stderr
-    )
-    fake.write_text(
-        '#!/bin/sh\nprintf "%s\n" "$*" >> "$HOOK_LOG"\nexit "${HOOK_EXIT:-0}"\n'
-    )
-    monkeypatch.setenv("HOOK_EXIT", "9")
-    (tmp_path / "changed.md").write_text("# changed\n")
-    subprocess.run(["git", "add", "changed.md"], cwd=tmp_path, check=True)
-    failed = subprocess.run(
-        [str(hook)],
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=30,
-        check=False,
-    )
-    assert failed.returncode != 0, failed.stdout + failed.stderr
-    failed_push = subprocess.run(
-        [str(push), "origin", "unused"],
-        check=False,
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    assert failed_push.returncode != 0, failed_push.stdout + failed_push.stderr
+    manifest = (ROOT / "crossgrain.toml").read_text(encoding="utf-8")
+    assert "[tasks.lint-staged]" in manifest
+    assert "[tasks.secrets-staged]" in manifest
+    assert "[tasks.lint-commit-message]" in manifest
+    assert 'event = "git-hook.pre-commit"' in manifest
+    assert 'event = "git-hook.commit-msg"' in manifest
 
 
 def test_repository_wide_merge_conflict_detection(policy_tree):
@@ -623,23 +492,15 @@ def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):
     ), result.stdout + result.stderr
 
 
-def test_commit_hook_must_pipe_the_git_managed_message_file(policy_tree):
+def test_native_hook_subscriptions_replace_lefthook_client_ownership(policy_tree):
     path = policy_tree / "lefthook.yml"
-    contents = path.read_text()
-    command = (
-        "pixi run --locked crossgrain run lint-commit-message < "
-        '"$(git rev-parse --git-path COMMIT_EDITMSG)"'
-    )
-    assert command in contents
-    path.write_text(
-        contents.replace(
-            command, "pixi run --locked crossgrain run lint-commit-message"
-        )
-    )
+    path.write_text(path.read_text() + "\npre-push:\n  jobs: []\n")
     result = run_alint(policy_tree)
-    assert result.returncode != 0 and "hooks-use-crossgrain" in result.stdout, (
-        result.stdout + result.stderr
-    )
+    assert result.returncode != 0 and "hooks-use-crossgrain" in result.stdout
+
+    manifest = (policy_tree / "crossgrain.toml").read_text(encoding="utf-8")
+    assert 'event = "git-hook.commit-msg"' in manifest
+    assert "hook-stdin = true" in manifest
 
 
 def test_github_scripts_must_be_in_root_scripts(policy_tree):
@@ -854,13 +715,11 @@ def test_tool_config_files_are_required(policy_tree, filename, rule):
     )
 
 
-@pytest.mark.parametrize("property_name", ["skip", "glob", "args"])
-def test_required_hook_jobs_cannot_be_skipped(policy_tree, property_name):
+@pytest.mark.parametrize(
+    "hook", ["pre-commit", "prepare-commit-msg", "commit-msg", "pre-push"]
+)
+def test_lefthook_cannot_reclaim_native_client_hooks(policy_tree, hook):
     path = policy_tree / "lefthook.yml"
-    text = path.read_text()
-    line = "    - name: lint-staged\n"
-    assert line in text
-    value = "true" if property_name == "skip" else '"*"'
-    path.write_text(text.replace(line, line + f"      {property_name}: {value}\n", 1))
+    path.write_text(path.read_text() + f"\n{hook}:\n  jobs: []\n")
     result = run_alint(policy_tree)
     assert result.returncode != 0 and "hooks-use-crossgrain" in result.stdout

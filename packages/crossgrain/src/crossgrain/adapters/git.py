@@ -7,19 +7,22 @@ from pathlib import Path
 from ..errors import CrossgrainError
 
 
+def git_capture(root: Path, *args: str) -> bytes:
+    """Run one read-only Git command and return stdout bytes."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, check=False
+        )
+    except OSError as exc:
+        raise CrossgrainError(f"git: {exc}") from exc
+    if result.returncode:
+        raise CrossgrainError("git: " + result.stderr.decode(errors="replace").strip())
+    return result.stdout
+
+
 def git_changes(root: Path, base: str) -> list[str]:
     def run(args, cwd=root):
-        try:
-            result = subprocess.run(
-                ["git", "-C", str(cwd), *args], capture_output=True, check=False
-            )
-        except OSError as exc:
-            raise CrossgrainError(f"git: {exc}") from exc
-        if result.returncode:
-            raise CrossgrainError(
-                "git: " + result.stderr.decode(errors="replace").strip()
-            )
-        return result.stdout
+        return git_capture(cwd, *args)
 
     repo = Path(
         run(["rev-parse", "--show-toplevel"]).decode(errors="surrogateescape").strip()

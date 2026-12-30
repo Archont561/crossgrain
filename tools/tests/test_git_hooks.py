@@ -1,4 +1,4 @@
-"""Real Lefthook, Crossgrain, Convco, and Git in disposable repositories."""
+"""Real Crossgrain, Convco, and Git hook dispatch in disposable repositories."""
 
 import os
 import shlex
@@ -9,6 +9,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+import tomlkit
 
 pytestmark = pytest.mark.skipif(
     sys.platform == "win32", reason="POSIX shell hooks require a Unix shell"
@@ -43,17 +44,11 @@ def hook_repo(tmp_path, monkeypatch, init_git_repo):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
     shutil.copytree(ROOT / ".vale", root / ".vale")
+    manifest_path = root / "crossgrain.toml"
+    manifest = tomlkit.parse(manifest_path.read_text(encoding="utf-8"))
+    manifest["plugins"]["enabled"] = []
+    manifest_path.write_text(tomlkit.dumps(manifest), encoding="utf-8")
     init_git_repo(root, autocrlf=False, empty_commit="chore: baseline")
-    # The test already runs inside Pixi; the shim preserves the real Crossgrain/Convco binaries.
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    shim = bin_dir / "pixi"
-    shim.write_text(
-        '#!/bin/sh\n[ "$1" = run ] && shift\n[ "$1" = --locked ] && shift\nexec "$@"\n',
-        newline="\n",
-    )
-    shim.chmod(0o755)
-    monkeypatch.setenv("PATH", str(bin_dir) + os.pathsep + os.environ["PATH"])
     monkeypatch.setenv(
         "PYTHONPATH",
         os.pathsep.join(
@@ -61,7 +56,7 @@ def hook_repo(tmp_path, monkeypatch, init_git_repo):
         ),
     )
     result = subprocess.run(
-        ["lefthook", "install"],
+        [sys.executable, "-m", "crossgrain", "hooks", "install"],
         check=False,
         cwd=root,
         capture_output=True,
@@ -73,24 +68,12 @@ def hook_repo(tmp_path, monkeypatch, init_git_repo):
     return root
 
 
-def test_commit_message_hook_uses_git_message_without_interpolating_argument(
-    hook_repo, tmp_path
+def test_commit_message_hook_uses_message_file_without_interpolating_argument(
+    hook_repo,
 ):
-    git = ["git", "-C", str(hook_repo)]
-    message_path = subprocess.run(
-        [*git, "rev-parse", "--git-path", "COMMIT_EDITMSG"],
-        check=True,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-    ).stdout.strip()
-    message_path = Path(message_path)
-    if not message_path.is_absolute():
-        message_path = hook_repo / message_path
-
-    message_path.write_text("feat: valid subject\n\n# Git comment\n", newline="\n")
-    sentinel = tmp_path / "should-not-exist"
-    argument = tmp_path / f"message $(touch {sentinel}) ' literal.txt"
+    sentinel = hook_repo / "should-not-exist"
+    argument = hook_repo / "message $(touch should-not-exist) ' literal.txt"
+    argument.write_text("feat: valid subject\n\n# Git comment\n", newline="\n")
     hook = hook_repo / ".git/hooks/commit-msg"
     valid = subprocess.run(
         [str(hook), str(argument)],
@@ -104,7 +87,7 @@ def test_commit_message_hook_uses_git_message_without_interpolating_argument(
     assert valid.returncode == 0, valid.stdout + valid.stderr
     assert not sentinel.exists()
 
-    message_path.write_text("a bad commit message\n", newline="\n")
+    argument.write_text("a bad commit message\n", newline="\n")
     invalid = subprocess.run(
         [str(hook), str(argument)],
         check=False,

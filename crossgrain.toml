@@ -169,6 +169,7 @@ cache = false
 # The staged gate reads the Git index, not unstaged working-tree content.
 [tasks.lint-staged]
 command = "python -m tools lint-staged"
+triggers = [{ type = "git-hook", event = "git-hook.pre-commit", context = "git-index" }]
 inputs = ["tools/**/*", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml", "lefthook.yml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "lint"]
@@ -254,6 +255,8 @@ tags = ["release", "ci"]
 # The commit-msg hook feeds Git's message file through standard input.
 [tasks.lint-commit-message]
 command = "convco check --from-stdin --strip"
+triggers = [{ type = "git-hook", event = "git-hook.commit-msg", context = "commit-message" }]
+hook-stdin = true
 inputs = ["crossgrain.toml", "pixi.lock"]
 cache = false
 tags = ["check", "commits"]
@@ -268,6 +271,7 @@ tags = ["check", "links"]
 # Git-dependent secret scans are separate from the Git-independent check task.
 [tasks.secrets-staged]
 command = "gitleaks git --pre-commit --staged --redact --verbose --no-banner"
+triggers = [{ type = "git-hook", event = "git-hook.pre-commit", context = "git-index" }]
 inputs = ["crossgrain.toml", "pixi.lock"]
 cache = false
 tags = ["check", "security"]

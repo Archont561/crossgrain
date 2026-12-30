@@ -7,21 +7,24 @@ created_date: '2026-12-14T00:00:00Z'
 
 ## Status and scope
 
-This is a design investigation, not implemented Crossgrain functionality and not a
-decision to replace Lefthook. It satisfies TASK-21 by specifying how an explicitly
-enabled Crossgrain integration could register and dispatch existing Crossgrain tasks
-as Git hooks, while preserving current Lefthook behavior until a migration is
-explicitly approved and verified.
+This design was the basis for TASK-21 and the earlier TASK-55 review. For TASK-67,
+the user explicitly approved replacing Lefthook ownership for the four modeled
+client hooks: `pre-commit`, `prepare-commit-msg`, `commit-msg`, and `pre-push`.
+That later approval supersedes the earlier no-installer/no-replacement recommendation
+below. Lefthook's hosted `ci` group remains unchanged; this work does not authorize
+other hosted CI changes.
 
 Crossgrain remains a task orchestrator. Hook integration does not install tools,
 activate Pixi, enforce security policy, provide a scripting language, or make Git
 hooks a security boundary. CI remains an independent enforcement point.
 
-**TASK-55 review:** doc-31 proposes dispatching local workflow runs from Git hooks
-through the existing opt-in hook manager. This does not authorize a native hook
-installer or replacement. This document remains authoritative for staged-index
-isolation, explicit install/rollback, and Lefthook parity/removal gates; a pre-commit
-workflow must never consume unstaged working-tree bytes in place of the exact index.
+The implementation exposes `crossgrain trigger <git-hook.event>` and explicit
+`crossgrain hooks status|install|uninstall` commands. Installation handles the four
+modeled events only. Task subscribers use a fixed event context; pre-commit dispatch
+fails closed unless every selected task and prerequisite explicitly declares the
+`git-index` context. Existing staged lint/secret tasks themselves use index-scoped
+operations; the context is a task contract, not a claim that Crossgrain snapshots
+arbitrary task inputs from the index.
 
 ## Current behavior (grounding)
 
@@ -40,8 +43,9 @@ workflow must never consume unstaged working-tree bytes in place of the exact in
   conservatively.
 - `scripts/secrets_staged.py` is not a separate script; the `secrets-staged` task runs
   `gitleaks git --pre-commit --staged --redact --verbose --no-banner`.
-- Crossgrain currently has no hook install/status/uninstall commands and no hook
-  manifest schema.
+- TASK-67 adds task-level Git-hook subscriptions and explicit native hook
+  status/install/uninstall commands. The generic trigger selects event subscribers
+  and uses the normal task planner/executor.
 
 ## Goals
 
@@ -51,17 +55,20 @@ workflow must never consume unstaged working-tree bytes in place of the exact in
 - Preserve staged-index correctness and safe path handling.
 - Preserve Crossgrain task semantics (graph, env guards, skip/failure propagation,
   cache rules) when tasks are dispatched by hooks.
-- Provide a migration path that keeps Lefthook working until parity is verified.
+- Transfer the four modeled client hooks to Crossgrain with explicit install,
+  replacement consent, backup, rollback, and uninstall behavior; keep Lefthook CI
+  independent.
 
 ## Non-goals
 
 - No automatic hook installation.
-- No implicit replacement/removal of Lefthook.
+- No implicit installation or replacement of foreign hooks; `--replace` requires
+  explicit user consent and preserves backups.
 - No tool/bootstrap installation (no Pixi install, no package install) inside hook
   dispatch.
 - No guarantee that hooks catch every issue; no weakening of CI.
 - No generic shell templating or filename interpolation.
-- No implementation in this task.
+- No unrelated hosted CI migration or automatic tool/bootstrap installation.
 
 ## Alternatives considered
 
@@ -86,23 +93,23 @@ workflow must never consume unstaged working-tree bytes in place of the exact in
 - **Cons:** highest implementation/risk cost; Crossgrain must correctly handle Git hook
   path/worktree/manager/Windows portability details that Lefthook already handles.
 
-### Recommendation
+### Historical recommendation and approved decision
 
-Do not replace Lefthook in one step. If pursued, use a staged path:
+The earlier staged recommendation favored leaving Lefthook in charge until parity
+review. TASK-67's user-approved scope supersedes it for the four modeled client hooks:
+Crossgrain now owns those hook files after explicit installation, while foreign hooks
+require `--replace` and are backed up. The Lefthook `ci` group remains in place and
+hosted CI is not migrated. Option B remains out of scope.
 
-1. Keep Lefthook (A) as the default.
-2. Design native lifecycle/dispatch (C) as an opt-in prototype that can run existing
-   staged scripts/tasks without replacing Lefthook.
-3. Only consider migration (removing Lefthook config/policy) after parity evidence,
-   CI migration, and explicit maintainer approval.
+## Manifest shape (historical illustration)
 
-Option B may be useful as a transitional artifact, but it should not become a second
-long-term source of truth.
-
-## Manifest shape (illustrative)
+The original workflow-level `[hooks]` sketch below is not implemented. TASK-67 uses
+per-task `triggers = [{ type = "git-hook", event = ..., context = ... }]` and the
+optional `hook-stdin = true` task field instead. This preserves task selectors and
+lets multiple direct tasks and task-only workflows subscribe to one event.
 
 ```toml
-# Illustrative only: hook config is not implemented.
+# Historical illustrative shape; not the implemented schema.
 
 [hooks]
 enabled = false # explicit opt-in; default false
@@ -134,50 +141,33 @@ Rules:
 
 All commands are explicit. No Crossgrain command installs hooks implicitly.
 
-### `crossgrain hooks plan` (preview)
+### `crossgrain hooks status`
 
-- Reads manifest hook config and resolves target Git hook paths.
-- Prints: hook name, configured tasks/selectors, resolved hook path, current file
-  state (missing / Crossgrain-managed / foreign / unreadable), and intended action.
-- Performs no writes, no task execution, no tool installation.
-- Exit code is non-zero on invalid config or unresolved Git context.
+- Resolves the effective hooks path and reports all four hook file states and whether
+  the path may be shared with other worktrees.
+- Performs no writes or task execution.
 
 ### `crossgrain hooks install`
 
-- Requires an explicit hook scope (default: current worktree hook path only; never
-  global).
-- For each selected hook:
-  - resolve target path;
-  - if file does not exist: write a Crossgrain-managed dispatcher atomically;
-  - if file exists and is Crossgrain-managed: update only when content differs;
-  - if file exists and is not Crossgrain-managed: refuse unless explicit
-    `--adopt`/`--replace` consent is provided.
-- `--adopt` requires an explicit backup path/strategy and records provenance.
-- Supports `--dry-run` (same output as plan, no writes).
-- Writes are atomic (temp file + fsync + rename in same directory). On partial
-  failure, already-written files are rolled back to previous state when possible;
-  failures are reported per hook.
-
-### `crossgrain hooks status`
-
-- Shows configured hooks, resolved paths, installed/not-installed state, ownership
-  (Crossgrain-managed / foreign / missing / modified), and dispatcher version/hash.
-- Read-only.
-
-### `crossgrain hooks update`
-
-- Re-renders managed dispatchers when Crossgrain version/template changes.
-- Refuses to touch foreign hooks.
-- Equivalent to install for missing managed hooks only when explicitly requested;
-  default behavior updates existing managed hooks.
+- Installs all four modeled dispatchers at Git's effective hooks path; there is no
+  global install mode.
+- Missing files are created atomically. Existing managed files are updated only when
+  owned state and content/mode hashes match.
+- Foreign regular files require `--replace`; the original bytes and mode are saved
+  under the effective Git directory before replacing. Unknown, modified-managed,
+  symlinked, non-regular, and unreadable hook files fail closed.
+- A shared/common hook path requires `--shared`.
+- Global `--dry-run` validates and reports the plan without writing. Atomic writes
+  are fsynced and a failed multi-hook install rolls back earlier mutations.
 
 ### `crossgrain hooks uninstall`
 
-- Removes only Crossgrain-managed hook files whose ownership marker matches.
-- Refuses to remove foreign or modified-unknown files.
-- Restores a preserved backup only when that backup was created by Crossgrain for the
-  same hook/path and metadata matches.
-- Supports `--dry-run`.
+- Removes only unchanged Crossgrain-managed dispatchers or restores saved foreign
+  bytes/mode when backup metadata matches.
+- Refuses modified dispatchers and mismatched/corrupt backups. A shared path requires
+  `--shared`; global `--dry-run` is read-only.
+
+There is no separate `hooks plan` or `hooks update` command in this implementation.
 
 ### Consent and ownership markers
 
@@ -187,17 +177,16 @@ Dispatcher files include a clear marker, for example:
 # crossgrain-hook: v1
 # managed-by: crossgrain
 # hook: pre-commit
-# config-hash: <sha256>
 ```
 
 Rules:
 
-- No marker => foreign file; never overwrite.
+- No marker => foreign file; never overwrite without explicit `--replace`.
 - Marker present but malformed/unknown version => refuse with actionable error.
-- Marker present and matching owner => managed.
-- A backup is stored alongside metadata (path, timestamp, original mode, hash) in a
-  Crossgrain-managed state location under `.crossgrain/` (not in the Git hooks directory) when
-  replacement is explicitly consented.
+- Marker present and matching owner => managed only when stored content/mode hashes
+  match the installed file.
+- A backup is stored with path, original mode, and hash metadata under the effective
+  Git directory's `crossgrain-hooks/` state location.
 
 ## Git paths, worktrees, and platform dispatch (AC #2)
 
@@ -399,45 +388,43 @@ The staged change model must provide normalized records (aligned with TASK-18):
 - The dispatcher may print a hint to run the documented install command, but exits
   non-zero.
 
-## CI migration and Lefthook coexistence (AC #6)
+## CI independence and Lefthook coexistence
 
 ### Existing checks to preserve
 
-| Current hook/group | Current command/task | Must preserve |
+| Hook/group | Native task/event | Must preserve |
 | --- | --- | --- |
-| pre-commit `lint-staged` | `pixi run --locked crossgrain run lint-staged` | staged-index snapshot lint; no unstaged leakage; safe path handling |
-| pre-commit `secrets-staged` | `pixi run --locked crossgrain run secrets-staged` (`gitleaks` staged, redacted) | staged secret scan with redaction |
-| commit-msg `convco` | `scripts/commit-msg/convco.sh` via `sh` | commit-message trailer/check behavior as currently configured |
-| pre-push `non-slow-tests` | `pixi run --locked crossgrain run ':test-fast' --tag non-slow` | non-slow fast tests gate |
-| pre-push `non-slow-repo-policy-tests` | `pixi run --locked crossgrain run repo-policy-test-fast` | non-slow repo-policy tests gate |
+| pre-commit staged lint | `lint-staged` on `git-hook.pre-commit` (`git-index`) | staged-index snapshot lint; no unstaged leakage; safe path handling |
+| pre-commit secret scan | `secrets-staged` on `git-hook.pre-commit` (`git-index`) | staged secret scan with redaction and `--staged` |
+| commit-msg | `lint-commit-message` on `git-hook.commit-msg` (`commit-message`, stdin opted in) | existing commit-message validation behavior |
+| pre-push checks | `.crossgrain/workflows/pre-push.yaml` on `git-hook.pre-push` | non-slow fast tests and non-slow repo-policy tests |
 | CI `lint-changed` group | `pixi run --locked crossgrain run lint-changed` (Lefthook `ci` group) | changed-file lint, conservative full fallback, docs-only classification output |
 
-### Migration plan
+### TASK-67 implementation status
 
-1. **Design only (this task):** no behavior change.
-2. **Prototype:** add `crossgrain hooks plan/status` read-only commands and manifest
-   schema; no installer.
-3. **Opt-in installer:** implement install/update/uninstall with ownership markers,
-   backup/rollback, and worktree-safe path resolution. Lefthook remains installed and
-   authoritative.
-4. **Parity run:** in disposable repos and CI, run native dispatcher and Lefthook path
-   side by side for the same hook scenarios; compare exit codes and key diagnostics.
-5. **CI migration:** move CI `lefthook run ci --no-auto-install` to an equivalent
-   Crossgrain command only after parity is proven. Preserve:
-   - changed-file lint behavior,
-   - conservative full-check fallback when change range is unavailable,
-   - docs-only classification/output contract.
-6. **Hook migration:** only after explicit maintainer approval, replace Lefthook hook
-   installation instructions with Crossgrain hook commands. Keep Lefthook config in
-   repo until removal is separately approved.
-7. **Removal (separate decision):** remove Lefthook config/dependency only after
-   rollback instructions and platform verification are documented.
+- Native lifecycle is explicit: `crossgrain hooks status`, `hooks install`, and
+  `hooks uninstall`; `--dry-run` is honored for install/uninstall.
+- Installation resolves Git's effective hooks path, refuses modified/unknown or
+  non-regular hook files, requires `--replace` to back up foreign regular files, and
+  rolls back partial writes. Shared paths require `--shared`.
+- Generic event dispatch selects task-level and task-only workflow subscriptions,
+  merges workflow edges, and plans through Crossgrain. Shell-step workflows and
+  workflow/job bindings are rejected until they can use the normal workflow compiler
+  safely in event fan-out.
+- Disposable repositories cover actual Git commit and local push hook invocation,
+  protocol forwarding, replacement/restore, worktree/custom-path consent, and
+  injected install failure rollback. These tests do not constitute Windows validation
+  or full behavioral parity for arbitrary external hook managers.
+- Lefthook no longer owns the four client hooks. Its `ci` group and hosted CI remain
+  unchanged. A CI migration is explicitly out of scope.
 
 ### Non-regression rules
 
-- No CI weakening during migration.
-- No removal of Lefthook until native path passes positive/negative/Windows/Unix tests.
-- Keep `pixi.lock`/tooling changes separate from hook-dispatch behavior changes.
+- No CI weakening or hosted CI migration.
+- No implicit hook install or foreign-hook replacement.
+- Preserve exact-index behavior for existing staged checks; do not infer staged safety
+  from working-tree bytes or from an unverified task declaration.
+- Keep unrelated lock/tooling changes separate from hook-dispatch behavior.
 
 ## Test plan (AC #7)
 

@@ -31,7 +31,7 @@ class WorkflowTriggerRequest:
     source: Literal["git-hook"]
     observed_at: datetime
     workspace_identity: str
-    workflow: str
+    workflow: str | None
     event: GitHookEvent
     context: GitHookContext
     arguments: tuple[str, ...] = field(repr=False)
@@ -39,7 +39,7 @@ class WorkflowTriggerRequest:
 
 def make_git_hook_request(
     workspace_root: Path,
-    workflow: str,
+    workflow: str | None,
     event: str,
     arguments: list[str] | tuple[str, ...] = (),
     *,
@@ -84,7 +84,7 @@ def match_git_hook_trigger(
     workflow: WorkflowDefinition, request: WorkflowTriggerRequest
 ) -> GitHookTrigger:
     """Require exactly one compatible declaration on the explicit target."""
-    if workflow.name != request.workflow:
+    if request.workflow is not None and workflow.name != request.workflow:
         raise CrossgrainError(
             f"trigger request targets {request.workflow!r}, not {workflow.name!r}"
         )
@@ -120,7 +120,10 @@ def require_safe_hook_context(request: WorkflowTriggerRequest) -> None:
 
 
 def hook_runtime_environment(
-    request: WorkflowTriggerRequest, *, environ: dict[str, str] | None = None
+    request: WorkflowTriggerRequest,
+    *,
+    environ: dict[str, str] | None = None,
+    stdin_opt_in: bool = False,
 ) -> dict[str, str]:
     """Return additive, redacted-by-default hook metadata for child processes."""
     current = os.environ if environ is None else environ
@@ -134,6 +137,8 @@ def hook_runtime_environment(
         ),
         "CROSSGRAIN_HOOK_RUNNING": request.event.removeprefix("git-hook."),
     }
+    if stdin_opt_in:
+        values["CROSSGRAIN_HOOK_STDIN_POLICY"] = "opt-in"
     collisions = sorted(set(values) & set(current))
     if collisions:
         raise CrossgrainError(
