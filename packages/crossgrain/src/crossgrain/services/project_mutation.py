@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import difflib
 import glob
-import os
 import re
 import stat
 import tempfile
@@ -19,6 +18,7 @@ import tomlkit
 
 from ..errors import CrossgrainError
 from ..models import ProjectManifest
+from .atomic_write import atomic_write_bytes
 from .workspace import Workspace, validate_manifest
 
 
@@ -104,31 +104,13 @@ class MutationPlan:
 
 def _atomic_write(path: Path, text: str, *, must_create: bool = False) -> None:
     mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
-    tmp = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="",
-            dir=path.parent,
-            prefix=".crossgrain-edit-",
-            delete=False,
-        ) as f:
-            tmp = Path(f.name)
-            f.write(text)
-            f.flush()
-            os.fsync(f.fileno())
-        os.chmod(tmp, mode)
-        if must_create:
-            # Atomic no-clobber creation; hardlink requires the same filesystem.
-            os.link(tmp, path)
-            tmp.unlink()
-        else:
-            os.replace(tmp, path)
-        tmp = None
-    finally:
-        if tmp is not None:
-            tmp.unlink(missing_ok=True)
+    atomic_write_bytes(
+        path,
+        text.encode("utf-8"),
+        prefix=".crossgrain-edit-",
+        mode=mode,
+        must_create=must_create,
+    )
 
 
 def _read(path: Path) -> str:

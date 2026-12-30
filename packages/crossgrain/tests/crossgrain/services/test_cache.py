@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 from crossgrain.core import Workspace, fingerprint
-from crossgrain.services.cache import CacheService
+from crossgrain.errors import CrossgrainError
+from crossgrain.services.cache import CacheService, FileLock
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -103,12 +104,33 @@ def test_failed_atomic_cache_replace_preserves_previous_record(
     def interrupted_replace(*_args):
         raise OSError("simulated interrupted record replacement")
 
-    monkeypatch.setattr("crossgrain.services.cache.os.replace", interrupted_replace)
+    monkeypatch.setattr(
+        "crossgrain.services.atomic_write.os.replace", interrupted_replace
+    )
     with pytest.raises(OSError, match="interrupted"):
         cache.store(ticket, task)
 
     assert ticket.path.read_bytes() == prior
     assert list(cache.directory.glob("*.tmp")) == []
+
+
+def test_file_lock_times_out_and_releases_after_exception(tmp_path):
+    lock_path = tmp_path / "task.lock"
+    lock = FileLock(timeout_seconds=0.2)
+
+    with pytest.raises(RuntimeError, match="task failed"), lock.locked(lock_path):
+        raise RuntimeError("task failed")
+
+    with lock.locked(lock_path):
+        pass
+    assert lock_path.exists()
+
+    with (
+        lock.locked(lock_path),
+        pytest.raises(CrossgrainError, match="timed out waiting for task cache lock"),
+        FileLock(timeout_seconds=0.02).locked(lock_path),
+    ):
+        pytest.fail("a second lock owner must time out")
 
 
 def test_cache_disabled_globally_does_not_create_cache_directory(
