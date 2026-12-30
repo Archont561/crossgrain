@@ -15,6 +15,14 @@ example/packages/*/generated/
 .isolock/cas/
 .isolock/profiles/
 .isolock/transport/
+# Local caches, channel indexes, publication outputs, and materialized workspaces.
+.isolock/cache/
+.isolock/channels/
+.isolock/published/
+.isolock/vendor/
+.isolock/workspaces/
+# Isolock's docs node_modules is a generated symlink (not a directory).
+.isolock/npm/**/node_modules
 .isolock/receipts/
 .isolock/derived/
 .isolock/bin/
