@@ -46,5 +46,5 @@ Define how workflow inputs and steps consume file/change contexts and structured
 - Reconciled doc-31 with docs 12–14: explicit source/content semantics, safe typed bindings, empty-list policy, deletion/rename handling, workspace containment, exact index-snapshot requirements, and context-specific cache identity.
 - Kept doc-14 task-local structured conditions normative; workflow v1 adds no job/step expression language, and preserves post-prerequisite/pre-cache evaluation plus skipped/blocked propagation.
 - Added adversarial/regression scenarios for partial staging, dirty checkouts, missing Git objects/index snapshots, unusual paths, empty deltas, context cache separation, and condition timing.
-- Validation: Markdown lint, offline local-link checking, YAML front matter parsing, and `git diff --check` passed.
+- Validation: Vale, Markdown lint, offline local-link checking, YAML front matter parsing, and `git diff --check` passed.
 - Design-only: no existing task behavior or implementation scope changed; maintainer disposition remains gated by TASK-55.
