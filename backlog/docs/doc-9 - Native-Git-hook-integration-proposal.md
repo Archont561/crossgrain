@@ -11,6 +11,8 @@ This document and TASK-21 record an investigation, not an implemented feature or
 
 Crossgrain already plans and executes task graphs, propagates task failures, and runs repository scripts that inspect staged content. Git hook installation, dispatch, and a general staged-file API are not currently built into Crossgrain.
 
+**TASK-55 review:** this remains a proposal, not hook approval. Doc-15 is authoritative for hook lifecycle, exact index content, opt-in installation, Lefthook parity, and removal gates. Doc-31 maps possible hook events into native workflow dispatch without authorizing hook installation or replacing Lefthook.
+
 ## Goal and alternatives
 
 Explore optional registration of existing Crossgrain tasks for Git hooks. The manifest example below is only a design sketch; hook tables and commands are not supported today:

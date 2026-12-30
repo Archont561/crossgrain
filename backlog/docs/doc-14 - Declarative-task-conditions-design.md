@@ -15,7 +15,9 @@ propagate, and what diagnostics they produce.
 Crossgrain remains an orchestrator of ordinary commands and external checkers.
 Conditions are structured configuration evaluated by the runner. There is no
 expression language, no shell snippet, no subprocess evaluator, and no embedded
-script.
+script. TASK-55 rejects the proposal's `simpleeval` direction. This document remains
+normative for task-local condition schema, timing, and skip propagation; doc-31
+specifies only cross-workflow boundaries.
 
 Conditions are distinct from:
 
@@ -150,7 +152,9 @@ Composition is structural and explicit:
 - `all`: optional list of condition objects; true when every child object passes.
   Use for grouping inside `any`.
 - `any`: optional list of condition objects; true when at least one child object
-  passes. An empty `any` list is invalid.
+  passes.
+- `all` and `any` lists must be non-empty when present. Empty groups are invalid;
+  omit them rather than relying on vacuous truth or falsehood.
 - A condition object may contain predicates and/or nested `all`/`any` groups, but
   nesting depth is limited by a small fixed cap (recommended: 3 levels) to prevent
   unreadable configuration; exceeding the cap is a configuration error.

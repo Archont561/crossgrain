@@ -9,6 +9,8 @@ created_date: '2026-12-10T13:10:00Z'
 
 This is a design proposal, not implemented Crossgrain functionality or an approved final syntax. It records the ideas in TASK-17 through TASK-20. Crossgrain remains an orchestrator of ordinary commands and external checkers; this is not a new scripting language, a replacement for alint, or a requirement to use Prefect.
 
+**TASK-55 review:** treat this document's placeholder and condition syntax as historical candidates only. Doc-12 settles the safe argv boundary, doc-13 and doc-31 distinguish incremental/Git contexts, and doc-14 remains normative for structured conditions. The proposal's `simpleeval` direction is rejected; no expression evaluator or dependency is accepted.
+
 Today task inputs are used for watch, caching, and affected selection. `crossgrain affected SELECTOR --base REF --run` selects and runs tasks, but it does not supply changed-file lists to their commands. Commands execute through a shell. Named outputs from direct prerequisites are already provided through environment variables, including structured JSON. Do not confuse those artifacts with file-glob inputs.
 
 ## Distinguish the use cases

@@ -13,6 +13,14 @@ functionality. It refines the "safe commands and placeholders" section of
 Crossgrain remains an orchestrator of ordinary commands and external checkers;
 this is not a scripting language and not a replacement for `alint`.
 
+**TASK-55 review:** doc-31 proposes workflows composed from existing tasks,
+explicit shell steps, typed plugin actions, and static data-only macros. Workflow
+values are never interpolated into shell text or the legacy `command` form;
+shell-step values enter through validated environment mappings, while task argv
+values use whole-argument placeholders. Plugin actions consume their registered
+typed bindings. Doc-31 is the integration authority for context provenance, path
+safety, empty lists, and cache identity; maintainer approval remains pending.
+
 ## Current behavior (grounding)
 
 - `TaskDefinition.command` is a required non-empty string (`models.py`). It is
