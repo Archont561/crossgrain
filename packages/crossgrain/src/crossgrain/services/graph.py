@@ -29,14 +29,17 @@ class GraphService:
     def task_graph(self) -> GraphView:
         nodes = tuple(sorted(self.workspace.tasks))
         return GraphView(
-            nodes, tuple((n, d) for n in nodes for d in self.workspace.tasks[n].deps)
+            nodes,
+            tuple((n, d) for n in nodes for d in self.task_prerequisites(n)),
         )
 
     def project_prerequisites(self, project: str) -> list[str]:
         return list(self.workspace.projects[project].dependencies)
 
     def task_prerequisites(self, task: str) -> list[str]:
-        return list(self.workspace.tasks[task].deps)
+        """Return task and ephemeral workflow ordering prerequisites."""
+        item = self.workspace.tasks[task]
+        return list(dict.fromkeys([*item.deps, *getattr(item, "workflow_deps", [])]))
 
     def project_dependents(self, project: str) -> list[str]:
         return sorted(

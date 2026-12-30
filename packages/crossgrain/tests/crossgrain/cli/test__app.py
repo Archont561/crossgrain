@@ -8,5 +8,6 @@ def test_command_modules_register_on_shared_root_application():
     result = NarthexTestRunner().invoke(root_app, ["--help"])
     assert result.exit_code == 0
     assert all(
-        name in result.stdout for name in ("validate", "project", "check", "run")
+        name in result.stdout
+        for name in ("validate", "project", "check", "run", "workflow")
     )

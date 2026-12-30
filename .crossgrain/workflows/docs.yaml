@@ -1,0 +1,12 @@
+schema_version: 1
+name: docs-readonly
+triggers:
+  - id: manual
+    type: manual
+jobs:
+  css-test:
+    steps:
+      - task: docs:css-test
+  typecheck:
+    steps:
+      - task: docs:typecheck

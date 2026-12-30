@@ -163,6 +163,12 @@ class WorkspaceDocumentationSettings(DocumentationSettings):
     macro_dirs: list[NonEmpty] = Field(default_factory=list)
 
 
+class WorkflowDiscoverySettings(CrossgrainModel):
+    """Additive local workflow discovery roots relative to the workspace."""
+
+    directories: list[NonEmpty] = Field(default_factory=list)
+
+
 class VersionManifest(CrossgrainModel):
     """A manifest file that carries a version to stamp."""
 
@@ -216,6 +222,9 @@ class WorkspaceManifest(CrossgrainModel):
     settings: ManifestSettings = Field(default_factory=ManifestSettings)
     documentation: WorkspaceDocumentationSettings = Field(
         default_factory=WorkspaceDocumentationSettings
+    )
+    workflows: WorkflowDiscoverySettings = Field(
+        default_factory=WorkflowDiscoverySettings
     )
     release: ReleaseConfig = Field(default_factory=ReleaseConfig)
     tasks: dict[NonEmpty, TaskDefinition] = Field(default_factory=dict)

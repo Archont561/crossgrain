@@ -23,8 +23,8 @@ from crossgrain.models import (
 )
 from hypothesis import example, given
 from hypothesis import strategies as st
-from pydantic import ValidationError
 from narthex_cli import NarthexTestRunner
+from pydantic import ValidationError
 
 ROOT = next(
     p
@@ -63,6 +63,14 @@ def test_manifest_models_and_defaults():
     assert manifest.tasks["build"].outputs["plain"] == "generated/plain.txt"
     assert manifest.tasks["build"].inputs is None
     assert WorkspaceManifest.model_json_schema()["properties"]["workspace"]
+    workspace_manifest = WorkspaceManifest.model_validate(
+        {"workspace": {}, "workflows": {"directories": ["automation"]}}
+    )
+    assert workspace_manifest.workflows.directories == ["automation"]
+    with pytest.raises(ValidationError):
+        WorkspaceManifest.model_validate(
+            {"workspace": {}, "workflows": {"directories": "automation"}}
+        )
 
 
 @pytest.mark.parametrize(

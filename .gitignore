@@ -1,6 +1,9 @@
 .pixi/
 .tools/
-.crossgrain/
+.crossgrain/*
+!.crossgrain/workflows/
+.crossgrain/workflows/*
+!.crossgrain/workflows/docs.yaml
 .tox/
 node_modules/
 __pycache__/

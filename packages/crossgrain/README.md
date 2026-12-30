@@ -27,6 +27,31 @@ crossgrain check
 
 Crossgrain coordinates tasks; it does not provision toolchains or environments. Use your existing environment manager (for example Pixi, `uv`, or a virtual environment) to install and run tools.
 
+## Local workflows (experimental)
+
+The public `crossgrain.api` functions `discover_workflows(workspace_root)`,
+`load_workflow(path)`, and `validate_workflow_data(data)` perform static
+validation only. Discovery reads `.crossgrain/workflows/*.yml` and
+`*.yaml`, plus additive paths from `[workflows].directories` in the root
+manifest. It returns workflow definitions in stable path order and rejects
+invalid schemas, graph references, duplicate workflow names, and paths that
+escape the workspace. Discovery and validation never plan or execute tasks or
+shell steps.
+
+Manual dispatch is available through `crossgrain workflow list`,
+`crossgrain workflow plan NAME`, and `crossgrain workflow run NAME`. Repeat
+`--input NAME=VALUE` for workflow inputs (including ordered repeated `paths`
+values). Planning resolves inputs and compiles the same DAG as execution, but
+never starts a task or shell. Shell steps are literal scripts executed only by
+explicit workflow runs using their declared fixed shell profile; workflow input
+values are exposed through environment bindings, never interpolated into shell
+source.
+
+The repository includes an additive `docs-readonly` manual workflow for the
+existing `docs:css-test` and `docs:typecheck` tasks. Try
+`crossgrain workflow plan docs-readonly` before running it. Existing task
+commands and hosted CI remain independently owned and unchanged.
+
 ## Documentation
 
 - [Repository](https://github.com/Archont561/crossgrain)

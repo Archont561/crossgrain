@@ -17,6 +17,7 @@ dependencies = [
   "tomlkit>=0.13,<1",
   "jinja2>=3.1,<4",
   "PyYAML>=6,<7",
+  "jsonschema>=4.23,<5",
   "filelock>=4.4.2,<5",
   "pluggy>=1,<2",
 ]
