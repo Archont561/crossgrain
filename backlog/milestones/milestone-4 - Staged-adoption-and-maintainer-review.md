@@ -1,7 +1,7 @@
 ---
 id: MILESTONE-4
 title: Staged adoption plan and maintainer review
-status: To Do
+status: In Progress
 created_date: '2026-12-13'
 updated_date: '2026-12-13'
 type: milestone
