@@ -399,7 +399,7 @@ rules:
         nodes: "{path}"
         edges:
           derive_target:
-            from: '^packages/crossgrain-github/src/(.*/)?([^/]+)\.py$'
+            from: '^packages/crossgrain-github/src/crossgrain_github/(.*/)?([^/]+)\.py$'
             to: 'packages/crossgrain-github/tests/${1}test_${2}.py'
         require: no_dangling
     level: error
