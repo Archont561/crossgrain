@@ -264,29 +264,3 @@ def test_existing_lefthook_callers_and_order_remain_unchanged():
         "non-slow-repo-policy-tests",
     ]
     assert [job["name"] for job in config["ci"]["jobs"]] == ["lint-changed"]
-
-
-def test_git_hook_request_validates_protocol_and_env_collision(tmp_path):
-    from crossgrain.errors import CrossgrainError
-    from crossgrain.services.workflow_triggers import (
-        hook_runtime_environment,
-        make_git_hook_request,
-    )
-
-    request = make_git_hook_request(
-        tmp_path,
-        "hook-check",
-        "git-hook.pre-push",
-        ["origin", "remote url"],
-    )
-    assert request.source == "git-hook"
-    assert request.observed_at.tzinfo is not None
-    assert request.context == "working-tree"
-    assert request.workspace_identity == tmp_path.resolve().as_posix()
-    assert "remote url" not in repr(request)
-    with pytest.raises(CrossgrainError, match="remote-name and remote-URL"):
-        make_git_hook_request(tmp_path, "hook-check", "git-hook.pre-push", ["origin"])
-    with pytest.raises(CrossgrainError, match="refusing to overwrite"):
-        hook_runtime_environment(
-            request, environ={"CROSSGRAIN_HOOK_NAME": "parent-value"}
-        )

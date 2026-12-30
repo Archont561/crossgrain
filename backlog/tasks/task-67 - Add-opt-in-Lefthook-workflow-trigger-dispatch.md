@@ -49,5 +49,5 @@ Add explicit opt-in workflow trigger dispatch that can be called by the existing
 - Hook arguments are passed as JSON in additive `CROSSGRAIN_HOOK_ARGUMENTS_JSON`; hook name/context and the recursion guard use `CROSSGRAIN_` variables. Existing Git environment is retained; subprocess stdin remains inherited; runtime overrides disable cache reuse. Failures return non-zero through the existing workflow executor path.
 - Pre-commit dispatch always fails closed with a clear diagnostic because this implementation has no verified exact staged-index/partial-staging provider. Existing Lefthook staged checks remain unchanged and are not replaced with worktree reads.
 - Integration tests cover explicit dispatch, hook argument round-trip, trigger/schema validation, ambiguity/mismatch, discovery/plan/dry-run non-execution, inherited stdin adapter behavior, executor environment forwarding, failure status, staged-index refusal, and unchanged Lefthook hook names/order.
-- Validation: Crossgrain tests `364 passed, 3 skipped`; Ruff check/format, rumdl on the updated README, and `git diff --check` passed.
+- Validation: Crossgrain tests `369 passed, 3 skipped`; Ruff check/format, rumdl on the updated README, and `git diff --check` passed.
 - No Lefthook caller/config, hook installer, ownership transfer, `tools/`, hosted CI, or second scheduler was added or changed.
