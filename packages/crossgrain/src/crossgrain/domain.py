@@ -84,6 +84,9 @@ class Task:
     cache: bool
     definition: TaskDefinition
     deps: list[str] = field(default_factory=list)
+    # Invocation-only ordering edges added by compiled local workflows. These
+    # do not alter task prerequisites, output bindings, or cache identity.
+    workflow_deps: list[str] = field(default_factory=list)
 
 
 class WorkspaceView(Protocol):

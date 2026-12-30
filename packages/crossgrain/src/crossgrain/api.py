@@ -11,6 +11,13 @@ from .plugins import (
 from .services.generation import GenerationPlan, plan_file_write
 from .services.project_mutation import MutationPlan
 from .services.template_engine import TemplateRenderer
+from .services.workflows import (
+    WorkflowDefinition,
+    WorkflowValidationError,
+    discover_workflows,
+    load_workflow,
+    validate_workflow_data,
+)
 from .services.yaml_loader import safe_load as safe_load_yaml
 from .task_context import (
     INPUTS_ENV,
@@ -38,7 +45,12 @@ __all__ = [
     "TaskContextError",
     "TaskContextNotAvailable",
     "TemplateRenderer",
+    "WorkflowDefinition",
+    "WorkflowValidationError",
+    "discover_workflows",
     "hookimpl",
+    "load_workflow",
     "plan_file_write",
     "safe_load_yaml",
+    "validate_workflow_data",
 ]

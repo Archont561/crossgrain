@@ -14,6 +14,7 @@ from . import (
     release,
     report,
     tasks,
+    workflows,
     workspace,
 )
 from ._app import app
@@ -52,5 +53,6 @@ __all__ = [
     "release",
     "report",
     "tasks",
+    "workflows",
     "workspace",
 ]

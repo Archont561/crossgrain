@@ -15,3 +15,8 @@ def shell_quote(value: str) -> str:
 
 def run_shell(command: str, cwd: Path, env: dict[str, str]) -> int:
     return subprocess.run(command, cwd=cwd, env=env, shell=True, check=False).returncode
+
+
+def run_argv(argv: list[str], cwd: Path, env: dict[str, str]) -> int:
+    """Run an explicit argument vector without invoking a shell."""
+    return subprocess.run(argv, cwd=cwd, env=env, check=False).returncode

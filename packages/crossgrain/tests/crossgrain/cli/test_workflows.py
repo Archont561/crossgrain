@@ -1,0 +1,182 @@
+from __future__ import annotations
+
+import tomlkit
+from crossgrain.cli import app
+from crossgrain.services.execution import (
+    ExecutionService,
+    RunOptions,
+    TaskCommandInvoker,
+)
+from crossgrain.services.workflow_execution import compile_workflow, execute_workflow
+from crossgrain.services.workflows import discover_workflows
+from crossgrain.services.workspace import WorkspaceService
+from narthex_cli import NarthexTestRunner
+
+_TASK_COMMAND = "python -c \"open('workflow-ran.txt', 'w').write('ran')\""
+_WORKFLOW = """schema_version: 1
+name: sample
+triggers:
+  - id: manual
+    type: manual
+jobs:
+  marker:
+    steps:
+      - task: workflow-marker
+"""
+
+
+def _setup(demo):
+    manifest_path = demo / "crossgrain.toml"
+    manifest = tomlkit.parse(manifest_path.read_text(encoding="utf-8"))
+    manifest["tasks"]["workflow-marker"] = {"command": _TASK_COMMAND}
+    manifest_path.write_text(tomlkit.dumps(manifest), encoding="utf-8")
+    workflow_path = demo / ".crossgrain/workflows/sample.yaml"
+    workflow_path.parent.mkdir(parents=True, exist_ok=True)
+    workflow_path.write_text(_WORKFLOW, encoding="utf-8")
+    return demo / "workflow-ran.txt"
+
+
+def test_workflow_cli_list_plan_and_dry_run_are_manual_and_side_effect_free(
+    demo, monkeypatch
+):
+    marker = _setup(demo)
+    monkeypatch.chdir(demo)
+    runner = NarthexTestRunner()
+
+    listed = runner.invoke(app, ["workflow", "list"])
+    assert listed.exit_code == 0, listed.err
+    assert "sample" in listed.stdout
+    assert not marker.exists()
+
+    planned = runner.invoke(app, ["workflow", "plan", "sample"])
+    assert planned.exit_code == 0, planned.err
+    assert "workflow-marker" in planned.stdout
+    assert not marker.exists()
+
+    dry = runner.invoke(app, ["--dry-run", "workflow", "run", "sample"])
+    assert dry.exit_code == 0, dry.err
+    assert "workflow-marker" in dry.stdout
+    assert dry.stdout == planned.stdout
+    assert not marker.exists()
+
+
+def test_workflow_cli_run_requires_name_and_executes_only_explicitly(demo, monkeypatch):
+    marker = _setup(demo)
+    monkeypatch.chdir(demo)
+    runner = NarthexTestRunner()
+
+    missing = runner.invoke(app, ["workflow", "run"])
+    assert missing.exit_code != 0
+    assert not marker.exists()
+
+    executed = runner.invoke(app, ["workflow", "run", "sample", "--cache=false"])
+    assert executed.exit_code == 0, executed.err
+    assert marker.read_text(encoding="utf-8") == "ran"
+
+
+def test_workflow_cli_accepts_repeated_input_values_and_rejects_escape(
+    demo, monkeypatch
+):
+    workflow_path = demo / ".crossgrain/workflows/typed.yaml"
+    workflow_path.parent.mkdir(parents=True, exist_ok=True)
+    workflow_path.write_text(
+        """schema_version: 1
+name: typed
+inputs:
+  targets:
+    type: paths
+jobs:
+  consume:
+    inputs:
+      files:
+        type: paths
+        from: {workflow: targets}
+    steps:
+      - id: inspect
+        shell: sh
+        env:
+          TARGETS: {job_input: files}
+        run: test -n \\"$TARGETS\\"
+""",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(demo)
+    runner = NarthexTestRunner()
+
+    planned = runner.invoke(
+        app,
+        [
+            "workflow",
+            "plan",
+            "typed",
+            "--input",
+            "targets=first=piece",
+            "--input",
+            "targets=second",
+        ],
+    )
+    assert planned.exit_code == 0, planned.err
+    assert "TARGETS" in planned.stdout
+    assert "first=piece" not in planned.stdout
+    assert str(demo / "second") not in planned.stdout
+
+    escaped = runner.invoke(
+        app, ["workflow", "plan", "typed", "--input", "targets=../outside"]
+    )
+    assert escaped.exit_code != 0
+    assert "inside the workspace" in escaped.err
+
+
+def test_docs_readonly_pilot_plan_matches_existing_direct_task_selection(repo):
+    runner = NarthexTestRunner()
+    workflow_plan = runner.invoke(app, ["workflow", "plan", "docs-readonly"])
+    assert workflow_plan.exit_code == 0, workflow_plan.err
+    assert "docs:css-test" in workflow_plan.stdout
+    assert "docs:typecheck" in workflow_plan.stdout
+
+    css_plan = runner.invoke(app, ["plan", "docs:css-test"])
+    typecheck_plan = runner.invoke(app, ["plan", "docs:typecheck"])
+    assert css_plan.exit_code == 0, css_plan.err
+    assert typecheck_plan.exit_code == 0, typecheck_plan.err
+    assert "docs:css-test [selected]" in css_plan.stdout
+    assert "docs:typecheck [selected]" in typecheck_plan.stdout
+
+
+def test_docs_pilot_execution_status_and_output_match_direct_task_runs(
+    repo, monkeypatch
+):
+    workspace = WorkspaceService().load(repo)
+    workflow = discover_workflows(repo)["docs-readonly"]
+    compiled = compile_workflow(workflow, workspace)
+    options = RunOptions(cache_enabled=False)
+    actual_commands = []
+
+    def command_for(_self, task):
+        return task.command
+
+    def run_command(_self, command, *, cwd, env):
+        actual_commands.append((command, cwd))
+        return 0
+
+    monkeypatch.setenv("PIXI_EXE", "/test/pixi")
+    monkeypatch.setattr(TaskCommandInvoker, "command_for", command_for)
+    monkeypatch.setattr(TaskCommandInvoker, "run", run_command)
+
+    workflow_output = []
+    workflow_ok = execute_workflow(compiled, options, emit=workflow_output.append)
+    workflow_commands = list(actual_commands)
+    actual_commands.clear()
+
+    direct_output = []
+    direct_ok = True
+    service = ExecutionService(workspace)
+    for key in ("docs:css-test", "docs:typecheck"):
+        direct_ok = service.run([key], options, emit=direct_output.append) and direct_ok
+
+    assert workflow_ok is direct_ok is True
+    assert workflow_output == direct_output
+    assert workflow_commands == actual_commands
+    assert [line.split()[1] for line in workflow_output if line.startswith("done")] == [
+        "docs:css-test",
+        "docs:typecheck",
+    ]
