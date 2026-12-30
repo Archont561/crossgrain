@@ -1,6 +1,7 @@
 Crossgrain
 Narthex
 Pixi
+Pluggy
 Lefthook
 Fumadocs
 Turbopack
