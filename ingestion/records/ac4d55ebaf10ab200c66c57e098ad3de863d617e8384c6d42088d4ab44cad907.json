@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "isolock-catalog-json",
+  "version": "e96f89e55d4e",
+  "sha256": "e96f89e55d4e6e1f15b9f6b4933b828e371f0c893ec1694b6f680e829959df0a",
+  "filename": "isolock.catalog.json",
+  "source": "file://isolock.catalog.json",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

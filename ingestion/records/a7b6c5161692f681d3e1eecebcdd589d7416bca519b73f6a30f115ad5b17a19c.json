@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "isolock-npm-docs-bun-lock",
+  "version": "0b24b04c74f9",
+  "sha256": "0b24b04c74f92c7bda897fa6c87a4dc25b090e97450855db5849cdd83627b012",
+  "filename": "bun.lock",
+  "source": "file://.isolock/npm/docs/bun.lock",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}

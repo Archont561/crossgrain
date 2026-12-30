@@ -1,0 +1,14 @@
+{
+  "registry": "generic",
+  "name": "isolock-npm-docs-package-json",
+  "version": "319b166ee858",
+  "sha256": "319b166ee8585861ba321bbab5b126b1371643ced27351a16c766a30c31fc3b5",
+  "filename": "package.json",
+  "source": "file://.isolock/npm/docs/package.json",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
