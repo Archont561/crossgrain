@@ -149,6 +149,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/linux-64/isolock-0.2.2-hb0f4dca_0.conda
       - conda: https://prefix.dev/github-releases/linux-64/gitleaks-8.30.1-hb0f4dca_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
@@ -307,6 +308,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/osx-arm64/isolock-0.2.2-h60d57d3_0.conda
       - conda: https://prefix.dev/github-releases/osx-arm64/gitleaks-8.30.1-h60d57d3_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/20/d7/4a2878f128df729db3ca04e71bfce26405cc2e0c9ebe19c592feeb4c61b9/mcp-2.3.0-py3-none-any.whl
@@ -467,6 +469,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/win-64/isolock-0.2.2-h9490d1a_0.conda
       - conda: https://prefix.dev/github-releases/win-64/gitleaks-8.30.1-h9490d1a_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/11/d8/7923ad6d7644bdee84b922d0bbc2bfa556ba90811cbfda93f2dd22d499c4/rumdl-0.4.1-py3-none-win_amd64.whl
@@ -650,6 +653,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/linux-64/isolock-0.2.2-hb0f4dca_0.conda
       - conda: https://prefix.dev/github-releases/linux-64/gitleaks-8.30.1-hb0f4dca_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
@@ -820,6 +824,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/osx-arm64/isolock-0.2.2-h60d57d3_0.conda
       - conda: https://prefix.dev/github-releases/osx-arm64/gitleaks-8.30.1-h60d57d3_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/20/d7/4a2878f128df729db3ca04e71bfce26405cc2e0c9ebe19c592feeb4c61b9/mcp-2.3.0-py3-none-any.whl
@@ -990,6 +995,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/win-64/isolock-0.2.2-h9490d1a_0.conda
       - conda: https://prefix.dev/github-releases/win-64/gitleaks-8.30.1-h9490d1a_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/11/d8/7923ad6d7644bdee84b922d0bbc2bfa556ba90811cbfda93f2dd22d499c4/rumdl-0.4.1-py3-none-win_amd64.whl
@@ -1361,6 +1367,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/linux-64/isolock-0.2.2-hb0f4dca_0.conda
       - conda: https://prefix.dev/github-releases/linux-64/gitleaks-8.30.1-hb0f4dca_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/0c/ee/04946a4068c55753204fa4f29678acf50317e349e88ff5768c48fa808708/hadolint_py-2.16.1.0-py3-none-manylinux_2_17_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
@@ -1534,6 +1541,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/osx-arm64/isolock-0.2.2-h60d57d3_0.conda
       - conda: https://prefix.dev/github-releases/osx-arm64/gitleaks-8.30.1-h60d57d3_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/20/d7/4a2878f128df729db3ca04e71bfce26405cc2e0c9ebe19c592feeb4c61b9/mcp-2.3.0-py3-none-any.whl
@@ -1709,6 +1717,7 @@ environments:
       - conda: https://prefix.dev/archont561/archont561/win-64/isolock-0.2.2-h9490d1a_0.conda
       - conda: https://prefix.dev/github-releases/win-64/gitleaks-8.30.1-h9490d1a_0.conda
       - pypi: ./packages/crossgrain
+      - pypi: ./packages/crossgrain-github
       - pypi: ./tools
       - pypi: https://files.pythonhosted.org/packages/10/ab/702aabfdaecf1fd1c6aaabd33b18cb87c7dc1612d169e10666b24ed36901/rude_clean_code-0.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/11/d8/7923ad6d7644bdee84b922d0bbc2bfa556ba90811cbfda93f2dd22d499c4/rumdl-0.4.1-py3-none-win_amd64.whl
@@ -5796,6 +5805,13 @@ packages:
   run_exports: {}
   size: 7573572
   timestamp: 1774118976882
+- pypi: ./packages/crossgrain-github
+  name: crossgrain-github
+  requires_dist:
+  - crossgrain>=0.2,<0.3
+  - narthex[rich,templates]==0.1.0
+  - pyyaml>=6,<7
+  requires_python: '>=3.11'
 - pypi: ./packages/crossgrain
   name: crossgrain
   requires_dist:
@@ -5806,6 +5822,7 @@ packages:
   - jinja2>=3.1,<4
   - pyyaml>=6,<7
   - filelock>=4.4.2,<5
+  - pluggy>=1,<2
   - watchdog>=4,<6 ; extra == 'watch'
   requires_python: '>=3.11'
 - pypi: ./tools

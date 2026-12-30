@@ -5,11 +5,16 @@ build-backend = "hatchling.build"
 [project]
 name = "crossgrain-github"
 version = "0.1.0"
-description = "Optional GitHub contribution capabilities for Crossgrain (scaffold)"
+description = "Optional GitHub contribution capabilities for Crossgrain"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
+dependencies = [
+  "crossgrain>=0.2,<0.3",
+  "narthex[rich,templates]==0.1.0",
+  "PyYAML>=6,<7",
+]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
@@ -20,8 +25,12 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 
+[project.entry-points."crossgrain.plugins"]
+github = "crossgrain_github.plugin"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/crossgrain_github"]
+include = ["src/crossgrain_github/**/*.py", "src/crossgrain_github/**/*.j2"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

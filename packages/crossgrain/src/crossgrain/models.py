@@ -7,6 +7,7 @@ record runs, or implement release management.
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from enum import Enum
 from typing import Annotated, Literal
@@ -30,6 +31,27 @@ class CrossgrainModel(BaseModel):
     """Common strict model: spelling mistakes are errors, not silently ignored."""
 
     model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class PluginActivation(BaseModel):
+    """Enabled plugin IDs plus raw, lazily interpreted per-plugin TOML tables."""
+
+    __pydantic_extra__: dict[str, JsonValue] = Field(init=False)
+    model_config = ConfigDict(extra="allow", strict=True)
+
+    enabled: list[NonEmpty] = Field(default_factory=list)
+
+    @field_validator("enabled")
+    @classmethod
+    def unique_plugin_ids(cls, value: list[str]) -> list[str]:
+        invalid = [
+            item for item in value if not re.fullmatch(r"[a-z][a-z0-9_-]*", item)
+        ]
+        if invalid:
+            raise ValueError(f"invalid plugin ID(s): {', '.join(invalid)}")
+        if len(set(value)) != len(value):
+            raise ValueError("plugins.enabled must not contain duplicate IDs")
+        return value
 
 
 class WorkspaceMetadata(CrossgrainModel):
@@ -190,6 +212,7 @@ class ReleaseConfig(CrossgrainModel):
 
 class WorkspaceManifest(CrossgrainModel):
     workspace: WorkspaceMetadata
+    plugins: PluginActivation = Field(default_factory=PluginActivation)
     settings: ManifestSettings = Field(default_factory=ManifestSettings)
     documentation: WorkspaceDocumentationSettings = Field(
         default_factory=WorkspaceDocumentationSettings

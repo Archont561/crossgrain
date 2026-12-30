@@ -1,9 +1,20 @@
 # Crossgrain GitHub capability
 
-This package is the monorepo scaffold for the optional GitHub contribution-template capability described in [doc-30](../../backlog/docs/doc-30%20-%20Crossgrain-capability-packages-and-plugin-architecture-design.md).
+This optional plugin provides allowlisted GitHub contribution-template generation. It is discovered through the `crossgrain.plugins` Pluggy entry-point group and is imported only when a workspace enables it:
 
-The scaffold is intentionally not registered as a Crossgrain plugin yet. GitHub-template behavior remains in the core package until the public plugin context, compatibility contract, and migration tests are implemented. Keep this package independent: it must not import private Crossgrain CLI or service modules.
+```toml
+[plugins]
+enabled = ["github"]
 
-## Development
+[plugins.github]
+# Optional plugin-owned settings.
+```
 
-Run `crossgrain-github:test` and `crossgrain-github:check-boundaries` from the repository workspace. The Python package is buildable on its own with its `pyproject.toml`.
+Commands are available under `crossgrain github`:
+
+```console
+crossgrain github templates --all --dry-run
+crossgrain github template pull-request
+```
+
+The previous `crossgrain generate github-templates` and `crossgrain generate github-template` paths remain as compatibility aliases while the plugin is enabled. Generation stays explicit, destination-allowlisted, previewable, and non-destructive unless `--force` is passed. The plugin is local code running with the caller's OS permissions; Pluggy is an extension mechanism, not a sandbox.

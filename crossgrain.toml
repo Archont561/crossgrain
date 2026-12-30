@@ -4,6 +4,9 @@ name = "crossgrain-workspace"
 description = "Crossgrain task-runner prototype"
 projects = ["packages/*", "docs"]
 
+[plugins]
+enabled = ["github"]
+
 [documentation]
 workspace_readme_template = "templates/workspace-readme.md.j2"
 macro_dirs = ["templates/macros"]

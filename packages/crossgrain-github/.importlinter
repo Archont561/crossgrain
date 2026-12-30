@@ -3,9 +3,13 @@ root_package = crossgrain_github
 include_external_packages = True
 
 [importlinter:contract:1]
-name = Capability avoids private Crossgrain application layers
+name = Capability depends on Crossgrain through the public API
 type = forbidden
 source_modules =
     crossgrain_github
 forbidden_modules =
     crossgrain
+allowed_imports =
+    crossgrain_github.plugin -> crossgrain
+    crossgrain_github.service -> crossgrain
+allow_indirect_imports = True

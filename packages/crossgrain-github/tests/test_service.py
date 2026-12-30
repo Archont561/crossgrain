@@ -1,23 +1,27 @@
 from pathlib import Path
+from types import MappingProxyType
 
 import pytest
-from crossgrain.cli import app
-from crossgrain.errors import CrossgrainError
-from crossgrain.services.github_templates import (
+from crossgrain.api import CrossgrainError, PluginContext, PluginWorkspaceSnapshot
+from crossgrain_github.plugin import crossgrain_cli_commands
+from crossgrain_github.service import (
     GITHUB_TEMPLATES,
     GitHubTemplatesService,
 )
-from crossgrain.services.workspace import WorkspaceService
+from narthex import App, AppContext, CommandGroup
 from narthex_cli import NarthexTestRunner
 
 
-def run(*args):
+def run(repo, *args):
+    context = PluginContext("github", load(repo), MappingProxyType({}))
+    contributions = crossgrain_cli_commands(context)
+    app = App("crossgrain", ctx=AppContext)
+    generate = CommandGroup("generate")
+    app.include(generate)
+    for contribution in contributions:
+        target = generate if contribution.parent == ("generate",) else app
+        target.include(contribution.group)
     return NarthexTestRunner().invoke(app, list(args))
-
-
-@pytest.fixture
-def repo(harbor_workspace_factory):
-    return harbor_workspace_factory()
 
 
 def contents(root):
@@ -29,12 +33,27 @@ def contents(root):
 
 
 def load(repo):
-    return WorkspaceService().load(repo)
+    return PluginWorkspaceSnapshot(
+        root=repo,
+        metadata=MappingProxyType(
+            {
+                "name": "Harbor",
+                "description": None,
+                "version": None,
+                "metadata": MappingProxyType({"team": "Mariners"}),
+                "projects": (),
+                "project_excludes": (),
+            }
+        ),
+        projects=(),
+        tasks=(),
+        macro_dirs=(),
+    )
 
 
 def test_builtin_all_dry_run_and_apply(repo):
     before = contents(repo)
-    result = run("generate", "github-templates", "--all", "--dry-run")
+    result = run(repo, "generate", "github-templates", "--all", "--dry-run")
     assert result.exit_code == 0, result.output
     assert (
         "bug-report template: builtin -> .github/ISSUE_TEMPLATE/bug-report.yml"
@@ -51,7 +70,7 @@ def test_builtin_all_dry_run_and_apply(repo):
     assert "+name: Bug report" in result.stdout
     assert contents(repo) == before
 
-    result = run("generate", "github-templates", "--all")
+    result = run(repo, "generate", "github-templates", "--all")
     assert result.exit_code == 0, result.output
     assert (repo / ".github/ISSUE_TEMPLATE/bug-report.yml").is_file()
     assert (repo / ".github/ISSUE_TEMPLATE/feature-request.yml").is_file()
@@ -67,22 +86,22 @@ def test_builtin_all_dry_run_and_apply(repo):
 
 
 def test_single_template_selection(repo):
-    result = run("generate", "github-templates", "--template", "pull-request")
+    result = run(repo, "generate", "github-templates", "--template", "pull-request")
     assert result.exit_code == 0, result.output
     assert (repo / ".github/pull_request_template.md").is_file()
     assert not (repo / ".github/ISSUE_TEMPLATE/bug-report.yml").exists()
 
-    bad = run("generate", "github-templates", "--template", "nope")
+    bad = run(repo, "generate", "github-templates", "--template", "nope")
     assert bad.exit_code == 1
     assert "unknown GitHub template" in bad.output
 
 
 def test_selection_is_explicit(repo):
-    missing = run("generate", "github-templates")
+    missing = run(repo, "generate", "github-templates")
     assert missing.exit_code == 1
     assert "select exactly one" in missing.output
 
-    both = run("generate", "github-templates", "--all", "--template", "config")
+    both = run(repo, "generate", "github-templates", "--all", "--template", "config")
     assert both.exit_code == 1
     assert "select exactly one" in both.output
 
@@ -93,7 +112,9 @@ def test_existing_files_require_force_and_preview(repo):
     target.write_text("blank_issues_enabled: true\ncontact_links: []\n")
     before = contents(repo)
 
-    preview = run("generate", "github-templates", "--template", "config", "--dry-run")
+    preview = run(
+        repo, "generate", "github-templates", "--template", "config", "--dry-run"
+    )
     assert preview.exit_code == 0, preview.output
     assert (
         "Requires --force to write: .github/ISSUE_TEMPLATE/config.yml" in preview.stdout
@@ -102,18 +123,20 @@ def test_existing_files_require_force_and_preview(repo):
     assert "+blank_issues_enabled: false" in preview.stdout
     assert contents(repo) == before
 
-    failed = run("generate", "github-templates", "--template", "config")
+    failed = run(repo, "generate", "github-templates", "--template", "config")
     assert failed.exit_code == 1
     assert "require --force" in failed.output
     assert contents(repo) == before
 
-    applied = run("generate", "github-templates", "--template", "config", "--force")
+    applied = run(
+        repo, "generate", "github-templates", "--template", "config", "--force"
+    )
     assert applied.exit_code == 0, applied.output
     assert "blank_issues_enabled: false" in target.read_text()
 
 
 def test_unchanged_file_not_rewritten(repo, monkeypatch):
-    result = run("generate", "github-templates", "--template", "config")
+    result = run(repo, "generate", "github-templates", "--template", "config")
     assert result.exit_code == 0, result.output
     target = repo / ".github/ISSUE_TEMPLATE/config.yml"
     before = target.read_text()
@@ -126,7 +149,9 @@ def test_unchanged_file_not_rewritten(repo, monkeypatch):
         return real(self, *args, **kwargs)
 
     monkeypatch.setattr(Path, "write_text", spy)
-    result = run("generate", "github-templates", "--template", "config", "--force")
+    result = run(
+        repo, "generate", "github-templates", "--template", "config", "--force"
+    )
     assert result.exit_code == 0, result.output
     assert target.read_text() == before
     assert not any(p == target for p in writes)
@@ -190,7 +215,7 @@ def test_cli_dry_run_fails_on_invalid_rendered_output(repo, monkeypatch):
     monkeypatch.setattr(GitHubTemplatesService, "builtin", staticmethod(broken))
     before = contents(repo)
     result = run(
-        "generate", "github-templates", "--template", "pull-request", "--dry-run"
+        repo, "generate", "github-templates", "--template", "pull-request", "--dry-run"
     )
     assert result.exit_code == 1
     assert "rendered template is empty" in result.output
@@ -205,7 +230,9 @@ def test_symlink_output_is_rejected(repo):
     (github / "config.yml").symlink_to(outside)
     before = outside.read_text()
 
-    result = run("generate", "github-templates", "--template", "config", "--force")
+    result = run(
+        repo, "generate", "github-templates", "--template", "config", "--force"
+    )
     assert result.exit_code == 1
     assert (
         "unsafe output path" in result.output
@@ -245,7 +272,13 @@ def test_destination_must_stay_under_github_allowlist(repo, monkeypatch):
         svc.plan(template="pull-request")
 
 
-def test_print_builtin_template():
-    result = run("generate", "github-template", "pull-request")
+def test_print_builtin_template(repo):
+    result = run(repo, "generate", "github-template", "pull-request")
+    assert result.exit_code == 0, result.output
+    assert "## Summary" in result.stdout
+
+
+def test_namespaced_plugin_command_is_available(repo):
+    result = run(repo, "github", "template", "pull-request")
     assert result.exit_code == 0, result.output
     assert "## Summary" in result.stdout
