@@ -8,10 +8,10 @@ import sys
 
 def test_core_cli_is_available_without_plugin_activation(tmp_path):
     (tmp_path / "crossgrain.toml").write_text(
-        '''[workspace]
+        """[workspace]
 name = "core-only"
 projects = []
-''',
+""",
         encoding="utf-8",
     )
     result = subprocess.run(
@@ -29,7 +29,7 @@ projects = []
 
 def test_enabled_github_plugin_generates_templates_through_cli(tmp_path):
     (tmp_path / "crossgrain.toml").write_text(
-        '''[workspace]
+        """[workspace]
 name = "plugin-e2e"
 projects = []
 
@@ -37,7 +37,7 @@ projects = []
 enabled = ["github"]
 
 [plugins.github]
-''',
+""",
         encoding="utf-8",
     )
 
