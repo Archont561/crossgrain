@@ -66,7 +66,9 @@ def test_disabled_plugin_entry_points_are_not_imported(tmp_path, monkeypatch):
             SimpleNamespace(name="disabled", load=should_not_load),
         ],
     )
-    workspace = workspace_factory(tmp_path)
+    workspace = workspace_factory(
+        tmp_path, plugin_tables='github = "not a table"\n'
+    )
     assert register_enabled_plugins(App("crossgrain"), workspace) == ()
 
 
