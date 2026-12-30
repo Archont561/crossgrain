@@ -31,6 +31,7 @@ class WatchEvent:
     path: str | None = None  # workspace-relative when known
     time: float = 0.0
     source: str = "poll"
+    old_path: str | None = None  # prior workspace-relative name for renames
 
 
 def _normalize_watch_path(root: Path, raw: str | None) -> str | None:
@@ -95,12 +96,30 @@ class WatchdogEventSource:
             return
         raw_path = getattr(event, "dest_path", None) or getattr(event, "src_path", None)
         path = _normalize_watch_path(self.root, raw_path)
-        if path is None:
-            # Outside workspace: ignore.
+        old_path = (
+            _normalize_watch_path(self.root, getattr(event, "src_path", None))
+            if kind == WatchEventKind.RENAMED
+            else None
+        )
+        if old_path is not None and _is_ignored_path(old_path):
+            old_path = None
+        if path is None and kind == WatchEventKind.RENAMED and old_path is not None:
+            # A move out of the workspace is a deletion of its old in-workspace name.
+            path, old_path, kind = old_path, None, WatchEventKind.DELETED
+        if path is None or _is_ignored_path(path):
+            # Outside workspace or excluded internal state: ignore.
             return
-        if _is_ignored_path(path):
-            return
-        self._push(WatchEvent(kind=kind, path=path, time=self._now(), source="native"))
+        if old_path is not None and _is_ignored_path(old_path):
+            old_path = None
+        self._push(
+            WatchEvent(
+                kind=kind,
+                path=path,
+                old_path=old_path,
+                time=self._now(),
+                source="native",
+            )
+        )
 
     def start(self) -> None:
         """Start the native observer."""

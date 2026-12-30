@@ -1,7 +1,7 @@
 ---
 id: TASK-66
 title: Add foreground workflow watch
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
 updated_date: '2026-12-13T00:00:00Z'
@@ -27,12 +27,12 @@ Add explicit foreground `crossgrain workflow watch NAME` by reusing the existing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Define closed structural watch declarations for workflow selection and workspace-relative include/exclude paths; reject arbitrary expressions and implicit Git-state matching.
-- [ ] #2 Reuse existing watcher adapters, debounce/coalesce/reconcile behavior, cancellation, and task execution path; a reconciled burst causes at most one dispatch per workflow/invalidation window.
-- [ ] #3 Preserve renamed old/new paths and deleted paths as records; overflow or lost history causes conservative full invalidation/run or a clear failure, never a silent empty delta.
-- [ ] #4 Retain changes arriving during a run for a later reconciled dispatch; cancellation does not drop pending changes or report success.
-- [ ] #5 Add deterministic tests for burst coalescing, rename/delete, overflow, change-during-run, cancellation, no overlapping runs, and plan/run behavior.
-- [ ] #6 Keep watch explicitly opt-in and foreground; do not alter `crossgrain run --watch`, hooks, `tools/`, hosted CI, or add a trigger daemon.
+- [x] #1 Define closed structural watch declarations for workflow selection and workspace-relative include/exclude paths; reject arbitrary expressions and implicit Git-state matching.
+- [x] #2 Reuse existing watcher adapters, debounce/coalesce/reconcile behavior, cancellation, and task execution path; a reconciled burst causes at most one dispatch per workflow/invalidation window.
+- [x] #3 Preserve renamed old/new paths and deleted paths as records; overflow or lost history causes conservative full invalidation/run or a clear failure, never a silent empty delta.
+- [x] #4 Retain changes arriving during a run for a later reconciled dispatch; cancellation does not drop pending changes or report success.
+- [x] #5 Add deterministic tests for burst coalescing, rename/delete, overflow, change-during-run, cancellation, no overlapping runs, and plan/run behavior.
+- [x] #6 Keep watch explicitly opt-in and foreground; do not alter `crossgrain run --watch`, hooks, `tools/`, hosted CI, or add a trigger daemon.
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -43,4 +43,10 @@ Add explicit foreground `crossgrain workflow watch NAME` by reusing the existing
 
 ## Completion Evidence
 
-_Not started._
+- Added the closed `watch` trigger declaration with workspace-relative POSIX include/exclude glob patterns and rejected unknown fields, expressions, absolute paths, traversal, and Windows drive paths.
+- Added explicit foreground `crossgrain workflow watch NAME`; plan/dry-run share the normal compiled workflow plan, and dispatch executes the recompiled workflow through `execute_workflow` / the existing task executor.
+- Reused `WatchService`, normalized watcher events, coalescing, debounce, polling/native reconciliation, overflow handling, and cancellation. Workflow dispatches are serial; snapshots taken before dispatch preserve changes arriving during execution. Native workflow watch reconciles periodically to catch lost event history.
+- Watch events retain rename old/new paths; polling snapshots and deleted events preserve deleted path records. Overflow forces a conservative full workflow run. Cancellation returns failure, not success.
+- Deterministic coverage exercises burst coalescing, rename/delete records, overflow, changes during execution, polling reconciliation, cancellation, serialized dispatch, structural declaration validation, and plan/run behavior. Existing task-watch tests remain unchanged and pass.
+- Validation: Crossgrain tests `354 passed, 3 skipped`; Ruff check/format, rumdl on the updated package README, and `git diff --check` passed.
+- No daemon, second task scheduler, hooks, root `tools/`, hosted CI, or existing `crossgrain run --watch` behavior was changed.

@@ -78,6 +78,36 @@ def test_coalesce_events_overflow_forces_conservative_rerun():
     assert decision["paths"] == []
 
 
+def test_watchdog_adapter_preserves_both_rename_names(tmp_path):
+    from types import SimpleNamespace
+
+    from crossgrain.adapters.watch_events import WatchdogEventSource, WatchEventKind
+
+    source = WatchdogEventSource(tmp_path)
+    source._handle(
+        SimpleNamespace(
+            event_type="moved",
+            src_path=str(tmp_path / "src/old.py"),
+            dest_path=str(tmp_path / "src/new.py"),
+        )
+    )
+    event = source.drain()[0]
+    assert event.kind == WatchEventKind.RENAMED
+    assert event.path == "src/new.py"
+    assert event.old_path == "src/old.py"
+
+    source._handle(
+        SimpleNamespace(
+            event_type="moved",
+            src_path=str(tmp_path / "src/outgoing.py"),
+            dest_path=str(tmp_path.parent / "outside.py"),
+        )
+    )
+    moved_out = source.drain()[0]
+    assert moved_out.kind == WatchEventKind.DELETED
+    assert moved_out.path == "src/outgoing.py"
+
+
 def test_normalize_watch_path_and_ignore():
     from crossgrain.adapters.watch_events import _is_ignored_path, _normalize_watch_path
 
@@ -371,6 +401,205 @@ def test_watch_backend_unknown_falls_back_to_poll(tmp_path):
 #   backend is optional and falls back to polling with a warning when watchdog
 #   is unavailable. Linux CI exercises the poll path; native watcher behavior
 #   should be validated on macOS/Windows when watchdog is present.
+
+
+def test_workflow_path_watch_coalesces_bursts_and_records_rename_delete(tmp_path):
+    from crossgrain.services.watch import WatchEvent, WatchEventKind, WatchService
+
+    root = tmp_path
+    (root / "src").mkdir()
+    old = root / "src/old.py"
+    deleted = root / "src/deleted.py"
+    new = root / "src/new.py"
+    old.write_text("old")
+    deleted.write_text("gone")
+    events = [
+        WatchEvent(WatchEventKind.RENAMED, "src/new.py", 1.0, "native", "src/old.py"),
+        WatchEvent(WatchEventKind.DELETED, "src/deleted.py", 1.1, "native"),
+        WatchEvent(WatchEventKind.MODIFIED, "src/new.py", 1.2, "native"),
+        WatchEvent(WatchEventKind.MODIFIED, "src/new.py", 1.3, "native"),
+    ]
+    batches = [events]
+    source = _FakeSource(batches)
+    calls = []
+    sleeps = {"count": 0}
+
+    def sleep(_seconds):
+        sleeps["count"] += 1
+        if sleeps["count"] == 1:
+            old.rename(new)
+            deleted.unlink()
+        if sleeps["count"] > 2:
+            raise KeyboardInterrupt
+
+    config = type("C", (), {"watch_interval": 0.01, "watch_backend": "hybrid"})()
+    service = WatchService(
+        load=lambda: None,
+        execute=lambda *a, **k: True,
+        sleep=sleep,
+        emit=lambda _message: None,
+        warn=lambda _message: None,
+        event_source_factory=lambda _root: source,
+        debounce_seconds=0.0,
+        reconcile_interval=1000.0,
+        now=lambda: 0.0,
+    )
+    ok = service.watch_files(
+        type("W", (), {"root": root})(),
+        ["src/**/*.py"],
+        [],
+        config,
+        lambda paths, full: calls.append((paths, full)) or True,
+    )
+    assert ok is False  # cancellation is never reported as success
+    assert len(calls) == 2  # initial dispatch plus one coalesced burst
+    assert calls[1] == (["src/deleted.py", "src/new.py", "src/old.py"], False)
+    assert source.stopped == 1
+
+
+def test_workflow_path_watch_overflow_forces_full_dispatch(tmp_path):
+    from crossgrain.services.watch import WatchEvent, WatchEventKind, WatchService
+
+    (tmp_path / "src").mkdir()
+    source = _FakeSource([[WatchEvent(WatchEventKind.OVERFLOW, None, 1.0, "native")]])
+    sleeps = {"count": 0}
+
+    def sleep(_seconds):
+        sleeps["count"] += 1
+        if sleeps["count"] > 2:
+            raise KeyboardInterrupt
+
+    config = type("C", (), {"watch_interval": 0.01, "watch_backend": "hybrid"})()
+    warnings, calls = [], []
+    service = WatchService(
+        load=lambda: None,
+        execute=lambda *a, **k: True,
+        sleep=sleep,
+        emit=lambda _message: None,
+        warn=warnings.append,
+        event_source_factory=lambda _root: source,
+        debounce_seconds=0.0,
+        reconcile_interval=1000.0,
+        now=lambda: 0.0,
+    )
+    ok = service.watch_files(
+        type("W", (), {"root": tmp_path})(),
+        ["src/*.py"],
+        [],
+        config,
+        lambda paths, full: calls.append((paths, full)) or True,
+    )
+    assert ok is False
+    assert calls == [([], True), ([], True)]
+    assert any("overflow" in warning for warning in warnings)
+
+
+def test_workflow_path_watch_retains_changes_during_serial_run(tmp_path):
+    from crossgrain.services.watch import WatchEvent, WatchEventKind, WatchService
+
+    (tmp_path / "src").mkdir()
+    target = tmp_path / "src/input.txt"
+    target.write_text("before")
+    source = _FakeSource(
+        [
+            [WatchEvent(WatchEventKind.MODIFIED, "src/input.txt", 1.0, "native")],
+            [WatchEvent(WatchEventKind.MODIFIED, "src/input.txt", 2.0, "native")],
+        ]
+    )
+    sleep_count, active, max_active, calls = {"n": 0}, {"v": False}, {"v": 0}, []
+
+    def sleep(_seconds):
+        sleep_count["n"] += 1
+        if sleep_count["n"] > 4:
+            raise KeyboardInterrupt
+
+    def dispatch(paths, full):
+        assert not active["v"]
+        active["v"] = True
+        max_active["v"] = max(max_active["v"], int(active["v"]))
+        calls.append((paths, full))
+        if len(calls) == 1:
+            target.write_text("during initial execution")
+        active["v"] = False
+        return True
+
+    config = type("C", (), {"watch_interval": 0.01, "watch_backend": "hybrid"})()
+    service = WatchService(
+        load=lambda: None,
+        execute=lambda *a, **k: True,
+        sleep=sleep,
+        emit=lambda _message: None,
+        warn=lambda _message: None,
+        event_source_factory=lambda _root: source,
+        debounce_seconds=0.0,
+        reconcile_interval=1000.0,
+        now=lambda: 0.0,
+    )
+    result = service.watch_files(
+        type("W", (), {"root": tmp_path})(), ["src/*.txt"], [], config, dispatch
+    )
+    assert result is False
+    assert len(calls) >= 2
+    assert calls[1][0] == ["src/input.txt"]
+    assert max_active["v"] == 1
+
+
+def test_workflow_path_watch_cancellation_during_dispatch_is_failure(tmp_path):
+    from crossgrain.services.watch import WatchService
+
+    source = _FakeSource([])
+    config = type("C", (), {"watch_interval": 0.01, "watch_backend": "hybrid"})()
+    service = WatchService(
+        load=lambda: None,
+        execute=lambda *a, **k: True,
+        sleep=lambda _seconds: None,
+        emit=lambda _message: None,
+        warn=lambda _message: None,
+        event_source_factory=lambda _root: source,
+    )
+
+    def cancelled(_paths, _full):
+        raise KeyboardInterrupt
+
+    result = service.watch_files(
+        type("W", (), {"root": tmp_path})(), ["src/*.py"], [], config, cancelled
+    )
+    assert result is False
+    assert source.stopped == 1
+
+
+def test_workflow_path_watch_polls_for_during_run_mutations(tmp_path):
+    from crossgrain.services.watch import WatchService
+
+    (tmp_path / "src").mkdir()
+    target = tmp_path / "src/input.txt"
+    target.write_text("v1")
+    config = type("C", (), {"watch_interval": 0.01, "watch_backend": "poll"})()
+    ticks, calls = {"n": 0}, []
+
+    def sleep(_seconds):
+        ticks["n"] += 1
+        if ticks["n"] == 1:
+            target.write_text("v2")
+        if ticks["n"] > 2:
+            raise KeyboardInterrupt
+
+    service = WatchService(
+        load=lambda: None,
+        execute=lambda *a, **k: True,
+        sleep=sleep,
+        emit=lambda _message: None,
+        warn=lambda _message: None,
+    )
+    result = service.watch_files(
+        type("W", (), {"root": tmp_path})(),
+        ["src/*.txt"],
+        [],
+        config,
+        lambda paths, full: calls.append((paths, full)) or True,
+    )
+    assert result is False
+    assert calls[:2] == [([], True), (["src/input.txt"], False)]
 
 
 def test_watch_options_from_settings():

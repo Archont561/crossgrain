@@ -47,6 +47,24 @@ explicit workflow runs using their declared fixed shell profile; workflow input
 values are exposed through environment bindings, never interpolated into shell
 source.
 
+Foreground watching is a separate, opt-in command: `crossgrain workflow watch NAME`.
+The named workflow must declare exactly one closed structural watch
+trigger, for example:
+
+```yaml
+triggers:
+  - id: source-files
+    type: watch
+    include: ["src/**/*.py"]
+    exclude: ["src/generated/**"]
+```
+
+Patterns are workspace-relative POSIX globs; no expressions or implicit Git
+change sets are evaluated. Watch performs an initial workflow run, then
+coalesces matching file changes and runs the workflow serially. Overflow forces
+a conservative full run. `crossgrain run --watch` retains its existing
+task-selector behavior.
+
 The repository includes an additive `docs-readonly` manual workflow for the
 existing `docs:css-test` and `docs:typecheck` tasks. Try
 `crossgrain workflow plan docs-readonly` before running it. The broader
