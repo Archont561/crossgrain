@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "release",
   "platform": "linux-64",
-  "configuration-digest": "fc74153fbda117432e93c016007967eedec49efc9bb3989fad0b564219d94db2",
+  "configuration-digest": "abe5ba1fa9e58fe7f756ea2edadbfb6b438a29e49e4cefe2fe2a8054afbb3101",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -46,6 +46,7 @@
     "cargo-git": [],
     "omitted-workspace-packages": [
       "crossgrain",
+      "crossgrain-github",
       "crossgrain-tools"
     ],
     "platform-tools": {}
@@ -54,11 +55,11 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "fd890772b6a9231a6756cbd9eaf06a39d11c7c01"
+    "commit": "0787cc2436f0fd86a89201dae017f2d654491596"
   },
   "inputs": {
-    "pixi.lock": "bb3331d7a59e08dd1e8a743e805ae9e54b1122f4dd88d0ae0c80acee73a79a51",
-    "pixi.toml": "5dbb1327335ae183ccfa848e4de5f724b9a595cf5ae4a1db6d5e378fb2de808c"
+    "pixi.lock": "ddc222e0b39ffe5c040b8b57214f3a5b1b9a80cf770977b2d65fc3ee070c164d",
+    "pixi.toml": "566c68b712e3d82fb0ba6ce67c2cbadbfb64349850c858c049cf81e9ccf73b83"
   },
   "artifacts": [
     {
@@ -5154,6 +5155,20 @@
     },
     {
       "kind": "wheel",
+      "name": "deptry",
+      "version": "0.25.1",
+      "platform": "linux-64",
+      "digest": "14bfcc28b4326ed8c6abb30691b19077d4ef8613cfba6c37ef5b1f471775bf6f",
+      "filename": "deptry-0.25.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/72/9c/6f6f9125bac74b5d5d2af89536cbdb3fa159b6466aa097b74e7e85e8e030/deptry-0.25.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "metadata": {
+        "requires-python": ">=3.10"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
       "name": "djlint",
       "version": "1.54.9",
       "platform": "linux-64",
@@ -5442,6 +5457,20 @@
       "source": "https://files.pythonhosted.org/packages/3c/65/b73be335bde18643a5f07f5e959c8f5573dfda48f8b247c676b4afc7edd5/regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
       "metadata": {
         "requires-python": ">=3.11"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "requirements-parser",
+      "version": "0.13.1",
+      "platform": "linux-64",
+      "digest": "6e385663eb32589d16e5b22bb6e5251a57908e73803ffff438b53cd6ea2056e0",
+      "filename": "requirements_parser-0.13.1-py3-none-any.whl",
+      "source": "https://files.pythonhosted.org/packages/bb/f9/15b44d5e4401b0013bbcefe3c09d7bfddcce28cc3d41b1d3077bcedf5b1f/requirements_parser-0.13.1-py3-none-any.whl",
+      "metadata": {
+        "requires-python": ">=3.8, <4.0"
       },
       "integrity": null,
       "destinations": []
