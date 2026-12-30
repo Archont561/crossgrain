@@ -1,0 +1,33 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "pypi",
+      "name": "djlint",
+      "version": "1.54.9",
+      "sha256": "ff57444dad629cbb2066f85fa63590f464bf3426dedaa26606eb569a3aaad44e",
+      "filename": "djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/5b/19/784302381ab4ae3ad92d3ad36784fd748e1704852abbe8bd1ef83769d7b7/djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "pypi",
+      "name": "regex",
+      "version": "2026.12.10",
+      "sha256": "a8abbac4b1665dbdf20b8bce25e70aa75f4b2b9d6bb74b38e5a87811b12bb74a",
+      "filename": "regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/3c/65/b73be335bde18643a5f07f5e959c8f5573dfda48f8b247c676b4afc7edd5/regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    }
+  ]
+}

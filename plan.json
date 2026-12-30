@@ -3749,6 +3749,18 @@
       "version": "4.0.1",
       "registry": "Pypi",
       "digest": "6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5"
+    },
+    {
+      "name": "djlint",
+      "version": "1.54.9",
+      "registry": "Pypi",
+      "digest": "ff57444dad629cbb2066f85fa63590f464bf3426dedaa26606eb569a3aaad44e"
+    },
+    {
+      "name": "regex",
+      "version": "2026.12.10",
+      "registry": "Pypi",
+      "digest": "a8abbac4b1665dbdf20b8bce25e70aa75f4b2b9d6bb74b38e5a87811b12bb74a"
     }
   ],
   "artifact_metadata": [
@@ -7498,6 +7510,18 @@
     },
     {
       "filename": "sse_starlette-4.0.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": null
+    },
+    {
+      "filename": "regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
       "subdir": null,
       "registry_metadata": null,
       "requires_python": null

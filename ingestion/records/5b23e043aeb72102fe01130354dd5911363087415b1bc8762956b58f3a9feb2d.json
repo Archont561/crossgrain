@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "djlint",
+  "version": "1.54.9",
+  "sha256": "ff57444dad629cbb2066f85fa63590f464bf3426dedaa26606eb569a3aaad44e",
+  "filename": "djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source": "https://files.pythonhosted.org/packages/5b/19/784302381ab4ae3ad92d3ad36784fd748e1704852abbe8bd1ef83769d7b7/djlint-1.54.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": null
+  }
+}
