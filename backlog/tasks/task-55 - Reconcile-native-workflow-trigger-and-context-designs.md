@@ -1,7 +1,7 @@
 ---
 id: TASK-55
 title: Reconcile native workflow, trigger, and context designs
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
 updated_date: '2026-12-13T00:00:00Z'
@@ -45,20 +45,20 @@ Coordinate the focused design slices for native workflow discovery/planning, con
 - [x] #1 Complete the focused design tasks TASK-56 through TASK-61, each within its stated dependency and safety boundaries.
 - [x] #2 Reconcile their outputs into doc-31 and the authoritative docs for workflow schema/planning, contexts/conditions, plugins/macros, local triggers, and migration; preserve the existing task DAG, hook, selector, cache, plugin, and hosted-workflow boundaries.
 - [x] #3 Record unresolved decisions and test scenarios, including a clear distinction between the TASK-51 plugin foundation and the proposed workflow-action extension.
-- [ ] #4 Obtain explicit maintainer disposition for the proposed v1 scope. Keep this spike open until review; recommend implementation tickets only after approval, and create no implementation tickets as part of this design split.
+- [x] #4 Obtain explicit maintainer disposition for the proposed v1 scope. Keep this spike open until review; recommend implementation tickets only after approval, and create no implementation tickets as part of this design split.
 <!-- AC:END -->
 
 ## Implementation Notes
 
-- Decision-12/doc-31 define the review boundary; the TASK-56–TASK-61 design slices are prerequisites to this integration spike, not acceptance of the entire proposal.
-- This is a proposed expansion beyond Decision-12's current accepted workflow scope and TASK-51's GitHub-template pilot. Maintainer approval remains outstanding; do not create implementation tickets until review is confirmed.
-- TASK-51 owns the base plugin lifecycle and GitHub capability pilot. TASK-58 separately designs the proposed workflow-action extension; TASK-59 separately designs data-only macros. Neither changes TASK-51 by implication.
-- Workflow steps must compile into the existing task DAG/executor. No GitHub-hosted runner, `.github/workflows` execution, webhook server, OIDC/permissions/artifact model, embedded script interpreter, second scheduler, implicit hook install, Lefthook removal, or fleet migration is authorized here. TASK-55 must explicitly accept, reject, or defer doc-31's candidate embedded Lua workflow step via `mlua`; listing it as a proposal does not authorize runtime prototyping, dependency changes, or implementation tickets.
+- Decision-12/doc-31 define the review boundary; TASK-56–TASK-61 are complete prerequisites, and this task records the authorized maintainer disposition without treating it as blanket implementation authorization.
+- The staged expansion beyond Decision-12's original scope has received explicit disposition. Implementation slices still require separate tickets; the approval does not change TASK-51 or waive task-specific safety gates.
+- TASK-51 continues to own the base plugin lifecycle and GitHub capability pilot. TASK-58 workflow actions and TASK-59 data-only macros are approved as a later phase after the core pilot; neither changes TASK-51 by implication.
+- Workflow steps compile into the existing task DAG/executor. No GitHub-hosted runner, `.github/workflows` execution, webhook server, OIDC/permissions/artifact model, Lua runtime, second scheduler, implicit hook install, Lefthook removal, or fleet migration is authorized here. A separate design-only review for Lua via `mlua` was requested; no runtime prototyping or dependency change is approved.
 - TASK-60 keeps manual/watch dispatch distinct from doc-15-gated Git-hook work. TASK-61 is migration design only; deletion of root `tools/` requires separately approved parity evidence.
 
-## Progress Evidence
+## Completion Evidence
 
 - TASK-56 through TASK-61 are complete as design-only slices. Reconciled their workflow core, context/condition, plugin-action, macro, trigger, and staged `tools/` outcomes in doc-31, with doc-30 authoritative for the plugin-action contract and docs 12–15 retained as normative for argv, file contexts, conditions, and Git hooks.
-- Added an explicit maintainer disposition matrix and integrated recommendation: manual/task/shell core first; watch as follow-on; plugin actions/macros as optional extensions; hook mapping only through the existing opt-in manager under doc-15 gates; Lua via `mlua` deferred from v1 unless separately accepted; and no hosted workflow/release replacement.
+- Recorded explicit maintainer disposition: approve the task/shell/manual core; stage watch after manual dispatch; include plugin actions/macros as a later phase after the core pilot; permit only opt-in existing-Lefthook mapping under doc-15 gates; request a separate Lua/`mlua` design-only review; and approve the docs-task then root-`check` adoption sequence while retaining hosted workflow/release owners.
 - Recorded unresolved decision points and adversarial/regression scenarios for validation, DAG compilation, plugin and macro expansion, contexts/cache, watch lifecycle, staged-index preservation, hosted boundaries, and command-by-command migration parity.
-- **Maintainer disposition remains pending.** Acceptance criterion #4 is intentionally unchecked; TASK-55 and MILESTONE-4 must remain open, and no implementation tickets or runtime behavior are authorized by this synthesis.
+- Acceptance criterion #4 is complete. No implementation tickets are created by this design split; implementation planning proceeds only through separate tickets for accepted phases, with doc-15 and parity gates preserved.
