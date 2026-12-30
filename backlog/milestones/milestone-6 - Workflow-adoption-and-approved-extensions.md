@@ -16,7 +16,7 @@ Advance the approved post-core work in bounded, parity-gated slices: exercise br
 
 - [x] [TASK-65](../tasks/task-65%20-%20Add-root-check-workflow-composition-parity-pilot.md)
 - [x] [TASK-66](../tasks/task-66%20-%20Add-foreground-workflow-watch.md)
-- [ ] [TASK-67](../tasks/task-67%20-%20Add-opt-in-Lefthook-workflow-trigger-dispatch.md)
+- [x] [TASK-67](../tasks/task-67%20-%20Add-opt-in-Lefthook-workflow-trigger-dispatch.md)
 - [ ] [TASK-68](../tasks/task-68%20-%20Implement-typed-workflow-plugin-actions.md)
 - [ ] [TASK-69](../tasks/task-69%20-%20Implement-static-data-only-workflow-macros.md)
 - [ ] [TASK-70](../tasks/task-70%20-%20Prepare-tools-migration-parity-review.md)
@@ -37,4 +37,4 @@ TASK-65 starts from the completed manual core and docs pilot. TASK-66 reuses the
 
 ## Progress evidence
 
-Created from the accepted staged dispositions in TASK-55/doc-31 at the user's request. TASK-65 is complete: the additive root-check pilot reuses the existing `check` task and its DAG, with plan/dry-run parity and deterministic executor status/output parity verified. TASK-66 is complete: explicit foreground workflow watch reuses WatchService, coalesces and reconciles structural path changes, preserves rename/delete and overflow semantics, and has deterministic lifecycle and plan/run coverage. TASK-67–TASK-71 remain open; their scoped gates still apply. No root-check/CI caller change, hook installation/replacement, tools migration, or Lua runtime change was made.
+Created from the accepted staged dispositions in TASK-55/doc-31 at the user's request. TASK-65 is complete: the additive root-check pilot reuses the existing `check` task and its DAG, with plan/dry-run parity and deterministic executor status/output parity verified. TASK-66 is complete: explicit foreground workflow watch reuses WatchService, coalesces and reconciles structural path changes, preserves rename/delete and overflow semantics, and has deterministic lifecycle and plan/run coverage. TASK-67 is complete: explicit Git-hook workflow dispatch uses closed trigger requests and matching, preserves inherited hook protocol state, and refuses pre-commit work without verified exact staged-index provenance. TASK-68–TASK-71 remain open; their scoped gates still apply. No root-check/CI caller change, hook installation/replacement, tools migration, or Lua runtime change was made.

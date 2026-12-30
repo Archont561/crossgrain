@@ -10,7 +10,14 @@ from ..errors import CrossgrainError
 from ..services.execution import RunOptions
 from ..services.watch import WatchOptions, WatchService
 from ..services.workflow_execution import compile_workflow, execute_workflow
+from ..services.workflow_triggers import (
+    hook_runtime_environment,
+    make_git_hook_request,
+    match_git_hook_trigger,
+    require_safe_hook_context,
+)
 from ..services.workflows import (
+    GitHookTrigger,
     WatchTrigger,
     WorkflowDefinition,
     discover_workflows,
@@ -58,7 +65,12 @@ def list_workflows(
                 "workflow": name,
                 "jobs": len(workflow.jobs),
                 "inputs": len(workflow.inputs),
-                "triggers": ",".join(trigger.type for trigger in workflow.triggers),
+                "triggers": ",".join(
+                    trigger.event
+                    if isinstance(trigger, GitHookTrigger)
+                    else trigger.type
+                    for trigger in workflow.triggers
+                ),
             }
             for name, workflow in sorted(workflows.items())
         ],
@@ -110,6 +122,48 @@ def run_workflow(
         compiled,
         options,
         emit=lambda line: ctx.output(Text(line)),
+    )
+    if not ok:
+        raise SystemExit(1)
+
+
+@workflow_app.cmd("dispatch")
+@checked
+def dispatch_workflow_trigger(
+    ctx: CrossgrainContext,
+    ws: Workspace = Depends(get_workspace),  # noqa: B008
+    name: str = Argument(),
+    event: str = Option(help="Explicit hook event, such as git-hook.commit-msg."),
+    hook_arg: Annotated[
+        list[str] | None,
+        Option(help="One original Git hook argument; repeat to preserve ordering."),
+    ] = None,
+    input: Annotated[
+        list[str] | None,
+        Option(help="Workflow input NAME=VALUE; repeat for paths inputs."),
+    ] = None,
+    jobs: int | None = Option(None, help="Override configured concurrency."),
+    fresh: bool = Option(False, help="Bypass cache hits for eligible task steps."),
+    cache: bool | None = Option(None, help="Override cache reads and writes."),
+) -> None:
+    """Explicitly dispatch one named workflow for one supported Git hook event."""
+    workflow = _named(_discover(ws), name)
+    request = make_git_hook_request(ws.root, name, event, hook_arg or [])
+    match_git_hook_trigger(workflow, request)
+    require_safe_hook_context(request)
+    compiled = compile_workflow(workflow, ws, input or [])
+    if ctx.dry:
+        ctx.output(compiled.plan().as_dict())
+        return
+    options = RunOptions.from_settings(
+        ws.effective_settings(jobs=jobs, cache=cache), fresh=fresh
+    )
+    runtime_env = hook_runtime_environment(request)
+    ok = execute_workflow(
+        compiled,
+        options,
+        emit=lambda line: ctx.output(Text(line)),
+        runtime_env=runtime_env,
     )
     if not ok:
         raise SystemExit(1)

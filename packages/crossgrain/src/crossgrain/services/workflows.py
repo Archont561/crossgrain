@@ -32,6 +32,13 @@ from crossgrain.services.yaml_loader import safe_load
 
 WorkflowInputType = Literal["string", "boolean", "integer", "enum", "path", "paths"]
 ShellName = Literal["bash", "sh", "pwsh", "powershell", "cmd"]
+GitHookEvent = Literal[
+    "git-hook.pre-commit",
+    "git-hook.prepare-commit-msg",
+    "git-hook.commit-msg",
+    "git-hook.pre-push",
+]
+GitHookContext = Literal["git-index", "commit-message", "working-tree"]
 Identifier = Annotated[str, Field(min_length=1, pattern=r"^[A-Za-z][A-Za-z0-9_.-]*$")]
 
 
@@ -106,6 +113,29 @@ class WatchTrigger(WorkflowModel):
         return self
 
 
+class GitHookTrigger(WorkflowModel):
+    """Explicit opt-in mapping from one Git hook event to a workflow."""
+
+    id: Identifier
+    type: Literal["git-hook"]
+    event: GitHookEvent
+    context: GitHookContext
+
+    @model_validator(mode="after")
+    def check_context(self) -> GitHookTrigger:
+        required_context = {
+            "git-hook.pre-commit": "git-index",
+            "git-hook.prepare-commit-msg": "commit-message",
+            "git-hook.commit-msg": "commit-message",
+            "git-hook.pre-push": "working-tree",
+        }[self.event]
+        if self.context != required_context:
+            raise ValueError(
+                f"{self.event} trigger requires context {required_context!r}"
+            )
+        return self
+
+
 class JobInput(WorkflowModel):
     type: WorkflowInputType
     values: list[str] | None = None
@@ -171,7 +201,9 @@ class WorkflowDefinition(WorkflowModel):
     schema_version: Literal[1]
     name: Identifier
     inputs: dict[Identifier, InputDefinition] = Field(default_factory=dict)
-    triggers: list[ManualTrigger | WatchTrigger] = Field(default_factory=list)
+    triggers: list[ManualTrigger | WatchTrigger | GitHookTrigger] = Field(
+        default_factory=list
+    )
     jobs: dict[Identifier, WorkflowJob] = Field(min_length=1)
 
     @model_validator(mode="after")

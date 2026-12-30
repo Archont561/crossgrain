@@ -349,6 +349,38 @@ def test_execute_workflow_runs_task_and_shell_nodes_through_executor(
     assert (tmp_path / "marker.txt").read_text(encoding="utf-8") == "shell"
 
 
+def test_execute_workflow_forwards_hook_runtime_environment(
+    workspace_factory, monkeypatch
+):
+    workspace = workspace_factory(
+        tasks={"check": {"command": "python -c 'pass'", "cache": False}}
+    )
+    workflow = _workflow(
+        {
+            "schema_version": 1,
+            "name": "hook-run",
+            "jobs": {"job": {"steps": [{"task": "check"}]}},
+        }
+    )
+    compiled = compile_workflow(workflow, workspace)
+    received = {}
+
+    def run(_service, selected, options, *, emit=None, runtime_env=None):
+        received.update(selected=selected, options=options, runtime_env=runtime_env)
+        return True
+
+    monkeypatch.setattr(
+        "crossgrain.services.workflow_execution.ExecutionService.run", run
+    )
+    runtime_env = {"CROSSGRAIN_HOOK_NAME": "commit-msg"}
+    assert execute_workflow(
+        compiled,
+        RunOptions(cache_enabled=False),
+        runtime_env=runtime_env,
+    )
+    assert received["runtime_env"] == runtime_env
+
+
 def test_execute_workflow_propagates_shell_exit_status(workspace_factory):
     if shutil.which("sh") is None:
         pytest.skip("sh is not installed")
