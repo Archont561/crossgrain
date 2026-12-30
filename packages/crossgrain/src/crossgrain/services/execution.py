@@ -6,8 +6,10 @@ import concurrent.futures
 import json
 import os
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
 from typing import Any
@@ -130,13 +132,22 @@ class TaskEventKind(str, Enum):
 
 @dataclass(frozen=True)
 class TaskEvent:
-    """A structured task execution event."""
+    """A structured task event with optional run timing metadata.
+
+    ``task`` is the stable full task key. ``started_at`` is an aware UTC
+    timestamp. Terminal run and cache-hit events report ``duration_ms`` as
+    elapsed wall time in milliseconds, measured with a monotonic clock from
+    the start of task handling (including cache lookup). A RUN event carries
+    the same start timestamp and leaves duration unset.
+    """
 
     kind: TaskEventKind
     task: str
     exit_code: int | None = None
     missing_outputs: tuple[str, ...] = ()
     error: str | None = None
+    started_at: datetime | None = None
+    duration_ms: float | None = None
 
 
 def format_task_event(event: TaskEvent) -> str:
@@ -251,15 +262,26 @@ class ExecutionService:
             with lock:
                 reporter.report(event)
 
-        def run_task(t, ticket):
+        def duration_since(started_ns: int) -> float:
+            return (time.perf_counter_ns() - started_ns) / 1_000_000
+
+        def run_task(t, ticket, started_at, started_ns):
             k = t.key
             invocation = self._builder.build(t, runtime_env)
-            report(TaskEvent(TaskEventKind.RUN, k))
+            report(TaskEvent(TaskEventKind.RUN, k, started_at=started_at))
             code = self.invoker.run(
                 invocation.command, cwd=invocation.cwd, env=invocation.env
             )
             if code:
-                report(TaskEvent(TaskEventKind.FAILED, k, exit_code=code))
+                report(
+                    TaskEvent(
+                        TaskEventKind.FAILED,
+                        k,
+                        exit_code=code,
+                        started_at=started_at,
+                        duration_ms=duration_since(started_ns),
+                    )
+                )
                 return False
             absent = [n for n, o in t.outputs.items() if not o["absolute"].exists()]
             if absent:
@@ -268,29 +290,59 @@ class ExecutionService:
                         TaskEventKind.FAILED,
                         k,
                         missing_outputs=tuple(absent),
+                        started_at=started_at,
+                        duration_ms=duration_since(started_ns),
                     )
                 )
                 return False
             if ticket:
                 cache.store(ticket, t)
-            report(TaskEvent(TaskEventKind.DONE, k))
+            report(
+                TaskEvent(
+                    TaskEventKind.DONE,
+                    k,
+                    started_at=started_at,
+                    duration_ms=duration_since(started_ns),
+                )
+            )
             return True
 
         def execute(k):
+            started_at = datetime.now(UTC)
+            started_ns = time.perf_counter_ns()
             t = ws.tasks[k]
-            ticket = cache.ticket(t, compute_fingerprint=False)
-            if ticket is None:
-                return run_task(t, None)
-            with cache.locked(ticket):
-                # Another process may have completed or inputs may have changed
-                # while this invocation waited for the per-task lock.
-                ticket = cache.refresh(ticket, t, ws)
-                if not fresh and cache.hit(ticket, t):
-                    report(TaskEvent(TaskEventKind.CACHED, k))
-                    return True
-                # Failed or stale executions must never leave a reusable record.
-                cache.invalidate(ticket)
-                return run_task(t, ticket)
+            try:
+                ticket = cache.ticket(t, compute_fingerprint=False)
+                if ticket is None:
+                    return run_task(t, None, started_at, started_ns)
+                with cache.locked(ticket):
+                    # Another process may have completed or inputs may have changed
+                    # while this invocation waited for the per-task lock.
+                    ticket = cache.refresh(ticket, t, ws)
+                    if not fresh and cache.hit(ticket, t):
+                        report(
+                            TaskEvent(
+                                TaskEventKind.CACHED,
+                                k,
+                                started_at=started_at,
+                                duration_ms=duration_since(started_ns),
+                            )
+                        )
+                        return True
+                    # Failed or stale executions must never leave a reusable record.
+                    cache.invalidate(ticket)
+                    return run_task(t, ticket, started_at, started_ns)
+            except Exception as error:  # noqa: BLE001 - task failures become events
+                report(
+                    TaskEvent(
+                        TaskEventKind.FAILED,
+                        k,
+                        error=f"{type(error).__name__}: {error}",
+                        started_at=started_at,
+                        duration_ms=duration_since(started_ns),
+                    )
+                )
+                return False
 
         pending = set(order)
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:

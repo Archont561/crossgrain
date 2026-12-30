@@ -1,12 +1,26 @@
+from datetime import datetime, timedelta
+
 from crossgrain.core import Workspace
 from crossgrain.services.execution import (
     CallbackReporter,
     ExecutionService,
+    RunOptions,
     TaskEvent,
     TaskEventKind,
     TaskInvocationBuilder,
     format_task_event,
 )
+
+
+def _assert_timing(event, *, started_at=None, terminal=True):
+    assert isinstance(event.started_at, datetime)
+    assert event.started_at.utcoffset() == timedelta(0)
+    if started_at is not None:
+        assert event.started_at == started_at
+    if terminal:
+        assert event.duration_ms is not None and event.duration_ms >= 0
+    else:
+        assert event.duration_ms is None
 
 
 def test_task_invocation_builder_builds_command_and_env(demo):
@@ -93,9 +107,76 @@ def test_execution_service_accepts_structured_reporter(demo):
         (TaskEventKind.RUN, "app:build"),
         (TaskEventKind.DONE, "app:build"),
     ]
+    for run_event, done_event in zip(events[::2], events[1::2], strict=True):
+        _assert_timing(run_event, terminal=False)
+        _assert_timing(done_event, started_at=run_event.started_at)
 
 
-from crossgrain.services.execution import RunOptions
+def test_exception_failure_event_includes_timing(demo):
+    class ExplodingInvoker:
+        def command_for(self, task):
+            return task.command
+
+        def run(self, _command, *, cwd, env):
+            raise RuntimeError("invocation failed")
+
+    events = []
+
+    class Recorder:
+        def report(self, event):
+            events.append(event)
+
+    assert not ExecutionService(Workspace(demo), invoker=ExplodingInvoker()).run(
+        ["core:build"], reporter=Recorder()
+    )
+
+    run_event = next(event for event in events if event.kind is TaskEventKind.RUN)
+    failed_event = next(event for event in events if event.kind is TaskEventKind.FAILED)
+    assert failed_event.error == "RuntimeError: invocation failed"
+    _assert_timing(run_event, terminal=False)
+    _assert_timing(failed_event, started_at=run_event.started_at)
+
+
+def test_cache_hit_event_includes_timing(demo):
+    ws = Workspace(demo)
+    events = []
+
+    class Recorder:
+        def report(self, event):
+            events.append(event)
+
+    service = ExecutionService(ws)
+    assert service.run(["app:build"], fresh=True, reporter=Recorder())
+    events.clear()
+
+    assert service.run(["app:build"], reporter=Recorder())
+
+    assert [(event.kind, event.task) for event in events] == [
+        (TaskEventKind.CACHED, "core:build"),
+        (TaskEventKind.CACHED, "app:build"),
+    ]
+    for event in events:
+        _assert_timing(event)
+
+
+def test_failed_task_event_includes_timing(demo):
+    script = demo / "packages/core/scripts/build.py"
+    script.write_text("raise SystemExit(7)\n")
+    events = []
+
+    class Recorder:
+        def report(self, event):
+            events.append(event)
+
+    assert not ExecutionService(Workspace(demo)).run(
+        ["core:build"], reporter=Recorder()
+    )
+
+    run_event = next(event for event in events if event.kind is TaskEventKind.RUN)
+    failed_event = next(event for event in events if event.kind is TaskEventKind.FAILED)
+    assert failed_event.exit_code == 7
+    _assert_timing(run_event, terminal=False)
+    _assert_timing(failed_event, started_at=run_event.started_at)
 
 
 def test_run_options_from_settings():
