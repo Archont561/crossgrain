@@ -1,3 +1,5 @@
+import os
+from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
@@ -9,7 +11,26 @@ from crossgrain_github.service import (
     GitHubTemplatesService,
 )
 from narthex import App, AppContext, CommandGroup
-from narthex_cli import NarthexTestRunner
+from narthex.testing import run as run_cli
+
+
+@dataclass(frozen=True)
+class CLIResult:
+    code: int
+    out: str
+    err: str
+
+    @property
+    def exit_code(self):
+        return self.code
+
+    @property
+    def stdout(self):
+        return self.out
+
+    @property
+    def output(self):
+        return self.out + self.err
 
 
 def run(repo, *args):
@@ -21,7 +42,14 @@ def run(repo, *args):
     for contribution in contributions:
         target = generate if contribution.parent == ("generate",) else app
         target.include(contribution.group)
-    return NarthexTestRunner().invoke(app, list(args))
+    result = run_cli(
+        app,
+        *args,
+        cwd=Path.cwd(),
+        env=os.environ.copy(),
+        width=160,
+    )
+    return CLIResult(result.code, result.out, result.err)
 
 
 def contents(root):
