@@ -196,4 +196,18 @@ Design positions for maintainer review: Crossgrain should discover local workflo
 
 Future implementation tests: auto-discovery and configured-directory precedence without execution-on-discovery; strict YAML/duplicate/unknown/type/schema errors; task/plugin/macro reference closure, enabled-plugin no-import, macro type checking/recursion/ID hygiene, DAG cycles and task-edge conflicts; typed inputs/outputs and shell env binding/redaction; explicit shell selection, missing-shell diagnostics, exact multiline preservation, working-directory containment, temp-script cleanup on success/failure/cancellation, exit-code/event propagation, and shell-step non-caching/no-output behavior; plugin compatibility/collision/capability declarations and cache opt-out; dry-run/run plan parity with zero side effects; task/shell/plugin/macro mixed ordering through existing executor; safe argv and no interpolation; condition timing and skip/block; working-tree watch debounce/overflow/cancellation; git-hook mapping and exact staged-index isolation/partial staging; cache separation by context; rejection of `.github/workflows`, GitHub-style `uses` steps, remote actions, hosted-only fields, webhook/network triggers, and permission/OIDC/artifact requests; `tools/` command parity and migrated tests before any deletion.
 
-Potential staged ticket shape for consideration only after maintainer approval: (1) workflow discovery, strict schema/semantic validation, and plan; (2) static macro expansion plus task/shell/plugin action invocation through the existing DAG; (3) local watch/Git-hook dispatch after lifecycle and doc-15 parity review; (4) staged `tools/` capability migration after plugin contract and command parity. These are work-package candidates, not recommendations or created tickets until review is confirmed. No hosted CI replacement or fleet migration is implied.
+### Focused design-task split and dependencies
+
+The broad TASK-55 spike is now the integration/review gate over six focused **design-only** tasks. The dependency edges are prerequisites, not implementation authorization:
+
+| Task | Focus | Depends on |
+|---|---|---|
+| TASK-56 | Workflow discovery, schema, validation, plan-only DAG compilation | TASK-17, TASK-19 |
+| TASK-57 | Workflow file contexts, cache identity, and structured conditions | TASK-18, TASK-19, TASK-56 |
+| TASK-58 | Typed workflow plugin actions, building on the existing plugin contract | TASK-49, TASK-51, TASK-56 |
+| TASK-59 | Static, data-only workflow macros and optional macro packs | TASK-56, TASK-58 |
+| TASK-60 | Local manual/watch/Git-hook dispatch lifecycle | TASK-21, TASK-56, TASK-57 |
+| TASK-61 | Staged, parity-gated `tools/` migration plan | TASK-56, TASK-58, TASK-60 |
+| TASK-55 | Integrate the design slices, record open decisions, and obtain maintainer disposition | TASK-56, TASK-57, TASK-58, TASK-59, TASK-60, TASK-61 |
+
+TASK-51 remains the prerequisite for the base plugin context/lifecycle and GitHub pilot; TASK-58 designs a separate proposed workflow-action extension. TASK-59 depends on that contract only because plugin actions may be macro components; local data-only macros remain conceptually distinct from executable plugin code. No implementation tasks are created by this split. After maintainers approve the design and v1 scope, create implementation tickets from the accepted slices only; no hosted CI replacement or fleet migration is implied.
