@@ -17,7 +17,7 @@ ordinal: 54000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Improve task-run explainability with event timestamps/durations and stable task-key attribution while preserving the current serial execution/output path. This is the first, narrow observability slice from the workflow proposal; it does not include parallel subprocess capture, log replay, grouping, or an NDJSON public format.
+Improve task-run visibility with event timestamps/durations and stable task-key attribution while preserving the current serial execution/output path. This is the first, narrow observability slice from the workflow proposal; it does not include parallel subprocess capture, log replay, grouping, or an NDJSON public format.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

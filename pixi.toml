@@ -44,6 +44,7 @@ validate-pyproject = ">=0.24,<1"
 djlint = ">=1,<2"
 hadolint-py = "==2.16.1.0"
 narthex-tools = "==0.1.0"
+deptry = ">=0.23,<1"
 
 # Site tooling is opt-in and is not part of Crossgrain's Python runtime.
 [feature.docs.dependencies]

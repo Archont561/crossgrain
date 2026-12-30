@@ -170,6 +170,15 @@ def test_invalid_config_structure_fails(repo, monkeypatch):
         GitHubTemplatesService(load(repo)).plan(template="config")
 
 
+def test_duplicate_yaml_keys_are_rejected_before_template_validation(repo, monkeypatch):
+    def duplicated(_name):
+        return "blank_issues_enabled: false\nblank_issues_enabled: true\n"
+
+    monkeypatch.setattr(GitHubTemplatesService, "builtin", staticmethod(duplicated))
+    with pytest.raises(CrossgrainError, match="(?s)invalid YAML:.*duplicate key"):
+        GitHubTemplatesService(load(repo)).plan(template="config")
+
+
 def test_cli_dry_run_fails_on_invalid_rendered_output(repo, monkeypatch):
     real = GitHubTemplatesService.builtin
 

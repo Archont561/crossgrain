@@ -12,6 +12,8 @@ dependencies = [
   "jsonschema>=4.23,<5",
   "narthex[rich,templates]==0.1.0",
   "packaging>=24,<27",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.2,<3",
   "PyYAML>=6,<7",
 ]
 
