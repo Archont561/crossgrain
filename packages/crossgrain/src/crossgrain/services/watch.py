@@ -7,10 +7,11 @@ decides when to rerun the selected task scope.
 
 from __future__ import annotations
 
+import hashlib
 import time as _time
 from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from ..adapters.watch_events import (
@@ -81,9 +82,11 @@ def coalesce_events(events: list[WatchEvent]) -> dict[str, Any]:
     overflow = any(event.kind == WatchEventKind.OVERFLOW for event in events)
     paths = sorted(
         {
-            event.path
+            path
             for event in events
-            if event.path is not None and event.kind != WatchEventKind.OVERFLOW
+            if event.kind != WatchEventKind.OVERFLOW
+            for path in (event.old_path, event.path)
+            if path is not None
         }
     )
     return {
@@ -173,6 +176,27 @@ class WatchService:
         fresh = bool(getattr(config, "fresh", False)) if fresh is None else fresh
         _backend, runner = select_watch_runner(self, config)
         return runner.run(workspace, selector, tags, config, resolve, initial_ok, fresh)
+
+    def watch_files(
+        self,
+        workspace: WorkspaceView,
+        include: list[str],
+        exclude: list[str],
+        config: Any,
+        dispatch: Callable[[list[str], bool], bool],
+    ) -> bool:
+        """Watch structural workspace-relative paths and serialize workflow dispatch.
+
+        The initial full dispatch occurs after the adapter starts. Snapshots are
+        captured before every dispatch, so changes made during execution remain
+        visible to the next iteration instead of being folded into its baseline.
+        """
+        if not include:
+            raise CrossgrainError("workflow watch requires at least one include path")
+        backend, _runner = select_watch_runner(self, config)
+        return _PathWatchRunner(self, backend).run(
+            workspace, include, exclude, config, dispatch
+        )
 
     def _watch_poll(
         self,
@@ -385,6 +409,153 @@ class EventWatchRunner:
                 source.stop()
             except Exception:  # noqa: BLE001
                 service.warn("watch: failed to stop native event source")
+
+
+class _PathWatchRunner:
+    """Watch a declared set of workspace-relative paths without a second scheduler."""
+
+    def __init__(self, service: WatchService, backend: str):
+        self.service = service
+        self.backend = backend
+
+    def run(self, workspace, include, exclude, config, dispatch):
+        service = self.service
+        source = (
+            None
+            if self.backend == "poll"
+            else _make_event_source(service, workspace.root, self.backend)
+        )
+        if source is None:
+            effective_backend = "poll"
+        else:
+            effective_backend = self.backend
+        baseline = _path_snapshot(workspace.root, include, exclude)
+        reconcile_interval = (
+            float(config.watch_interval)
+            if effective_backend == "poll"
+            else (
+                service._reconcile_interval
+                if service._reconcile_interval is not None
+                else max(float(config.watch_interval), 1.0)
+            )
+        )
+        last_reconcile = service._now()
+        pending: list[WatchEvent] = []
+        try:
+            # Match task watch: an explicitly requested watch performs one initial run.
+            dispatch([], True)
+            while True:
+                service.sleep(float(config.watch_interval))
+                if source is not None:
+                    pending.extend(drain_events(source))
+                now = service._now()
+                reconcile = (now - last_reconcile) >= reconcile_interval
+                if pending and not reconcile:
+                    service.sleep(service._debounce_seconds)
+                    pending.extend(drain_events(source))
+                decision = coalesce_events(pending)
+                pending = []
+                if source is not None and not decision["changed"] and not reconcile:
+                    continue
+
+                current = _path_snapshot(workspace.root, include, exclude)
+                changed_paths = set(baseline) ^ set(current)
+                changed_paths.update(
+                    path
+                    for path in set(baseline) & set(current)
+                    if baseline[path] != current[path]
+                )
+                event_paths = {
+                    path
+                    for path in decision["paths"]
+                    if _matches_watch_path(path, include, exclude)
+                }
+                records = sorted(changed_paths | event_paths)
+                overflow = bool(decision["overflow"])
+                # Move the baseline before dispatch. Any mutation during dispatch
+                # is therefore observed as a fresh delta in the next loop.
+                baseline = current
+                if overflow or records:
+                    if overflow:
+                        service.warn(_overflow_warning(bool(records)))
+                    service.emit("Change detected; rerunning workflow.")
+                    dispatch(records, overflow)
+                if reconcile:
+                    last_reconcile = service._now()
+        except KeyboardInterrupt:
+            service.emit("\nStopped watching.")
+            return False
+        except CrossgrainError as exc:
+            service.warn(f"workflow watch: {exc}")
+            return False
+        finally:
+            if source is not None:
+                try:
+                    source.stop()
+                except Exception:  # noqa: BLE001
+                    service.warn("workflow watch: failed to stop native event source")
+
+
+def _matches_watch_path(path: str, include: list[str], exclude: list[str]) -> bool:
+    """Apply deterministic POSIX glob matching to normalized workspace paths."""
+    normalized = PurePosixPath(path)
+
+    def matches(pattern: str) -> bool:
+        # pathlib's **/ pattern requires at least one directory. Try each
+        # zero-directory projection as well, preserving component boundaries.
+        pending = [pattern]
+        seen: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            if normalized.match(current):
+                return True
+            marker = current.find("**/")
+            if marker >= 0:
+                pending.append(current[:marker] + current[marker + 3 :])
+        return False
+
+    return any(matches(pattern) for pattern in include) and not any(
+        matches(pattern) for pattern in exclude
+    )
+
+
+def _path_snapshot(
+    root: Path, include: list[str], exclude: list[str]
+) -> dict[str, str]:
+    """Hash included files; missing/deleted files remain explicit path records."""
+    result: dict[str, str] = {}
+    resolved_root = root.resolve()
+    for pattern in include:
+        for candidate in sorted(root.glob(pattern)):
+            try:
+                resolved = candidate.resolve(strict=False)
+                relative = resolved.relative_to(resolved_root).as_posix()
+            except ValueError as exc:
+                raise CrossgrainError(
+                    f"watched path {candidate} resolves outside the workspace"
+                ) from exc
+            except (OSError, RuntimeError):
+                continue
+            if (
+                not candidate.is_file()
+                or any(
+                    part in {".git", ".crossgrain"}
+                    for part in PurePosixPath(relative).parts
+                )
+                or not _matches_watch_path(relative, include, exclude)
+            ):
+                continue
+            try:
+                result[relative] = hashlib.sha256(candidate.read_bytes()).hexdigest()
+            except OSError as exc:
+                # Unreadable state must not be mistaken for an empty delta.
+                raise CrossgrainError(
+                    f"cannot reconcile watched path {relative!r}: {exc}"
+                ) from exc
+    return result
 
 
 def _make_event_source(service: WatchService, root: Path, backend: str) -> Any | None:

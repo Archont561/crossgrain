@@ -77,6 +77,89 @@ def test_workflow_cli_run_requires_name_and_executes_only_explicitly(demo, monke
     assert marker.read_text(encoding="utf-8") == "ran"
 
 
+def test_workflow_watch_dry_plan_and_foreground_dispatch(demo, monkeypatch):
+    marker = _setup(demo)
+    workflow_path = demo / ".crossgrain/workflows/sample.yaml"
+    workflow_path.write_text(
+        _WORKFLOW.replace(
+            "  - id: manual\n    type: manual",
+            "  - id: manual\n    type: manual\n  - id: source-watch\n    type: watch\n    include: [src/*.txt]\n    exclude: [src/generated.txt]",
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(demo)
+    runner = NarthexTestRunner()
+    planned = runner.invoke(app, ["--dry-run", "workflow", "watch", "sample"])
+    assert planned.exit_code == 0, planned.err
+    ordinary_plan = runner.invoke(app, ["workflow", "plan", "sample"])
+    assert ordinary_plan.exit_code == 0, ordinary_plan.err
+    assert planned.stdout == ordinary_plan.stdout
+    assert "workflow-marker" in planned.stdout
+    assert not marker.exists()
+
+    calls = []
+
+    class WatchStub:
+        def load(self):
+            return WorkspaceService().load(demo)
+
+        def watch_files(self, workspace, include, exclude, config, dispatch):
+            calls.append((include, exclude))
+            assert dispatch([], True) is True
+            return True
+
+    from crossgrain.cli import workflows as workflow_cli
+    from crossgrain.cli.common import get_watch_service
+
+    monkeypatch.setitem(
+        app.dependency_overrides, get_watch_service, lambda: WatchStub()
+    )
+    monkeypatch.setattr(workflow_cli, "execute_workflow", lambda *a, **k: True)
+    executed = runner.invoke(app, ["workflow", "watch", "sample"])
+    assert executed.exit_code == 0, executed.err
+    assert calls == [(["src/*.txt"], ["src/generated.txt"])]
+
+
+def test_workflow_watch_requires_explicit_structural_declaration(demo, monkeypatch):
+    _setup(demo)
+    monkeypatch.chdir(demo)
+    result = NarthexTestRunner().invoke(app, ["workflow", "watch", "sample"])
+    assert result.exit_code != 0
+    assert "exactly one structural watch trigger" in result.err
+
+
+def test_workflow_watch_declaration_is_closed_and_workspace_relative():
+    import pytest
+    from crossgrain.services.workflows import (
+        WorkflowValidationError,
+        validate_workflow_data,
+    )
+
+    base = {
+        "schema_version": 1,
+        "name": "watchable",
+        "triggers": [{"id": "watch", "type": "watch", "include": ["src/**/*.py"]}],
+        "jobs": {"build": {"steps": [{"task": "workflow-marker"}]}},
+    }
+    valid = validate_workflow_data(base)
+    assert valid.triggers[0].type == "watch"
+
+    for invalid_trigger in (
+        {"id": "watch", "type": "watch", "include": ["../outside"]},
+        {"id": "watch", "type": "watch", "include": ["/absolute/path"]},
+        {"id": "watch", "type": "watch", "include": ["C:/outside"]},
+        {
+            "id": "watch",
+            "type": "watch",
+            "include": ["src/**"],
+            "when": "changed_files != []",
+        },
+    ):
+        data = {**base, "triggers": [invalid_trigger]}
+        with pytest.raises(WorkflowValidationError):
+            validate_workflow_data(data)
+
+
 def test_workflow_cli_accepts_repeated_input_values_and_rejects_escape(
     demo, monkeypatch
 ):

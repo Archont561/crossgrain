@@ -80,6 +80,32 @@ class ManualTrigger(WorkflowModel):
     type: Literal["manual"]
 
 
+class WatchTrigger(WorkflowModel):
+    """Closed structural filesystem selector for foreground watch."""
+
+    id: Identifier
+    type: Literal["watch"]
+    include: list[str] = Field(min_length=1)
+    exclude: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_paths(self) -> WatchTrigger:
+        for pattern in [*self.include, *self.exclude]:
+            path = Path(pattern)
+            if (
+                not pattern
+                or path.is_absolute()
+                or (len(pattern) > 1 and pattern[1] == ":")
+                or ".." in path.parts
+                or "${{" in pattern
+                or "\\" in pattern
+            ):
+                raise ValueError(
+                    "watch paths must be workspace-relative POSIX patterns without expressions"
+                )
+        return self
+
+
 class JobInput(WorkflowModel):
     type: WorkflowInputType
     values: list[str] | None = None
@@ -145,7 +171,7 @@ class WorkflowDefinition(WorkflowModel):
     schema_version: Literal[1]
     name: Identifier
     inputs: dict[Identifier, InputDefinition] = Field(default_factory=dict)
-    triggers: list[ManualTrigger] = Field(default_factory=list)
+    triggers: list[ManualTrigger | WatchTrigger] = Field(default_factory=list)
     jobs: dict[Identifier, WorkflowJob] = Field(min_length=1)
 
     @model_validator(mode="after")

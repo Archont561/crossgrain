@@ -8,15 +8,26 @@ from narthex import Argument, CommandGroup, Depends, Option
 
 from ..errors import CrossgrainError
 from ..services.execution import RunOptions
+from ..services.watch import WatchOptions, WatchService
 from ..services.workflow_execution import compile_workflow, execute_workflow
-from ..services.workflows import WorkflowDefinition, discover_workflows
+from ..services.workflows import (
+    WatchTrigger,
+    WorkflowDefinition,
+    discover_workflows,
+)
 from ..services.workspace import Workspace
 from ._app import CrossgrainContext, Text, app
-from .common import checked, get_workspace
+from .common import checked, get_watch_service, get_workspace
 
 workflow_app = CommandGroup(
-    "workflow", help="Manually inspect and run local workflows."
+    "workflow", help="Inspect, run, and foreground-watch local workflows."
 )
+
+
+def _watch_interval(value: float | None) -> float | None:
+    if value is not None and value < 0.1:
+        raise ValueError("must be at least 0.1")
+    return value
 
 
 def _discover(workspace: Workspace) -> dict[str, WorkflowDefinition]:
@@ -101,6 +112,78 @@ def run_workflow(
         emit=lambda line: ctx.output(Text(line)),
     )
     if not ok:
+        raise SystemExit(1)
+
+
+@workflow_app.cmd("watch")
+@checked
+def watch_workflow(
+    ctx: CrossgrainContext,
+    ws: Workspace = Depends(get_workspace),  # noqa: B008
+    watcher: WatchService = Depends(get_watch_service),  # noqa: B008
+    name: str = Argument(),
+    input: Annotated[
+        list[str] | None,
+        Option(help="Workflow input NAME=VALUE; repeat for paths inputs."),
+    ] = None,
+    jobs: int | None = Option(None, help="Override configured concurrency."),
+    fresh: bool = Option(False, help="Bypass cache hits for eligible task steps."),
+    cache: bool | None = Option(None, help="Override cache reads and writes."),
+    interval: float | None = Option(
+        None, validate=_watch_interval, help="Override watch polling interval."
+    ),
+    watch_backend: str | None = Option(
+        None, help="Watch backend: poll (default), hybrid, or native."
+    ),
+) -> None:
+    """Run a declared workflow in the foreground and rerun on path changes."""
+    workflow = _named(_discover(ws), name)
+    triggers = [
+        trigger for trigger in workflow.triggers if isinstance(trigger, WatchTrigger)
+    ]
+    if len(triggers) != 1:
+        raise CrossgrainError(
+            f"workflow {name!r} must declare exactly one structural watch trigger"
+        )
+    trigger = triggers[0]
+    compiled = compile_workflow(workflow, ws, input or [])
+    if ctx.dry:
+        ctx.output(compiled.plan().as_dict())
+        return
+
+    def resolved(workspace):
+        settings = workspace.effective_settings(
+            jobs=jobs,
+            cache=cache,
+            watch_interval=interval,
+            watch_backend=watch_backend,
+        )
+        return WatchOptions.from_settings(settings, fresh=fresh)
+
+    config = resolved(ws)
+    emit = lambda line: ctx.output(Text(line))
+    emit("Watching workflow paths in the foreground; Ctrl-C to stop.")
+
+    def dispatch(paths: list[str], full: bool) -> bool:
+        nonlocal compiled
+        if paths:
+            for path in paths:
+                emit(f"Changed: {path}")
+        current_workspace = watcher.load()
+        current_workflow = _named(_discover(current_workspace), name)
+        compiled = compile_workflow(current_workflow, current_workspace, input or [])
+        options = RunOptions.from_settings(
+            current_workspace.effective_settings(
+                jobs=jobs,
+                cache=cache,
+                watch_interval=interval,
+                watch_backend=watch_backend,
+            ),
+            fresh=fresh,
+        )
+        return execute_workflow(compiled, options, emit=emit)
+
+    if not watcher.watch_files(ws, trigger.include, trigger.exclude, config, dispatch):
         raise SystemExit(1)
 
 
