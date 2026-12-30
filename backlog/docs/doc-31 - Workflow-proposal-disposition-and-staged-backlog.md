@@ -75,7 +75,7 @@ Migrate existing `tools/` commands by category, not by copying Python into YAML:
 
 ### Workflow v1 and task-DAG relationship
 
-- Native workflow YAML is discovered by default under `.crossgrain/workflows/*.yml` and `*.yaml`. `crossgrain.toml` may configure additional workflow directories and global defaults, but workflow bodies have one canonical home: YAML files, not duplicated TOML definitions. Discovery makes workflows available to list/validate/plan/run; discovery alone never executes one. Crossgrain never discovers or executes `.github/workflows/*`.
+- Native workflow YAML is discovered by default under `.crossgrain/workflows/*.yml` and `*.yaml`. The consuming workspace's root `crossgrain.toml` may add workflow directories under `[workflows].directories`; these roots are additive, workspace-contained, and scanned deterministically. Workflow bodies have one canonical home: YAML files, not duplicated TOML definitions. Discovery makes workflows available to list/validate/plan/run; discovery alone never executes one. Crossgrain never discovers or executes `.github/workflows/*`.
 
 - A workflow has `schema_version: 1`, a stable `name`, typed top-level `inputs`, local `triggers`, and a `jobs` mapping. A job has `needs`, typed `inputs`/`outputs`, and ordered `steps`. Step variants are: existing task reference (`task`), explicit shell step (`id`, required `shell`, literal multiline `run`), enabled plugin action (`plugin` plus typed `with`), or data-only macro invocation (`macro` plus typed `with`). GitHub `uses:` references, local GitHub action bundles, and remote actions are not plugin actions and are rejected.
 
@@ -145,6 +145,42 @@ A `run` block is the exact multiline script sent to the explicitly selected shel
 
 - **GitHub-style actions:** not supported as workflow steps. The `plugin` step above is Crossgrain's separate, explicitly enabled capability mechanism. V1 rejects every GitHub-style `uses` field, including local action paths and remote references, with an explicit unsupported-feature error. A future local action-bundle format would require a separate reviewed extension and must not imply hosted action semantics or bypass plugin activation.
 - Hosted-only fields (`runs-on`, GitHub secrets/permissions, matrix/strategy, remote actions, upload/download artifacts, hosted caches, service containers, hosted reusable workflows) are unsupported and must fail with the exact field/path. No success-shaped stubs, automatic importer, or local execution of `.github/workflows/*`.
+
+### Focused core-workflow outcomes (TASK-56 / TASK-57; design only)
+
+These decisions close the focused discovery/planning and context/condition design slices. They refine the review target above; they do **not** authorize implementation. The existing designs remain normative for their domains: [doc-12](doc-12%20-%20Safe-task-argv-and-placeholders-design.md) for argv safety, [doc-13](doc-13%20-%20Incremental-file-scoped-task-execution-design.md) for change contexts and file selection, and [doc-14](doc-14%20-%20Declarative-task-conditions-design.md) for task conditions and skip propagation.
+
+#### Discovery and configuration precedence
+
+- Discover the default `.crossgrain/workflows/` root plus any roots listed in `[workflows].directories` in the consuming workspace's root `crossgrain.toml`. Configured roots are additive, relative to the workspace root unless explicitly absolute-and-contained, and must resolve inside the workspace. Overlapping roots are canonicalized and deduplicated; files are considered in normalized lexical path order.
+- Workflow `name` is the workspace-wide identifier. Duplicate names, including collisions across roots, are validation errors naming both files; there is no last-directory-wins override. Duplicate declarations in one workflow are schema/semantic errors.
+- Root `crossgrain.toml` controls discovery roots and plugin activation, not workflow bodies or per-run input values. Resolve inputs as: validated CLI `--input NAME=VALUE` overrides that workflow input's declared default; otherwise use the workflow default; otherwise a required input is an error. Unknown names, duplicate scalar assignments, invalid types, and missing required values fail before side effects. `paths` accepts repeated CLI assignments and preserves their order; absence is not silently converted to an empty list.
+- Discovery/listing never dispatches work. Execution requires an explicit workflow invocation. `plan` and `run --dry` use identical discovery, input resolution, validation, and DAG compilation.
+
+#### Schema and validation boundary
+
+- Version 1 has a stable workflow name, typed workflow inputs, local trigger declarations, and a jobs mapping. Jobs have `needs`, typed inputs/outputs, and ordered steps. TASK-56 defines only existing task references and explicit literal shell steps; plugin actions and macros remain reserved for TASK-58/TASK-59.
+- Types are `string`, `boolean`, `integer`, `enum`, `path`, and `paths`; no floats, arbitrary objects, expressions, secrets, or implicit coercion. `path`/`paths` values are resolved from the workspace root and must remain contained after symlink resolution. A `paths` input can be empty only when an explicit default supplies `[]`; when a list is expanded into task argv, use doc-12's explicit `on_empty` contract (error by default; no implicit pass or skip). In shell `env`, `paths` is JSON, never shell word splitting.
+- Parse with Crossgrain's strict safe YAML loader (duplicate keys rejected), then validate against a versioned, closed JSON Schema. A semantic pass resolves task keys, typed references, declared outputs, workspace-contained paths, `needs`, duplicate IDs, and cycles. Only after all static validation succeeds may a plan be compiled; every core step and prerequisite edge is represented in the existing Crossgrain DAG. No second scheduler or runtime graph mutation is introduced.
+- A core implementation that validates with JSON Schema must declare the validator as a direct runtime dependency of the Crossgrain distribution; it must not accidentally rely on `tools/`, test extras, or the docs environment. The exact schema-file location and supported dependency range are implementation details to settle in the authorized implementation ticket.
+- Reject unknown fields and unsupported GitHub-hosted fields (including `uses`, `runs-on`, matrix/strategy, permissions, secrets, artifacts, and hosted caches) with a path-specific diagnostic. Shell steps require a named supported shell; there is no implicit host shell, interpolated `run` text, arbitrary executable/flags, or implicit working directory outside the workspace. Validate shell availability and all references before the first operation.
+
+#### Context, bindings, and conditions
+
+- Keep `task.inputs`, `affected_tasks`, `affected_files`, and change-source contexts distinct exactly as specified in doc-12/doc-13. Bind values structurally: task argv uses whole-argument placeholders, shell receives only explicit validated environment bindings, and no value is interpolated into shell or legacy command text.
+- `git-base`, `git-merge-base`, `git-index`, `working-tree`, and `explicit` retain their doc-13 source and content-provenance rules. In particular, `git-index` execution requires an exact isolated index snapshot (including partially staged blobs); if it is unavailable, fail rather than read worktree bytes. Deleted paths remain lexical change records and are not dereferenced as argv inputs. Renames retain old and new paths unless an explicit projection says otherwise.
+- Cache identity includes the selected context and its provenance, exact visible content digests, statuses/paths, resolved argv, declared inputs, environment, and dependency outputs. Identical path strings from different contexts must not share a cache result. Unknown or unavailable comparison data is an error or an explicitly selected conservative full-run; it is never an empty delta.
+- Workflow v1 adds **no job-level or step-level `if`/expression language**. A task step preserves that task's existing doc-14 `when` behavior; conditions are structured task-local predicates only. Validate condition structure before side effects; evaluate at the existing post-prerequisite/pre-cache decision point. A false task condition is `skipped`, not success/cache; required dependents block by default. Plan may show only a provisional/read-only condition result and must label environment-dependent results. No `simpleeval`, arbitrary evaluator, or workflow-input expression is allowed.
+
+#### Required design regression scenarios
+
+- Discovery is deterministic across default and configured roots; duplicate workflow names fail with both paths; discovery/list does not execute anything; workflow defaults are overridden only by explicit CLI values.
+- Safe-YAML duplicate keys, unknown/hosted fields, invalid types/defaults, unknown task/output references, mismatched bindings, duplicate IDs, invalid `needs`, and cycles fail before any task or shell side effect. `plan` and `run --dry` resolve the same values and DAG.
+- A partially staged file is read from the exact index snapshot while an unstaged edit to the same path is excluded; dirty checkouts never substitute worktree bytes for `git-index` or `git-merge-base`. Missing/shallow Git objects, unmerged indexes, or missing provenance fail closed.
+- Empty deltas do not silently mean “no work”; list expansion follows its declared empty policy. Deleted files are never dereferenced, renamed old/new names are retained, and spaces, newlines, Unicode, leading dashes, NUL, and escaping symlinks exercise the path/argv boundary.
+- The same path under different context IDs/content snapshots yields distinct cache identity. False conditions are evaluated after successful prerequisites and before cache/command effects; skipped producers block required consumers and do not adopt stale outputs.
+
+Open implementation details are limited to the schema file's package location and final validator constraint, and exact CLI presentation/naming. Revisit these in implementation tickets only after TASK-55 receives explicit maintainer disposition; neither these design closures nor TASK-56/TASK-57 create implementation authorization.
 
 ### Trigger/event lifecycle
 
