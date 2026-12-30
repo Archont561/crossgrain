@@ -125,12 +125,50 @@ def test_file_lock_times_out_and_releases_after_exception(tmp_path):
         pass
     assert lock_path.exists()
 
-    with (
-        lock.locked(lock_path),
-        pytest.raises(CrossgrainError, match="timed out waiting for task cache lock"),
-        FileLock(timeout_seconds=0.02).locked(lock_path),
-    ):
-        pytest.fail("a second lock owner must time out")
+    ready = tmp_path / "lock-ready"
+    release = tmp_path / "lock-release"
+    worker_script = """
+import sys
+import time
+from pathlib import Path
+from crossgrain.services.cache import FileLock
+
+lock_path, ready, release = map(Path, sys.argv[1:])
+with FileLock().locked(lock_path):
+    ready.touch()
+    deadline = time.monotonic() + 10
+    while not release.exists():
+        if time.monotonic() >= deadline:
+            raise SystemExit(2)
+        time.sleep(0.01)
+"""
+    worker = subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            worker_script,
+            str(lock_path),
+            str(ready),
+            str(release),
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        assert _wait_for_files(ready)
+        with pytest.raises(
+            CrossgrainError, match="timed out waiting for task cache lock"
+        ):
+            with FileLock(timeout_seconds=0.02).locked(lock_path):
+                pytest.fail(
+                    "a second process must time out while the first holds the lock"
+                )
+    finally:
+        release.touch()
+        stdout, stderr = worker.communicate(timeout=10)
+
+    assert worker.returncode == 0, (stdout, stderr)
 
 
 def test_cache_disabled_globally_does_not_create_cache_directory(
