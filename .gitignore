@@ -4,6 +4,7 @@
 !.crossgrain/workflows/
 .crossgrain/workflows/*
 !.crossgrain/workflows/docs.yaml
+!.crossgrain/workflows/root-check.yaml
 .tox/
 node_modules/
 __pycache__/

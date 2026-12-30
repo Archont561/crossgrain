@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import tomlkit
 from crossgrain.cli import app
 from crossgrain.services.execution import (
@@ -7,6 +9,7 @@ from crossgrain.services.execution import (
     RunOptions,
     TaskCommandInvoker,
 )
+from crossgrain.services.planning import PlanningService
 from crossgrain.services.workflow_execution import compile_workflow, execute_workflow
 from crossgrain.services.workflows import discover_workflows
 from crossgrain.services.workspace import WorkspaceService
@@ -140,6 +143,84 @@ def test_docs_readonly_pilot_plan_matches_existing_direct_task_selection(repo):
     assert typecheck_plan.exit_code == 0, typecheck_plan.err
     assert "docs:css-test [selected]" in css_plan.stdout
     assert "docs:typecheck [selected]" in typecheck_plan.stdout
+
+
+def test_root_check_pilot_plan_and_dry_run_match_direct_check_plan(repo):
+    workspace = WorkspaceService().load(repo)
+    workflow = discover_workflows(repo)["root-check-pilot"]
+    compiled = compile_workflow(workflow, workspace)
+    direct_plan = PlanningService(workspace).plan("check")
+    workflow_plan = compiled.plan()
+
+    assert workflow_plan.selected == direct_plan.selected
+    assert workflow_plan.order == direct_plan.order
+
+    runner = NarthexTestRunner()
+    planned = runner.invoke(app, ["workflow", "plan", "root-check-pilot"])
+    dry = runner.invoke(app, ["--dry-run", "workflow", "run", "root-check-pilot"])
+    direct = runner.invoke(app, ["plan", "check"])
+    assert planned.exit_code == 0, planned.err
+    assert dry.exit_code == 0, dry.err
+    assert direct.exit_code == 0, direct.err
+    assert planned.stdout == dry.stdout
+    rendered_order = [
+        line.split(" [selected]")[0].split(" <- ")[0]
+        for line in direct.stdout.splitlines()
+        if line
+    ]
+    assert tuple(rendered_order) == direct_plan.order
+
+
+def test_root_check_pilot_execution_status_and_output_match_direct_check(
+    repo, monkeypatch
+):
+    workspace = WorkspaceService().load(repo)
+    workflow = discover_workflows(repo)["root-check-pilot"]
+    compiled = compile_workflow(workflow, workspace)
+    options = RunOptions(cache_enabled=False)
+    invocations = []
+
+    def command_for(_self, task):
+        return task.command
+
+    def run_command(_self, command, *, cwd, env):
+        invocations.append(
+            (
+                command,
+                cwd,
+                {
+                    name: value
+                    for name, value in env.items()
+                    if name.startswith("CROSSGRAIN_")
+                },
+            )
+        )
+        return 0
+
+    coverage_output = workspace.tasks["crossgrain:test"].outputs["coverage"]["absolute"]
+    path_exists = Path.exists
+
+    def exists(path):
+        return True if path == coverage_output else path_exists(path)
+
+    monkeypatch.setattr(Path, "exists", exists)
+    monkeypatch.setenv("PIXI_EXE", "/test/pixi")
+    monkeypatch.setattr(TaskCommandInvoker, "command_for", command_for)
+    monkeypatch.setattr(TaskCommandInvoker, "run", run_command)
+
+    workflow_events = []
+    workflow_ok = execute_workflow(compiled, options, emit=workflow_events.append)
+    workflow_invocations = list(invocations)
+    invocations.clear()
+
+    direct_events = []
+    direct_ok = ExecutionService(workspace).run(
+        ["check"], options, emit=direct_events.append
+    )
+
+    assert workflow_ok is direct_ok is True
+    assert workflow_events == direct_events
+    assert workflow_invocations == invocations
 
 
 def test_docs_pilot_execution_status_and_output_match_direct_task_runs(
