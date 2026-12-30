@@ -45,5 +45,5 @@ Design the local workflow authoring and plan-only boundary: discovery, configura
 
 - Updated doc-31 with deterministic additive discovery roots, input precedence, strict YAML/JSON Schema and semantic validation order, typed v1 workflow/job/step boundaries, one-DAG plan/run parity, explicit shell rules, unsupported-hosted-field rejection, and unresolved implementation details.
 - Recorded validation scenarios for duplicate names/keys, schema/type/reference errors, DAG cycles, no side effects on discovery/plan, and plan/run resolution parity.
-- Validation: Markdown lint, offline local-link checking, YAML front matter parsing, and `git diff --check` passed.
+- Validation: Vale, Markdown lint, offline local-link checking, YAML front matter parsing, and `git diff --check` passed.
 - Design-only: no workflow runtime, schema implementation, or implementation ticket was created; maintainer disposition remains gated by TASK-55.

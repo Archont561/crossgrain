@@ -28,4 +28,4 @@ TASK-17, TASK-18, and TASK-19 are complete. Complete TASK-56 before TASK-57.
 
 ## Completion evidence
 
-TASK-56 and TASK-57 are complete as design-only work in doc-31. The v1 workflow boundary, validation/planning contract, file contexts, bindings, and condition semantics are reconciled with docs 12–14. Markdown lint, offline local-link checking, YAML front matter parsing, and `git diff --check` passed. Maintainer approval and any implementation authorization remain outstanding under TASK-55.
+TASK-56 and TASK-57 are complete as design-only work in doc-31. The v1 workflow boundary, validation/planning contract, file contexts, bindings, and condition semantics are reconciled with docs 12–14. Vale, Markdown lint, offline local-link checking, YAML front matter parsing, and `git diff --check` passed. Maintainer approval and any implementation authorization remain outstanding under TASK-55.
