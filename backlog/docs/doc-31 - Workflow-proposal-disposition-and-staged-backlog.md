@@ -349,3 +349,7 @@ The broad TASK-55 spike is now the integration/review gate over six focused **de
 | TASK-55 | Integrate the design slices, record open decisions, and obtain maintainer disposition | TASK-56, TASK-57, TASK-58, TASK-59, TASK-60, TASK-61 |
 
 TASK-51 remains the prerequisite for the base plugin context/lifecycle and GitHub pilot; TASK-58 defines the approved later-phase workflow-action extension. TASK-59 depends on that contract only because plugin actions may be macro components; local data-only macros remain conceptually distinct from executable plugin code. No implementation tasks were created by this design split. The separately authorized staged core implementation is tracked in MILESTONE-5; no hosted CI replacement or fleet migration is implied.
+
+## Post-core planned work (MILESTONE-6)
+
+Following completion of MILESTONE-5, [MILESTONE-6](../milestones/milestone-6%20-%20Workflow-adoption-and-approved-extensions.md) records the next bounded slices: TASK-65's additive root-check composition/parity pilot; TASK-66 foreground watch; TASK-67 opt-in mapping through existing Lefthook; TASK-68 typed plugin actions; TASK-69 local data-only macros; TASK-70 a tools parity review with no migration; and TASK-71 the separate Lua/`mlua` design-only review. These tasks preserve the staged dispositions above: no nested executor, no hook installer/replacement, no tools/caller removal without parity and separate approval, and no Lua dependency/runtime without a new explicit approval.
