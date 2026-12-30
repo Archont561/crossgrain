@@ -107,6 +107,11 @@ class WatchdogEventSource:
         try:
             from watchdog.events import FileSystemEventHandler
             from watchdog.observers import Observer
+        except ImportError as exc:
+            raise CrossgrainError(
+                "native watch backend requires the optional 'watch' extra; "
+                "install crossgrain[watch]"
+            ) from exc
         except Exception as exc:
             raise CrossgrainError(f"native watch backend unavailable: {exc}") from exc
 

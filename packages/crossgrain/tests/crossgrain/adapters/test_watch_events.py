@@ -1,8 +1,12 @@
+import builtins
+
+import pytest
 from crossgrain.adapters.watch_events import (
     WatchdogEventSource,
     WatchEventKind,
     drain_events,
 )
+from crossgrain.errors import CrossgrainError
 
 
 def test_drain_events_returns_empty_when_source_has_no_drain():
@@ -42,6 +46,27 @@ def test_watchdog_event_source_drains_and_marks_overflow(tmp_path):
     ]
     assert all(event.path is None for event in drained)
     assert source.drain() == []
+
+
+def test_watchdog_event_source_reports_missing_optional_extra(monkeypatch, tmp_path):
+    real_import = builtins.__import__
+
+    def import_without_watchdog(name, *args, **kwargs):
+        if name.startswith("watchdog"):
+            raise ModuleNotFoundError("No module named 'watchdog'")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", import_without_watchdog)
+    with pytest.raises(CrossgrainError, match="install crossgrain\\[watch\\]"):
+        WatchdogEventSource(tmp_path).start()
+
+
+def test_watchdog_event_source_starts_and_stops_when_extra_installed(tmp_path):
+    pytest.importorskip("watchdog")
+    source = WatchdogEventSource(tmp_path)
+
+    source.start()
+    source.stop()
 
 
 def test_watchdog_event_source_stop_is_safe_without_start(tmp_path):

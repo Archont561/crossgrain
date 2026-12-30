@@ -76,6 +76,12 @@ inputs = ["packages/crossgrain-github/pyproject.toml", "pixi.lock"]
 cache = false
 tags = ["check", "repository", "packaging"]
 
+[tasks.dependency-check]
+command = "deptry packages/crossgrain/src --config packages/crossgrain/pyproject.toml --package-module-name-map PyYAML=yaml && deptry packages/crossgrain-github/src --config packages/crossgrain-github/pyproject.toml && deptry tools/src --config tools/pyproject.toml --package-module-name-map PyYAML=yaml"
+inputs = ["packages/*/pyproject.toml", "packages/*/src/**/*.py", "tools/pyproject.toml", "tools/src/**/*.py", "pixi.toml", "pixi.lock"]
+cache = false
+tags = ["check", "repository", "dependencies"]
+
 [tasks.repo-check]
 command = "alint check"
 depends = ["repo-policy-test", "json-schema-check"]
@@ -139,7 +145,7 @@ tags = ["check", "lint", "docker"]
 
 [tasks.check]
 command = "python -c \"print('Crossgrain checks complete')\""
-depends = ["repo-check", "pixi-lock-check", "pyproject-check", "github-pyproject-check", "lint-repo", "devcontainer-lint", "gherkin-lint", "jinja-lint", "backlog-config-check", "isolock-config-check", "tox-config-check", "docs:typecheck", "docs:css-test", "test"]
+depends = ["repo-check", "pixi-lock-check", "pyproject-check", "github-pyproject-check", "dependency-check", "lint-repo", "devcontainer-lint", "gherkin-lint", "jinja-lint", "backlog-config-check", "isolock-config-check", "tox-config-check", "docs:typecheck", "docs:css-test", "test"]
 inputs = ["crossgrain.toml"]
 cache = false
 tags = ["check", "ci"]

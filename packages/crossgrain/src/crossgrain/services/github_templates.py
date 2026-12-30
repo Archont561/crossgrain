@@ -12,11 +12,14 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from ..domain import WorkspaceView
 from ..errors import CrossgrainError
 from .generation import GenerationPlan, plan_file_write
 from .project_mutation import MutationPlan
 from .template_engine import TemplateRenderer
+from .yaml_loader import safe_load as strict_yaml_load
 
 
 @dataclass(frozen=True)
@@ -170,10 +173,8 @@ def _validate_rendered(spec: GitHubTemplateSpec, rendered: str) -> None:
         if not rendered.strip():
             raise CrossgrainError(f"{spec.destination}: rendered template is empty")
         return
-    import yaml
-
     try:
-        data = yaml.safe_load(rendered)
+        data = strict_yaml_load(rendered)
     except yaml.YAMLError as exc:
         raise CrossgrainError(f"{spec.destination}: invalid YAML: {exc}") from exc
     if spec.kind == "issue-form":

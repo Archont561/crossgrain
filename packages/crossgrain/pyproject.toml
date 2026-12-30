@@ -10,7 +10,15 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["narthex[rich,templates]==0.1.0", "pydantic>=2.7,<3", "pydantic-settings>=2.2,<3", "tomlkit>=0.13,<1", "jinja2>=3.1,<4"]
+dependencies = [
+  "narthex[rich,templates]==0.1.0",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.2,<3",
+  "tomlkit>=0.13,<1",
+  "jinja2>=3.1,<4",
+  "PyYAML>=6,<7",
+]
+
 keywords = ["task-runner", "workspace", "monorepo", "automation", "cli"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -31,6 +39,9 @@ Repository = "https://github.com/Archont561/crossgrain"
 Issues = "https://github.com/Archont561/crossgrain/issues"
 Documentation = "https://github.com/Archont561/crossgrain/tree/main/docs/src/content/docs"
 Changelog = "https://github.com/Archont561/crossgrain/releases"
+
+[project.optional-dependencies]
+watch = ["watchdog>=4,<6"]
 
 [project.scripts]
 crossgrain = "crossgrain.cli:main"

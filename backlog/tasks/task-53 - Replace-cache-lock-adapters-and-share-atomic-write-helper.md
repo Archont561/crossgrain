@@ -25,7 +25,7 @@ Reduce duplicated cache/mutation infrastructure while preserving the cache's exi
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Record the chosen `filelock` version range against supported Python/platforms and the current lockfile; do not copy a proposal constraint that conflicts with the resolved package version.
-- [ ] #2 Replace platform-specific lock adapters only if timeout, release-on-exception, process contention, and cross-platform behavior remain equivalent; preserve injectable test seams where useful.
+- [ ] #2 Replace platform-specific lock adapters only if timeout, release-on-exception, process contention, and cross-platform behavior remain equivalent; preserve test seams for injected locks where useful.
 - [ ] #3 Consolidate cache and project-mutation atomic writes behind one helper with the current safety/replace semantics; keep generation safety planning separate.
 - [ ] #4 Retain or strengthen tests for concurrent processes, lock timeout, exceptional exits, interrupted/failed writes, and existing cache fingerprint behavior.
 - [ ] #5 Update direct dependency and lock metadata, then run cache, project-mutation, integration, and supported-platform checks; document any platform not exercised.

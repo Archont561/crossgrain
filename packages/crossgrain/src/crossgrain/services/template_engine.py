@@ -12,6 +12,7 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
+import yaml
 from jinja2 import BaseLoader, StrictUndefined, TemplateError, TemplateNotFound
 from jinja2.sandbox import SandboxedEnvironment
 
@@ -46,8 +47,6 @@ def code_span(value: Any) -> str:
 
 def yaml_quote(value: Any) -> str:
     """Quote a value for safe YAML scalar interpolation."""
-    import yaml
-
     return yaml.safe_dump(str(value), default_style='"', allow_unicode=True).strip()
 
 

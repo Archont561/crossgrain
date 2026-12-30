@@ -241,9 +241,21 @@ def test_overflow_triggers_conservative_rerun_even_without_fingerprint_change(tm
     assert runs, "overflow must trigger conservative rerun"
 
 
-def test_native_backend_falls_back_to_poll_when_source_unavailable(tmp_path):
+def test_native_backend_falls_back_to_poll_when_watch_extra_is_missing(
+    tmp_path, monkeypatch
+):
+    import builtins
+
     from crossgrain.services.watch import WatchService
 
+    real_import = builtins.__import__
+
+    def import_without_watchdog(name, *args, **kwargs):
+        if name.startswith("watchdog"):
+            raise ModuleNotFoundError("No module named 'watchdog'")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", import_without_watchdog)
     ws = _make_workspace(tmp_path)
     config = type(
         "C",
@@ -252,9 +264,6 @@ def test_native_backend_falls_back_to_poll_when_source_unavailable(tmp_path):
     )()
     events = []
     warnings = []
-
-    def bad_factory(_root):
-        raise RuntimeError("no native watcher")
 
     sleeps = {"n": 0}
 
@@ -269,11 +278,11 @@ def test_native_backend_falls_back_to_poll_when_source_unavailable(tmp_path):
         sleep=fake_sleep,
         emit=events.append,
         warn=warnings.append,
-        event_source_factory=bad_factory,
     )
     ok = svc.watch(ws, "hello", None, config, lambda _ws: config, True, False)
     assert ok is True
     assert any("falling back to polling" in w for w in warnings)
+    assert any("crossgrain[watch]" in w for w in warnings)
 
 
 def test_poll_backend_parity_reruns_on_change(tmp_path):
