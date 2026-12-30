@@ -31,7 +31,7 @@ Improve task-run visibility with event timestamps/durations and stable task-key 
 
 ## Implementation Notes
 
-- `TaskEvent.started_at` is an aware UTC `datetime`. Terminal run/failure/cache-hit events include `duration_ms`, measured with a monotonic clock from the beginning of task handling; this includes cache lookup/lock wait. RUN events include the same start timestamp and no duration. BLOCKED events remain untimed because they were not started.
+- `TaskEvent.started_at` is an aware UTC `datetime`. Terminal run/failure/cache-hit events include `duration_ms`, measured with a monotonic clock from the beginning of task handling; this includes cache lookup/lock wait. RUN events include the same start timestamp and no duration. BLOCKED events have no timing metadata because they were not started.
 - Event formatting keeps the existing CLI text and full task-key attribution. No run summary was added, avoiding a CLI compatibility change.
 - Parallel output capture/grouping, stored-log replay, configurable log policies, and NDJSON are deferred and require a separate measured design slice.
 - Do not add timeout or skipped-task semantics in this task.
