@@ -132,7 +132,62 @@ jobs:
           done
           ingest_args=(--config "$ISOLOCK_CONFIG" --manifest "$ISOLOCK_MANIFEST" --registry "$ISOLOCK_REGISTRY")
           if [[ "$ISOLOCK_REGISTRY" == generic && "$ISOLOCK_GENERIC_SOURCE" == workspace ]]; then
-            ingest_args+=(--artifacts .)
+            workspace_artifacts="$RUNNER_TEMP/isolock-workspace-originals"
+            mkdir -p "$workspace_artifacts"
+            export ISOLOCK_WORKSPACE_ARTIFACTS="$workspace_artifacts"
+            python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          root = Path.cwd().resolve()
+          output = Path(os.environ["ISOLOCK_WORKSPACE_ARTIFACTS"])
+          manifest_path = Path(os.environ["ISOLOCK_MANIFEST"])
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          selections = os.environ["ISOLOCK_PACKAGES"].split()
+          for selection in selections:
+              name, version = selection.rsplit("==", 1)
+              matches = [
+                  item for item in manifest["artifacts"]
+                  if item["registry"] == "generic"
+                  and item["name"] == name
+                  and item["version"] == version
+              ]
+              if len(matches) != 1:
+                  raise SystemExit(f"expected one reviewed generic record for {selection}")
+              item = matches[0]
+              source = item["source"]
+              if not source.startswith("file://"):
+                  raise SystemExit(f"workspace original is not a local file URL: {source}")
+              relative = source.removeprefix("file://")
+              if not relative or Path(relative).is_absolute() or ".." in Path(relative).parts:
+                  raise SystemExit(f"unsafe workspace original path: {relative}")
+              candidate = root / relative
+              if candidate.is_symlink() or not candidate.is_file():
+                  raise SystemExit(f"workspace original is not a regular file: {relative}")
+              resolved = candidate.resolve(strict=True)
+              if root not in resolved.parents:
+                  raise SystemExit(f"workspace original escaped checkout: {relative}")
+              subprocess.run(
+                  ["git", "ls-files", "--error-unmatch", "--", relative],
+                  check=True,
+                  stdout=subprocess.DEVNULL,
+              )
+              filename = item["filename"]
+              if Path(filename).name != filename or "\\" in filename:
+                  raise SystemExit(f"unsafe reviewed filename: {filename}")
+              digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+              if digest != item["sha256"]:
+                  raise SystemExit(f"workspace original digest changed: {relative}")
+              destination = output / filename
+              if destination.exists() and hashlib.sha256(destination.read_bytes()).hexdigest() != digest:
+                  raise SystemExit(f"workspace originals collide at filename: {filename}")
+              shutil.copyfile(candidate, destination)
+          PY
+            ingest_args+=(--artifacts "$workspace_artifacts")
           else
             [[ "$ISOLOCK_GENERIC_SOURCE" != workspace || "$ISOLOCK_REGISTRY" == generic ]] || {
               echo 'Workspace originals are supported only for the generic registry.' >&2

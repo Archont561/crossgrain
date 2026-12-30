@@ -2187,11 +2187,81 @@
     },
     {
       "registry": "generic",
+      "name": "isolock-catalog-json",
+      "version": "e96f89e55d4e",
+      "sha256": "e96f89e55d4e6e1f15b9f6b4933b828e371f0c893ec1694b6f680e829959df0a",
+      "filename": "isolock.catalog.json",
+      "source": "file://isolock.catalog.json",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "isolock-npm-docs-bun-lock",
+      "version": "0b24b04c74f9",
+      "sha256": "0b24b04c74f92c7bda897fa6c87a4dc25b090e97450855db5849cdd83627b012",
+      "filename": "bun.lock",
+      "source": "file://.isolock/npm/docs/bun.lock",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "isolock-npm-docs-package-json",
+      "version": "319b166ee858",
+      "sha256": "319b166ee8585861ba321bbab5b126b1371643ced27351a16c766a30c31fc3b5",
+      "filename": "package.json",
+      "source": "file://.isolock/npm/docs/package.json",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
       "name": "pixi",
       "version": "0.84.2",
       "sha256": "6d2a576bde0a7b26533a068fec0aea6e4ee21c36668efc1dc73fce90110906ae",
       "filename": "pixi-x86_64-unknown-linux-musl.tar.gz",
       "source": "https://github.com/prefix-dev/pixi/releases/download/v0.84.2/pixi-x86_64-unknown-linux-musl.tar.gz",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "pixi-lock",
+      "version": "bb3331d7a59e",
+      "sha256": "bb3331d7a59e08dd1e8a743e805ae9e54b1122f4dd88d0ae0c80acee73a79a51",
+      "filename": "pixi.lock",
+      "source": "file://pixi.lock",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": null
+      }
+    },
+    {
+      "registry": "generic",
+      "name": "pixi-toml",
+      "version": "5dbb1327335a",
+      "sha256": "5dbb1327335ae183ccfa848e4de5f724b9a595cf5ae4a1db6d5e378fb2de808c",
+      "filename": "pixi.toml",
+      "source": "file://pixi.toml",
       "metadata": {
         "filename": null,
         "subdir": null,
