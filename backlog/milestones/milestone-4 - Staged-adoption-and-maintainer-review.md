@@ -14,7 +14,7 @@ Produce a parity-gated migration plan and one integrated, reviewable proposal; g
 
 ## Included tasks
 
-- [ ] [TASK-61](../tasks/task-61%20-%20Design-staged-tools-workflow-migration.md)
+- [x] [TASK-61](../tasks/task-61%20-%20Design-staged-tools-workflow-migration.md)
 - [ ] [TASK-55](../tasks/task-55%20-%20Reconcile-native-workflow-trigger-and-context-designs.md)
 
 ## Dependencies and sequencing
