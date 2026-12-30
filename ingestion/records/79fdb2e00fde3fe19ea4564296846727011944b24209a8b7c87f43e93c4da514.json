@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "filelock",
+  "version": "4.7.0",
+  "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b",
+  "filename": "filelock-4.7.0-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": ">=3.11"
+  }
+}

@@ -3761,6 +3761,24 @@
       "version": "2026.12.10",
       "registry": "Pypi",
       "digest": "a8abbac4b1665dbdf20b8bce25e70aa75f4b2b9d6bb74b38e5a87811b12bb74a"
+    },
+    {
+      "name": "deptry",
+      "version": "0.25.1",
+      "registry": "Pypi",
+      "digest": "14bfcc28b4326ed8c6abb30691b19077d4ef8613cfba6c37ef5b1f471775bf6f"
+    },
+    {
+      "name": "filelock",
+      "version": "4.7.0",
+      "registry": "Pypi",
+      "digest": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b"
+    },
+    {
+      "name": "requirements-parser",
+      "version": "0.13.1",
+      "registry": "Pypi",
+      "digest": "6e385663eb32589d16e5b22bb6e5251a57908e73803ffff438b53cd6ea2056e0"
     }
   ],
   "artifact_metadata": [
@@ -7525,6 +7543,24 @@
       "subdir": null,
       "registry_metadata": null,
       "requires_python": null
+    },
+    {
+      "filename": "deptry-0.25.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "filename": "filelock-4.7.0-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": ">=3.11"
+    },
+    {
+      "filename": "requirements_parser-0.13.1-py3-none-any.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": ">=3.8, <4.0"
     }
   ]
 }

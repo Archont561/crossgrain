@@ -1,0 +1,14 @@
+{
+  "registry": "pypi",
+  "name": "requirements-parser",
+  "version": "0.13.1",
+  "sha256": "6e385663eb32589d16e5b22bb6e5251a57908e73803ffff438b53cd6ea2056e0",
+  "filename": "requirements_parser-0.13.1-py3-none-any.whl",
+  "source": "https://files.pythonhosted.org/packages/bb/f9/15b44d5e4401b0013bbcefe3c09d7bfddcce28cc3d41b1d3077bcedf5b1f/requirements_parser-0.13.1-py3-none-any.whl",
+  "metadata": {
+    "filename": null,
+    "subdir": null,
+    "registry_metadata": null,
+    "requires_python": ">=3.8, <4.0"
+  }
+}
