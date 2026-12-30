@@ -18,6 +18,12 @@ Crossgrain remains an orchestrator of ordinary commands. Incremental execution
 is an opt-in performance mode for tasks whose tools can safely operate on a file
 subset. Correctness comes before skipping work.
 
+**TASK-55 review:** doc-31 defines the exact distinctions among `task.inputs`,
+`affected_tasks`, derived `affected_files`, `git-base`, `git-merge-base`, `git-index`,
+`working-tree`, and `explicit`. The existing `affected --base` contract remains
+`git-base`; index/commit snapshots and context-bound cache identity are prerequisites
+for execution, never implicit fallback to working-tree paths.
+
 ## Current behavior (grounding)
 
 - `inputs` are glob patterns relative to task cwd. They are used for cache

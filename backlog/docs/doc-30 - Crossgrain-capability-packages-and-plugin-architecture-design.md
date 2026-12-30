@@ -7,7 +7,7 @@ created_date: '2026-12-13'
 
 ## Status and intent
 
-This is the design target for TASK-49 and the implementation guide for staged follow-ups. Decision-11 authorizes TASK-50's path-only move of the core to `packages/crossgrain` and an inert `crossgrain-github` scaffold. That authorization does not enable plugin discovery or extract GitHub-template behavior; TASK-51 tracks the immutable public context, API compatibility/lifecycle contract, and GitHub pilot. Crossgrain's optional capabilities remain separate from task orchestration. The repository-local Narthex app stays at root `tools/`; it is not a Crossgrain capability package.
+This is the design target for TASK-49 and the implementation guide for staged follow-ups. Decision-11 authorizes TASK-50's path-only move of the core to `packages/crossgrain` and an inert `crossgrain-github` scaffold. That authorization does not enable plugin discovery or extract GitHub-template behavior; TASK-51 tracks the immutable public context, API compatibility/lifecycle contract, and GitHub pilot. Crossgrain's optional capabilities remain separate from task orchestration. The repository-local Narthex app stays at root `tools/`; it is not automatically a Crossgrain capability package. TASK-55/doc-31 records a proposed product target in which explicitly enabled plugins may provide typed workflow actions and data-only macro packs, compiled statically into the existing task DAG. This expands beyond TASK-51's current GitHub-template pilot and is not approved implementation scope yet. Preserve immutable public context, disabled-plugin no-import, compatibility/collision rules, and no runtime graph mutation or second runner.
 
 ## Candidate repository layout
 

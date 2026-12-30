@@ -17,6 +17,12 @@ Crossgrain remains a task orchestrator. Hook integration does not install tools,
 activate Pixi, enforce security policy, provide a scripting language, or make Git
 hooks a security boundary. CI remains an independent enforcement point.
 
+**TASK-55 review:** doc-31 proposes dispatching local workflow runs from Git hooks
+through the existing opt-in hook manager. This does not authorize a native hook
+installer or replacement. This document remains authoritative for staged-index
+isolation, explicit install/rollback, and Lefthook parity/removal gates; a pre-commit
+workflow must never consume unstaged working-tree bytes in place of the exact index.
+
 ## Current behavior (grounding)
 
 - `lefthook.yml` installs local hooks via `pixi run --locked lefthook install`.
