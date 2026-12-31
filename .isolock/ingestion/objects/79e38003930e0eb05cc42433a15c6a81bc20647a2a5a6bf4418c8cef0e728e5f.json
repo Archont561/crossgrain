@@ -1,0 +1,19 @@
+{
+  "schema-version": 1,
+  "artifacts": [
+    {
+      "registry": "pypi",
+      "name": "lupa",
+      "version": "2.9",
+      "sha256": "06db09fdb38e63cba17813d236a0810aa930230b2b4266349338366790c4e593",
+      "filename": "lupa-2.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/34/f2/47fa0921e637fb24ee94e9725ca7bfbed5d07f0256e69f8b857289a5915c/lupa-2.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "filename": null,
+        "subdir": null,
+        "registry_metadata": null,
+        "requires_python": ">=3.8"
+      }
+    }
+  ]
+}
