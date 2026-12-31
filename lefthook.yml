@@ -1,6 +1,0 @@
-# CI remains an independent hosted check; native Crossgrain dispatch owns the
-# modeled client hooks (pre-commit, prepare-commit-msg, commit-msg, pre-push).
-ci:
-  jobs:
-    - name: lint-changed
-      run: pixi run --locked crossgrain run lint-changed

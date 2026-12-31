@@ -25,7 +25,7 @@ def test_ci_runs_changed_lint_and_conditions_both_coverage_steps():
         for i, step in enumerate(steps)
         if step.get("uses", "").startswith("codecov/codecov-action@")
     )
-    assert steps[lint]["run"] == "pixi run --locked crossgrain run ci-lint"
+    assert steps[lint]["run"] == "pixi run --locked crossgrain run lint-changed"
     assert lint < checks < upload
     assert (
         steps[checks]["if"]

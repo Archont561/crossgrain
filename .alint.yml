@@ -140,10 +140,6 @@ rules:
     kind: file_exists
     paths: .alint/schemas/ci.schema.json
     level: error
-  - id: require-alint-schemas-lefthook-schema-json
-    kind: file_exists
-    paths: .alint/schemas/lefthook.schema.json
-    level: error
   - id: require-release-schema
     kind: file_exists
     paths: .alint/schemas/release.schema.json
@@ -175,10 +171,6 @@ rules:
   - id: require-crossgrain-build-script
     kind: file_exists
     paths: packages/crossgrain/scripts/build.py
-    level: error
-  - id: require-lefthook-yml
-    kind: file_exists
-    paths: lefthook.yml
     level: error
   - id: require-crossgrain-project-manifest
     kind: file_exists
@@ -266,6 +258,11 @@ rules:
     expect_matches: true
     level: error
     message: "Define automation in crossgrain.toml, not Pixi tasks."
+  - id: no-lefthook-config
+    kind: file_absent
+    paths: lefthook.yml
+    level: error
+    message: "Use Crossgrain tasks and native Git hooks, not Lefthook."
   - id: crossgrain-ci-lint-enforced
     kind: json_schema_passes
     paths: crossgrain.toml
@@ -342,12 +339,6 @@ rules:
     expect_matches: true
     level: error
     message: "Release run steps must invoke locked release-environment Crossgrain tasks."
-  - id: hooks-use-crossgrain
-    kind: json_schema_passes
-    paths: lefthook.yml
-    schema_path: .alint/schemas/lefthook.schema.json
-    expect_matches: true
-    level: error
   - id: no-merge-conflicts
     kind: no_merge_conflict_markers
     paths: ["**/*.py", "**/*.toml", "**/*.yml", "**/*.yaml", "**/*.md", "**/*.mdx", "**/*.ts", "**/*.tsx", "**/*.feature", "**/*.json"]

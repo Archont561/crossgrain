@@ -23,9 +23,9 @@ jobs:
         with:
           pixi-version: v0.84.2
           locked: true
-      - name: Lint changed files with Lefthook
+      - name: Lint changed files with Crossgrain
         id: changed
-        run: pixi run --locked crossgrain run ci-lint
+        run: pixi run --locked crossgrain run lint-changed
       - name: Check repository policy for documentation changes
         if: steps.changed.outputs.docs_only == 'true'
         run: pixi run --locked crossgrain run repo-check
