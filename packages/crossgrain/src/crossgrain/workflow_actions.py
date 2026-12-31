@@ -10,10 +10,7 @@ import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Literal
-
-if TYPE_CHECKING:
-    from .plugins import PluginContext
+from typing import Any, Literal
 
 WorkflowActionValueType = Literal[
     "string", "boolean", "integer", "enum", "path", "paths"
@@ -92,7 +89,7 @@ class WorkflowActionPort:
 class WorkflowActionContext:
     """Read-only identity/context supplied to one declared workflow action."""
 
-    plugin: PluginContext
+    plugin: Any
     workflow: str
     job: str
     step: str
@@ -164,5 +161,5 @@ class RegisteredWorkflowAction:
 
     plugin_id: str
     api_major: int
-    context: PluginContext
+    context: Any
     descriptor: WorkflowActionDescriptor
