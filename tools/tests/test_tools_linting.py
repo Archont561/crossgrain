@@ -6,6 +6,19 @@ from narthex.testing import run
 from tools.commands.validation import CheckResult
 
 from tools import app as app_module
+from tools.commands import linting
+
+
+def test_jinja_discovery_skips_isolock_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(linting, "ROOT", tmp_path)
+    maintained = tmp_path / "templates/maintained.j2"
+    maintained.parent.mkdir(parents=True)
+    maintained.write_text("<p>maintained</p>")
+    cached = tmp_path / ".isolock/cache/template.j2"
+    cached.parent.mkdir(parents=True)
+    cached.write_text("<p>generated cache</p>")
+
+    assert linting.find_templates() == [maintained]
 
 
 def test_lint_repo_command_returns_captured_check_output(monkeypatch):
