@@ -20,7 +20,7 @@ from ..adapters.processes import run_argv
 from ..domain import Task, TaskKey, WorkspaceView
 from ..errors import CrossgrainError
 from ..models import TaskDefinition
-from ..plugins import (
+from ..workflow_actions import (
     RegisteredWorkflowAction,
     WorkflowActionContext,
     WorkflowActionPort,
