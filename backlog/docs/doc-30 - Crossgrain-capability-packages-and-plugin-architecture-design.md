@@ -29,9 +29,9 @@ The initial implementation has `packages/crossgrain` plus the inert
 `packages/crossgrain-github` scaffold. The other directories shown are staged
 candidates, not empty packages to create preemptively.
 
-Each package under `packages/` should own Python packaging metadata, a Crossgrain project manifest (`crossgrain.toml`), an `.importlinter` contract, source, and tests. The root `crossgrain.toml` remains the workspace coordinator and lists package paths as projects. A package-local `crossgrain.toml` describes that package's monorepo project tasks; it is distinct from plugin activation/configuration in a consuming repository.
+Each package under `packages/` should own Python packaging metadata, a Crossgrain project manifest (`crossgrain.toml`), an `pyproject.toml` with import-linter contracts contract, source, and tests. The root `crossgrain.toml` remains the workspace coordinator and lists package paths as projects. A package-local `crossgrain.toml` describes that package's monorepo project tasks; it is distinct from plugin activation/configuration in a consuming repository.
 
-`tools/` remains at the repository root, with its existing `pyproject.toml` and `.importlinter`. Its task declarations may remain in the root workspace manifest or move into `tools/crossgrain.toml`; that choice must not move the directory into `packages/`.
+`tools/` remains at the repository root, with its existing `pyproject.toml` and `pyproject.toml` with import-linter contracts. Its task declarations may remain in the root workspace manifest or move into `tools/crossgrain.toml`; that choice must not move the directory into `packages/`.
 
 ## Candidate feature boundaries
 

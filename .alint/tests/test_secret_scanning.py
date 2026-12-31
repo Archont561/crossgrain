@@ -42,7 +42,7 @@ def repository(tmp_path):
     )
     for name in (
         "crossgrain.toml",
-        "crossgrain.toml",
+        "crossgrain/crossgrain.toml",
         "docs/crossgrain.toml",
     ):
         dest = tmp_path / name

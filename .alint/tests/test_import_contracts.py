@@ -5,13 +5,17 @@ from pathlib import Path
 import pytest
 
 ROOT = next(
-    p / "." for p in Path(__file__).resolve().parents if (p / "src/crossgrain").is_dir()
+    p / "."
+    for p in Path(__file__).resolve().parents
+    if (p / "crossgrain/src/crossgrain").is_dir()
 )
 
 
 @pytest.fixture
 def isolated_package(isolated_import_package):
-    return isolated_import_package(ROOT / "src" / "crossgrain", ROOT / ".importlinter")
+    return isolated_import_package(
+        ROOT / "crossgrain/src" / "crossgrain", ROOT / "crossgrain/pyproject.toml"
+    )
 
 
 @pytest.mark.parametrize(

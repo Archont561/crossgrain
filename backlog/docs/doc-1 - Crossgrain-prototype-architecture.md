@@ -73,7 +73,7 @@ chosen, reasons = AffectedService(ws, graph).affected(
 
 ### Import contracts
 
-The prototype uses **import-linter** as a Pixi development dependency; it is not a Crossgrain runtime dependency. Contracts are in `crossgrain/.importlinter`:
+The prototype uses **import-linter** as a Pixi development dependency; it is not a Crossgrain runtime dependency. Contracts are in `crossgrain/pyproject.toml`:
 
 1. Services cannot depend on the CLI, `crossgrain.core`, or Narthex, including indirectly.
 2. Adapters cannot depend on services, the CLI, `crossgrain.core`, or Narthex.

@@ -1,8 +1,8 @@
-# Crossgrain is both the workspace root and a project in that workspace.
+# Crossgrain is a workspace that contains the Crossgrain project and docs.
 [workspace]
 name = "crossgrain-workspace"
 description = "Crossgrain task-runner prototype"
-projects = ["docs"]
+projects = ["crossgrain", "docs"]
 
 [documentation]
 workspace_readme_template = "templates/workspace-readme.md.j2"
@@ -23,20 +23,20 @@ tags = ["check", "architecture"]
 
 # Policy tests exercise this repository's alint configuration, separately from Crossgrain.
 [tasks.repo-policy-test]
-command = "python -m pytest -q -c pyproject.toml .alint/tests"
-inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "src/**/*", "tests/**/*", "scripts/**/*", "features/**/*", "benchmarks/**/*", "pyproject.toml", "recipe.yaml", ".importlinter", "docs/**/*", ".github/**/*", "src/crossgrain/repository/**/*"]
+command = "python -m pytest -q -c crossgrain/pyproject.toml .alint/tests"
+inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
 cache = false
 tags = ["test", "repository"]
 
 [tasks.repo-policy-test-fast]
-command = "python -m pytest -q -m 'not slow' -c pyproject.toml .alint/tests"
-inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "src/**/*", "tests/**/*", "scripts/**/*", "features/**/*", "benchmarks/**/*", "pyproject.toml", "recipe.yaml", ".importlinter", "docs/**/*", ".github/**/*", "src/crossgrain/repository/**/*"]
+command = "python -m pytest -q -m 'not slow' -c crossgrain/pyproject.toml .alint/tests"
+inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
 cache = false
 tags = ["test", "repository", "non-slow"]
 
 [tasks.json-schema-check]
 command = "crossgrain json-schema-check"
-inputs = ["src/crossgrain/repository/**/*", ".alint/schemas/**/*.json"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", ".alint/schemas/**/*.json"]
 cache = false
 tags = ["check", "repository", "schemas"]
 
@@ -47,21 +47,21 @@ cache = false
 tags = ["check", "repository", "environment"]
 
 [tasks.pyproject-check]
-command = "validate-pyproject pyproject.toml"
-inputs = ["pyproject.toml", "pixi.lock"]
+command = "validate-pyproject crossgrain/pyproject.toml"
+inputs = ["crossgrain/pyproject.toml", "pixi.lock"]
 cache = false
 tags = ["check", "repository", "packaging"]
 
 [tasks.dependency-check]
-command = "deptry src --config pyproject.toml --package-module-name-map PyYAML=yaml"
-inputs = ["pyproject.toml", "src/**/*.py", "pixi.toml", "pixi.lock"]
+command = "deptry crossgrain/src --config crossgrain/pyproject.toml --package-module-name-map PyYAML=yaml"
+inputs = ["crossgrain/pyproject.toml", "crossgrain/src/**/*.py", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "repository", "dependencies"]
 
 [tasks.repo-check]
 command = "alint check"
 depends = ["repo-policy-test", "json-schema-check"]
-inputs = [".alint.yml", ".alint/**/*", "pixi.toml", "crossgrain.toml", "src/**/*", "tests/**/*", "scripts/**/*", "features/**/*", "benchmarks/**/*", "pyproject.toml", "recipe.yaml", ".importlinter", "docs/**/*", ".github/**/*", "src/crossgrain/repository/**/*"]
+inputs = [".alint.yml", ".alint/**/*", "pixi.toml", "crossgrain.toml", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
 cache = false
 tags = ["check", "repository"]
 
@@ -74,7 +74,7 @@ tags = ["test", "ci"]
 
 [tasks.platform-test]
 command = "tox -e platform"
-inputs = ["tox.ini", "src/**/*", "tests/**/*", "scripts/**/*", "features/**/*", "benchmarks/**/*", "pyproject.toml", "recipe.yaml", "pyproject.toml", "pixi.lock"]
+inputs = ["tox.ini", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "pixi.lock"]
 cache = false
 tags = ["test", "platform", "ci"]
 
@@ -83,14 +83,14 @@ environment = "release"
 locked = true
 
 [tasks.bench]
-command = "python -m pytest -c pyproject.toml benchmarks --benchmark-only -q"
-inputs = ["benchmarks/**/*", "src/crossgrain/**/*", "pyproject.toml", "pixi.lock"]
+command = "python -m pytest -c crossgrain/pyproject.toml crossgrain/benchmarks --benchmark-only -q"
+inputs = ["crossgrain/benchmarks/**/*", "crossgrain/src/crossgrain/**/*", "crossgrain/pyproject.toml", "pixi.lock"]
 cache = false
 tags = ["bench"]
 
 [tasks.gherkin-lint]
-command = "gherlint lint features"
-inputs = ["features/**/*.feature", "pixi.lock"]
+command = "gherlint lint crossgrain/features"
+inputs = ["crossgrain/features/**/*.feature", "pixi.lock"]
 cache = false
 tags = ["check", "lint", "bdd"]
 
@@ -100,14 +100,14 @@ locked = true
 
 [tasks.jinja-lint]
 command = "crossgrain lint-jinja"
-inputs = ["src/crossgrain/repository/**/*", "**/*.j2", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "**/*.j2", "pixi.lock"]
 cache = false
 tags = ["check", "lint", "templates"]
 
 
 [tasks.backlog-config-check]
 command = "crossgrain backlog-config-check"
-inputs = ["src/crossgrain/repository/**/*", "backlog/config.yml", ".alint/schemas/backlog-config.schema.json"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "backlog/config.yml", ".alint/schemas/backlog-config.schema.json"]
 cache = false
 tags = ["check", "repository", "config"]
 
@@ -119,7 +119,7 @@ tags = ["check", "repository", "config"]
 
 [tasks.tox-config-check]
 command = "crossgrain tox-config-check"
-inputs = ["src/crossgrain/repository/**/*", "tox.ini", ".alint/schemas/tox-config.schema.json"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "tox.ini", ".alint/schemas/tox-config.schema.json"]
 cache = false
 tags = ["check", "repository", "config"]
 
@@ -153,7 +153,7 @@ cache = false
 [tasks.lint-staged]
 command = "crossgrain lint-staged"
 triggers = [{ type = "git-hook", event = "git-hook.pre-commit", context = "git-index" }]
-inputs = ["src/crossgrain/repository/**/*", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "lint"]
 
@@ -162,7 +162,7 @@ tags = ["check", "lint"]
 require-env = "release"
 command = "crossgrain release-notes"
 depends = ["check", "crossgrain:build", "release-workflow-check"]
-inputs = ["src/crossgrain/repository/**/*", "src/crossgrain/task_context.py", "pyproject.toml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "crossgrain/src/crossgrain/task_context.py", "crossgrain/pyproject.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["build", "release"]
 [tasks.release-build.outputs.changelog]
@@ -178,7 +178,7 @@ tags = ["check", "release"]
 
 [tasks.lint-repo]
 command = "crossgrain lint-repo"
-inputs = ["*", "src/crossgrain/repository/**/*", "**/scripts/**/*", "**/*.sh", "**/*.bash", "./**/*.py", ".alint/tests/**/*.py", "./**/*.md", "docs/**/*.md", "docs/**/*.mdx", "backlog/docs/*.md", "backlog/tasks/*.md", "backlog/decisions/*.md", "README.md", ".github/workflows/*.yml", ".github/workflows/*.yaml", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml"]
+inputs = ["*", "crossgrain/src/crossgrain/repository/**/*", "**/scripts/**/*", "**/*.sh", "**/*.bash", "./**/*.py", ".alint/tests/**/*.py", "./**/*.md", "docs/**/*.md", "docs/**/*.mdx", "backlog/docs/*.md", "backlog/tasks/*.md", "backlog/decisions/*.md", "crossgrain/README.md", ".github/workflows/*.yml", ".github/workflows/*.yaml", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml"]
 cache = false
 tags = ["check", "lint", "ci"]
 
@@ -196,42 +196,42 @@ locked = true
 [tasks.release-ci-build]
 command = "crossgrain release-ci output-commit"
 depends = ["release-build"]
-inputs = ["src/crossgrain/repository/**/*", "crossgrain.toml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "crossgrain.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-verify]
 require-env = "release"
 command = "crossgrain release-ci verify"
-inputs = ["src/crossgrain/repository/**/*", "pyproject.toml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "crossgrain/pyproject.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-publish-github]
 require-env = "release"
 command = "crossgrain release-ci publish-github"
-inputs = ["src/crossgrain/repository/**/*", "pyproject.toml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "crossgrain/pyproject.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-conda-build]
 require-env = "release"
 command = "crossgrain release-ci conda-build"
-inputs = ["src/crossgrain/repository/**/*", "recipe.yaml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "crossgrain/recipe.yml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-smoke]
 require-env = "release"
 command = "crossgrain release-ci smoke"
-inputs = ["src/crossgrain/repository/**/*", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
 [tasks.release-ci-publish-prefix]
 require-env = "release"
 command = "crossgrain release-ci publish-prefix"
-inputs = ["src/crossgrain/repository/**/*", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
@@ -240,14 +240,14 @@ tags = ["release", "ci"]
 command = "crossgrain commit-message"
 triggers = [{ type = "git-hook", event = "git-hook.commit-msg", context = "commit-message" }]
 hook-stdin = true
-inputs = ["crossgrain.toml", "pixi.lock", "src/crossgrain/repository/commands/commit_message.py"]
+inputs = ["crossgrain.toml", "pixi.lock", "crossgrain/src/crossgrain/repository/commands/commit_message.py"]
 cache = false
 tags = ["check", "commits"]
 
 # Generate the complete allowlisted GitHub contribution-template set.
 [tasks.generate-github-templates]
 command = "crossgrain github templates --all"
-inputs = ["crossgrain.toml", "src/crossgrain/templates/github/**/*.j2", "src/crossgrain/services/github_templates.py"]
+inputs = ["crossgrain.toml", "crossgrain/src/crossgrain/templates/github/**/*.j2", "crossgrain/src/crossgrain/services/github_templates.py"]
 cache = false
 tags = ["docs", "generation"]
 
@@ -274,7 +274,7 @@ format = "markdown"
 # Network-dependent check; local links are also checked by staged and full lint.
 [tasks.links]
 command = "crossgrain check-links"
-inputs = ["src/crossgrain/repository/**/*", "lychee.toml", "*.md", "docs/**/*.md", "docs/**/*.mdx", "./**/*.md", "./**/*.mdx", "backlog/docs/*.md", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "lychee.toml", "*.md", "docs/**/*.md", "docs/**/*.mdx", "./**/*.md", "./**/*.mdx", "backlog/docs/*.md", "pixi.lock"]
 cache = false
 tags = ["check", "links"]
 
@@ -294,7 +294,7 @@ tags = ["check", "security", "ci"]
 
 [tasks.lint-changed]
 command = "crossgrain lint-changed"
-inputs = ["src/crossgrain/repository/**/*", "lychee.toml", "pixi.toml", "pixi.lock"]
+inputs = ["crossgrain/src/crossgrain/repository/**/*", "lychee.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "lint", "ci"]
 
@@ -305,72 +305,9 @@ version = "0.2.0"
 projects = ["crossgrain"]
 
 [[release.units.manifests]]
-path = "pyproject.toml"
+path = "crossgrain/pyproject.toml"
 kind = "pyproject"
 
 [[release.units.manifests]]
-path = "recipe.yaml"
+path = "crossgrain/recipe.yml"
 kind = "rattler-recipe"
-
-# Crossgrain's Python project is also the repository root.
-[project]
-name = "crossgrain"
-description = "Workspace-aware task runner prototype"
-kind = "application"
-languages = ["python"]
-tags = ["python", "cli"]
-sources = ["src/**/*", "tests/**/*", "features/**/*", "scripts/**/*", "benchmarks/**/*", ".importlinter", "pyproject.toml", "recipe.yaml"]
-
-[project.documentation]
-readme_output = "docs/crossgrain/README.md"
-agents_output = "docs/crossgrain/AGENTS.md"
-
-[project.tasks.check-boundaries]
-command = "lint-imports .importlinter"
-inputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "pixi.lock"]
-cache = false
-tags = ["check", "architecture"]
-
-[project.tasks.test]
-command = "python -m pytest -q -c pyproject.toml tests scripts/tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
-depends = ["check-boundaries"]
-inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "scripts/**/*.py", "example/**/*", "features/**/*.feature", ".importlinter", "pyproject.toml", "crossgrain.toml", "pixi.toml", "pixi.lock", ".github/**/*", ".alint/**/*", ".alint.yml"]
-cache = false
-tags = ["test", "ci"]
-
-[project.tasks.test.outputs.coverage]
-path = "coverage/python.xml"
-role = "coverage"
-format = "cobertura"
-
-[project.tasks.test-fast]
-command = "python -m pytest -q -m 'not slow'"
-depends = ["check-boundaries"]
-inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "scripts/**/*.py", "example/**/*", ".importlinter", "pyproject.toml", "crossgrain.toml", "pixi.toml", "pixi.lock", ".github/**/*", ".alint/**/*", ".alint.yml"]
-cache = false
-tags = ["test", "non-slow"]
-
-[project.tasks.generate-workspace-docs]
-command = "crossgrain workspace-docs --document all"
-inputs = ["crossgrain.toml", "README.md", "AGENTS.md", "templates/workspace-readme.md.j2", "src/crossgrain/templates/workspace-AGENTS.md.j2", "src/crossgrain/templates/macros/markdown.j2"]
-cache = false
-tags = ["docs", "generation"]
-
-[project.tasks.generate-project-docs]
-command = "crossgrain project docs crossgrain"
-inputs = ["crossgrain.toml", "docs/crossgrain/README.md", "docs/crossgrain/AGENTS.md", "src/crossgrain/templates/README.md.j2", "src/crossgrain/templates/AGENTS.md.j2", "src/crossgrain/templates/macros/markdown.j2"]
-cache = false
-tags = ["docs", "generation"]
-
-[project.tasks.build]
-require-env = "release"
-command = "python scripts/build.py"
-depends = ["test"]
-inputs = ["src/**/*", "scripts/build.py", "scripts/_utils/**/*", "pyproject.toml", "pixi.lock"]
-cache = false
-tags = ["build", "release"]
-
-[project.tasks.build.outputs.distributions]
-path = "release-artifacts/dist"
-role = "package"
-format = "python-distributions"

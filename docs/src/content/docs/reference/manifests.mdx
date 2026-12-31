@@ -55,7 +55,7 @@ dependencies = ["core"]
 sources = ["src/**/*", "tests/**/*"]
 
 [tasks.build]
-command = "python scripts/build.py"
+command = "python -m build --no-isolation --outdir release-artifacts/dist"
 depends = ["core:build"]
 ```
 
@@ -92,7 +92,7 @@ An output value may be a path string:
 
 ```toml
 [tasks.build]
-command = "python scripts/build.py"
+command = "python -m build --no-isolation --outdir release-artifacts/dist"
 outputs.bundle = "dist/app.tar"
 ```
 
