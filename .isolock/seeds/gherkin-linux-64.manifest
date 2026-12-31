@@ -1,4 +1,4 @@
-manifest gherkin ae8db9f27022ffac77b59bd4081a84a94b63640ad7ce3c7e046b02b79700dd52 linux-64 415cc2dbc67c5935aff48fb1d4957f154131fe0d8dc2c6098325670ca58eecce -
+manifest gherkin 74994c98d552a975d2760e52dd7b6bd3b9c4019d8f9c54835a669301d2e152c1 linux-64 c1a5aaa0eaf000e3d990a88b773a90ced02475849f6eaf65f28af7e1be8751f6 -
 seed isolock 279312afa3cbbc0f820a5ffdf16428cdced79a018802ee0a1e0688e7298ccb19 isolock-linux-x86_64 - raw
 seed pixi 6d2a576bde0a7b26533a068fec0aea6e4ee21c36668efc1dc73fce90110906ae pixi-x86_64-unknown-linux-musl.tar.gz pixi tar-gz
 reference isolock/v1 -
