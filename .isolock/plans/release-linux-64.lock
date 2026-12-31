@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "release",
   "platform": "linux-64",
-  "configuration-digest": "097f04c2e2801ba907bbfb75ac62c6fccfd6c1903958729626b79041f2f39d5f",
+  "configuration-digest": "3dde381d1c6cfe8b9a533d898dd22b24cf42389f0c34b99ce5c6c987275a91cd",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -55,11 +55,11 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "0c33275fdde8ff52e5bfdb61853dddd04512111b"
+    "commit": "75dcc1de2c0c13a894cff07d6d440d0557788201"
   },
   "inputs": {
-    "pixi.lock": "ddc222e0b39ffe5c040b8b57214f3a5b1b9a80cf770977b2d65fc3ee070c164d",
-    "pixi.toml": "566c68b712e3d82fb0ba6ce67c2cbadbfb64349850c858c049cf81e9ccf73b83"
+    "pixi.lock": "dd16149e955ffc21185d7d4fc71207873f583545be7d43b411d9ea9fe06c4a00",
+    "pixi.toml": "6804efa858c8599130a09bebca5550007166f9b3ee5dd39beb3a353148284714"
   },
   "artifacts": [
     {
@@ -5261,20 +5261,6 @@
       "source": "https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.8.0"
-      },
-      "integrity": null,
-      "destinations": []
-    },
-    {
-      "kind": "wheel",
-      "name": "lefthook",
-      "version": "2.3.2",
-      "platform": "linux-64",
-      "digest": "c4c47efa91bbc6b9e8db4c467fb6cff2caafd2b49ef6916381898544f6be37ff",
-      "filename": "lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
-      "source": "https://files.pythonhosted.org/packages/14/ef/a13db699cdb088f31bd68a253df39e0c177656cd20a1a165cf68142fb290/lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
-      "metadata": {
-        "requires-python": ">=3.6"
       },
       "integrity": null,
       "destinations": []
