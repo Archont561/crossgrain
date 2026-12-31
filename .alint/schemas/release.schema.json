@@ -1,85 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "All release workflow run steps invoke release-environment Crossgrain tasks",
+  "title": "GitHub release orchestration delegates repository work to Crossgrain workflows",
   "type": "object",
-  "required": [
-    "jobs"
-  ],
+  "required": ["jobs"],
   "properties": {
     "jobs": {
       "type": "object",
-      "required": [
-        "build",
-        "publish-pypi",
-        "publish-github"
-      ],
+      "required": ["build", "smoke-test", "publish-pypi", "publish-prefix", "publish-github"],
       "properties": {
-        "build": {
-          "type": "object",
-          "required": [
-            "steps"
-          ],
-          "properties": {
-            "steps": {
-              "type": "array",
-              "contains": {
-                "type": "object",
-                "required": [
-                  "run"
-                ],
-                "properties": {
-                  "run": {
-                    "const": "pixi run --locked -e release crossgrain run release-ci-build"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "publish-pypi": {
-          "type": "object",
-          "required": [
-            "steps"
-          ],
-          "properties": {
-            "steps": {
-              "type": "array",
-              "contains": {
-                "type": "object",
-                "required": [
-                  "run"
-                ],
-                "properties": {
-                  "run": {
-                    "const": "pixi run --locked -e release crossgrain run release-ci-verify"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "publish-github": {
-          "type": "object",
-          "required": [
-            "steps"
-          ],
-          "properties": {
-            "steps": {
-              "type": "array",
-              "contains": {
-                "type": "object",
-                "required": [
-                  "run"
-                ],
-                "properties": {
-                  "run": {
-                    "const": "pixi run --locked -e release crossgrain run release-ci-publish-github"
-                  }
-                }
-              }
-            }
-          }
-        }
+        "build": {"type": "object", "required": ["steps"], "properties": {"steps": {"type": "array", "contains": {"type": "object", "required": ["run"], "properties": {"run": {"const": "pixi run --locked -e release crossgrain workflow run release-build"}}}}}},
+        "smoke-test": {"type": "object", "required": ["steps"], "properties": {"steps": {"type": "array", "contains": {"type": "object", "required": ["run"], "properties": {"run": {"const": "pixi run --locked -e release crossgrain workflow run release-smoke"}}}}}},
+        "publish-pypi": {"type": "object", "required": ["steps"], "properties": {"steps": {"type": "array", "contains": {"type": "object", "required": ["run"], "properties": {"run": {"const": "pixi run --locked -e release crossgrain workflow run release-verify"}}}}}},
+        "publish-prefix": {"type": "object", "required": ["steps"], "properties": {"steps": {"type": "array", "contains": {"type": "object", "required": ["run"], "properties": {"run": {"const": "pixi run --locked -e release crossgrain workflow run release-publish-prefix"}}}}}},
+        "publish-github": {"type": "object", "required": ["steps"], "properties": {"steps": {"type": "array", "contains": {"type": "object", "required": ["run"], "properties": {"run": {"const": "pixi run --locked -e release crossgrain workflow run release-publish-github"}}}}}}
       },
       "patternProperties": {
         ".*": {
@@ -87,15 +20,7 @@
           "properties": {
             "steps": {
               "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "run": {
-                    "type": "string",
-                    "pattern": "^pixi run --locked -e release crossgrain run [a-z][a-z0-9-]*$"
-                  }
-                }
-              }
+              "items": {"type": "object", "properties": {"run": {"type": "string", "pattern": "^pixi run --locked -e release crossgrain workflow run [a-z][a-z0-9-]*$"}}}
             }
           }
         }

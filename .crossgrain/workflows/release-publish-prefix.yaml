@@ -1,0 +1,6 @@
+schema_version: 1
+name: release-publish-prefix
+jobs:
+  publish:
+    steps:
+      - task: release-ci-publish-prefix

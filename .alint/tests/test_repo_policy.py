@@ -128,13 +128,13 @@ def test_pixi_tasks_are_rejected(policy_tree, addition):
     [
         (
             ".github/workflows/ci.yml",
-            "pixi run --locked crossgrain check",
+            "pixi run --locked crossgrain workflow run continuous-integration",
             "pixi run test",
             "ci-uses-crossgrain",
         ),
         (
             ".github/workflows/ci.yml",
-            "pixi run --locked crossgrain run lint-changed",
+            "pixi run --locked crossgrain workflow run continuous-integration",
             "pixi run lint",
             "ci-uses-crossgrain",
         ),
@@ -158,7 +158,7 @@ def test_pixi_tasks_are_rejected(policy_tree, addition):
         ),
         (
             ".github/workflows/ci.yml",
-            "pixi run --locked crossgrain run secrets-history",
+            "pixi run --locked crossgrain workflow run continuous-integration",
             "echo bypass",
             "ci-uses-crossgrain",
         ),
@@ -170,7 +170,7 @@ def test_pixi_tasks_are_rejected(policy_tree, addition):
         ),
         (
             ".github/workflows/release.yml",
-            "pixi run --locked -e release crossgrain run release-ci-verify",
+            "pixi run --locked -e release crossgrain workflow run release-build",
             "echo bypass",
             "release-uses-crossgrain",
         ),

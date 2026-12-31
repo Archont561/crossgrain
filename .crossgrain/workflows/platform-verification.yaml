@@ -1,0 +1,6 @@
+schema_version: 1
+name: platform-verification
+jobs:
+  test:
+    steps:
+      - task: platform-test

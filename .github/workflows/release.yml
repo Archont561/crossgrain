@@ -46,19 +46,13 @@ jobs:
           environments: docs release
           locked: true
 
-      - name: Install Bun workspace dependencies
-        run: pixi run --locked -e release crossgrain run release-ci-install-docs-deps
-
       - name: Build, test, and generate release notes via Crossgrain
         id: build
         env:
           CROSSGRAIN_REHEARSAL: ${{ github.event_name == 'workflow_dispatch' && inputs.rehearsal || false }}
           CROSSGRAIN_RELEASE_REF: ${{ github.ref }}
           CROSSGRAIN_RELEASE_SHA: ${{ github.sha }}
-        run: pixi run --locked -e release crossgrain run release-ci-build
-
-      - name: Build conda package via Crossgrain
-        run: pixi run --locked -e release crossgrain run release-ci-conda-build
+        run: pixi run --locked -e release crossgrain workflow run release-build
 
       - name: Upload release artifacts
         id: upload
@@ -111,7 +105,7 @@ jobs:
           merge-multiple: true
 
       - name: Smoke test built wheel
-        run: pixi run --locked -e release crossgrain run release-ci-smoke
+        run: pixi run --locked -e release crossgrain workflow run release-smoke
 
   publish-pypi:
     name: Publish to PyPI
@@ -151,7 +145,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
-        run: pixi run --locked -e release crossgrain run release-ci-verify
+        run: pixi run --locked -e release crossgrain workflow run release-verify
 
       - name: Publish distributions using PyPI Trusted Publishing
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
@@ -196,7 +190,7 @@ jobs:
       - name: Publish conda package to prefix.dev
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pixi run --locked -e release crossgrain run release-ci-publish-prefix
+        run: pixi run --locked -e release crossgrain workflow run release-publish-prefix
 
   publish-github:
     name: Publish GitHub release
@@ -233,7 +227,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EXPECTED_COMMIT: ${{ needs.build.outputs.commit }}
-        run: pixi run --locked -e release crossgrain run release-ci-publish-github
+        run: pixi run --locked -e release crossgrain workflow run release-publish-github
 
   publish-prefix-recovery:
     name: Publish existing conda package to prefix.dev
@@ -264,4 +258,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CROSSGRAIN_RELEASE_TAG: ${{ inputs.publish_prefix_tag }}
-        run: pixi run --locked -e release crossgrain run release-ci-publish-prefix
+        run: pixi run --locked -e release crossgrain workflow run release-publish-prefix

@@ -1,0 +1,7 @@
+schema_version: 1
+name: docs-publish
+jobs:
+  build:
+    steps:
+      - task: release-ci-install-docs-deps
+      - task: docs:build

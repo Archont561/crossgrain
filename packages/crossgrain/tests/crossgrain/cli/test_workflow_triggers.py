@@ -380,18 +380,22 @@ def test_git_hook_trigger_schema_is_closed_and_context_typed():
             validate_workflow_data(data)
 
 
-def test_native_hooks_own_local_dispatch_and_ci_uses_crossgrain_tasks():
+def test_native_hooks_own_local_dispatch_and_ci_uses_crossgrain_workflow():
     repo = Path(__file__).resolve().parents[5]
     assert not (repo / "lefthook.yml").exists()
     workflow = yaml.safe_load((repo / ".github/workflows/ci.yml").read_text())
-    assert any(
-        step.get("run") == "pixi run --locked crossgrain run lint-changed"
-        for step in workflow["jobs"]["check"]["steps"]
+    assert [
+        step.get("run") for step in workflow["jobs"]["check"]["steps"] if "run" in step
+    ] == ["pixi run --locked crossgrain workflow run continuous-integration"]
+    manifest = yaml.safe_load(
+        (repo / ".crossgrain/workflows/ci.yaml").read_text(encoding="utf-8")
     )
-    assert any(
-        step.get("run") == "pixi run --locked crossgrain check"
-        for step in workflow["jobs"]["check"]["steps"]
-    )
+    assert [step["task"] for step in manifest["jobs"]["check"]["steps"]] == [
+        "release-ci-install-docs-deps",
+        "lint-changed",
+        "secrets-history",
+        "check",
+    ]
 
     manifest = tomlkit.parse((repo / "crossgrain.toml").read_text(encoding="utf-8"))
     assert manifest["tasks"]["lint-staged"]["triggers"] == [

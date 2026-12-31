@@ -1,0 +1,6 @@
+schema_version: 1
+name: release-smoke
+jobs:
+  smoke:
+    steps:
+      - task: release-ci-smoke
