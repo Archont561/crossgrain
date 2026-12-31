@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "jinja",
   "platform": "linux-64",
-  "configuration-digest": "828893fe28d320fead19db4693b77b554c1c7a36aa66301905380970651eaabe",
+  "configuration-digest": "505355c52433287c6f6c41ae8780ffd945b88beb840244fc430093e440f72527",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -53,11 +53,11 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "2eeea9b0787532863161aac086f413b5765f2cad"
+    "commit": "de229b96831358db5c74b21959592ac376509e74"
   },
   "inputs": {
-    "pixi.lock": "dd16149e955ffc21185d7d4fc71207873f583545be7d43b411d9ea9fe06c4a00",
-    "pixi.toml": "6804efa858c8599130a09bebca5550007166f9b3ee5dd39beb3a353148284714"
+    "pixi.lock": "6c365099ed7b58366bd0075992da9c2223db32dfe288d077da8c98c1acda364a",
+    "pixi.toml": "4d2d3267db48aa3939a5fcf16684e03c16d6c4ca2795efa9244d8ce1f49b0cad"
   },
   "artifacts": [
     {
@@ -976,6 +976,20 @@
       "source": "https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.8.0"
+      },
+      "integrity": null,
+      "destinations": []
+    },
+    {
+      "kind": "wheel",
+      "name": "lupa",
+      "version": "2.9",
+      "platform": "linux-64",
+      "digest": "06db09fdb38e63cba17813d236a0810aa930230b2b4266349338366790c4e593",
+      "filename": "lupa-2.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "source": "https://files.pythonhosted.org/packages/34/f2/47fa0921e637fb24ee94e9725ca7bfbed5d07f0256e69f8b857289a5915c/lupa-2.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "metadata": {
+        "requires-python": ">=3.8"
       },
       "integrity": null,
       "destinations": []
