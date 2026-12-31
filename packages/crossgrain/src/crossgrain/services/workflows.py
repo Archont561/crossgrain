@@ -28,6 +28,7 @@ from pydantic import (
 
 from crossgrain.errors import CrossgrainError
 from crossgrain.models import WorkflowDiscoverySettings
+from crossgrain.services.lua_workflows import validate_lua_source
 from crossgrain.services.yaml_loader import safe_load
 
 WorkflowInputType = Literal["string", "boolean", "integer", "enum", "path", "paths"]
@@ -155,6 +156,71 @@ class JobOutput(WorkflowModel):
     from_: dict[str, str] = Field(validation_alias=AliasChoices("from", "from_"))
 
 
+class WorkflowDataPort(WorkflowModel):
+    """Closed typed port used by first-party Lua data steps."""
+
+    type: WorkflowInputType
+    required: bool = True
+    values: list[str] | None = None
+    default: JsonValue | None = None
+
+    @model_validator(mode="after")
+    def check_port(self) -> WorkflowDataPort:
+        if self.type == "enum":
+            if not self.values or len(self.values) != len(set(self.values)):
+                raise ValueError("enum workflow data ports require unique values")
+        elif self.values is not None:
+            raise ValueError("values are only valid for enum workflow data ports")
+        if self.default is not None:
+            if self.required:
+                raise ValueError("required workflow data ports cannot have defaults")
+            valid = {
+                "string": lambda value: isinstance(value, str),
+                "boolean": lambda value: isinstance(value, bool),
+                "integer": lambda value: (
+                    isinstance(value, int) and not isinstance(value, bool)
+                ),
+                "enum": lambda value: (
+                    isinstance(value, str) and value in (self.values or [])
+                ),
+                "path": lambda value: isinstance(value, str) and bool(value),
+                "paths": lambda value: (
+                    isinstance(value, list)
+                    and all(isinstance(item, str) and item for item in value)
+                ),
+            }[self.type](self.default)
+            if not valid:
+                raise ValueError("workflow data port default does not match its type")
+        return self
+
+
+class LuaStep(WorkflowModel):
+    """Static source and closed per-invocation ports for a trusted Lua step."""
+
+    script: str = Field(min_length=1)
+    inputs: dict[Identifier, WorkflowDataPort] = Field(default_factory=dict)
+    outputs: dict[Identifier, WorkflowDataPort] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def check_outputs(self) -> LuaStep:
+        script_path = Path(self.script)
+        if (
+            script_path.is_absolute()
+            or ".." in script_path.parts
+            or "\\" in self.script
+            or "${{" in self.script
+        ):
+            raise ValueError("Lua script path must be a static workspace-relative path")
+        if script_path.suffix.lower() != ".lua":
+            raise ValueError("Lua script path must end in .lua")
+        for name, port in self.outputs.items():
+            if not port.required or port.default is not None:
+                raise ValueError(
+                    f"Lua output {name!r} must be required and have no default"
+                )
+        return self
+
+
 class WorkflowStep(WorkflowModel):
     task: str | None = None
     id: Identifier | None = None
@@ -167,6 +233,7 @@ class WorkflowStep(WorkflowModel):
     env: dict[str, JsonValue | dict[str, str]] = Field(default_factory=dict)
     plugin: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]*$")
     action: Identifier | None = None
+    lua: LuaStep | None = None
     with_: dict[str, JsonValue | dict[str, str]] = Field(
         default_factory=dict, validation_alias=AliasChoices("with", "with_")
     )
@@ -176,9 +243,10 @@ class WorkflowStep(WorkflowModel):
         is_task = self.task is not None
         is_shell = self.shell is not None or self.run is not None
         is_plugin = self.plugin is not None or self.action is not None
-        if sum((is_task, is_shell, is_plugin)) != 1:
+        is_lua = self.lua is not None
+        if sum((is_task, is_shell, is_plugin, is_lua)) != 1:
             raise ValueError(
-                "step must be exactly one of a task reference, shell step, or plugin action"
+                "step must be exactly one of a task reference, shell step, plugin action, or Lua step"
             )
         if is_task and (
             self.run is not None
@@ -223,6 +291,18 @@ class WorkflowJob(WorkflowModel):
     steps: list[WorkflowStep] = Field(min_length=1)
 
 
+def _literal_type(value: Any) -> str | None:
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, int):
+        return "integer"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list) and all(isinstance(item, str) for item in value):
+        return "paths"
+    return None
+
+
 class WorkflowDefinition(WorkflowModel):
     schema_version: Literal[1]
     name: Identifier
@@ -253,7 +333,12 @@ class WorkflowDefinition(WorkflowModel):
             declared_ids = [step.id for step in job.steps if step.id is not None]
             if len(declared_ids) != len(set(declared_ids)):
                 raise ValueError(f"job {job_name!r} has duplicate step IDs")
-            for step in job.steps:
+            step_positions = {
+                step.id: index
+                for index, step in enumerate(job.steps)
+                if step.id is not None
+            }
+            for step_index, step in enumerate(job.steps):
                 if step.task is not None:
                     previous_job = task_owners.get(step.task)
                     if previous_job is not None:
@@ -262,6 +347,109 @@ class WorkflowDefinition(WorkflowModel):
                             f"{previous_job!r} and job {job_name!r}"
                         )
                     task_owners[step.task] = job_name
+                if step.lua is None:
+                    continue
+                unknown_inputs = set(step.with_) - set(step.lua.inputs)
+                if unknown_inputs:
+                    raise ValueError(
+                        f"Lua step {step.id!r} has unknown input(s): "
+                        + ", ".join(sorted(unknown_inputs))
+                    )
+                for input_name, port in step.lua.inputs.items():
+                    if input_name not in step.with_:
+                        if port.required and port.default is None:
+                            raise ValueError(
+                                f"Lua step {step.id!r} requires input {input_name!r}"
+                            )
+                        continue
+                    binding = step.with_[input_name]
+                    actual_type: str | None = None
+                    actual_values: set[str] | None = None
+                    if isinstance(binding, dict):
+                        if set(binding) == {"job_input"}:
+                            declared = job.inputs.get(binding["job_input"])
+                            if declared is None:
+                                raise ValueError(
+                                    f"Lua step {step.id!r} references unknown job input "
+                                    f"{binding['job_input']!r}"
+                                )
+                            actual_type, actual_values = (
+                                declared.type,
+                                set(declared.values or ()),
+                            )
+                        elif set(binding) == {"needs", "output"}:
+                            dependency = binding["needs"]
+                            if dependency not in job.needs:
+                                raise ValueError(
+                                    f"Lua step {step.id!r} references {dependency!r}, "
+                                    "which is not listed in needs"
+                                )
+                            declared = self.jobs[dependency].outputs.get(
+                                binding["output"]
+                            )
+                            if declared is None:
+                                raise ValueError(
+                                    f"Lua step {step.id!r} references unavailable output "
+                                    f"{dependency}.{binding['output']}"
+                                )
+                            actual_type, actual_values = declared.type, None
+                        elif set(binding) == {"step", "output"}:
+                            producer_id = binding["step"]
+                            producer_index = step_positions.get(producer_id)
+                            if producer_index is None or producer_index >= step_index:
+                                raise ValueError(
+                                    f"Lua step {step.id!r} must reference an earlier step"
+                                )
+                            producer = job.steps[producer_index]
+                            if producer.lua is None:
+                                raise ValueError(
+                                    f"Lua step {step.id!r} references a step without "
+                                    "statically declared Lua outputs"
+                                )
+                            declared = producer.lua.outputs.get(binding["output"])
+                            if declared is None:
+                                raise ValueError(
+                                    f"Lua step {step.id!r} references unavailable output "
+                                    f"{producer_id}.{binding['output']}"
+                                )
+                            actual_type, actual_values = (
+                                declared.type,
+                                set(declared.values or ()),
+                            )
+                        else:
+                            raise ValueError(
+                                f"Lua step {step.id!r} input {input_name!r} has invalid binding"
+                            )
+                    else:
+                        actual_type = _literal_type(binding)
+                    literal_string_matches = (
+                        not isinstance(binding, dict)
+                        and isinstance(binding, str)
+                        and port.type in {"string", "path", "enum"}
+                    )
+                    if actual_type != port.type and not literal_string_matches:
+                        raise ValueError(
+                            f"Lua step {step.id!r} input {input_name!r} expects "
+                            f"{port.type!r}, but binding has type {actual_type!r}"
+                        )
+                    if (
+                        port.type == "enum"
+                        and isinstance(binding, str)
+                        and binding not in (port.values or ())
+                    ):
+                        raise ValueError(
+                            f"Lua step {step.id!r} input {input_name!r} is outside "
+                            "its enum values"
+                        )
+                    if (
+                        port.type == "enum"
+                        and actual_values is not None
+                        and not actual_values.issubset(set(port.values or ()))
+                    ):
+                        raise ValueError(
+                            f"Lua step {step.id!r} input {input_name!r} enum is narrower "
+                            "than its source"
+                        )
 
             for input_name, binding in job.inputs.items():
                 source = binding.from_
@@ -310,11 +498,20 @@ class WorkflowDefinition(WorkflowModel):
                         (step for step in job.steps if step.id == source["step"]),
                         None,
                     )
-                    if action_step is None or action_step.plugin is None:
+                    if action_step is None or not (
+                        action_step.plugin is not None or action_step.lua is not None
+                    ):
                         raise ValueError(
                             f"job {job_name!r} output {output_name!r} must reference "
-                            "a plugin action step in the same job"
+                            "a plugin action or Lua step in the same job"
                         )
+                    if action_step.lua is not None:
+                        port = action_step.lua.outputs.get(source["output"])
+                        if port is None or port.type != output.type:
+                            raise ValueError(
+                                f"job {job_name!r} output {output_name!r} does not "
+                                "match the Lua step's declared output"
+                            )
                 else:
                     raise ValueError(
                         f"job {job_name!r} output {output_name!r} must reference "
@@ -470,16 +667,18 @@ def _configured_directories(workspace: Path) -> list[str]:
         ) from exc
 
 
-def _require_workspace_path(workspace: Path, value: str, *, source: str) -> None:
+def _require_workspace_path(workspace: Path, value: str, *, source: str) -> Path:
     candidate = Path(value)
     if not candidate.is_absolute():
         candidate = workspace / candidate
     try:
-        candidate.resolve(strict=False).relative_to(workspace)
+        resolved = candidate.resolve(strict=False)
+        resolved.relative_to(workspace.resolve())
     except (OSError, RuntimeError, ValueError) as exc:
         raise WorkflowValidationError(
             f"{source}: path must resolve inside the workspace: {value!r}"
         ) from exc
+    return resolved
 
 
 def _validate_workspace_paths(
@@ -505,6 +704,29 @@ def _validate_workspace_paths(
                     workspace,
                     step.working_directory,
                     source=f"{source}: job {job_name!r} step {step.id!r}",
+                )
+            if step.lua is not None:
+                script = _require_workspace_path(
+                    workspace,
+                    step.lua.script,
+                    source=f"{source}: job {job_name!r} Lua step {step.id!r}",
+                )
+                if script.suffix.lower() != ".lua":
+                    raise WorkflowValidationError(
+                        f"{source}: job {job_name!r} Lua step {step.id!r} "
+                        "script path must end in .lua"
+                    )
+                try:
+                    script_text = script.read_text(encoding="utf-8")
+                except (OSError, UnicodeDecodeError) as exc:
+                    raise WorkflowValidationError(
+                        f"{source}: job {job_name!r} Lua step {step.id!r} "
+                        f"could not read script {step.lua.script!r}"
+                    ) from exc
+                validate_lua_source(
+                    script_text,
+                    label=f"{source}: job {job_name!r} Lua step {step.id!r} "
+                    f"({step.lua.script})",
                 )
 
 

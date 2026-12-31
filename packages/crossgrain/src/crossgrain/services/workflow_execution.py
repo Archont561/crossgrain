@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import platform
 import re
@@ -26,8 +27,9 @@ from ..workflow_actions import (
     WorkflowActionPort,
 )
 from .execution import ExecutionService, RunOptions, TaskCommandInvoker
+from .lua_workflows import LUA_RUNTIME_VERSION, run_lua_step, validate_lua_source
 from .planning import PlanningService
-from .workflows import WorkflowDefinition
+from .workflows import WorkflowDataPort, WorkflowDefinition
 
 _SHELL_PROFILE = {
     "bash": ("bash", ".sh"),
@@ -38,6 +40,7 @@ _SHELL_PROFILE = {
 }
 _SHELL_MARKER = "__CROSSGRAIN_WORKFLOW_SHELL__:"
 _ACTION_MARKER = "__CROSSGRAIN_WORKFLOW_ACTION__:"
+_LUA_MARKER = "__CROSSGRAIN_WORKFLOW_LUA__:"
 
 
 @dataclass(frozen=True)
@@ -55,6 +58,9 @@ class WorkflowPlanNode:
     platforms: tuple[str, ...] = ()
     effects: tuple[str, ...] = ()
     cache_policy: str | None = None
+    content_hash: str | None = None
+    input_types: tuple[tuple[str, str], ...] = ()
+    output_types: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -82,6 +88,20 @@ class WorkflowPlan:
                     **({"bindings": list(node.bindings)} if node.bindings else {}),
                     **(
                         {
+                            "inputs": [
+                                {"name": name, "type": kind}
+                                for name, kind in node.input_types
+                            ],
+                            "outputs": [
+                                {"name": name, "type": kind}
+                                for name, kind in node.output_types
+                            ],
+                        }
+                        if node.input_types or node.output_types
+                        else {}
+                    ),
+                    **(
+                        {
                             "plugin": node.plugin,
                             "action": node.action,
                             "version": node.version,
@@ -91,6 +111,15 @@ class WorkflowPlan:
                             "cache": node.cache_policy,
                         }
                         if node.plugin is not None
+                        else {}
+                    ),
+                    **(
+                        {
+                            "runtime": node.version,
+                            "content_hash": node.content_hash,
+                            "cache": node.cache_policy,
+                        }
+                        if node.content_hash is not None
                         else {}
                     ),
                 }
@@ -126,6 +155,20 @@ class PluginActionInvocation:
 
 
 @dataclass(frozen=True)
+class LuaInvocation:
+    """One statically typed Lua source invocation within the task DAG."""
+
+    context: WorkflowActionContext
+    script_path: Path
+    source: str
+    content_hash: str
+    inputs: Mapping[str, Any]
+    input_ports: Mapping[str, WorkflowActionPort]
+    outputs: Mapping[str, WorkflowActionPort]
+    bindings: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class ShellInvocation:
     shell: str
     script: str
@@ -140,6 +183,7 @@ class CompiledWorkflow:
     selected: tuple[str, ...]
     shell_steps: dict[str, ShellInvocation]
     action_steps: dict[str, PluginActionInvocation]
+    lua_steps: dict[str, LuaInvocation]
     node_metadata: dict[str, tuple[str, str, str | None]]
     input_types: tuple[tuple[str, str], ...]
 
@@ -151,6 +195,7 @@ class CompiledWorkflow:
         def plan_node(key: str) -> WorkflowPlanNode:
             kind, source, shell = self.node_metadata.get(key, ("task", key, None))
             action = self.action_steps.get(key)
+            lua = self.lua_steps.get(key)
             descriptor = action.registered.descriptor if action is not None else None
             task = self.workspace.tasks[key]
             return WorkflowPlanNode(
@@ -166,6 +211,8 @@ class CompiledWorkflow:
                 bindings=(
                     tuple(sorted(action.inputs))
                     if action is not None
+                    else lua.bindings
+                    if lua is not None
                     else tuple(
                         sorted(
                             name
@@ -176,12 +223,53 @@ class CompiledWorkflow:
                 ),
                 plugin=action.registered.plugin_id if action is not None else None,
                 action=descriptor.action_id if descriptor is not None else None,
-                version=descriptor.version if descriptor is not None else None,
+                version=(
+                    descriptor.version
+                    if descriptor is not None
+                    else LUA_RUNTIME_VERSION
+                    if lua is not None
+                    else None
+                ),
                 api_major=action.registered.api_major if action is not None else None,
                 platforms=descriptor.platforms if descriptor is not None else (),
                 effects=descriptor.effects if descriptor is not None else (),
                 cache_policy=(
-                    descriptor.cache_policy if descriptor is not None else None
+                    descriptor.cache_policy
+                    if descriptor is not None
+                    else "disabled"
+                    if lua is not None
+                    else None
+                ),
+                content_hash=lua.content_hash if lua is not None else None,
+                input_types=(
+                    tuple(
+                        sorted(
+                            (name, port.type)
+                            for name, port in descriptor.inputs.items()
+                        )
+                    )
+                    if descriptor is not None
+                    else tuple(
+                        sorted(
+                            (name, port.type) for name, port in lua.input_ports.items()
+                        )
+                    )
+                    if lua is not None
+                    else ()
+                ),
+                output_types=(
+                    tuple(
+                        sorted(
+                            (name, port.type)
+                            for name, port in descriptor.outputs.items()
+                        )
+                    )
+                    if descriptor is not None
+                    else tuple(
+                        sorted((name, port.type) for name, port in lua.outputs.items())
+                    )
+                    if lua is not None
+                    else ()
                 ),
             )
 
@@ -265,6 +353,15 @@ def _validate_action_value(
     if isinstance(value, str) and "\x00" in value:
         raise CrossgrainError(f"{label} cannot contain NUL")
     return value
+
+
+def _workflow_action_port(port: WorkflowDataPort) -> WorkflowActionPort:
+    return WorkflowActionPort(
+        port.type,
+        required=port.required,
+        values=tuple(port.values) if port.values is not None else None,
+        default=port.default,
+    )
 
 
 def _parse_scalar(kind: str, raw: str, *, name: str, values: list[str] | None) -> Any:
@@ -423,6 +520,17 @@ def compile_workflow(
         str,
         tuple[RegisteredWorkflowAction, WorkflowActionContext, dict[str, Any]],
     ] = {}
+    pending_lua: dict[
+        str,
+        tuple[
+            WorkflowActionContext,
+            Path,
+            str,
+            str,
+            dict[str, WorkflowActionPort],
+            dict[str, Any],
+        ],
+    ] = {}
     metadata: dict[str, tuple[str, str, str | None]] = {}
 
     for job_name, job in workflow.jobs.items():
@@ -445,6 +553,145 @@ def compile_workflow(
                 raise CrossgrainError(
                     f"workflow node identity collides with task {node_key!r}"
                 )
+            if step.lua is not None:
+                lua_step = step.lua
+                script_path = _contained_path(
+                    workspace.root, lua_step.script, label=f"{source} Lua script"
+                )
+                if script_path.suffix.lower() != ".lua":
+                    raise CrossgrainError(f"{source}: Lua script path must end in .lua")
+                try:
+                    script_bytes = script_path.read_bytes()
+                    script_text = script_bytes.decode("utf-8")
+                except (OSError, UnicodeDecodeError) as exc:
+                    raise CrossgrainError(
+                        f"{source}: could not read Lua source {lua_step.script!r}"
+                    ) from exc
+                validate_lua_source(script_text, label=f"{source} ({lua_step.script})")
+                script_hash = hashlib.sha256(script_bytes).hexdigest()
+                unknown_inputs = set(step.with_) - set(lua_step.inputs)
+                if unknown_inputs:
+                    raise CrossgrainError(
+                        f"{source}: unknown Lua input(s): "
+                        + ", ".join(sorted(unknown_inputs))
+                    )
+                lua_inputs: dict[str, Any] = {}
+                for input_name, declared_port in lua_step.inputs.items():
+                    port = _workflow_action_port(declared_port)
+                    if input_name not in step.with_:
+                        if port.default is not None:
+                            lua_inputs[input_name] = _validate_action_value(
+                                port.default,
+                                port,
+                                root=workspace.root,
+                                label=f"{source} input {input_name!r}",
+                            )
+                        elif port.required:
+                            raise CrossgrainError(
+                                f"{source}: required Lua input {input_name!r} is missing"
+                            )
+                        continue
+                    binding = step.with_[input_name]
+                    if isinstance(binding, dict):
+                        if set(binding) == {"job_input"}:
+                            job_input_name = binding["job_input"]
+                            job_input = job.inputs.get(job_input_name)
+                            if job_input is None or job_input.type != port.type:
+                                raise CrossgrainError(
+                                    f"{source}: Lua input {input_name!r} has an "
+                                    "unavailable or mismatched job input"
+                                )
+                            lua_inputs[input_name] = WorkflowValueReference(
+                                "job-input", job_input_name
+                            )
+                        elif set(binding) == {"needs", "output"}:
+                            dependency, output_name = (
+                                binding["needs"],
+                                binding["output"],
+                            )
+                            job_output = workflow.jobs[dependency].outputs[output_name]
+                            if job_output.type != port.type:
+                                raise CrossgrainError(
+                                    f"{source}: Lua input {input_name!r} has a "
+                                    "mismatched needs output type"
+                                )
+                            lua_inputs[input_name] = WorkflowValueReference(
+                                "needs-output", output_name, dependency
+                            )
+                        elif set(binding) == {"step", "output"}:
+                            producer_index = next(
+                                index
+                                for index, candidate in enumerate(job.steps)
+                                if candidate.id == binding["step"]
+                            )
+                            producer_key = step_keys[(job_name, producer_index)]
+                            producer = pending_lua[producer_key]
+                            producer_port = producer[4].get(binding["output"])
+                            if producer_port is None or producer_port.type != port.type:
+                                raise CrossgrainError(
+                                    f"{source}: Lua input {input_name!r} has an "
+                                    "unavailable or mismatched earlier-step output"
+                                )
+                            if port.type == "enum" and not set(
+                                producer_port.values or ()
+                            ).issubset(port.values or ()):
+                                raise CrossgrainError(
+                                    f"{source}: Lua input {input_name!r} enum is narrower "
+                                    "than its producer"
+                                )
+                            lua_inputs[input_name] = ActionOutputReference(
+                                producer_key, binding["output"]
+                            )
+                        else:
+                            raise CrossgrainError(
+                                f"{source}: Lua input {input_name!r} has an invalid binding"
+                            )
+                    else:
+                        lua_inputs[input_name] = _validate_action_value(
+                            binding,
+                            port,
+                            root=workspace.root,
+                            label=f"{source} input {input_name!r}",
+                        )
+                definition = TaskDefinition(
+                    command="<Crossgrain workflow Lua step>",
+                    inputs=[],
+                    env={},
+                    cache=False,
+                )
+                compiled_workspace.tasks[node_key] = Task(
+                    key=node_key,
+                    name=step.id,
+                    project=None,
+                    cwd=workspace.root,
+                    command=definition.command,
+                    depends=[],
+                    inputs=[],
+                    outputs={},
+                    tags=["workflow", "lua"],
+                    env={},
+                    cache=False,
+                    definition=definition,
+                )
+                action_context = WorkflowActionContext(
+                    None, workflow.name, job_name, step.id
+                )
+                output_ports = {
+                    name: _workflow_action_port(port)
+                    for name, port in lua_step.outputs.items()
+                }
+                pending_lua[node_key] = (
+                    action_context,
+                    script_path,
+                    script_text,
+                    script_hash,
+                    output_ports,
+                    lua_inputs,
+                )
+                step_keys[(job_name, index)] = node_key
+                metadata[node_key] = ("lua", f"{source}: {lua_step.script}", None)
+                continue
+
             if step.plugin is not None:
                 registered = action_registry.get((step.plugin, step.action or ""))
                 if registered is None:
@@ -525,6 +772,51 @@ def compile_workflow(
                             action_inputs[input_name] = WorkflowValueReference(
                                 "needs-output", output_name, dependency
                             )
+                        elif set(binding) == {"step", "output"}:
+                            producer_index = next(
+                                (
+                                    candidate_index
+                                    for candidate_index, candidate in enumerate(
+                                        job.steps
+                                    )
+                                    if candidate.id == binding["step"]
+                                ),
+                                None,
+                            )
+                            if producer_index is None or producer_index >= index:
+                                raise CrossgrainError(
+                                    f"{source}: action input {input_name!r} must reference "
+                                    "an earlier step"
+                                )
+                            producer_key = step_keys[(job_name, producer_index)]
+                            producer_ref = ActionOutputReference(
+                                producer_key, binding["output"]
+                            )
+                            if producer_key in pending_actions:
+                                source_port = pending_actions[producer_key][
+                                    0
+                                ].descriptor.outputs.get(binding["output"])
+                            elif producer_key in pending_lua:
+                                source_port = pending_lua[producer_key][4].get(
+                                    binding["output"]
+                                )
+                            else:
+                                source_port = None
+                            if (
+                                source_port is None
+                                or source_port.type != port.type
+                                or (
+                                    source_port.type == "enum"
+                                    and not set(source_port.values or ()).issubset(
+                                        port.values or ()
+                                    )
+                                )
+                            ):
+                                raise CrossgrainError(
+                                    f"{source}: action input {input_name!r} has a "
+                                    "mismatched earlier-step output"
+                                )
+                            action_inputs[input_name] = producer_ref
                         else:
                             raise CrossgrainError(
                                 f"{source}: action input {input_name!r} has an invalid binding"
@@ -607,8 +899,19 @@ def compile_workflow(
             shell_steps[node_key] = ShellInvocation(step.shell, step.run, cwd)
             metadata[node_key] = ("shell", source, step.shell)
 
-    # Resolve declared task artifacts and plugin-action outputs. Plugin values are
-    # runtime references; they are not evaluated during planning.
+    # Resolve declared task artifacts and step outputs. Values remain references
+    # until the producer node succeeds; no script is evaluated during planning.
+    def declared_output_port(reference: ActionOutputReference) -> WorkflowActionPort:
+        action_entry = pending_actions.get(reference.node_key)
+        if action_entry is not None:
+            port = action_entry[0].descriptor.outputs.get(reference.output)
+        else:
+            lua_entry = pending_lua.get(reference.node_key)
+            port = lua_entry[4].get(reference.output) if lua_entry is not None else None
+        if port is None:
+            raise CrossgrainError("workflow value references an undeclared step output")
+        return port
+
     job_outputs: dict[tuple[str, str], Any] = {}
     for job_name, job in workflow.jobs.items():
         for output_name, output in job.outputs.items():
@@ -650,16 +953,17 @@ def compile_workflow(
                 )
             node_key = step_keys[(job_name, step_index)]
             action_entry = pending_actions.get(node_key)
-            if action_entry is None:
-                raise CrossgrainError(
-                    f"workflow {workflow.name!r} output {job_name}.{output_name} "
-                    "must reference a plugin action step"
-                )
-            port = action_entry[0].descriptor.outputs.get(source["output"])
+            lua_entry = pending_lua.get(node_key)
+            if action_entry is not None:
+                port = action_entry[0].descriptor.outputs.get(source["output"])
+            elif lua_entry is not None:
+                port = lua_entry[4].get(source["output"])
+            else:
+                port = None
             if port is None or output.type != port.type:
                 raise CrossgrainError(
                     f"workflow {workflow.name!r} output {job_name}.{output_name} "
-                    "does not match the plugin action's declared output type"
+                    "does not match the step's declared output type"
                 )
             job_outputs[(job_name, output_name)] = ActionOutputReference(
                 node_key, source["output"]
@@ -687,8 +991,7 @@ def compile_workflow(
                         isinstance(value, ActionOutputReference)
                         and job_input.type == "enum"
                     ):
-                        source_action = pending_actions[value.node_key][0]
-                        source_port = source_action.descriptor.outputs[value.output]
+                        source_port = declared_output_port(value)
                         if not set(source_port.values or ()).issubset(
                             job_input.values or ()
                         ):
@@ -700,8 +1003,7 @@ def compile_workflow(
                     assert value.job is not None
                     value = job_outputs[(value.job, value.name)]
             if isinstance(value, ActionOutputReference):
-                source_action = pending_actions[value.node_key][0]
-                source_port = source_action.descriptor.outputs[value.output]
+                source_port = declared_output_port(value)
                 target_port = registered.descriptor.inputs[name]
                 if source_port.type != target_port.type:
                     raise CrossgrainError(
@@ -730,6 +1032,101 @@ def compile_workflow(
             registered,
             action_context,
             MappingProxyType(resolved_inputs),
+        )
+
+    lua_steps: dict[str, LuaInvocation] = {}
+    for node_key, (
+        action_context,
+        script_path,
+        script_text,
+        script_hash,
+        output_ports,
+        raw_inputs,
+    ) in pending_lua.items():
+        resolved_inputs: dict[str, Any] = {}
+        for name, value in raw_inputs.items():
+            if isinstance(value, WorkflowValueReference):
+                if value.kind == "job-input":
+                    value = job_inputs[(action_context.job, value.name)]
+                else:
+                    assert value.job is not None
+                    value = job_outputs[(value.job, value.name)]
+            target_port = _workflow_action_port(
+                workflow.jobs[action_context.job]
+                .steps[
+                    next(
+                        index
+                        for index, item in enumerate(
+                            workflow.jobs[action_context.job].steps
+                        )
+                        if item.id == action_context.step
+                    )
+                ]
+                .lua.inputs[name]
+            )
+            if isinstance(value, ActionOutputReference):
+                source_entry = pending_actions.get(value.node_key)
+                if source_entry is not None:
+                    source_port = source_entry[0].descriptor.outputs[value.output]
+                else:
+                    source_port = pending_lua[value.node_key][4][value.output]
+                if source_port.type != target_port.type:
+                    raise CrossgrainError(
+                        f"{workflow.name}/{action_context.job}/{action_context.step}: "
+                        f"Lua input {name!r} has a mismatched output type"
+                    )
+                if source_port.type == "enum" and not set(
+                    source_port.values or ()
+                ).issubset(target_port.values or ()):
+                    raise CrossgrainError(
+                        f"{workflow.name}/{action_context.job}/{action_context.step}: "
+                        f"Lua input {name!r} enum is narrower than its producer"
+                    )
+            else:
+                value = _validate_action_value(
+                    value,
+                    target_port,
+                    root=workspace.root,
+                    label=f"{workflow.name}/{action_context.job}/{action_context.step} input {name!r}",
+                )
+            resolved_inputs[name] = value
+        step_definition = next(
+            item
+            for item in workflow.jobs[action_context.job].steps
+            if item.id == action_context.step
+        )
+        lua_definition = step_definition.lua
+        assert lua_definition is not None
+        input_ports = {
+            name: _workflow_action_port(port)
+            for name, port in lua_definition.inputs.items()
+        }
+        bindings = []
+        for name in lua_definition.inputs:
+            binding = step_definition.with_.get(name)
+            if isinstance(binding, dict):
+                if set(binding) == {"job_input"}:
+                    source = f"job_input.{binding['job_input']}"
+                elif set(binding) == {"needs", "output"}:
+                    source = f"needs.{binding['needs']}.{binding['output']}"
+                else:
+                    source = f"step.{binding['step']}.{binding['output']}"
+            elif name in step_definition.with_:
+                source = "literal"
+            elif lua_definition.inputs[name].default is not None:
+                source = "default"
+            else:
+                source = "optional"
+            bindings.append(f"{name} <- {source}")
+        lua_steps[node_key] = LuaInvocation(
+            action_context,
+            script_path,
+            script_text,
+            script_hash,
+            MappingProxyType(resolved_inputs),
+            MappingProxyType(input_ports),
+            MappingProxyType(output_ports),
+            tuple(sorted(bindings)),
         )
 
     # Replace each shell environment placeholder with its fully resolved typed
@@ -790,6 +1187,7 @@ def compile_workflow(
         selected=selected,
         shell_steps=shell_steps,
         action_steps=action_steps,
+        lua_steps=lua_steps,
         node_metadata=metadata,
         input_types=tuple(
             (name, definition.type) for name, definition in workflow.inputs.items()
@@ -840,11 +1238,13 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
         self,
         shell_steps: dict[str, ShellInvocation],
         action_steps: dict[str, PluginActionInvocation] | None = None,
+        lua_steps: dict[str, LuaInvocation] | None = None,
         *,
         workspace_root: Path | None = None,
     ):
         self.shell_steps = shell_steps
         self.action_steps = action_steps or {}
+        self.lua_steps = lua_steps or {}
         self.workspace_root = workspace_root
         self.action_outputs: dict[str, Mapping[str, Any]] = {}
         self.executables: dict[str, str] = {}
@@ -854,6 +1254,8 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
             return _SHELL_MARKER + task.key
         if task.key in self.action_steps:
             return _ACTION_MARKER + task.key
+        if task.key in self.lua_steps:
+            return _LUA_MARKER + task.key
         return super().command_for(task)
 
     def preflight(self) -> None:
@@ -935,6 +1337,55 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
         )
         return 0
 
+    def _run_lua(self, key: str) -> int:
+        invocation = self.lua_steps.get(key)
+        if invocation is None or self.workspace_root is None:
+            raise CrossgrainError(f"workflow Lua step {key!r} was not compiled")
+        resolved_inputs: dict[str, Any] = {}
+        for name, value in invocation.inputs.items():
+            if isinstance(value, ActionOutputReference):
+                value = self._output_value(value)
+            resolved_inputs[name] = _immutable_action_value(value)
+        result = run_lua_step(
+            invocation.source,
+            inputs=MappingProxyType(resolved_inputs),
+            workflow=invocation.context.workflow,
+            job=invocation.context.job,
+            step=invocation.context.step,
+            source_path=str(invocation.script_path.relative_to(self.workspace_root)),
+        )
+        missing = set(invocation.outputs) - set(result)
+        unknown = set(result) - set(invocation.outputs)
+        if missing or unknown:
+            details = []
+            if missing:
+                details.append("missing: " + ", ".join(sorted(missing)))
+            if unknown:
+                details.append("undeclared: " + ", ".join(sorted(unknown)))
+            raise CrossgrainError(
+                f"workflow {invocation.context.workflow}/{invocation.context.job}/"
+                f"{invocation.context.step}: Lua returned invalid outputs ("
+                + "; ".join(details)
+                + ")"
+            )
+        outputs = {
+            name: _validate_action_value(
+                result[name],
+                port,
+                root=self.workspace_root,
+                label=(
+                    f"workflow {invocation.context.workflow}/"
+                    f"{invocation.context.job}/{invocation.context.step} output {name!r}"
+                ),
+                output=True,
+            )
+            for name, port in invocation.outputs.items()
+        }
+        self.action_outputs[key] = MappingProxyType(
+            {name: _immutable_action_value(value) for name, value in outputs.items()}
+        )
+        return 0
+
     def run(
         self,
         command: str,
@@ -943,6 +1394,8 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
         env: dict[str, str],
         stdin: bytes | None = None,
     ) -> int:
+        if command.startswith(_LUA_MARKER):
+            return self._run_lua(command.removeprefix(_LUA_MARKER))
         if command.startswith(_ACTION_MARKER):
             return self._run_action(command.removeprefix(_ACTION_MARKER))
         if not command.startswith(_SHELL_MARKER):
@@ -1015,6 +1468,7 @@ def execute_workflow(
     invoker = WorkflowTaskCommandInvoker(
         compiled.shell_steps,
         compiled.action_steps,
+        compiled.lua_steps,
         workspace_root=compiled.workspace.root,
     )
     invoker.preflight()

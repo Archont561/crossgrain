@@ -1,4 +1,4 @@
 {
   "title": "Reference",
-  "pages": ["cli", "manifests", "artifacts"]
+  "pages": ["cli", "manifests", "artifacts", "workflow-actions", "workflow-lua"]
 }

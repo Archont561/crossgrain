@@ -20,6 +20,7 @@ dependencies = [
   "jsonschema>=4.23,<5",
   "filelock>=4.4.2,<5",
   "pluggy>=1,<2",
+  "lupa>=2.9,<3",
 ]
 
 keywords = ["task-runner", "workspace", "monorepo", "automation", "cli"]

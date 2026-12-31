@@ -41,3 +41,48 @@ def test_check_unconfigured_fails(repo):
     for args in [("check",), ("check", "boundaries"), ("check", "commits")]:
         result = invoke(*args)
         assert result.exit_code == 1 and "not configured" in result.output
+
+
+def test_default_check_validates_workflow_task_references_before_check_tasks(repo):
+    workflow_dir = repo / ".crossgrain" / "workflows"
+    workflow_dir.mkdir(parents=True)
+    (workflow_dir / "unknown.yml").write_text(
+        "schema_version: 1\nname: unknown\njobs:\n  check:\n    steps:\n"
+        "      - task: :missing-task\n",
+        encoding="utf-8",
+    )
+    marker = repo / "check-ran.txt"
+    command = json.dumps(
+        f"{sys.executable} -c \"from pathlib import Path; Path('check-ran.txt').write_text('ran')\""
+    )
+    with (repo / "crossgrain.toml").open("a", encoding="utf-8") as manifest:
+        manifest.write(f"\n[tasks.check]\ncommand = {command}\n")
+
+    result = invoke("check")
+
+    assert result.exit_code == 1
+    assert "unknown task" in result.output
+    assert not marker.exists()
+
+
+def test_default_check_validates_lua_before_running_check_tasks(repo):
+    workflow_dir = repo / ".crossgrain" / "workflows"
+    workflow_dir.mkdir(parents=True)
+    (repo / "bad.lua").write_text("not valid Lua !", encoding="utf-8")
+    (workflow_dir / "bad.yml").write_text(
+        "schema_version: 1\nname: bad\njobs:\n  check:\n    steps:\n"
+        "      - id: invalid\n        lua:\n          script: bad.lua\n",
+        encoding="utf-8",
+    )
+    marker = repo / "check-ran.txt"
+    command = json.dumps(
+        f"{sys.executable} -c \"from pathlib import Path; Path('check-ran.txt').write_text('ran')\""
+    )
+    with (repo / "crossgrain.toml").open("a", encoding="utf-8") as manifest:
+        manifest.write(f"\n[tasks.check]\ncommand = {command}\n")
+
+    result = invoke("check")
+
+    assert result.exit_code == 1
+    assert "invalid Lua syntax" in result.output
+    assert not marker.exists()

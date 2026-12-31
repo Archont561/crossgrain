@@ -4,7 +4,9 @@ Pixi
 Pluggy
 Lefthook
 Lupa
+Lua
 CPython
+SHA-256
 TOML
 TOMLs
 Fumadocs
