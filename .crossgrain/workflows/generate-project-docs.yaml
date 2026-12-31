@@ -1,0 +1,9 @@
+schema_version: 1
+name: generate-project-docs
+triggers:
+  - id: manual
+    type: manual
+jobs:
+  generate:
+    steps:
+      - task: crossgrain:generate-project-docs

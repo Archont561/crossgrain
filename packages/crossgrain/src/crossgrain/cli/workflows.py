@@ -7,6 +7,7 @@ from typing import Annotated
 from narthex import Argument, CommandGroup, Depends, Option
 
 from ..errors import CrossgrainError
+from ..plugins import registered_workflow_actions
 from ..services.execution import RunOptions
 from ..services.watch import WatchOptions, WatchService
 from ..services.workflow_execution import compile_workflow, execute_workflow
@@ -51,6 +52,15 @@ def _named(workflows: dict[str, WorkflowDefinition], name: str) -> WorkflowDefin
     return workflow
 
 
+def _compile(workflow, workspace, assignments):
+    return compile_workflow(
+        workflow,
+        workspace,
+        assignments,
+        actions=registered_workflow_actions(app),
+    )
+
+
 @workflow_app.cmd("list")
 @checked
 def list_workflows(
@@ -91,7 +101,7 @@ def plan_workflow(
 ) -> None:
     """Compile and display a workflow plan without running any task or shell."""
     workflow = _named(_discover(ws), name)
-    compiled = compile_workflow(workflow, ws, input or [])
+    compiled = _compile(workflow, ws, input or [])
     ctx.output(compiled.plan().as_dict())
 
 
@@ -111,7 +121,7 @@ def run_workflow(
 ) -> None:
     """Explicitly run a named workflow through the task executor."""
     workflow = _named(_discover(ws), name)
-    compiled = compile_workflow(workflow, ws, input or [])
+    compiled = _compile(workflow, ws, input or [])
     if ctx.dry:
         ctx.output(compiled.plan().as_dict())
         return
@@ -151,7 +161,7 @@ def dispatch_workflow_trigger(
     request = make_git_hook_request(ws.root, name, event, hook_arg or [])
     match_git_hook_trigger(workflow, request)
     require_safe_hook_context(request)
-    compiled = compile_workflow(workflow, ws, input or [])
+    compiled = _compile(workflow, ws, input or [])
     if ctx.dry:
         ctx.output(compiled.plan().as_dict())
         return
@@ -200,7 +210,7 @@ def watch_workflow(
             f"workflow {name!r} must declare exactly one structural watch trigger"
         )
     trigger = triggers[0]
-    compiled = compile_workflow(workflow, ws, input or [])
+    compiled = _compile(workflow, ws, input or [])
     if ctx.dry:
         ctx.output(compiled.plan().as_dict())
         return
@@ -225,7 +235,7 @@ def watch_workflow(
                 emit(f"Changed: {path}")
         current_workspace = watcher.load()
         current_workflow = _named(_discover(current_workspace), name)
-        compiled = compile_workflow(current_workflow, current_workspace, input or [])
+        compiled = _compile(current_workflow, current_workspace, input or [])
         options = RunOptions.from_settings(
             current_workspace.effective_settings(
                 jobs=jobs,

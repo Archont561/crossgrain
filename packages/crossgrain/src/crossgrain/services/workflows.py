@@ -165,24 +165,50 @@ class WorkflowStep(WorkflowModel):
         validation_alias=AliasChoices("working-directory", "working_directory"),
     )
     env: dict[str, JsonValue | dict[str, str]] = Field(default_factory=dict)
+    plugin: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]*$")
+    action: Identifier | None = None
+    with_: dict[str, JsonValue | dict[str, str]] = Field(
+        default_factory=dict, validation_alias=AliasChoices("with", "with_")
+    )
 
     @model_validator(mode="after")
     def check_variant(self) -> WorkflowStep:
         is_task = self.task is not None
         is_shell = self.shell is not None or self.run is not None
-        if is_task == is_shell:
+        is_plugin = self.plugin is not None or self.action is not None
+        if sum((is_task, is_shell, is_plugin)) != 1:
             raise ValueError(
-                "step must be exactly one of a task reference or shell step"
+                "step must be exactly one of a task reference, shell step, or plugin action"
             )
         if is_task and (
             self.run is not None
             or self.shell is not None
             or self.working_directory is not None
             or self.env
+            or self.plugin is not None
+            or self.action is not None
+            or self.with_
         ):
-            raise ValueError("task step cannot declare shell-only fields")
-        if is_shell and (self.id is None or self.shell is None or self.run is None):
-            raise ValueError("shell step requires id, shell, and run")
+            raise ValueError("task step cannot declare shell or plugin-only fields")
+        if is_shell and (
+            self.id is None
+            or self.shell is None
+            or self.run is None
+            or self.plugin is not None
+            or self.action is not None
+            or self.with_
+        ):
+            raise ValueError("shell step requires id, shell, and run only")
+        if is_plugin and (
+            self.id is None
+            or self.plugin is None
+            or self.action is None
+            or self.run is not None
+            or self.shell is not None
+            or self.working_directory is not None
+            or self.env
+        ):
+            raise ValueError("plugin action step requires id, plugin, and action only")
         if self.run is not None and "${{" in self.run:
             raise ValueError(
                 "workflow expressions are not supported in literal shell scripts"
@@ -273,15 +299,26 @@ class WorkflowDefinition(WorkflowModel):
 
             for output_name, output in job.outputs.items():
                 source = output.from_
-                if set(source) != {"task", "output"}:
+                if set(source) == {"task", "output"}:
+                    if not any(step.task == source["task"] for step in job.steps):
+                        raise ValueError(
+                            f"job {job_name!r} output {output_name!r} references "
+                            f"task {source['task']!r} not present in the job"
+                        )
+                elif set(source) == {"step", "output"}:
+                    action_step = next(
+                        (step for step in job.steps if step.id == source["step"]),
+                        None,
+                    )
+                    if action_step is None or action_step.plugin is None:
+                        raise ValueError(
+                            f"job {job_name!r} output {output_name!r} must reference "
+                            "a plugin action step in the same job"
+                        )
+                else:
                     raise ValueError(
                         f"job {job_name!r} output {output_name!r} must reference "
-                        "a task and declared output"
-                    )
-                if not any(step.task == source["task"] for step in job.steps):
-                    raise ValueError(
-                        f"job {job_name!r} output {output_name!r} references "
-                        f"task {source['task']!r} not present in the job"
+                        "a task or plugin action step and declared output"
                     )
 
             for step in job.steps:

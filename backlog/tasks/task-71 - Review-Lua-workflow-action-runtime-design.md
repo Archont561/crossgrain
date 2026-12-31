@@ -1,7 +1,7 @@
 ---
 id: TASK-71
 title: Review Lua workflow-action runtime design
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
 updated_date: '2026-12-13T00:00:00Z'
@@ -22,16 +22,16 @@ ordinal: 71000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Conduct the separately requested design-only review of a possible Lua workflow action runtime using `mlua`. Compare the runtime boundary with the approved typed plugin-action contract and record whether a future implementation proposal is warranted. Do not add Lua code, dependencies, bindings, or an implementation ticket in this review.
+Evaluate a GitHub-inspired local Crossgrain workflow with ordered steps, typed data passing, logging, and a Lua script/global API, including whether it could replace repository behavior currently owned by `tools/`. Compare a Lupa-based in-process runtime with the prior `mlua` proposal, fit the design to the approved static task DAG and typed plugin-action contract, and record staged migration feasibility. The user separately requested the Pixi Lupa dependency; this review does not add Lua runtime code, workflow schema, or migrate/delete tools or callers.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Compare `mlua` embedding modes, supported Python/platform packaging constraints, lifecycle/isolation behavior, and impact on wheel/Conda builds without changing package metadata.
-- [ ] #2 Define whether Lua is a plugin action, separate capability, or unsupported extension; any proposed inputs/outputs must fit the existing typed static DAG contract.
-- [ ] #3 Analyze trust, filesystem/process/network access, resource limits, cancellation, error mapping, reproducibility, and cache fingerprint requirements; do not claim the runtime is a sandbox without evidence.
-- [ ] #4 Record alternatives, risks, dependency/build costs, test strategy, and a recommendation in the authoritative design docs.
-- [ ] #5 Keep the work design-only: no `mlua` dependency, runtime implementation, workflow schema change, or implementation ticket until a separate explicit approval.
+- [x] #1 Compare Lupa's Python embedding and `mlua`'s Rust embedding against supported Python/OS packaging, lifecycle and distribution costs; record the already-requested Pixi dependency scope.
+- [x] #2 Evaluate GitHub-inspired local jobs/steps, same-job typed output references, job dependencies, logging, and a proposed Lua globals API while preserving static planning and the existing executor.
+- [x] #3 Analyze trust, filesystem/process/network access, resource limits, cancellation, error mapping, reproducibility, and cache fingerprint requirements; do not claim the runtime is a sandbox.
+- [x] #4 Record command-by-command feasibility for replacing `tools/`, risks, parity gates, alternatives, and a recommendation in doc-33.
+- [x] #5 Keep this evaluation design-only: no Lua runtime implementation, workflow schema change, or tools/caller migration/deletion. The previously requested Lupa dependency is not implementation approval.
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -41,4 +41,4 @@ Conduct the separately requested design-only review of a possible Lua workflow a
 
 ## Completion Evidence
 
-_Not started._
+Completed design-only review in [doc-33](../docs/doc-33%20-%20Lua%20workflow%20steps%20and%20tools%20replacement%20feasibility.md). Recommendation: consider a trusted first-party Lua workflow step only after typed same-job step-output bindings and structured workflow logging are designed; execute it as a static node through the existing DAG/executor and keep caching disabled. Do not replace `tools/` wholesale. The separately requested Lupa dependency is present; no Lua runtime/schema or tools migration was implemented.

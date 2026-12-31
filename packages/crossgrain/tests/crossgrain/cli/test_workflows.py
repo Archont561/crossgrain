@@ -228,6 +228,18 @@ def test_docs_readonly_pilot_plan_matches_existing_direct_task_selection(repo):
     assert "docs:typecheck [selected]" in typecheck_plan.stdout
 
 
+def test_document_generation_workflows_plan_the_existing_generation_tasks(repo):
+    workflows = discover_workflows(repo)
+    workspace = WorkspaceService().load(repo)
+
+    for name, task in (
+        ("generate-project-docs", "crossgrain:generate-project-docs"),
+        ("generate-workspace-docs", "crossgrain:generate-workspace-docs"),
+    ):
+        compiled = compile_workflow(workflows[name], workspace)
+        assert compiled.plan().selected == (task,)
+
+
 def test_root_check_pilot_plan_and_dry_run_match_direct_check_plan(repo):
     workspace = WorkspaceService().load(repo)
     workflow = discover_workflows(repo)["root-check-pilot"]

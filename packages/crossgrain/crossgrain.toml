@@ -50,6 +50,18 @@ inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "featu
 cache = false
 tags = ["test", "non-slow"]
 
+[tasks.generate-workspace-docs]
+command = "crossgrain workspace-docs --document all"
+inputs = ["../../crossgrain.toml", "../../README.md", "../../AGENTS.md", "../../templates/workspace-readme.md.j2", "../../packages/crossgrain/src/crossgrain/templates/workspace-AGENTS.md.j2", "../../packages/crossgrain/src/crossgrain/templates/macros/markdown.j2"]
+cache = false
+tags = ["docs", "generation"]
+
+[tasks.generate-project-docs]
+command = "crossgrain project docs crossgrain"
+inputs = ["crossgrain.toml", "README.md", "AGENTS.md", "src/crossgrain/templates/README.md.j2", "src/crossgrain/templates/AGENTS.md.j2", "src/crossgrain/templates/macros/markdown.j2"]
+cache = false
+tags = ["docs", "generation"]
+
 [tasks.build]
 require-env = "release"
 command = "python scripts/build.py"

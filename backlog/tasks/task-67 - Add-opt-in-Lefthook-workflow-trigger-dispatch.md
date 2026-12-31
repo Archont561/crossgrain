@@ -1,7 +1,7 @@
 ---
 id: TASK-67
 title: Replace modeled Lefthook client hooks with native Crossgrain dispatch
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
 updated_date: '2026-12-13T00:00:00Z'
@@ -33,7 +33,7 @@ Implement explicit Crossgrain-owned Git hook installation for `pre-commit`, `pre
 - [x] #3 Dispatch each modeled Git event through `crossgrain trigger <event>`, fan out to every task/workflow subscriber, merge task/workflow dependency edges, and use the normal Crossgrain planner/executor.
 - [x] #4 Forward each hook's ordered argv and stdin safely, preserve Git environment, bound replayed stdin to 1 MiB, and deliver stdin only to opted-in tasks.
 - [x] #5 Require explicit `git-index` declarations for every pre-commit selected task and prerequisite; retain existing staged-only task implementations and fail closed on unscoped dependencies.
-- [x] #6 Remove Lefthook ownership of the four modeled client hooks while keeping its CI group and hosted CI unchanged.
+- [x] #6 Replace the full hook set with Crossgrain hooks, remove Lefthook configuration/dependency, and keep CI on normal Crossgrain check commands without invoking hooks; the checks still execute their declared dependencies.
 - [x] #7 Validate installer lifecycle and protocol forwarding in disposable Git repositories; never install hooks in the real checkout during tests.
 <!-- AC:END -->
 
@@ -49,7 +49,7 @@ Implement explicit Crossgrain-owned Git hook installation for `pre-commit`, `pre
 - Added typed task subscriptions for the four modeled events and the opt-in `hook-stdin` task field. `crossgrain trigger` selects all subscribers, merges workflow task ordering into the task DAG, plans topologically, and executes using the existing executor.
 - Added native `crossgrain hooks status`, `hooks install`, and `hooks uninstall`; global `--dry-run` does not mutate files. Git effective hook paths are resolved through `git rev-parse`; shared paths require `--shared`; foreign files require `--replace` and are backed up with mode/hash metadata.
 - Dispatchers are atomic, executable POSIX shims, use argv quoting rather than shell interpolation, and preserve the modeled hook arguments. Commit-message/pre-push stdin is buffered only for opted-in consumers and limited to 1 MiB. Runtime hook metadata is additive and recursion is refused.
-- Lefthook now contains only its unchanged CI `lint-changed` group. The four client hook sections and the additive pilot script were removed.
+- Replaced the full hook set with Crossgrain hooks and removed the Lefthook configuration, runner task/schema, and dependency. CI calls normal Crossgrain check commands directly without hooks; the checks retain and execute their declared dependencies.
 - Disposable repository tests exercise actual Git commit and local push invocation, argv/stdin forwarding, explicit replacement and restore, custom `core.hooksPath` consent, module-based CLI install, dry-run non-mutation, and injected rollback failures. Additional tests cover event fan-out/topological edges, unscoped pre-commit workflow/dependency refusal, bounded stdin replay, stdin opt-in, and Windows executable-path translation. Actual Git-for-Windows/Git Bash execution remains unverified.
 - The available-environment Crossgrain package suite passed 389 tests with 3 skips after deselecting 2 entrypoint tests; the full run's only 2 failures are those entrypoints, blocked because the enabled `github` Crossgrain plugin is not installed in the sandbox environment. The repository-policy tests passed (100), and `alint check` passed all 84 rules. The full `.alint` suite had 122 passes and one secret-scan test blocked by the same missing-plugin environment issue.
 - Ruff check/format, Rumdl, Python bytecode compilation, `lefthook validate`, and `git diff --check` passed. Windows Git-for-Windows execution and clean locked-Pixi validation remain unverified in this sandbox.

@@ -7,7 +7,7 @@ created_date: '2026-12-13'
 
 ## Status and intent
 
-This is the design target for TASK-49 and the implementation guide for staged follow-ups. Decision-11 authorizes TASK-50's path-only move of the core to `packages/crossgrain` and an inert `crossgrain-github` scaffold. That authorization does not enable plugin discovery or extract GitHub-template behavior; TASK-51 tracks the immutable public context, API compatibility/lifecycle contract, and GitHub pilot. Crossgrain's optional capabilities remain separate from task orchestration. The repository-local Narthex app stays at root `tools/`; it is not automatically a Crossgrain capability package. TASK-55/doc-31 records a proposed product target in which explicitly enabled plugins may provide typed workflow actions and data-only macro packs, compiled statically into the existing task DAG. This expands beyond TASK-51's current GitHub-template pilot and is not approved implementation scope yet. Preserve immutable public context, disabled-plugin no-import, compatibility/collision rules, and no runtime graph mutation or second runner.
+This is the design target for TASK-49 and the implementation guide for staged follow-ups. Decision-11 authorizes TASK-50's path-only move of the core to `packages/crossgrain` and an inert `crossgrain-github` scaffold. That authorization does not enable plugin discovery or extract GitHub-template behavior; TASK-51 tracks the immutable public context, API compatibility/lifecycle contract, and GitHub pilot. Crossgrain's optional capabilities remain separate from task orchestration. The repository-local Narthex app stays at root `tools/`; it is not automatically a Crossgrain capability package. TASK-55/doc-31 records a product target in which explicitly enabled plugins may provide typed workflow actions and data-only macro packs, compiled statically into the existing task DAG. This expands beyond TASK-51's GitHub-template pilot; TASK-55 later approved it as a staged follow-on, and TASK-68 implements the typed action slice described at the end of this document. Preserve immutable public context, disabled-plugin no-import, compatibility/collision rules, and no runtime graph mutation or second runner.
 
 ## Candidate repository layout
 
@@ -203,3 +203,19 @@ Plugins remain trusted local code with the caller's OS permissions. `PluginConte
 Decision-11 accepts only the initial path move and inert GitHub scaffold. Plugin
 API implementation and feature extraction require the separate TASK-51 scope;
 documentation and release package boundaries remain later decisions.
+
+## TASK-68 implementation status
+
+The later-phase action extension was explicitly approved and implemented in TASK-68. The public API is `WorkflowActionPort`, `WorkflowActionDescriptor`, and `WorkflowActionContext` in `crossgrain.api`, registered through the existing enabled-plugin `crossgrain_workflow_actions` hook. It shares the plugin entry-point loader, immutable `PluginContext`, plugin API-major check, deterministic plugin ordering, and disabled-plugin no-import rule; it does not create a second loader.
+
+Workflow steps use `id`, `plugin`, `action`, and optional typed `with` bindings. Job outputs can reference a declared plugin step output with `from: {step: STEP_ID, output: NAME}`. Literals, same-job `job_input` references, and direct `needs` outputs are type-checked before execution; runtime action outputs are validated before they can be consumed. These action nodes compile into invocation-local task nodes and run through the existing `ExecutionService`; plan provenance is redacted and effect metadata is descriptive only.
+
+Actions support the existing scalar/path workflow types, enum values, strict platform declarations, closed effects, and declared outputs. Paths must remain workspace-contained; path outputs must exist. The current action cache policy is intentionally **disabled-only** because typed action-output persistence and a complete versioned fingerprint are not implemented. Hook-trigger fan-out remains task-only under TASK-67 and does not accept action-bearing workflows. No GitHub `uses`, implicit secrets, sandbox claim, hosted runner, runtime graph mutation, or arbitrary scheduler was added. See [Workflow plugin actions](/docs/reference/workflow-actions) for the public usage contract.
+
+## Later user direction: documentation workflows are presets, not a docs plugin
+
+The earlier candidate map above proposed `crossgrain-docs` as a possible package. The user later directed that documentation-generation behavior be shared as copyable workflow presets instead of adding that plugin. For this repository's current follow-on, TASK-72 supersedes the `crossgrain-docs` candidate: use existing task/workflow primitives, let users copy and adapt workflow YAML, and keep `tools/` and its callers intact. The historical package map remains context only; it is not authorization to create a docs plugin. This decision does not remove or revise the existing `crossgrain-github` plugin.
+
+## Superseding milestone target
+
+The user later set a broader self-contained target in MILESTONE-6: no plugin system or optional capability packages, no `tools/` application, and the Crossgrain package returns from `packages/crossgrain` to the repository root. TASK-74 now owns command-by-command migration and removal only after parity/rollback gates. TASK-73 adds a built-in Lua workflow step and unified `crossgrain check`; GitHub-hosted workflows become thin Pixi callers. This later direction supersedes the candidate package architecture above for the final repository shape; historical plugin work remains only as transitional implementation evidence.
