@@ -1,0 +1,60 @@
+[project]
+name = "crossgrain"
+description = "Workspace-aware task runner prototype"
+kind = "application"
+languages = ["python"]
+tags = ["python", "cli"]
+sources = ["src/**/*", "tests/**/*", "features/**/*", "benchmarks/**/*", "pyproject.toml", "recipe.yml", "crossgrain.toml", "README.md", "AGENTS.md", "LICENSE"]
+
+[documentation]
+readme_output = "README.md"
+agents_output = "AGENTS.md"
+
+[tasks.check-boundaries]
+command = "lint-imports pyproject.toml"
+inputs = ["src/**/*.py", "pyproject.toml"]
+cache = false
+tags = ["check", "architecture"]
+
+[tasks.test]
+command = "python -m pytest -q -c pyproject.toml tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
+depends = ["check-boundaries"]
+inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "../example/**/*", "pyproject.toml", "crossgrain.toml"]
+cache = false
+tags = ["test", "ci"]
+
+[tasks.test.outputs.coverage]
+path = "coverage/python.xml"
+role = "coverage"
+format = "cobertura"
+
+[tasks.test-fast]
+command = "python -m pytest -q -m 'not slow'"
+depends = ["check-boundaries"]
+inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "../example/**/*", "pyproject.toml", "crossgrain.toml"]
+cache = false
+tags = ["test", "non-slow"]
+
+[tasks.generate-project-docs]
+command = "crossgrain project docs crossgrain"
+inputs = ["crossgrain.toml", "README.md", "AGENTS.md", "src/crossgrain/templates/README.md.j2", "src/crossgrain/templates/AGENTS.md.j2", "src/crossgrain/templates/macros/markdown.j2"]
+cache = false
+tags = ["docs", "generation"]
+
+[tasks.generate-workspace-docs]
+command = "crossgrain workspace-docs"
+cache = false
+tags = ["docs", "generation"]
+
+[tasks.build]
+require-env = "release"
+command = "python -m build --no-isolation --outdir ../release-artifacts/dist"
+depends = ["test"]
+inputs = ["src/**/*", "pyproject.toml"]
+cache = false
+tags = ["build", "release"]
+
+[tasks.build.outputs.distributions]
+path = "../release-artifacts/dist"
+role = "package"
+format = "python-distributions"

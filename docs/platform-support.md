@@ -7,7 +7,7 @@ This document records what has been exercised so far.
 
 | Platform | Runner | What was exercised | Evidence |
 | --- | --- | --- | --- |
-| Linux x86-64 | `ubuntu-24.04` | `pixi run --locked -e release tox -e platform` (`python -m crossgrain --help` + `python -m pytest -q -c pyproject.toml ./tests`); full `crossgrain check` on Linux in CI; release build + wheel smoke test | CI run 49307733386 (`main@b0e97c4`, 2026-12-14) green; v0.1.0 release smoke in 49310467700 green |
+| Linux x86-64 | `ubuntu-24.04` | `pixi run --locked -e release tox -e platform` (`python -m crossgrain --help` + `python -m pytest -q -c crossgrain/pyproject.toml ./crossgrain/tests`); full `crossgrain check` on Linux in CI; release build + wheel smoke test | CI run 49307733386 (`main@b0e97c4`, 2026-12-14) green; v0.1.0 release smoke in 49310467700 green |
 | macOS ARM64 | `macos-15` / `macos-latest` (release smoke) | `tox -e platform` (CLI help + Crossgrain Python tests); release wheel smoke test | CI run 49307733386 green; v0.1.0 release smoke in 49310467700 green |
 | Windows x86-64 | `windows-2022` / `windows-latest` (release smoke) | `tox -e platform` (CLI help + Crossgrain Python tests); release wheel smoke test | CI run 49307733386 green; v0.1.0 release smoke in 49310467700 green |
 

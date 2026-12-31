@@ -29,10 +29,10 @@ CI uploads Crossgrain coverage to Codecov with the `python` flag; `codecov.yml` 
 
 ## Changes and review
 
-- Follow [AGENTS.md](AGENTS.md) and the relevant project guidance where applicable.
+- Follow [Crossgrain AGENTS.md](crossgrain/AGENTS.md) and the relevant project guidance where applicable.
   Repository developer and CI commands are built into Crossgrain and invoked by tasks as `crossgrain COMMAND`. Implementation lives in `src/crossgrain/repository/`, with parity tests under `tests/crossgrain/repository/`. Repository-wide policy tests live in `.alint/tests/`,
   separate from Crossgrain project tests. `lychee.toml` configures link checks;
-  `.importlinter` contains Python import contracts.
+  `crossgrain/pyproject.toml` contains Python import contracts.
 - Add or update tests and documentation for behavior changes; feature specifications live outside `tests/`. Use Hypothesis for suitable property-based Python tests.
 - Use conventional commit messages, such as `fix: handle missing input`.
 - Review your diff and report the checks you ran when proposing a change.

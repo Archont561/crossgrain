@@ -27,7 +27,7 @@ Design how Crossgrain's optional existing capabilities could become independentl
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Inventory current Crossgrain feature boundaries and dependencies; recommend what stays core versus moves, including release/version, docs generation, GitHub templates, shared template rendering, project mutation, and generated script utilities.
-- [x] #2 Specify a target `packages/crossgrain` plus only justified `packages/crossgrain-*` projects, each with `pyproject.toml`, `crossgrain.toml`, `.importlinter`, source, tests, and independent build/test tasks; retain the root workspace coordinator.
+- [x] #2 Specify a target `packages/crossgrain` plus only justified `packages/crossgrain-*` projects, each with `pyproject.toml`, `crossgrain.toml`, `pyproject.toml` with import-linter contracts, source, tests, and independent build/test tasks; retain the root workspace coordinator.
 - [x] #3 Keep the Narthex repository tools app at root `tools/`; distinguish its repository-specific lint, validation, Pixi/Isolock and CI/release commands from reusable Crossgrain capabilities.
 - [x] #4 Define entry-point discovery, explicit per-repository activation, command namespaces/collision handling, plugin API compatibility, load-error behavior, and plugin configuration location. Load only enabled plugin code.
 - [x] #5 Define the smallest stable public plugin context and import boundaries. Keep artifact `TaskContext` distinct from general plugin context and avoid exposing private core services as plugin API.

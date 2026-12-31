@@ -7,15 +7,15 @@ import pytest
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
-    if (path / "src/crossgrain/repository").is_dir()
+    if (path / "crossgrain/src/crossgrain/repository").is_dir()
 )
 
 
 @pytest.fixture
 def isolated_repository_package(isolated_import_package):
     return isolated_import_package(
-        ROOT / "src/crossgrain",
-        ROOT / ".importlinter",
+        ROOT / "crossgrain/src/crossgrain",
+        ROOT / "crossgrain/pyproject.toml",
     )
 
 

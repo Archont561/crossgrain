@@ -8,7 +8,7 @@ ROOT = next(
     path
     for path in Path(__file__).resolve().parents
     if (path / "crossgrain.toml").is_file()
-    and (path / "src/crossgrain/repository/commands/linting.py").is_file()
+    and (path / "crossgrain/src/crossgrain/repository/commands/linting.py").is_file()
 )
 
 

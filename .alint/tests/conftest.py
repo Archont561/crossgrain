@@ -44,13 +44,13 @@ def isolated_import_package(tmp_path):
             destination,
             ignore=shutil.ignore_patterns("__pycache__"),
         )
-        shutil.copy(config, tmp_path / ".importlinter")
+        shutil.copy(config, tmp_path / "pyproject.toml")
 
         def run_contracts():
             env = os.environ.copy()
             env["PYTHONPATH"] = str(tmp_path / "src")
             return subprocess.run(
-                [lint, ".importlinter", "--no-cache"],
+                [lint, "pyproject.toml", "--no-cache"],
                 check=False,
                 cwd=tmp_path,
                 env=env,
