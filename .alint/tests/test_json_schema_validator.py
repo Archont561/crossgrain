@@ -1,13 +1,14 @@
-"""Exercise JSON Schema meta-validation through the repository tools package."""
+"""Exercise JSON Schema meta-validation through Crossgrain's repository commands."""
 
 from pathlib import Path
 
-from tools.commands.validation import json_schemas
+from crossgrain.repository.commands.validation import json_schemas
 
 ROOT = next(
     path
     for path in Path(__file__).resolve().parents
-    if (path / "crossgrain.toml").is_file() and (path / "tools/src/tools").is_dir()
+    if (path / "crossgrain.toml").is_file()
+    and (path / "src/crossgrain/repository").is_dir()
 )
 
 

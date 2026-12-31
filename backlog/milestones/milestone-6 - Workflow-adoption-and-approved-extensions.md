@@ -43,7 +43,7 @@ TASK-65 through TASK-71 are closed historical slices. TASK-69 is closed as super
 
 ## Current state and migration boundary
 
-The repository is transitional: `packages/crossgrain`, plugin APIs/`crossgrain-github`, and `tools/` still exist. TASK-68's plugin action implementation is historical work and will be removed or migrated under TASK-74; it is not the target extension model. The current two documentation workflows are manual, task-backed pilots, not yet a packaged preset-copy feature. The user explicitly confirmed Crossgrain hooks only (no Lefthook).
+The repository remains transitional because Crossgrain still lives under `packages/crossgrain` and copyable preset packaging is incomplete. TASK-74 has removed `tools/`, the plugin loader/APIs, workflow plugin actions, and `packages/crossgrain-github` after moving the GitHub template functionality into Crossgrain core. The two documentation workflows remain manual, task-backed pilots rather than a packaged preset-copy feature. The user explicitly confirmed Crossgrain hooks only (no Lefthook).
 
 ## Progress evidence
 

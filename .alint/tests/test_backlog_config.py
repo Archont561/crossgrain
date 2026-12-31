@@ -2,7 +2,7 @@
 
 import yaml
 
-from tools.commands import validation
+from crossgrain.repository.commands import validation
 
 
 def test_repository_backlog_config_is_valid():

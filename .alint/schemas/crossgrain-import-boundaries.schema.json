@@ -1,96 +1,61 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Run Python architecture checks and generate a coverage report",
+  "title": "Run Crossgrain architecture checks and generate a coverage report",
   "type": "object",
-  "required": [
-    "tasks"
-  ],
+  "required": ["project"],
   "properties": {
-    "tasks": {
+    "project": {
       "type": "object",
-      "required": [
-        "check-boundaries",
-        "test",
-        "test-fast"
-      ],
+      "required": ["tasks"],
       "properties": {
-        "check-boundaries": {
+        "tasks": {
           "type": "object",
-          "required": [
-            "command",
-            "cache"
-          ],
+          "required": ["check-boundaries", "test", "test-fast"],
           "properties": {
-            "command": {
-              "const": "lint-imports .importlinter"
-            },
-            "cache": {
-              "const": false
-            }
-          }
-        },
-        "test": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/checked-test"
-            },
-            {
+            "check-boundaries": {
               "type": "object",
-              "required": [
-                "command",
-                "outputs"
-              ],
+              "required": ["command", "cache"],
               "properties": {
-                "command": {
-                  "type": "string",
-                  "allOf": [
-                    {
-                      "pattern": "--cov=packages/crossgrain/src/crossgrain(?:\\s|$)"
-                    },
-                    {
-                      "pattern": "--cov=tools/src(?:\\s|$)"
-                    },
-                    {
-                      "pattern": "tools/tests(?:\\s|$)"
-                    },
-                    {
-                      "pattern": "--cov-report=xml:coverage/python\\.xml(?:\\s|$)"
-                    }
-                  ]
-                },
-                "outputs": {
+                "command": {"const": "lint-imports .importlinter"},
+                "cache": {"const": false}
+              }
+            },
+            "test": {
+              "allOf": [
+                {"$ref": "#/$defs/checked-test"},
+                {
                   "type": "object",
-                  "required": [
-                    "coverage"
-                  ],
+                  "required": ["command", "outputs"],
                   "properties": {
-                    "coverage": {
+                    "command": {
+                      "type": "string",
+                      "allOf": [
+                        {"pattern": "--cov=src/crossgrain(?:\\s|$)"},
+                        {"pattern": "tests(?:\\s|$)"},
+                        {"pattern": "--cov-report=xml:coverage/python\\.xml(?:\\s|$)"}
+                      ]
+                    },
+                    "outputs": {
                       "type": "object",
-                      "required": [
-                        "path",
-                        "role",
-                        "format"
-                      ],
+                      "required": ["coverage"],
                       "properties": {
-                        "path": {
-                          "const": "../../coverage/python.xml"
-                        },
-                        "role": {
-                          "const": "coverage"
-                        },
-                        "format": {
-                          "const": "cobertura"
+                        "coverage": {
+                          "type": "object",
+                          "required": ["path", "role", "format"],
+                          "properties": {
+                            "path": {"const": "coverage/python.xml"},
+                            "role": {"const": "coverage"},
+                            "format": {"const": "cobertura"}
+                          }
                         }
                       }
                     }
                   }
                 }
-              }
-            }
-          ]
-        },
-        "test-fast": {
-          "$ref": "#/$defs/checked-test"
+              ]
+            },
+            "test-fast": {"$ref": "#/$defs/checked-test"}
+          }
         }
       }
     }
@@ -98,16 +63,9 @@
   "$defs": {
     "checked-test": {
       "type": "object",
-      "required": [
-        "depends"
-      ],
+      "required": ["depends"],
       "properties": {
-        "depends": {
-          "type": "array",
-          "contains": {
-            "const": "check-boundaries"
-          }
-        }
+        "depends": {"type": "array", "contains": {"const": "check-boundaries"}}
       }
     }
   }

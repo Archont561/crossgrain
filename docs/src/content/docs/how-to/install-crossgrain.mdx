@@ -29,7 +29,7 @@ To work on Crossgrain from this repository, create and activate a virtual enviro
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e ./crossgrain
+python -m pip install -e .
 ```
 
 On Windows PowerShell, activate the environment with:
@@ -49,8 +49,8 @@ uvx crossgrain --help
 Or, from a local checkout:
 
 ```sh
-uv run --project ./crossgrain crossgrain --help
-uv run --project ./crossgrain crossgrain validate
+uv run --project . crossgrain --help
+uv run --project . crossgrain validate
 ```
 
 For optional Pixi environment integration, see [Integrate Pixi with Crossgrain](/docs/how-to/pixi-integration).

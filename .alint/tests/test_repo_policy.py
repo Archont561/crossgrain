@@ -8,19 +8,14 @@ from pathlib import Path
 import pytest
 
 ROOT = next(
-    p
-    for p in Path(__file__).resolve().parents
-    if (p / "packages/crossgrain/crossgrain.toml").is_file()
+    p for p in Path(__file__).resolve().parents if (p / "crossgrain.toml").is_file()
 )
 REQUIRED = (
     "crossgrain.toml",
     "pixi.toml",
     "pixi.lock",
-    "tools/src/tools/app.py",
-    "tools/pyproject.toml",
-    "tools/__main__.py",
-    "tools/src/tools/__init__.py",
-    "tools/src/tools/__main__.py",
+    "src/crossgrain/cli/repository.py",
+    "src/crossgrain/repository/__init__.py",
     "README.md",
     "codecov.yml",
     "backlog/config.yml",
@@ -41,11 +36,17 @@ REQUIRED = (
     ".alint/schemas/tox-config.schema.json",
     ".alint/schemas/ci.schema.json",
     ".alint/schemas/release.schema.json",
-    "tools/src/tools/commands/release_ci.py",
-    "tools/src/tools/commands/validation.py",
-    "tools/src/tools/commands/linting.py",
-    "tools/src/tools/commands/isolation.py",
-    "tools/src/tools/_utils/lint.py",
+    "src/crossgrain/repository/commands/release_ci.py",
+    "src/crossgrain/repository/commands/validation.py",
+    "src/crossgrain/repository/commands/linting.py",
+    "src/crossgrain/repository/commands/isolation.py",
+    "src/crossgrain/repository/_utils/lint.py",
+    "tests/crossgrain/cli/test_repository.py",
+    "tests/crossgrain/repository/_utils/test_lint.py",
+    "tests/crossgrain/repository/commands/test_isolation.py",
+    "tests/crossgrain/repository/commands/test_linting.py",
+    "tests/crossgrain/repository/commands/test_release_ci.py",
+    "tests/crossgrain/repository/commands/test_validation.py",
     ".alint/schemas/codecov.schema.json",
     ".alint/schemas/lychee-config.schema.json",
     ".alint/schemas/rude-config.schema.json",
@@ -57,25 +58,19 @@ REQUIRED = (
     ".agents/skills/clean-code-principles/SKILL.md",
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml",
-    "packages/crossgrain/scripts/build.py",
-    "packages/crossgrain/crossgrain.toml",
-    "packages/crossgrain/pyproject.toml",
-    "packages/crossgrain/recipe.yaml",
-    "packages/crossgrain/.importlinter",
+    "scripts/build.py",
+    "crossgrain.toml",
+    "pyproject.toml",
+    "recipe.yaml",
+    ".importlinter",
     "lychee.toml",
     "rude.toml",
     ".rumdl.toml",
     ".vale.ini",
-    "packages/crossgrain/README.md",
-    "packages/crossgrain/tests/README.md",
-    "packages/crossgrain/src/crossgrain/__init__.py",
-    "packages/crossgrain/features/dogfood.feature",
-    "packages/crossgrain-github/crossgrain.toml",
-    "packages/crossgrain-github/pyproject.toml",
-    "packages/crossgrain-github/.importlinter",
-    "packages/crossgrain-github/README.md",
-    "packages/crossgrain-github/src/crossgrain_github/__init__.py",
-    "packages/crossgrain-github/tests/test_package.py",
+    "docs/crossgrain/README.md",
+    "tests/README.md",
+    "src/crossgrain/__init__.py",
+    "features/dogfood.feature",
     "docs/crossgrain.toml",
     "package.json",
     "bun.lock",
@@ -190,8 +185,6 @@ def test_automation_must_call_crossgrain(policy_tree, path, before, after, rule)
     ("before", "after"),
     [
         ("require_ci_to_pass: true", "require_ci_to_pass: false"),
-        ("packages/crossgrain/src/", "packages/crossgrain/tests/"),
-        ("tools/src/", "tools/tests/"),
         ("target: 90%", "target: 80%"),
         ('"docs/**"', '"documentation/**"'),
     ],
@@ -296,7 +289,7 @@ max_line_count = 40
 
 
 def test_required_feature_is_enforced(policy_tree):
-    (policy_tree / "packages/crossgrain/features/dogfood.feature").unlink()
+    (policy_tree / "features/dogfood.feature").unlink()
     result = run_alint(policy_tree)
     assert (
         result.returncode != 0 and "require-crossgrain-dogfood-feature" in result.stdout
@@ -304,7 +297,7 @@ def test_required_feature_is_enforced(policy_tree):
 
 
 def test_fixture_directory_is_rejected(policy_tree):
-    p = policy_tree / "packages/crossgrain/fixtures"
+    p = policy_tree / "./fixtures"
     p.mkdir()
     (p / "data.txt").write_text("not allowed")
     result = run_alint(policy_tree)
@@ -313,20 +306,18 @@ def test_fixture_directory_is_rejected(policy_tree):
     )
 
 
-def test_root_scripts_directory_is_rejected(policy_tree):
-    (policy_tree / "scripts").mkdir()
+def test_root_tools_directory_is_rejected(policy_tree):
+    (policy_tree / "tools").mkdir()
     result = run_alint(policy_tree)
-    assert result.returncode != 0 and "no-root-scripts-directory" in result.stdout, (
+    assert result.returncode != 0 and "no-root-tools-directory" in result.stdout, (
         result.stdout + result.stderr
     )
 
 
-def test_tools_scripts_directory_is_rejected(policy_tree):
-    scripts = policy_tree / "tools/scripts"
-    scripts.mkdir()
-    (scripts / "standalone.py").write_text("pass\\n")
+def test_nested_crossgrain_package_is_rejected(policy_tree):
+    (policy_tree / "packages/crossgrain").mkdir(parents=True)
     result = run_alint(policy_tree)
-    assert result.returncode != 0 and "no-tools-scripts-directory" in result.stdout, (
+    assert result.returncode != 0 and "no-nested-crossgrain-package" in result.stdout, (
         result.stdout + result.stderr
     )
 
@@ -336,11 +327,11 @@ def test_tools_scripts_directory_is_rejected(policy_tree):
     [
         ("renovate.json", "require-renovate-config"),
         (
-            "tools/src/tools/commands/validation.py",
+            "src/crossgrain/repository/commands/validation.py",
             "require-json-schema-check-command",
         ),
         (
-            "tools/src/tools/commands/linting.py",
+            "src/crossgrain/repository/commands/linting.py",
             "require-jinja-lint-command",
         ),
         ("backlog/config.yml", "require-backlog-config"),
@@ -348,7 +339,7 @@ def test_tools_scripts_directory_is_rejected(policy_tree):
         ("tox.ini", "require-tox-config"),
         (".alint/schemas/tox-config.schema.json", "require-tox-config-schema"),
         (
-            "tools/src/tools/commands/validation.py",
+            "src/crossgrain/repository/commands/validation.py",
             "require-tox-config-command",
         ),
         ("package.json", "require-bun-workspace-manifest"),
@@ -358,9 +349,7 @@ def test_tools_scripts_directory_is_rejected(policy_tree):
         (".alint/schemas/rude-config.schema.json", "require-rude-config-schema"),
         (".alint/schemas/rumdl-config.schema.json", "require-rumdl-config-schema"),
         (".alint/schemas/vale-config.schema.json", "require-vale-config-schema"),
-        ("tools/__main__.py", "require-tools-module-entrypoint"),
-        ("tools/src/tools/__main__.py", "require-installed-tools-module"),
-        ("packages/crossgrain/recipe.yaml", "require-crossgrain-recipe"),
+        ("recipe.yaml", "require-crossgrain-recipe"),
         ("skills-lock.json", "require-agent-skills-lock"),
         (".agents/skills/bdd-scenarios", "require-agent-skills"),
         (".agents/skills/tdd", "require-agent-skills"),
@@ -383,17 +372,17 @@ def test_crossgrain_owns_git_hooks_and_ci_lint():
     assert not (ROOT / "lefthook.yml").exists()
     manifest = (ROOT / "crossgrain.toml").read_text(encoding="utf-8")
     assert "[tasks.lint-changed]" in manifest
-    assert 'command = "python -m tools lint-changed"' in manifest
+    assert 'command = "crossgrain lint-changed"' in manifest
     assert "[tasks.lint-staged]" in manifest
     assert "[tasks.secrets-staged]" in manifest
     assert "[tasks.lint-commit-message]" in manifest
-    assert 'command = "python -m tools commit-message"' in manifest
+    assert 'command = "crossgrain commit-message"' in manifest
     assert 'event = "git-hook.pre-commit"' in manifest
     assert 'event = "git-hook.commit-msg"' in manifest
 
 
 def test_repository_wide_merge_conflict_detection(policy_tree):
-    p = policy_tree / "packages/crossgrain/features/dogfood.feature"
+    p = policy_tree / "features/dogfood.feature"
     p.write_text(
         p.read_text() + "\n<<<<<<< HEAD\nleft\n=======\nright\n>>>>>>> branch\n"
     )
@@ -404,13 +393,14 @@ def test_repository_wide_merge_conflict_detection(policy_tree):
 
 
 def test_each_project_requires_source_tests_features_and_manifest(policy_tree):
-    project = policy_tree / "packages/crossgrain"
+    project = policy_tree / "."
     tests = project / "tests"
     backup = project / "tests.backup"
     tests.rename(backup)
     result = run_alint(policy_tree)
-    assert (
-        result.returncode != 0 and "project-source-and-tests-layout" in result.stdout
+    assert result.returncode != 0 and (
+        "project-source-and-tests-layout" in result.stdout
+        or "python-source-has-mirrored-test" in result.stdout
     ), result.stdout + result.stderr
     backup.rename(tests)
     result = run_alint(policy_tree)
@@ -418,7 +408,7 @@ def test_each_project_requires_source_tests_features_and_manifest(policy_tree):
 
 
 def test_python_mirrored_partners_are_per_path_and_ignore_dunders(policy_tree):
-    project = policy_tree / "packages/crossgrain"
+    project = policy_tree / "."
     for name in (
         "src/pkg/a.py",
         "src/other/a.py",
@@ -468,18 +458,17 @@ def test_release_schema_rejects_inline_steps_even_alongside_required_tasks(polic
     )
 
 
-def test_narthex_tools_app_is_required(policy_tree):
-    path = policy_tree / "tools/src/tools/app.py"
+def test_crossgrain_repository_cli_is_required(policy_tree):
+    path = policy_tree / "src/crossgrain/cli/repository.py"
     path.unlink()
     result = run_alint(policy_tree)
     assert (
-        result.returncode != 0
-        and "require-narthex-tools-app-entrypoint" in result.stdout
+        result.returncode != 0 and "require-release-notes-command" in result.stdout
     ), result.stdout + result.stderr
 
 
 def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):
-    path = policy_tree / "tools/src/tools/_utils/lint.py"
+    path = policy_tree / "src/crossgrain/repository/_utils/lint.py"
     path.write_text(path.read_text() + "\n# include .agents markdown\n")
     result = run_alint(policy_tree)
     assert (
@@ -505,13 +494,13 @@ def test_github_scripts_must_be_in_root_scripts(policy_tree):
 
 
 def test_features_must_be_outside_tests(policy_tree):
-    legacy = policy_tree / "packages/crossgrain/tests/features"
+    legacy = policy_tree / "tests/features"
     legacy.mkdir(parents=True)
     (legacy / "old.feature").write_text("Feature: old\n")
     result = run_alint(policy_tree)
-    assert (
-        result.returncode != 0 and "project-source-and-tests-layout" in result.stdout
-    ), result.stdout + result.stderr
+    assert result.returncode != 0 and "features-not-under-tests" in result.stdout, (
+        result.stdout + result.stderr
+    )
 
 
 @pytest.mark.parametrize(
@@ -519,21 +508,25 @@ def test_features_must_be_outside_tests(policy_tree):
     [
         ('command = "lint-imports .importlinter"', 'command = "echo bypass"'),
         (
-            'command = "lint-imports .importlinter"\ninputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "../../pixi.lock"]\ncache = false',
-            'command = "lint-imports .importlinter"\ninputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "../../pixi.lock"]\ncache = true',
+            'command = "lint-imports .importlinter"\ninputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "pixi.lock"]\ncache = false',
+            'command = "lint-imports .importlinter"\ninputs = ["src/**/*.py", ".importlinter", "pyproject.toml", "pixi.lock"]\ncache = true',
         ),
         (
-            '[tasks.test]\ncommand = "cd ../.. && python -m pytest -q -c packages/crossgrain/pyproject.toml packages/crossgrain/tests packages/crossgrain/scripts/tests tools/tests --cov=packages/crossgrain/src/crossgrain --cov=tools/src --cov-config=packages/crossgrain/pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"\ndepends = ["check-boundaries"]',
-            '[tasks.test]\ncommand = "python -m pytest -q"\ndepends = []',
+            '[project.tasks.test]\ncommand = "python -m pytest -q -c pyproject.toml tests scripts/tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"\ndepends = ["check-boundaries"]',
+            '[project.tasks.test]\ncommand = "python -m pytest -q"\ndepends = []',
         ),
         (
-            '[tasks.test-fast]\ndepends = ["check-boundaries"]',
-            "[tasks.test-fast]\ndepends = []",
+            """[project.tasks.test-fast]
+command = "python -m pytest -q -m 'not slow'"
+depends = ["check-boundaries"]""",
+            """[project.tasks.test-fast]
+command = "python -m pytest -q -m 'not slow'"
+depends = []""",
         ),
     ],
 )
 def test_import_boundary_gate_cannot_be_removed_from_test_tasks(policy_tree, old, new):
-    manifest = policy_tree / "packages/crossgrain/crossgrain.toml"
+    manifest = policy_tree / "crossgrain.toml"
     content = manifest.read_text()
     assert old in content
     manifest.write_text(content.replace(old, new, 1))
@@ -561,15 +554,13 @@ def test_secret_scan_configuration_is_enforced(policy_tree, fragment):
 @pytest.mark.parametrize(
     "fragment",
     [
-        "--cov=packages/crossgrain/src/crossgrain",
-        "--cov=tools/src",
-        "tools/tests",
+        "--cov=src/crossgrain",
         "--cov-report=xml:coverage/python.xml",
-        'path = "../../coverage/python.xml"',
+        'path = "coverage/python.xml"',
     ],
 )
 def test_python_coverage_report_cannot_be_removed(policy_tree, fragment):
-    manifest = policy_tree / "packages/crossgrain/crossgrain.toml"
+    manifest = policy_tree / "crossgrain.toml"
     content = manifest.read_text()
     assert fragment in content
     manifest.write_text(content.replace(fragment, "", 1))
@@ -581,7 +572,7 @@ def test_python_coverage_report_cannot_be_removed(policy_tree, fragment):
 
 
 def test_ci_lint_task_cannot_be_bypassed(policy_tree):
-    fragment = "python -m tools lint-changed"
+    fragment = "crossgrain lint-changed"
     manifest = policy_tree / "crossgrain.toml"
     content = manifest.read_text()
     assert fragment in content
@@ -599,7 +590,6 @@ def test_ci_lint_task_cannot_be_bypassed(policy_tree):
         for name in (
             "pixi-lock-check",
             "pyproject-check",
-            "github-pyproject-check",
             "lint-repo",
             "gherkin-lint",
             "jinja-lint",
@@ -636,11 +626,11 @@ def test_policy_test_wiring_cannot_be_bypassed(policy_tree, task, removed):
     ("before", "after"),
     [
         (
-            "python -m pytest -q -c packages/crossgrain/pyproject.toml .alint/tests",
+            "python -m pytest -q -c pyproject.toml .alint/tests",
             "echo bypass policy tests",
         ),
         (
-            "python -m pytest -q -m 'not slow' -c packages/crossgrain/pyproject.toml .alint/tests",
+            "python -m pytest -q -m 'not slow' -c pyproject.toml .alint/tests",
             "echo bypass fast policy tests",
         ),
     ],
@@ -667,11 +657,8 @@ def test_fast_policy_task_excludes_only_slow_tests(tmp_path):
     (tests / "test_samples.py").write_text(
         "import pytest\ndef test_fast(): pass\n@pytest.mark.slow\ndef test_slow(): assert False\n"
     )
-    project = tmp_path / "packages/crossgrain"
-    project.mkdir(parents=True)
-    shutil.copyfile(
-        ROOT / "packages/crossgrain/pyproject.toml", project / "pyproject.toml"
-    )
+    project = tmp_path / "."
+    shutil.copyfile(ROOT / "pyproject.toml", project / "pyproject.toml")
     command = shlex.split(task["command"])
     command[0] = sys.executable
     result = subprocess.run(
@@ -693,7 +680,7 @@ def test_fast_policy_task_excludes_only_slow_tests(tmp_path):
         ("rude.toml", "require-rude-config"),
         (".rumdl.toml", "require-rumdl-config"),
         (".vale.ini", "require-vale-config"),
-        ("packages/crossgrain/.importlinter", "require-importlinter-config"),
+        (".importlinter", "require-importlinter-config"),
     ],
 )
 def test_tool_config_files_are_required(policy_tree, filename, rule):

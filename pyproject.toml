@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crossgrain"
+version = "0.2.0"
+description = "Experimental workspace-aware task runner for coordinating project work"
+readme = "docs/crossgrain/README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "narthex[rich,templates]==0.1.0",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.2,<3",
+  "tomlkit>=0.13,<1",
+  "jinja2>=3.1,<4",
+  "PyYAML>=6,<7",
+  "jsonschema>=4.23,<5",
+  "packaging>=24,<27",
+  "filelock>=4.4.2,<5",
+  "lupa>=2.9,<3",
+]
+
+keywords = ["task-runner", "workspace", "monorepo", "automation", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Archont561/crossgrain"
+Repository = "https://github.com/Archont561/crossgrain"
+Issues = "https://github.com/Archont561/crossgrain/issues"
+Documentation = "https://github.com/Archont561/crossgrain/tree/main/docs/src/content/docs"
+Changelog = "https://github.com/Archont561/crossgrain/releases"
+
+[project.optional-dependencies]
+watch = ["watchdog>=4,<6"]
+
+[project.scripts]
+crossgrain = "crossgrain.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crossgrain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "scripts/tests"]
+# Mirrored directories can contain several test_graph.py, test_settings.py, etc.
+addopts = ["--import-mode=importlib", "--strict-markers"]
+markers = ["slow: excluded from pre-push; included in the full test suite"]
+
+[tool.coverage.run]
+relative_files = true

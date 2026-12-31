@@ -11,16 +11,11 @@
 ## Projects
 
 - `docs`: `docs`
-- `crossgrain`: `packages/crossgrain`
-- `crossgrain-github`: `packages/crossgrain-github`
+- `crossgrain`: `.`
 
 ## Repository automation
 
-- Developer and CI app commands live in the root `tools/` Narthex package and
-  are invoked as `python -m tools COMMAND` from Crossgrain tasks.
-- Keep shared implementation in `tools/src/tools/` and tests in
-  `tools/tests/`. Every repository tool is exposed through the tools app; do not
-  retain standalone entry-point scripts under `tools/scripts/`.
+- Repository automation commands live in `src/crossgrain/repository/` and are exposed through the built-in Crossgrain CLI. Root tasks invoke them as `crossgrain COMMAND`; tests live with the Crossgrain package. Keep hosted credentials, runner setup, and artifact protocols in GitHub Actions.
 - Commands consuming Crossgrain task artifacts use the public
   `crossgrain.task_context.TaskContext` API through Narthex `Depends`; they
   must not repurpose artifact context for other environment data or secrets.
