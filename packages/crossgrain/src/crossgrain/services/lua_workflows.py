@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import re
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any
 
 import lupa
@@ -29,6 +29,7 @@ MAX_LOG_BYTES = 32 * 1024
 MAX_LOG_MESSAGE_BYTES = 4096
 LUA_MEMORY_BYTES = 32 * 1024 * 1024
 LUA_INSTRUCTION_INTERVAL = 100_000
+MAX_LUA_INSTRUCTIONS = 10_000_000
 
 
 def _attribute_filter(_obj: object, attr: str, _setting: bool) -> str:
@@ -170,6 +171,7 @@ def run_lua_step(
     job: str,
     step: str,
     source_path: str,
+    cancelled: Callable[[], bool] | None = None,
 ) -> dict[str, Any]:
     """Execute one fresh Lua runtime and return only closed output data."""
     label = f"{workflow}/{job}/{step} ({source_path})"
@@ -189,12 +191,10 @@ def run_lua_step(
             "ipairs",
             "next",
             "pairs",
-            "pcall",
             "select",
             "tonumber",
             "tostring",
             "type",
-            "xpcall",
         ):
             env[name] = runtime.eval(name)
         for library in ("math", "string", "utf8"):
@@ -255,11 +255,23 @@ def run_lua_step(
             line = _error_line(str(error))
             suffix = f":{line}" if line is not None else ""
             raise CrossgrainError(f"{label}{suffix}: invalid Lua syntax")
-        # A protected count hook caps normal accidental loops. This is not an OS
-        # sandbox or a guarantee against hostile in-process code.
-        runtime.execute(
-            "debug.sethook(function() error('workflow Lua instruction limit exceeded', 0) end, '', 100000)"
+        instruction_count = 0
+
+        def hook_status() -> str | None:
+            nonlocal instruction_count
+            if cancelled is not None and cancelled():
+                return "workflow Lua cancellation requested"
+            instruction_count += LUA_INSTRUCTION_INTERVAL
+            if instruction_count > MAX_LUA_INSTRUCTIONS:
+                return "workflow Lua instruction budget exceeded"
+            return None
+
+        install_hook = runtime.eval(
+            "function(status, interval) debug.sethook(function() "
+            "local reason = status(); if reason ~= nil then error(reason, 0) end "
+            "end, '', interval) end"
         )
+        install_hook(hook_status, LUA_INSTRUCTION_INTERVAL)
         chunk()
         outputs = _from_lua(output_table)
         if not isinstance(outputs, dict):
@@ -270,9 +282,13 @@ def run_lua_step(
     except Exception as exc:  # noqa: BLE001 - embedded Lua execution boundary
         line = _error_line(str(exc))
         suffix = f":{line}" if line is not None else ""
-        kind = (
-            "memory limit exceeded"
-            if "memory" in type(exc).__name__.lower()
-            else "runtime error"
-        )
+        detail = str(exc).lower()
+        if "cancellation requested" in detail:
+            kind = "cancelled"
+        elif "instruction budget exceeded" in detail:
+            kind = "instruction budget exceeded"
+        elif "memory" in type(exc).__name__.lower():
+            kind = "memory limit exceeded"
+        else:
+            kind = "runtime error"
         raise CrossgrainError(f"{label}{suffix}: Lua {kind}") from None

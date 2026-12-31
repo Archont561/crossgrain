@@ -10,6 +10,7 @@ import re
 import shutil
 import sys
 import tempfile
+import threading
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from itertools import pairwise
@@ -1241,13 +1242,19 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
         lua_steps: dict[str, LuaInvocation] | None = None,
         *,
         workspace_root: Path | None = None,
+        cancel_event: threading.Event | None = None,
     ):
         self.shell_steps = shell_steps
         self.action_steps = action_steps or {}
         self.lua_steps = lua_steps or {}
         self.workspace_root = workspace_root
+        self.cancel_event = cancel_event or threading.Event()
         self.action_outputs: dict[str, Mapping[str, Any]] = {}
         self.executables: dict[str, str] = {}
+
+    def cancel(self) -> None:
+        """Request cooperative cancellation of active Lua nodes."""
+        self.cancel_event.set()
 
     def command_for(self, task: Task) -> str:
         if task.key in self.shell_steps:
@@ -1352,7 +1359,10 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
             workflow=invocation.context.workflow,
             job=invocation.context.job,
             step=invocation.context.step,
-            source_path=str(invocation.script_path.relative_to(self.workspace_root)),
+            source_path=str(
+                invocation.script_path.relative_to(self.workspace_root.resolve())
+            ),
+            cancelled=self.cancel_event.is_set,
         )
         missing = set(invocation.outputs) - set(result)
         unknown = set(result) - set(invocation.outputs)
@@ -1463,6 +1473,7 @@ def execute_workflow(
     *,
     emit=None,
     runtime_env: dict[str, str] | None = None,
+    cancel_event: threading.Event | None = None,
 ) -> bool:
     """Preflight then execute the compiled nodes through ExecutionService."""
     invoker = WorkflowTaskCommandInvoker(
@@ -1470,6 +1481,7 @@ def execute_workflow(
         compiled.action_steps,
         compiled.lua_steps,
         workspace_root=compiled.workspace.root,
+        cancel_event=cancel_event,
     )
     invoker.preflight()
     return ExecutionService(compiled.workspace, invoker=invoker).run(

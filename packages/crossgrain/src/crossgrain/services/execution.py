@@ -367,42 +367,48 @@ class ExecutionService:
 
         pending = set(order)
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-            running = {}
-            while pending or running:
-                for k in order:
-                    if k not in pending:
-                        continue
-                    deps = graph.task_prerequisites(k)
-                    if any(states.get(d) in ("failed", "blocked") for d in deps):
-                        states[k] = "blocked"
-                        pending.remove(k)
-                        report(TaskEvent(TaskEventKind.BLOCKED, k))
-                        continue
-                    if (
-                        all(states.get(d) == "success" for d in deps)
-                        and len(running) < jobs
-                    ):
-                        pending.remove(k)
-                        running[pool.submit(execute, k)] = k
-                if running:
-                    done, _ = concurrent.futures.wait(
-                        running, return_when=concurrent.futures.FIRST_COMPLETED
-                    )
-                    for f in done:
-                        k = running.pop(f)
-                        try:
-                            states[k] = "success" if f.result() else "failed"
-                        except Exception as e:  # noqa: BLE001
-                            report(
-                                TaskEvent(
-                                    TaskEventKind.FAILED,
-                                    k,
-                                    error=f"{type(e).__name__}: {e}",
+            try:
+                running = {}
+                while pending or running:
+                    for k in order:
+                        if k not in pending:
+                            continue
+                        deps = graph.task_prerequisites(k)
+                        if any(states.get(d) in ("failed", "blocked") for d in deps):
+                            states[k] = "blocked"
+                            pending.remove(k)
+                            report(TaskEvent(TaskEventKind.BLOCKED, k))
+                            continue
+                        if (
+                            all(states.get(d) == "success" for d in deps)
+                            and len(running) < jobs
+                        ):
+                            pending.remove(k)
+                            running[pool.submit(execute, k)] = k
+                    if running:
+                        done, _ = concurrent.futures.wait(
+                            running, return_when=concurrent.futures.FIRST_COMPLETED
+                        )
+                        for f in done:
+                            k = running.pop(f)
+                            try:
+                                states[k] = "success" if f.result() else "failed"
+                            except Exception as e:  # noqa: BLE001
+                                report(
+                                    TaskEvent(
+                                        TaskEventKind.FAILED,
+                                        k,
+                                        error=f"{type(e).__name__}: {e}",
+                                    )
                                 )
-                            )
-                            states[k] = "failed"
-                elif pending:
-                    raise CrossgrainError("scheduler stalled")
+                                states[k] = "failed"
+                    elif pending:
+                        raise CrossgrainError("scheduler stalled")
+            except KeyboardInterrupt:
+                cancel = getattr(self.invoker, "cancel", None)
+                if callable(cancel):
+                    cancel()
+                raise
         return all(v == "success" for v in states.values())
 
     def _validate_runtime(

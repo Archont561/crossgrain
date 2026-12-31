@@ -62,7 +62,7 @@ The supported data types are `string`, `boolean`, `integer`, `enum`, `path`, and
 
 The runtime bounds Lua source to 256 KiB, workflow values to 1 MiB, nesting to 32 levels, and emitted logs to 64 messages / 32 KiB (each message is at most 4 KiB). It exposes basic Lua value/string/table/math libraries plus `inputs`, `outputs`, and `log.debug/info/warn/error`. It does not intentionally expose Python package imports, shell, filesystem, network, `io`, `os`, or `debug` globals. These are API constraints, **not a security boundary**: do not execute untrusted scripts in-process. For hostile code, a separately designed operating-system isolation boundary is required.
 
-The runtime version is pinned by Crossgrain's Lupa dependency (`>=2.9,<3`) and included in plans; Lua caching remains disabled until a complete versioned fingerprint and declared-effects model exist. Lupa's in-process execution does not provide a reliable hard cancellation boundary. Keep scripts small and trusted; a Lua instruction-count guard is best-effort, not a substitute for process isolation.
+The runtime version is pinned by Crossgrain's Lupa dependency (`>=2.9,<3`) and included in plans; Lua caching remains disabled until a complete versioned fingerprint and declared-effects model exist. Crossgrain checks a cooperative cancellation signal and a 10-million-instruction budget every 100,000 Lua instructions. Cancellation is prompt while Lua code is executing; it cannot interrupt a long-running native library call until that call returns. This is not an OS-level timeout or isolation boundary, so keep scripts small and trusted.
 
 ## Limits
 

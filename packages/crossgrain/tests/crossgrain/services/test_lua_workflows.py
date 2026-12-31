@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from pathlib import Path
 
 import pytest
@@ -87,7 +88,7 @@ def test_lua_source_syntax_and_data_contracts_are_bounded() -> None:
 
 def test_lua_runtime_rejects_infinite_loops_with_location() -> None:
     with pytest.raises(
-        CrossgrainError, match=r"scripts/loop.lua\):1: Lua runtime error"
+        CrossgrainError, match=r"scripts/loop.lua\):1: Lua instruction budget exceeded"
     ):
         run_lua_step(
             "while true do end",
@@ -96,6 +97,104 @@ def test_lua_runtime_rejects_infinite_loops_with_location() -> None:
             job="transform",
             step="loop",
             source_path="scripts/loop.lua",
+        )
+
+
+def test_lua_runtime_cancellation_is_cooperative_and_prompt() -> None:
+    cancel_event = threading.Event()
+    hook_seen = threading.Event()
+    outcome: list[BaseException] = []
+
+    def cancellation_requested() -> bool:
+        hook_seen.set()
+        return cancel_event.is_set()
+
+    def run_forever() -> None:
+        try:
+            run_lua_step(
+                "while true do end",
+                inputs={},
+                workflow="sample",
+                job="transform",
+                step="cancel",
+                source_path="scripts/cancel.lua",
+                cancelled=cancellation_requested,
+            )
+        except Exception as error:  # noqa: BLE001 - capture thread result
+            outcome.append(error)
+
+    worker = threading.Thread(target=run_forever)
+    worker.start()
+    assert hook_seen.wait(timeout=2), "Lua instruction hook did not start"
+    cancel_event.set()
+    worker.join(timeout=5)
+
+    assert not worker.is_alive(), "Lua instruction hook did not observe cancellation"
+    assert len(outcome) == 1
+    assert isinstance(outcome[0], CrossgrainError)
+    assert "Lua cancelled" in str(outcome[0])
+
+
+def test_execution_service_interrupt_requests_active_lua_cancellation(
+    monkeypatch, workspace_factory
+) -> None:
+    workspace = workspace_factory(tasks={})
+    (workspace.root / "cancel.lua").write_text("while true do end", encoding="utf-8")
+    workflow = _workflow(
+        {
+            "schema_version": 1,
+            "name": "cancel-lua",
+            "jobs": {
+                "job": {
+                    "steps": [
+                        {
+                            "id": "loop",
+                            "lua": {"script": "cancel.lua"},
+                        }
+                    ]
+                }
+            },
+        }
+    )
+    compiled = compile_workflow(workflow, workspace)
+
+    def interrupt_wait(*_args, **_kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(
+        "crossgrain.services.execution.concurrent.futures.wait", interrupt_wait
+    )
+    with pytest.raises(KeyboardInterrupt):
+        execute_workflow(compiled, RunOptions(cache_enabled=False))
+
+
+def test_lua_data_log_and_memory_limits_are_reported() -> None:
+    with pytest.raises(CrossgrainError, match="1 MiB"):
+        run_lua_step(
+            "outputs.value = string.rep('x', 1048577)",
+            inputs={},
+            workflow="sample",
+            job="transform",
+            step="large-output",
+            source_path="scripts/large-output.lua",
+        )
+    with pytest.raises(CrossgrainError, match="Lua runtime error"):
+        run_lua_step(
+            "for i = 1, 65 do log.info('x') end",
+            inputs={},
+            workflow="sample",
+            job="transform",
+            step="log-limit",
+            source_path="scripts/log-limit.lua",
+        )
+    with pytest.raises(CrossgrainError, match="memory limit exceeded"):
+        run_lua_step(
+            "outputs.value = string.rep('x', 40000000)",
+            inputs={},
+            workflow="sample",
+            job="transform",
+            step="memory-limit",
+            source_path="scripts/memory-limit.lua",
         )
 
 
