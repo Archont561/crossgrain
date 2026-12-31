@@ -17,6 +17,7 @@ from tools._utils.release_notes import (
 )
 
 from .commands.changes import lint_changed
+from .commands.commit_message import lint_commit_message
 from .commands.isolation import restore_profiles
 from .commands.linting import check_links, lint_jinja, lint_repo
 from .commands.release_ci import register_release_commands
@@ -111,6 +112,12 @@ def check_tox_config(ctx: AppContext) -> str | None:
 def check_lint_repo(ctx: AppContext) -> str | None:
     """Run the repository's complete lint command set."""
     return _emit_check(ctx, lint_repo())
+
+
+@app.cmd("commit-message")
+def check_commit_message() -> None:
+    """Add the agent co-author trailer and validate Git's commit message."""
+    lint_commit_message()
 
 
 @app.cmd("lint-changed")

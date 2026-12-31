@@ -78,7 +78,8 @@ resulting prerequisite-first graph through its normal planner/executor. Ordered 
 arguments are exposed as JSON in `CROSSGRAIN_HOOK_ARGUMENTS_JSON`; Git environment
 is retained. Hook stdin is buffered once (up to 1 MiB) and replayed only to tasks
 that explicitly opt in with `hook-stdin = true`. `commit-msg` tasks receive the
-message-file bytes only when opted in. The repository's staged lint task materializes
+message-file bytes only when opted in. This repository's task adds the Arena co-author
+trailer to the message file when absent, then runs Convco validation. The repository's staged lint task materializes
 index contents and its secret scanner uses `--staged`; arbitrary pre-commit
 subscribers and prerequisites must explicitly declare the `git-index` context or
 dispatch fails closed. Do not use that context for a task that reads working-tree
