@@ -5,9 +5,7 @@ from pathlib import Path
 import pytest
 
 ROOT = next(
-    p / "packages/crossgrain"
-    for p in Path(__file__).resolve().parents
-    if (p / "packages/crossgrain/src/crossgrain").is_dir()
+    p / "." for p in Path(__file__).resolve().parents if (p / "src/crossgrain").is_dir()
 )
 
 
@@ -81,4 +79,4 @@ def test_service_adapter_and_cli_service_imports_are_allowed(isolated_package):
         file.write("\nimport crossgrain.services.changes\n")
     result = run_contracts()
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "6 kept, 0 broken" in result.stdout
+    assert "7 kept, 0 broken" in result.stdout

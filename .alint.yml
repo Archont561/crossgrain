@@ -79,7 +79,7 @@ rules:
     message: "Keep Rude's rule selection and exceptions explicit."
   - id: require-importlinter-config
     kind: file_exists
-    paths: packages/crossgrain/.importlinter
+    paths: .importlinter
     level: error
   - id: require-readme-md
     kind: file_exists
@@ -103,7 +103,7 @@ rules:
     level: error
   - id: require-backlog-config-command
     kind: file_exists
-    paths: tools/src/tools/commands/validation.py
+    paths: src/crossgrain/repository/commands/validation.py
     level: error
   - id: require-tox-config
     kind: file_exists
@@ -115,7 +115,7 @@ rules:
     level: error
   - id: require-tox-config-command
     kind: file_exists
-    paths: tools/src/tools/commands/validation.py
+    paths: src/crossgrain/repository/commands/validation.py
     level: error
   - id: codecov-config-schema
     kind: json_schema_passes
@@ -146,15 +146,15 @@ rules:
     level: error
   - id: require-release-ci-command
     kind: file_exists
-    paths: tools/src/tools/commands/release_ci.py
+    paths: src/crossgrain/repository/commands/release_ci.py
     level: error
   - id: require-json-schema-check-command
     kind: file_exists
-    paths: tools/src/tools/commands/validation.py
+    paths: src/crossgrain/repository/commands/validation.py
     level: error
   - id: require-jinja-lint-command
     kind: file_exists
-    paths: tools/src/tools/commands/linting.py
+    paths: src/crossgrain/repository/commands/linting.py
     level: error
   - id: require-github-workflows-ci-yml
     kind: file_exists
@@ -166,35 +166,35 @@ rules:
     level: error
   - id: require-release-notes-command
     kind: file_exists
-    paths: tools/src/tools/app.py
+    paths: src/crossgrain/cli/repository.py
     level: error
   - id: require-crossgrain-build-script
     kind: file_exists
-    paths: packages/crossgrain/scripts/build.py
+    paths: scripts/build.py
     level: error
   - id: require-crossgrain-project-manifest
     kind: file_exists
-    paths: packages/crossgrain/crossgrain.toml
+    paths: crossgrain.toml
     level: error
   - id: require-crossgrain-pyproject
     kind: file_exists
-    paths: packages/crossgrain/pyproject.toml
+    paths: pyproject.toml
     level: error
   - id: require-crossgrain-recipe
     kind: file_exists
-    paths: packages/crossgrain/recipe.yaml
+    paths: recipe.yaml
     level: error
   - id: require-crossgrain-readme
     kind: file_exists
-    paths: packages/crossgrain/README.md
+    paths: docs/crossgrain/README.md
     level: error
-  - id: require-crossgrain-package-init
+  - id: require-crossgrain-source-init
     kind: file_exists
-    paths: packages/crossgrain/src/crossgrain/__init__.py
+    paths: src/crossgrain/__init__.py
     level: error
   - id: require-crossgrain-dogfood-feature
     kind: file_exists
-    paths: packages/crossgrain/features/dogfood.feature
+    paths: features/dogfood.feature
     level: error
   - id: require-docs-crossgrain-toml
     kind: file_exists
@@ -216,38 +216,20 @@ rules:
     kind: dir_absent
     paths: .github/scripts
     level: error
-    message: "Put repository automation in tools/src/tools/."
-  - id: no-tools-scripts-directory
+    message: "Put repository automation in the Crossgrain core package."
+  - id: no-root-tools-directory
     kind: dir_absent
-    paths: tools/scripts
+    paths: tools
     level: error
-    message: "Put repository automation in the tools app package, not standalone scripts."
-  - id: no-root-scripts-directory
+    message: "Keep repository automation in Crossgrain workflows and capabilities, not root tools/."
+  - id: no-nested-crossgrain-package
     kind: dir_absent
-    paths: scripts
+    paths: packages/crossgrain
     level: error
-    message: "Keep repository automation in tools/, not a root scripts/ directory."
-  - id: require-narthex-tools-package
-    kind: dir_contains
-    select: tools
-    require: [pyproject.toml, src]
-    level: error
-    message: "Keep repository automation in the dedicated Narthex tools package."
-  - id: require-narthex-tools-app-entrypoint
-    kind: file_exists
-    paths: tools/src/tools/app.py
-    level: error
-  - id: require-tools-module-entrypoint
-    kind: file_exists
-    paths: tools/__main__.py
-    level: error
-  - id: require-installed-tools-module
-    kind: file_exists
-    paths: tools/src/tools/__main__.py
-    level: error
+    message: "Keep the Crossgrain project at the repository root."
   - id: keep-agent-skills-out-of-repo-markdown-lint
     kind: file_content_forbidden
-    paths: tools/src/tools/_utils/lint.py
+    paths: src/crossgrain/repository/_utils/lint.py
     pattern: '\.agents'
     level: error
     message: "Keep .agents content out of repository-wide Markdown lint."
@@ -279,21 +261,26 @@ rules:
     message: "Keep staged and history secret scans uncached and redacted."
   - id: crossgrain-import-boundaries-enforced
     kind: json_schema_passes
-    paths: packages/crossgrain/crossgrain.toml
+    paths: crossgrain.toml
     schema_path: .alint/schemas/crossgrain-import-boundaries.schema.json
     expect_matches: true
     level: error
     message: "Run import-linter before tests and generate Python coverage in the full suite."
   - id: no-crossgrain-fixtures
     kind: dir_absent
-    paths: packages/crossgrain/fixtures
+    paths: fixtures
     level: error
     message: "Use executable Gherkin features and isolated test data instead."
   - id: crossgrain-feature-specs
     kind: dir_contains
-    select: packages/crossgrain/features
+    select: features
     require: ["*.feature"]
     level: error
+  - id: features-not-under-tests
+    kind: dir_absent
+    paths: tests/features
+    level: error
+    message: "Keep executable feature specifications in the root features/ directory."
   - id: require-agent-skills-lock
     kind: file_exists
     paths: skills-lock.json
@@ -313,19 +300,14 @@ rules:
     message: "Every installed project skill must include SKILL.md."
   - id: required-crossgrain-files
     kind: dir_contains
-    select: "packages/crossgrain"
+    select: "."
     require: [crossgrain.toml, README.md]
     level: error
-  - id: required-crossgrain-github-scaffold
-    kind: dir_contains
-    select: "packages/crossgrain-github"
-    require: [crossgrain.toml, README.md, pyproject.toml, .importlinter]
-    level: error
-  - id: no-root-python-manifest
-    kind: file_absent
+  - id: root-python-manifest-required
+    kind: file_exists
     paths: pyproject.toml
     level: error
-    message: "Python metadata belongs to packages/crossgrain/pyproject.toml."
+    message: "Keep Python project metadata at the repository root."
   - id: ci-uses-crossgrain
     kind: json_schema_passes
     paths: .github/workflows/ci.yml
@@ -349,7 +331,7 @@ rules:
     level: error
   - id: project-source-and-tests-layout
     kind: for_each_dir
-    select: "packages/crossgrain"
+    select: "."
     require:
       - kind: file_exists
         paths: "{path}/crossgrain.toml"
@@ -369,29 +351,15 @@ rules:
   - id: python-source-has-mirrored-test
     kind: for_each_file
     select:
-      - "packages/crossgrain/src/**/*.py"
-      - "!packages/crossgrain/src/**/__*__.py"
+      - "src/**/*.py"
+      - "!src/**/__*__.py"
     require:
       - kind: file_graph
         nodes: "{path}"
         edges:
           derive_target:
-            from: '^packages/crossgrain/src/(.*/)?([^/]+)\.py$'
-            to: 'packages/crossgrain/tests/${1}test_${2}.py'
-        require: no_dangling
-    level: error
-  - id: github-capability-source-has-mirrored-test
-    kind: for_each_file
-    select:
-      - "packages/crossgrain-github/src/**/*.py"
-      - "!packages/crossgrain-github/src/**/__*__.py"
-    require:
-      - kind: file_graph
-        nodes: "{path}"
-        edges:
-          derive_target:
-            from: '^packages/crossgrain-github/src/crossgrain_github/(.*/)?([^/]+)\.py$'
-            to: 'packages/crossgrain-github/tests/${1}test_${2}.py'
+            from: '^src/(.*/)?([^/]+)\.py$'
+            to: 'tests/${1}test_${2}.py'
         require: no_dangling
     level: error
   - id: require-devcontainer-config

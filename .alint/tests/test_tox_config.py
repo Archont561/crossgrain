@@ -1,6 +1,6 @@
 """Validate the repository's tox configuration contract."""
 
-from tools.commands import validation
+from crossgrain.repository.commands import validation
 
 
 def test_repository_tox_config_matches_schema():
@@ -12,7 +12,7 @@ def test_repository_tox_config_matches_schema():
 def test_tox_config_requires_platform_commands(validation_tree):
     contents = (validation.ROOT / "tox.ini").read_text()
     contents = contents.replace(
-        "commands =\n    python -m crossgrain --help\n    python -m pytest -q -c packages/crossgrain/pyproject.toml packages/crossgrain/tests\n",
+        "commands =\n    python -m crossgrain --help\n    python -m pytest -q -c pyproject.toml ./tests\n",
         "commands =\n",
     )
     validation_tree(

@@ -21,7 +21,6 @@
         "tox-config-check",
         "pixi-lock-check",
         "pyproject-check",
-        "github-pyproject-check",
         "lint-repo",
         "check"
       ],
@@ -34,7 +33,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools lint-changed"
+              "const": "crossgrain lint-changed"
             },
             "cache": {
               "const": false
@@ -49,7 +48,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools lint-repo"
+              "const": "crossgrain lint-repo"
             },
             "cache": {
               "const": false
@@ -65,7 +64,7 @@
           ],
           "properties": {
             "command": {
-              "const": "gherlint lint packages/crossgrain/features"
+              "const": "gherlint lint features"
             },
             "pixi": {
               "type": "object",
@@ -95,7 +94,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools lint-jinja"
+              "const": "crossgrain lint-jinja"
             },
             "cache": {
               "const": false
@@ -110,7 +109,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools backlog-config-check"
+              "const": "crossgrain backlog-config-check"
             },
             "cache": {
               "const": false
@@ -140,7 +139,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools tox-config-check"
+              "const": "crossgrain tox-config-check"
             },
             "cache": {
               "const": false
@@ -170,22 +169,7 @@
           ],
           "properties": {
             "command": {
-              "const": "validate-pyproject packages/crossgrain/pyproject.toml"
-            },
-            "cache": {
-              "const": false
-            }
-          }
-        },
-        "github-pyproject-check": {
-          "type": "object",
-          "required": [
-            "command",
-            "cache"
-          ],
-          "properties": {
-            "command": {
-              "const": "validate-pyproject packages/crossgrain-github/pyproject.toml"
+              "const": "validate-pyproject pyproject.toml"
             },
             "cache": {
               "const": false
@@ -243,11 +227,6 @@
                 },
                 {
                   "contains": {
-                    "const": "github-pyproject-check"
-                  }
-                },
-                {
-                  "contains": {
                     "const": "docs:typecheck"
                   }
                 },
@@ -268,7 +247,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m tools json-schema-check"
+              "const": "crossgrain json-schema-check"
             },
             "cache": {
               "const": false
@@ -310,7 +289,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m pytest -q -c packages/crossgrain/pyproject.toml .alint/tests"
+              "const": "python -m pytest -q -c pyproject.toml .alint/tests"
             },
             "cache": {
               "const": false
@@ -325,7 +304,7 @@
           ],
           "properties": {
             "command": {
-              "const": "python -m pytest -q -m 'not slow' -c packages/crossgrain/pyproject.toml .alint/tests"
+              "const": "python -m pytest -q -m 'not slow' -c pyproject.toml .alint/tests"
             },
             "cache": {
               "const": false

@@ -9,9 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = next(
-    p
-    for p in Path(__file__).resolve().parents
-    if (p / "packages/crossgrain/crossgrain.toml").is_file()
+    p for p in Path(__file__).resolve().parents if (p / "crossgrain.toml").is_file()
 )
 
 
@@ -44,8 +42,7 @@ def repository(tmp_path):
     )
     for name in (
         "crossgrain.toml",
-        "packages/crossgrain/crossgrain.toml",
-        "packages/crossgrain-github/crossgrain.toml",
+        "crossgrain.toml",
         "docs/crossgrain.toml",
     ):
         dest = tmp_path / name
