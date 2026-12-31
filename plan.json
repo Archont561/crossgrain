@@ -3779,6 +3779,12 @@
       "version": "0.13.1",
       "registry": "Pypi",
       "digest": "6e385663eb32589d16e5b22bb6e5251a57908e73803ffff438b53cd6ea2056e0"
+    },
+    {
+      "name": "lupa",
+      "version": "2.9",
+      "registry": "Pypi",
+      "digest": "06db09fdb38e63cba17813d236a0810aa930230b2b4266349338366790c4e593"
     }
   ],
   "artifact_metadata": [
@@ -7561,6 +7567,12 @@
       "subdir": null,
       "registry_metadata": null,
       "requires_python": ">=3.8, <4.0"
+    },
+    {
+      "filename": "lupa-2.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "subdir": null,
+      "registry_metadata": null,
+      "requires_python": ">=3.8"
     }
   ]
 }
