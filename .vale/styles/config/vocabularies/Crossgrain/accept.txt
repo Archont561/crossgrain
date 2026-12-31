@@ -3,6 +3,10 @@ Narthex
 Pixi
 Pluggy
 Lefthook
+Lupa
+CPython
+TOML
+TOMLs
 Fumadocs
 Turbopack
 Turborepo
