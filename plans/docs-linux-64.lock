@@ -2,7 +2,7 @@
   "schema-version": 1,
   "profile": "docs",
   "platform": "linux-64",
-  "configuration-digest": "d6a960f7f450a8d3da469d28f68926aae14ee609694943db9122490b8f3f5e7f",
+  "configuration-digest": "bf4371eea8644d420b9395e9cc9b843625f03261489228f6dc534f598cabae20",
   "specification": {
     "provider": "pixi",
     "platforms": [
@@ -55,14 +55,14 @@
     "kind": "git",
     "repository": "https://github.com/Archont561/crossgrain.git",
     "reference": "isolock/v1",
-    "commit": "0c33275fdde8ff52e5bfdb61853dddd04512111b"
+    "commit": "2eeea9b0787532863161aac086f413b5765f2cad"
   },
   "inputs": {
     ".isolock/npm/docs/bun.lock": "0b24b04c74f92c7bda897fa6c87a4dc25b090e97450855db5849cdd83627b012",
     ".isolock/npm/docs/package.json": "319b166ee8585861ba321bbab5b126b1371643ced27351a16c766a30c31fc3b5",
     "isolock.catalog.json": "e96f89e55d4e6e1f15b9f6b4933b828e371f0c893ec1694b6f680e829959df0a",
-    "pixi.lock": "ddc222e0b39ffe5c040b8b57214f3a5b1b9a80cf770977b2d65fc3ee070c164d",
-    "pixi.toml": "566c68b712e3d82fb0ba6ce67c2cbadbfb64349850c858c049cf81e9ccf73b83"
+    "pixi.lock": "dd16149e955ffc21185d7d4fc71207873f583545be7d43b411d9ea9fe06c4a00",
+    "pixi.toml": "6804efa858c8599130a09bebca5550007166f9b3ee5dd39beb3a353148284714"
   },
   "artifacts": [
     {
@@ -11135,20 +11135,6 @@
       "source": "https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl",
       "metadata": {
         "requires-python": ">=3.8.0"
-      },
-      "integrity": null,
-      "destinations": []
-    },
-    {
-      "kind": "wheel",
-      "name": "lefthook",
-      "version": "2.3.2",
-      "platform": "linux-64",
-      "digest": "c4c47efa91bbc6b9e8db4c467fb6cff2caafd2b49ef6916381898544f6be37ff",
-      "filename": "lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
-      "source": "https://files.pythonhosted.org/packages/14/ef/a13db699cdb088f31bd68a253df39e0c177656cd20a1a165cf68142fb290/lefthook-2.3.2-py3-none-manylinux_2_17_x86_64.musllinux_1_1_x86_64.whl",
-      "metadata": {
-        "requires-python": ">=3.6"
       },
       "integrity": null,
       "destinations": []
