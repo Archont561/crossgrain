@@ -10,8 +10,11 @@ from crossgrain.models import WorkspaceManifest
 from crossgrain.plugins import (
     PluginCommandGroup,
     PluginInfo,
+    WorkflowActionDescriptor,
+    WorkflowActionPort,
     hookimpl,
     register_enabled_plugins,
+    registered_workflow_actions,
 )
 from crossgrain.services.workspace import WorkspaceService
 from narthex import App, CommandGroup
@@ -34,10 +37,11 @@ enabled = [{enabled_values}]
 
 
 class DemoPlugin:
-    def __init__(self, *, plugin_id="demo", api_major=1, groups=()):
+    def __init__(self, *, plugin_id="demo", api_major=1, groups=(), actions=()):
         self.plugin_id = plugin_id
         self.api_major = api_major
         self.groups = groups
+        self.actions = actions
         self.context = None
 
     @hookimpl
@@ -48,6 +52,11 @@ class DemoPlugin:
     def crossgrain_cli_commands(self, context):
         self.context = context
         return self.groups
+
+    @hookimpl
+    def crossgrain_workflow_actions(self, context):
+        self.context = context
+        return self.actions
 
 
 def entrypoint(name, plugin):
@@ -91,6 +100,76 @@ def test_enabled_plugin_loads_with_immutable_context(tmp_path, monkeypatch):
         plugin.context.workspace.metadata["name"] = "changed"
     with pytest.raises(FrozenInstanceError):
         plugin.context.plugin_id = "other"
+
+
+def test_enabled_plugin_registers_typed_workflow_actions(tmp_path, monkeypatch):
+    descriptor = WorkflowActionDescriptor(
+        action_id="normalize",
+        version="1.2.0",
+        inputs={"value": WorkflowActionPort("string")},
+        outputs={"value": WorkflowActionPort("string")},
+        platforms=("linux-64",),
+        effects=("workspace-read",),
+        run=lambda context, values: {"value": values["value"].strip()},
+    )
+    plugin = DemoPlugin(actions=[descriptor])
+    monkeypatch.setattr(
+        plugins, "entry_points", lambda **kwargs: [entrypoint("demo", plugin)]
+    )
+    workspace = workspace_factory(tmp_path, ["demo"])
+    app = App("crossgrain")
+
+    assert register_enabled_plugins(app, workspace) == ("demo",)
+    actions = registered_workflow_actions(app)
+    registered = actions[("demo", "normalize")]
+    assert registered.api_major == 1
+    assert registered.context.plugin_id == "demo"
+    assert registered.descriptor.version == "1.2.0"
+    with pytest.raises(TypeError):
+        actions[("demo", "other")] = registered
+
+
+def test_duplicate_workflow_action_ids_fail_registration(tmp_path, monkeypatch):
+    descriptor = WorkflowActionDescriptor(
+        action_id="normalize",
+        version="1.0.0",
+        inputs={},
+        outputs={},
+        platforms=("linux-64",),
+        effects=(),
+        run=lambda context, values: {},
+    )
+    plugin = DemoPlugin(actions=[descriptor, descriptor])
+    monkeypatch.setattr(
+        plugins, "entry_points", lambda **kwargs: [entrypoint("demo", plugin)]
+    )
+    workspace = workspace_factory(tmp_path, ["demo"])
+    with pytest.raises(CrossgrainError, match="duplicate workflow action"):
+        register_enabled_plugins(App("crossgrain"), workspace)
+
+
+def test_workflow_action_descriptor_rejects_uncontracted_cache_and_effects():
+    with pytest.raises(ValueError, match="caching is not implemented"):
+        WorkflowActionDescriptor(
+            action_id="cached",
+            version="1.0.0",
+            inputs={},
+            outputs={},
+            platforms=("linux-64",),
+            effects=(),
+            run=lambda context, values: {},
+            cache_policy="enabled",
+        )
+    with pytest.raises(ValueError, match="unknown workflow action effect"):
+        WorkflowActionDescriptor(
+            action_id="unknown-effect",
+            version="1.0.0",
+            inputs={},
+            outputs={},
+            platforms=("linux-64",),
+            effects=("unbounded",),
+            run=lambda context, values: {},
+        )
 
 
 def test_broken_enabled_plugin_load_has_plugin_context(tmp_path, monkeypatch):

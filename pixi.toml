@@ -76,3 +76,6 @@ docs = ["python", "policy", "docs"]
 release = ["python", "policy", "release"]
 gherkin = ["gherkin"]
 jinja = ["jinja"]
+
+[pypi-dependencies]
+lupa = ">=2.9, <3"

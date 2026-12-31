@@ -1,7 +1,7 @@
 ---
 id: TASK-69
 title: Implement static data-only workflow macros
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
 updated_date: '2026-12-13T00:00:00Z'
@@ -15,9 +15,7 @@ references:
   - backlog/tasks/task-59 - Design-data-only-workflow-macros.md
   - backlog/tasks/task-64 - Add-manual-workflow-CLI-and-docs-dogfood-pilot.md
   - backlog/tasks/task-68 - Implement-typed-workflow-plugin-actions.md
-  - backlog/docs/doc-12 - Safe-task-argv-and-placeholders-design.md
-  - backlog/docs/doc-30 - Crossgrain-capability-packages-and-plugin-architecture-design.md
-  - backlog/docs/doc-31 - Workflow-proposal-disposition-and-staged-backlog.md
+  - backlog/tasks/task-73 - Add-Lua-data-steps-and-unified-workflow-checks.md
 type: task
 ordinal: 69000
 ---
@@ -25,25 +23,22 @@ ordinal: 69000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Implement local workflow macros as static, typed data templates that expand completely before semantic validation and DAG compilation. Keep macros separate from executable plugin code, expression languages, runtime graph mutation, and general-purpose templating. Plugin-distributed macro packs are not included in this first local implementation slice.
+Record the revised disposition of static data-only workflow macros. The user wants flexible data manipulation inside Crossgrain workflows via Lua rather than a separate macro/template expansion layer. Do not implement macro expansion; TASK-73 owns static Lua step semantics and the related validation boundary.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Add workspace-contained local macro discovery and closed schema for stable identity/version, typed parameters/defaults, and permitted task, literal-shell, and approved plugin-action steps.
-- [ ] #2 Expand deterministically before semantic DAG validation; namespace generated step IDs, preserve explicit ordering/bindings, and report macro source/version provenance in plans.
-- [ ] #3 Permit only typed reference-node binding to declared parameters, workflow/job inputs, direct `needs` outputs, and visible prior step outputs; prohibit string interpolation and arbitrary expressions.
-- [ ] #4 Reject missing/unknown/mistyped parameters, unsupported steps, undeclared outputs, workspace escapes, recursion/cycles, duplicate generated IDs, and hidden dependencies before execution.
-- [ ] #5 Compile expanded content into the existing task DAG and executor with no parallel scheduler or runtime graph mutation; plan/dry-run and run share expansion results and redact values.
-- [ ] #6 Add adversarial tests for deterministic expansion/provenance, type mismatch/no coercion, ID collisions, recursion, unsupported action references, and zero side effects on invalid macros.
+- [x] #1 Record that TASK-59's static macro design is superseded for implementation by typed, statically compiled Lua workflow steps.
+- [x] #2 Preserve the invariant that workflow graph structure and step dependencies are declared before execution; Lua may transform declared data but may not create nodes or schedule tasks.
+- [x] #3 Keep data-only macro expansion out of the runtime and avoid a second templating/expression language.
+- [x] #4 Link the replacement implementation scope to TASK-73 and update the milestone acceptance criteria.
 <!-- AC:END -->
 
 ## Implementation Notes
 
-- TASK-55 approved data-only macros as a later phase after the core pilot. TASK-59 remains the semantic design authority.
-- This task is local macros only. Plugin-pack distribution/activation requires a separate scoped ticket.
-- Macro bodies contain no Python, JavaScript, embedded shell templates, or executable plugin code; plugin actions remain separate typed steps.
+- This is a scope disposition, not a claim that a Lua runtime has already been implemented.
+- Lua remains trusted in-process code unless a later sandbox design establishes a real OS boundary.
 
 ## Completion Evidence
 
-_Not started._
+Superseded by the user's revised MILESTONE-6 target. The implementation has not been replaced with macros; typed Lua workflow steps are scoped separately in TASK-73.

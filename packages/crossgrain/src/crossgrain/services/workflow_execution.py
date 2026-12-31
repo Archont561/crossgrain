@@ -4,18 +4,27 @@ from __future__ import annotations
 
 import copy
 import json
+import platform
 import re
 import shutil
+import sys
 import tempfile
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from ..adapters.processes import run_argv
 from ..domain import Task, TaskKey, WorkspaceView
 from ..errors import CrossgrainError
 from ..models import TaskDefinition
+from ..plugins import (
+    RegisteredWorkflowAction,
+    WorkflowActionContext,
+    WorkflowActionPort,
+)
 from .execution import ExecutionService, RunOptions, TaskCommandInvoker
 from .planning import PlanningService
 from .workflows import WorkflowDefinition
@@ -28,6 +37,7 @@ _SHELL_PROFILE = {
     "cmd": ("cmd.exe", ".cmd"),
 }
 _SHELL_MARKER = "__CROSSGRAIN_WORKFLOW_SHELL__:"
+_ACTION_MARKER = "__CROSSGRAIN_WORKFLOW_ACTION__:"
 
 
 @dataclass(frozen=True)
@@ -38,6 +48,13 @@ class WorkflowPlanNode:
     dependencies: tuple[str, ...]
     shell: str | None = None
     bindings: tuple[str, ...] = ()
+    plugin: str | None = None
+    action: str | None = None
+    version: str | None = None
+    api_major: int | None = None
+    platforms: tuple[str, ...] = ()
+    effects: tuple[str, ...] = ()
+    cache_policy: str | None = None
 
 
 @dataclass(frozen=True)
@@ -63,6 +80,19 @@ class WorkflowPlan:
                     "depends_on": list(node.dependencies),
                     **({"shell": node.shell} if node.shell is not None else {}),
                     **({"bindings": list(node.bindings)} if node.bindings else {}),
+                    **(
+                        {
+                            "plugin": node.plugin,
+                            "action": node.action,
+                            "version": node.version,
+                            "api_major": node.api_major,
+                            "platforms": list(node.platforms),
+                            "effects": list(node.effects),
+                            "cache": node.cache_policy,
+                        }
+                        if node.plugin is not None
+                        else {}
+                    ),
                 }
                 for node in self.nodes
             ],
@@ -70,10 +100,37 @@ class WorkflowPlan:
 
 
 @dataclass(frozen=True)
+class WorkflowValueReference:
+    """A statically declared workflow/job output binding."""
+
+    kind: str
+    name: str
+    job: str | None = None
+
+
+@dataclass(frozen=True)
+class ActionOutputReference:
+    """A typed value that becomes available after a plugin action succeeds."""
+
+    node_key: str
+    output: str
+
+
+@dataclass(frozen=True)
+class PluginActionInvocation:
+    """One validated, statically declared action invocation."""
+
+    registered: RegisteredWorkflowAction
+    context: WorkflowActionContext
+    inputs: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
 class ShellInvocation:
     shell: str
     script: str
     cwd: Path
+    runtime_env: dict[str, ActionOutputReference] = field(default_factory=dict)
 
 
 @dataclass
@@ -82,6 +139,7 @@ class CompiledWorkflow:
     workspace: WorkspaceView
     selected: tuple[str, ...]
     shell_steps: dict[str, ShellInvocation]
+    action_steps: dict[str, PluginActionInvocation]
     node_metadata: dict[str, tuple[str, str, str | None]]
     input_types: tuple[tuple[str, str], ...]
 
@@ -89,28 +147,45 @@ class CompiledWorkflow:
         """Compile a read-only plan with the standard Crossgrain planner."""
         task_plan = PlanningService(self.workspace).plan_selected(list(self.selected))
         graph = PlanningService(self.workspace).graph
-        nodes = tuple(
-            WorkflowPlanNode(
+
+        def plan_node(key: str) -> WorkflowPlanNode:
+            kind, source, shell = self.node_metadata.get(key, ("task", key, None))
+            action = self.action_steps.get(key)
+            descriptor = action.registered.descriptor if action is not None else None
+            task = self.workspace.tasks[key]
+            return WorkflowPlanNode(
                 key=key,
-                kind=self.node_metadata.get(key, ("task", key, None))[0],
-                source=self.node_metadata.get(key, ("task", key, None))[1],
+                kind=kind,
+                source=source,
                 dependencies=tuple(
                     dependency
                     for dependency in graph.task_prerequisites(key)
                     if dependency in task_plan.order
                 ),
-                shell=self.node_metadata.get(key, ("task", key, None))[2],
-                bindings=tuple(
-                    sorted(
-                        name
-                        for name, value in self.workspace.tasks[key].env.items()
-                        if name in self.workspace.tasks[key].definition.env
-                        and value is not None
+                shell=shell,
+                bindings=(
+                    tuple(sorted(action.inputs))
+                    if action is not None
+                    else tuple(
+                        sorted(
+                            name
+                            for name, value in task.env.items()
+                            if name in task.definition.env and value is not None
+                        )
                     )
                 ),
+                plugin=action.registered.plugin_id if action is not None else None,
+                action=descriptor.action_id if descriptor is not None else None,
+                version=descriptor.version if descriptor is not None else None,
+                api_major=action.registered.api_major if action is not None else None,
+                platforms=descriptor.platforms if descriptor is not None else (),
+                effects=descriptor.effects if descriptor is not None else (),
+                cache_policy=(
+                    descriptor.cache_policy if descriptor is not None else None
+                ),
             )
-            for key in task_plan.order
-        )
+
+        nodes = tuple(plan_node(key) for key in task_plan.order)
         return WorkflowPlan(
             workflow=self.workflow.name,
             inputs=self.input_types,
@@ -130,6 +205,66 @@ def _contained_path(root: Path, value: str, *, label: str) -> Path:
     except (OSError, RuntimeError, ValueError) as exc:
         raise CrossgrainError(f"{label} must resolve inside the workspace") from exc
     return resolved
+
+
+def _current_platform() -> str:
+    """Return the closed OS/architecture identifier used by action descriptors."""
+    machine = platform.machine().lower()
+    arch = {
+        "x86_64": "64",
+        "amd64": "64",
+        "aarch64": "aarch64",
+        "arm64": "arm64",
+    }.get(machine)
+    if sys.platform.startswith("linux") and arch is not None:
+        return f"linux-{arch}"
+    if sys.platform == "darwin" and machine in {"x86_64", "arm64"}:
+        return f"osx-{machine}"
+    if sys.platform == "win32" and machine in {"amd64", "x86_64", "arm64"}:
+        return "win-arm64" if machine == "arm64" else "win-64"
+    raise CrossgrainError(
+        f"workflow plugin actions do not support host platform {sys.platform}/{machine}"
+    )
+
+
+def _validate_action_value(
+    value: Any,
+    port: WorkflowActionPort,
+    *,
+    root: Path,
+    label: str,
+    output: bool = False,
+) -> Any:
+    """Validate one action value and normalize contained paths."""
+    kind = port.type
+    if kind in {"string", "enum", "path"}:
+        valid = isinstance(value, str)
+    elif kind == "boolean":
+        valid = isinstance(value, bool)
+    elif kind == "integer":
+        valid = isinstance(value, int) and not isinstance(value, bool)
+    else:
+        valid = isinstance(value, (list, tuple)) and all(
+            isinstance(item, str) for item in value
+        )
+    if not valid:
+        raise CrossgrainError(f"{label} must match declared type {kind!r}")
+    if kind == "enum" and value not in (port.values or ()):
+        raise CrossgrainError(f"{label} is outside the declared enum values")
+    if kind in {"path", "paths"}:
+        raw_paths = [value] if kind == "path" else list(value)
+        if any(not item or "\x00" in item for item in raw_paths):
+            raise CrossgrainError(f"{label} contains an empty or invalid path")
+        paths = [_contained_path(root, item, label=label) for item in raw_paths]
+        if output and any(not path.exists() for path in paths):
+            raise CrossgrainError(
+                f"{label} refers to an output path that does not exist"
+            )
+        normalized = [str(path) for path in paths]
+        return normalized[0] if kind == "path" else normalized
+    if isinstance(value, str) and "\x00" in value:
+        raise CrossgrainError(f"{label} cannot contain NUL")
+    return value
 
 
 def _parse_scalar(kind: str, raw: str, *, name: str, values: list[str] | None) -> Any:
@@ -235,12 +370,22 @@ def _resolve_task_key(
     return key
 
 
+def _immutable_action_value(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return MappingProxyType(
+            {key: _immutable_action_value(item) for key, item in value.items()}
+        )
+    if isinstance(value, (list, tuple)):
+        return tuple(_immutable_action_value(item) for item in value)
+    return value
+
+
 def _as_env_string(value: Any, *, name: str) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, (str, int)):
         return str(value)
-    if isinstance(value, list):
+    if isinstance(value, (list, tuple)):
         return json.dumps(value, ensure_ascii=False)
     raise CrossgrainError(
         f"environment binding {name!r} is not a supported scalar or paths value"
@@ -251,6 +396,8 @@ def compile_workflow(
     workflow: WorkflowDefinition,
     workspace: WorkspaceView,
     assignments: list[str] | tuple[str, ...] = (),
+    *,
+    actions: Mapping[tuple[str, str], RegisteredWorkflowAction] | None = None,
 ) -> CompiledWorkflow:
     """Resolve workflow references and compile ordering into an ephemeral task DAG.
 
@@ -259,6 +406,8 @@ def compile_workflow(
     their normal output environment and cache identity.
     """
     workflow_inputs = resolve_workflow_inputs(workflow, workspace.root, assignments)
+    action_registry = actions or {}
+    current_platform: str | None = None
     compiled_workspace = copy.copy(workspace)
     compiled_workspace.tasks = {
         key: copy.copy(task) for key, task in workspace.tasks.items()
@@ -270,6 +419,10 @@ def compile_workflow(
     step_keys: dict[tuple[str, int], str] = {}
     task_refs: dict[tuple[str, int], str] = {}
     shell_steps: dict[str, ShellInvocation] = {}
+    pending_actions: dict[
+        str,
+        tuple[RegisteredWorkflowAction, WorkflowActionContext, dict[str, Any]],
+    ] = {}
     metadata: dict[str, tuple[str, str, str | None]] = {}
 
     for job_name, job in workflow.jobs.items():
@@ -286,14 +439,136 @@ def compile_workflow(
                 metadata[key] = ("task", source, None)
                 continue
 
-            assert (
-                step.id is not None and step.shell is not None and step.run is not None
-            )
+            assert step.id is not None
             node_key = f"@workflow/{workflow.name}/{job_name}/{step.id}"
             if node_key in compiled_workspace.tasks:
                 raise CrossgrainError(
                     f"workflow node identity collides with task {node_key!r}"
                 )
+            if step.plugin is not None:
+                registered = action_registry.get((step.plugin, step.action or ""))
+                if registered is None:
+                    raise CrossgrainError(
+                        f"workflow {workflow.name!r} action {step.plugin}/{step.action} "
+                        "is unavailable; enable and install its plugin"
+                    )
+                descriptor = registered.descriptor
+                if current_platform is None:
+                    current_platform = _current_platform()
+                if current_platform not in descriptor.platforms:
+                    raise CrossgrainError(
+                        f"workflow action {step.plugin}/{step.action} does not support "
+                        f"host platform {current_platform}"
+                    )
+                unknown_inputs = set(step.with_) - set(descriptor.inputs)
+                if unknown_inputs:
+                    raise CrossgrainError(
+                        f"{source}: unknown action input(s): "
+                        + ", ".join(sorted(unknown_inputs))
+                    )
+                action_inputs: dict[str, Any] = {}
+                for input_name, port in descriptor.inputs.items():
+                    if input_name not in step.with_:
+                        if port.default is not None:
+                            action_inputs[input_name] = _validate_action_value(
+                                port.default,
+                                port,
+                                root=workspace.root,
+                                label=f"{source} input {input_name!r}",
+                            )
+                        elif port.required:
+                            raise CrossgrainError(
+                                f"{source}: required action input {input_name!r} is missing"
+                            )
+                        continue
+                    binding = step.with_[input_name]
+                    if isinstance(binding, dict):
+                        if set(binding) == {"job_input"}:
+                            job_input_name = binding["job_input"]
+                            declared = job.inputs.get(job_input_name)
+                            if declared is None:
+                                raise CrossgrainError(
+                                    f"{source}: action input {input_name!r} references "
+                                    f"unknown job input {job_input_name!r}"
+                                )
+                            if declared.type != port.type:
+                                raise CrossgrainError(
+                                    f"{source}: action input {input_name!r} expects "
+                                    f"{port.type!r}, got job input type {declared.type!r}"
+                                )
+                            if port.type == "enum" and not set(
+                                declared.values or ()
+                            ).issubset(port.values or ()):
+                                raise CrossgrainError(
+                                    f"{source}: job input enum is broader than action input "
+                                    f"{input_name!r}"
+                                )
+                            action_inputs[input_name] = WorkflowValueReference(
+                                "job-input", job_input_name
+                            )
+                        elif set(binding) == {"needs", "output"}:
+                            dependency = binding["needs"]
+                            output_name = binding["output"]
+                            if dependency not in job.needs:
+                                raise CrossgrainError(
+                                    f"{source}: action input {input_name!r} references "
+                                    f"{dependency!r}, which is not listed in needs"
+                                )
+                            upstream = workflow.jobs[dependency].outputs.get(
+                                output_name
+                            )
+                            if upstream is None or upstream.type != port.type:
+                                raise CrossgrainError(
+                                    f"{source}: action input {input_name!r} has an "
+                                    "unavailable or mismatched needs output"
+                                )
+                            action_inputs[input_name] = WorkflowValueReference(
+                                "needs-output", output_name, dependency
+                            )
+                        else:
+                            raise CrossgrainError(
+                                f"{source}: action input {input_name!r} has an invalid binding"
+                            )
+                    else:
+                        action_inputs[input_name] = _validate_action_value(
+                            binding,
+                            port,
+                            root=workspace.root,
+                            label=f"{source} input {input_name!r}",
+                        )
+                definition = TaskDefinition(
+                    command="<Crossgrain workflow plugin action>",
+                    inputs=[],
+                    env={},
+                    cache=False,
+                )
+                compiled_workspace.tasks[node_key] = Task(
+                    key=node_key,
+                    name=step.id,
+                    project=None,
+                    cwd=workspace.root,
+                    command=definition.command,
+                    depends=[],
+                    inputs=[],
+                    outputs={},
+                    tags=["workflow", "plugin-action"],
+                    env={},
+                    cache=False,
+                    definition=definition,
+                )
+                action_context = WorkflowActionContext(
+                    registered.context, workflow.name, job_name, step.id
+                )
+                pending_actions[node_key] = (
+                    registered,
+                    action_context,
+                    action_inputs,
+                )
+                step_keys[(job_name, index)] = node_key
+                metadata[node_key] = ("plugin-action", source, None)
+                continue
+
+            assert step.shell is not None and step.run is not None
             cwd = (
                 _contained_path(workspace.root, step.working_directory, label=source)
                 if step.working_directory is not None
@@ -332,29 +607,62 @@ def compile_workflow(
             shell_steps[node_key] = ShellInvocation(step.shell, step.run, cwd)
             metadata[node_key] = ("shell", source, step.shell)
 
-    # Resolve task-backed job outputs. The v1 task-output contract is paths only;
-    # tasks continue to own creation and validation of their declared artifacts.
+    # Resolve declared task artifacts and plugin-action outputs. Plugin values are
+    # runtime references; they are not evaluated during planning.
     job_outputs: dict[tuple[str, str], Any] = {}
     for job_name, job in workflow.jobs.items():
         for output_name, output in job.outputs.items():
-            if output.type not in {"path", "paths"}:
-                raise CrossgrainError(
-                    f"workflow {workflow.name!r} job output {job_name}.{output_name} "
-                    "must have type path or paths"
+            source = output.from_
+            if "task" in source:
+                if output.type not in {"path", "paths"}:
+                    raise CrossgrainError(
+                        f"workflow {workflow.name!r} task-backed output "
+                        f"{job_name}.{output_name} must have type path or paths"
+                    )
+                task_key = _resolve_task_key(
+                    source["task"], workspace, workflow=workflow.name
                 )
-            task_key = _resolve_task_key(
-                output.from_["task"], workspace, workflow=workflow.name
+                task_output_name = source["output"]
+                task_output = workspace.tasks[task_key].outputs.get(task_output_name)
+                if task_output is None:
+                    raise CrossgrainError(
+                        f"workflow {workflow.name!r} output {job_name}.{output_name} "
+                        f"references undeclared task output {task_key}.{task_output_name}"
+                    )
+                path = str(task_output["absolute"])
+                job_outputs[(job_name, output_name)] = (
+                    [path] if output.type == "paths" else path
+                )
+                continue
+
+            step_index = next(
+                (
+                    index
+                    for index, item in enumerate(job.steps)
+                    if item.id == source["step"]
+                ),
+                None,
             )
-            task_output_name = output.from_["output"]
-            task_output = workspace.tasks[task_key].outputs.get(task_output_name)
-            if task_output is None:
+            if step_index is None:
                 raise CrossgrainError(
                     f"workflow {workflow.name!r} output {job_name}.{output_name} "
-                    f"references undeclared task output {task_key}.{task_output_name}"
+                    "references an unknown action step"
                 )
-            path = str(task_output["absolute"])
-            job_outputs[(job_name, output_name)] = (
-                [path] if output.type == "paths" else path
+            node_key = step_keys[(job_name, step_index)]
+            action_entry = pending_actions.get(node_key)
+            if action_entry is None:
+                raise CrossgrainError(
+                    f"workflow {workflow.name!r} output {job_name}.{output_name} "
+                    "must reference a plugin action step"
+                )
+            port = action_entry[0].descriptor.outputs.get(source["output"])
+            if port is None or output.type != port.type:
+                raise CrossgrainError(
+                    f"workflow {workflow.name!r} output {job_name}.{output_name} "
+                    "does not match the plugin action's declared output type"
+                )
+            job_outputs[(job_name, output_name)] = ActionOutputReference(
+                node_key, source["output"]
             )
 
     job_inputs: dict[tuple[str, str], Any] = {}
@@ -367,8 +675,65 @@ def compile_workflow(
                 workflow=workflow.name,
             )
 
+    action_steps: dict[str, PluginActionInvocation] = {}
+    for node_key, (registered, action_context, raw_inputs) in pending_actions.items():
+        resolved_inputs: dict[str, Any] = {}
+        for name, value in raw_inputs.items():
+            if isinstance(value, WorkflowValueReference):
+                if value.kind == "job-input":
+                    job_input = workflow.jobs[action_context.job].inputs[value.name]
+                    value = job_inputs[(action_context.job, value.name)]
+                    if (
+                        isinstance(value, ActionOutputReference)
+                        and job_input.type == "enum"
+                    ):
+                        source_action = pending_actions[value.node_key][0]
+                        source_port = source_action.descriptor.outputs[value.output]
+                        if not set(source_port.values or ()).issubset(
+                            job_input.values or ()
+                        ):
+                            raise CrossgrainError(
+                                f"{workflow.name}/{action_context.job}/{action_context.step}: "
+                                f"needs output values exceed job input {name!r} enum"
+                            )
+                else:
+                    assert value.job is not None
+                    value = job_outputs[(value.job, value.name)]
+            if isinstance(value, ActionOutputReference):
+                source_action = pending_actions[value.node_key][0]
+                source_port = source_action.descriptor.outputs[value.output]
+                target_port = registered.descriptor.inputs[name]
+                if source_port.type != target_port.type:
+                    raise CrossgrainError(
+                        f"{workflow.name}/{action_context.job}/{action_context.step}: "
+                        f"action input {name!r} has a mismatched output type"
+                    )
+                if source_port.type == "enum" and not set(
+                    source_port.values or ()
+                ).issubset(target_port.values or ()):
+                    raise CrossgrainError(
+                        f"{workflow.name}/{action_context.job}/{action_context.step}: "
+                        f"needs output enum is broader than action input {name!r}"
+                    )
+            if not isinstance(value, ActionOutputReference):
+                value = _validate_action_value(
+                    value,
+                    registered.descriptor.inputs[name],
+                    root=workspace.root,
+                    label=(
+                        f"{workflow.name}/{action_context.job}/{action_context.step} "
+                        f"input {name!r}"
+                    ),
+                )
+            resolved_inputs[name] = value
+        action_steps[node_key] = PluginActionInvocation(
+            registered,
+            action_context,
+            MappingProxyType(resolved_inputs),
+        )
+
     # Replace each shell environment placeholder with its fully resolved typed
-    # value. No data is substituted into shell source text.
+    # value. Action outputs remain references until their producer succeeds.
     for job_name, job in workflow.jobs.items():
         for index, step in enumerate(job.steps):
             if step.shell is None:
@@ -381,7 +746,10 @@ def compile_workflow(
                         value = job_inputs[(job_name, binding["job_input"])]
                     else:
                         value = job_outputs[(binding["needs"], binding["output"])]
-                    shell_task.env[variable] = _as_env_string(value, name=variable)
+                    if isinstance(value, ActionOutputReference):
+                        shell_steps[key].runtime_env[variable] = value
+                    else:
+                        shell_task.env[variable] = _as_env_string(value, name=variable)
             shell_task.definition.env = dict(shell_task.env)
 
     # Jobs may be declared before their `needs`; resolve job edges independently
@@ -421,6 +789,7 @@ def compile_workflow(
         workspace=compiled_workspace,
         selected=selected,
         shell_steps=shell_steps,
+        action_steps=action_steps,
         node_metadata=metadata,
         input_types=tuple(
             (name, definition.type) for name, definition in workflow.inputs.items()
@@ -451,7 +820,11 @@ def _resolve_job_input(
         value = job_outputs[output_key]
     else:
         raise CrossgrainError(f"workflow {workflow!r} has an invalid job input binding")
-    if job_input.type == "enum" and job_input.values is not None:
+    if (
+        job_input.type == "enum"
+        and job_input.values is not None
+        and not isinstance(value, ActionOutputReference)
+    ):
         values = value if isinstance(value, list) else [value]
         if any(item not in job_input.values for item in values):
             raise CrossgrainError(
@@ -461,15 +834,26 @@ def _resolve_job_input(
 
 
 class WorkflowTaskCommandInvoker(TaskCommandInvoker):
-    """Adapt shell-step nodes to fixed argv profiles inside the task executor."""
+    """Adapt shell and plugin nodes inside the existing task executor."""
 
-    def __init__(self, shell_steps: dict[str, ShellInvocation]):
+    def __init__(
+        self,
+        shell_steps: dict[str, ShellInvocation],
+        action_steps: dict[str, PluginActionInvocation] | None = None,
+        *,
+        workspace_root: Path | None = None,
+    ):
         self.shell_steps = shell_steps
+        self.action_steps = action_steps or {}
+        self.workspace_root = workspace_root
+        self.action_outputs: dict[str, Mapping[str, Any]] = {}
         self.executables: dict[str, str] = {}
 
     def command_for(self, task: Task) -> str:
         if task.key in self.shell_steps:
             return _SHELL_MARKER + task.key
+        if task.key in self.action_steps:
+            return _ACTION_MARKER + task.key
         return super().command_for(task)
 
     def preflight(self) -> None:
@@ -489,6 +873,68 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
                 )
             self.executables[key] = resolved
 
+    def _output_value(self, reference: ActionOutputReference) -> Any:
+        try:
+            return self.action_outputs[reference.node_key][reference.output]
+        except KeyError as exc:
+            raise CrossgrainError(
+                "workflow action output was unavailable after its dependency completed"
+            ) from exc
+
+    def _run_action(self, key: str) -> int:
+        invocation = self.action_steps.get(key)
+        if invocation is None or self.workspace_root is None:
+            raise CrossgrainError(f"workflow action {key!r} was not compiled")
+        registered = invocation.registered
+        descriptor = registered.descriptor
+        resolved_inputs: dict[str, Any] = {}
+        for name, value in invocation.inputs.items():
+            if isinstance(value, ActionOutputReference):
+                value = self._output_value(value)
+            resolved_inputs[name] = _immutable_action_value(value)
+        try:
+            result = descriptor.run(
+                invocation.context, MappingProxyType(resolved_inputs)
+            )
+        except Exception as exc:  # noqa: BLE001 - plugin callback boundary
+            raise CrossgrainError(
+                f"workflow action {registered.plugin_id}/{descriptor.action_id} "
+                f"failed ({type(exc).__name__})"
+            ) from None
+        if not isinstance(result, Mapping) or not all(
+            isinstance(name, str) for name in result
+        ):
+            raise CrossgrainError(
+                f"workflow action {registered.plugin_id}/{descriptor.action_id} "
+                "must return a mapping of declared outputs"
+            )
+        missing = set(descriptor.outputs) - set(result)
+        unknown = set(result) - set(descriptor.outputs)
+        if missing or unknown:
+            details = []
+            if missing:
+                details.append("missing: " + ", ".join(sorted(missing)))
+            if unknown:
+                details.append("undeclared: " + ", ".join(sorted(unknown)))
+            raise CrossgrainError(
+                f"workflow action {registered.plugin_id}/{descriptor.action_id} "
+                "returned invalid outputs (" + "; ".join(details) + ")"
+            )
+        outputs = {
+            name: _validate_action_value(
+                result[name],
+                port,
+                root=self.workspace_root,
+                label=f"workflow action output {name!r}",
+                output=True,
+            )
+            for name, port in descriptor.outputs.items()
+        }
+        self.action_outputs[key] = MappingProxyType(
+            {name: _immutable_action_value(value) for name, value in outputs.items()}
+        )
+        return 0
+
     def run(
         self,
         command: str,
@@ -497,6 +943,8 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
         env: dict[str, str],
         stdin: bytes | None = None,
     ) -> int:
+        if command.startswith(_ACTION_MARKER):
+            return self._run_action(command.removeprefix(_ACTION_MARKER))
         if not command.startswith(_SHELL_MARKER):
             if stdin is None:
                 return super().run(command, cwd=cwd, env=env)
@@ -506,6 +954,11 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
         executable = self.executables.get(key)
         if invocation is None or executable is None:
             raise CrossgrainError(f"workflow shell step {key!r} was not preflighted")
+        shell_env = dict(env)
+        for variable, reference in getattr(invocation, "runtime_env", {}).items():
+            shell_env[variable] = _as_env_string(
+                self._output_value(reference), name=variable
+            )
         _configured_executable, suffix = _SHELL_PROFILE[invocation.shell]
         script_path: Path | None = None
         try:
@@ -517,8 +970,8 @@ class WorkflowTaskCommandInvoker(TaskCommandInvoker):
             assert script_path is not None
             argv = _shell_argv(invocation.shell, executable, str(script_path))
             if stdin is None:
-                return run_argv(argv, cwd=cwd, env=env)
-            return run_argv(argv, cwd=cwd, env=env, stdin=stdin)
+                return run_argv(argv, cwd=cwd, env=shell_env)
+            return run_argv(argv, cwd=cwd, env=shell_env, stdin=stdin)
         finally:
             if script_path is not None:
                 script_path.unlink(missing_ok=True)
@@ -559,7 +1012,11 @@ def execute_workflow(
     runtime_env: dict[str, str] | None = None,
 ) -> bool:
     """Preflight then execute the compiled nodes through ExecutionService."""
-    invoker = WorkflowTaskCommandInvoker(compiled.shell_steps)
+    invoker = WorkflowTaskCommandInvoker(
+        compiled.shell_steps,
+        compiled.action_steps,
+        workspace_root=compiled.workspace.root,
+    )
     invoker.preflight()
     return ExecutionService(compiled.workspace, invoker=invoker).run(
         list(compiled.selected),

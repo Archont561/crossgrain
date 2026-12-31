@@ -6,6 +6,9 @@ from .plugins import (
     PluginContext,
     PluginInfo,
     PluginWorkspaceSnapshot,
+    WorkflowActionContext,
+    WorkflowActionDescriptor,
+    WorkflowActionPort,
     hookimpl,
 )
 from .services.generation import GenerationPlan, plan_file_write
@@ -45,6 +48,9 @@ __all__ = [
     "TaskContextError",
     "TaskContextNotAvailable",
     "TemplateRenderer",
+    "WorkflowActionContext",
+    "WorkflowActionDescriptor",
+    "WorkflowActionPort",
     "WorkflowDefinition",
     "WorkflowValidationError",
     "discover_workflows",

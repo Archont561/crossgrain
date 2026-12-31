@@ -2,13 +2,22 @@ from __future__ import annotations
 
 import shutil
 from pathlib import Path
+from types import MappingProxyType
 
 import pytest
 from crossgrain.domain import TaskKey
 from crossgrain.errors import CrossgrainError
+from crossgrain.plugins import (
+    PluginContext,
+    PluginWorkspaceSnapshot,
+    RegisteredWorkflowAction,
+    WorkflowActionDescriptor,
+    WorkflowActionPort,
+)
 from crossgrain.services.execution import RunOptions, TaskInvocationBuilder
 from crossgrain.services.workflow_execution import (
     WorkflowTaskCommandInvoker,
+    _current_platform,
     compile_workflow,
     execute_workflow,
     resolve_workflow_inputs,
@@ -18,6 +27,264 @@ from crossgrain.services.workflows import validate_workflow_data
 
 def _workflow(data):
     return validate_workflow_data(data)
+
+
+def test_plugin_action_plan_and_runtime_outputs_share_workflow_dag(workspace_factory):
+    workspace = workspace_factory(tasks={})
+    observed = []
+
+    def normalize(context, inputs):
+        assert context.workflow == "plugin-flow"
+        assert context.job == "produce"
+        return {"value": inputs["value"].strip().upper()}
+
+    def consume(context, inputs):
+        observed.append((context.step, inputs["value"]))
+        return {}
+
+    snapshot = PluginWorkspaceSnapshot.from_workspace(workspace)
+    plugin_context = PluginContext("demo", snapshot, MappingProxyType({}))
+    normalize_action = RegisteredWorkflowAction(
+        "demo",
+        1,
+        plugin_context,
+        WorkflowActionDescriptor(
+            action_id="normalize",
+            version="1.0.0",
+            inputs={"value": WorkflowActionPort("string")},
+            outputs={"value": WorkflowActionPort("string")},
+            platforms=(_current_platform(),),
+            effects=("workspace-read",),
+            run=normalize,
+        ),
+    )
+    consume_action = RegisteredWorkflowAction(
+        "demo",
+        1,
+        plugin_context,
+        WorkflowActionDescriptor(
+            action_id="consume",
+            version="2.1.0",
+            inputs={"value": WorkflowActionPort("string")},
+            outputs={},
+            platforms=(_current_platform(),),
+            effects=(),
+            run=consume,
+        ),
+    )
+    workflow = _workflow(
+        {
+            "schema_version": 1,
+            "name": "plugin-flow",
+            "inputs": {"message": {"type": "string"}},
+            "jobs": {
+                "consume": {
+                    "needs": ["produce"],
+                    "inputs": {
+                        "result": {
+                            "type": "string",
+                            "from": {"needs": "produce", "output": "result"},
+                        }
+                    },
+                    "steps": [
+                        {
+                            "id": "use-result",
+                            "plugin": "demo",
+                            "action": "consume",
+                            "with": {"value": {"job_input": "result"}},
+                        }
+                    ],
+                },
+                "produce": {
+                    "inputs": {
+                        "message": {
+                            "type": "string",
+                            "from": {"workflow": "message"},
+                        }
+                    },
+                    "outputs": {
+                        "result": {
+                            "type": "string",
+                            "from": {"step": "normalize", "output": "value"},
+                        }
+                    },
+                    "steps": [
+                        {
+                            "id": "normalize",
+                            "plugin": "demo",
+                            "action": "normalize",
+                            "with": {"value": {"job_input": "message"}},
+                        }
+                    ],
+                },
+            },
+        }
+    )
+    compiled = compile_workflow(
+        workflow,
+        workspace,
+        ["message=private-value"],
+        actions={
+            ("demo", "normalize"): normalize_action,
+            ("demo", "consume"): consume_action,
+        },
+    )
+    plan = compiled.plan().as_dict()
+    assert "private-value" not in str(plan)
+    assert plan["order"].index("@workflow/plugin-flow/produce/normalize") < plan[
+        "order"
+    ].index("@workflow/plugin-flow/consume/use-result")
+    normalize_node = next(
+        node for node in plan["nodes"] if node["action"] == "normalize"
+    )
+    assert normalize_node["plugin"] == "demo"
+    assert normalize_node["version"] == "1.0.0"
+    assert normalize_node["api_major"] == 1
+    assert normalize_node["effects"] == ["workspace-read"]
+    assert normalize_node["cache"] == "disabled"
+    assert observed == []
+
+    assert execute_workflow(
+        compiled, RunOptions(jobs=2, fresh=False, cache_enabled=False)
+    )
+    assert observed == [("use-result", "PRIVATE-VALUE")]
+
+
+def test_plugin_action_type_mismatch_fails_before_action_runs(workspace_factory):
+    workspace = workspace_factory(tasks={})
+    called = []
+    context = PluginContext(
+        "demo", PluginWorkspaceSnapshot.from_workspace(workspace), MappingProxyType({})
+    )
+    registered = RegisteredWorkflowAction(
+        "demo",
+        1,
+        context,
+        WorkflowActionDescriptor(
+            action_id="count",
+            version="1.0.0",
+            inputs={"count": WorkflowActionPort("integer")},
+            outputs={},
+            platforms=(_current_platform(),),
+            effects=(),
+            run=lambda context, values: called.append(values) or {},
+        ),
+    )
+    workflow = _workflow(
+        {
+            "schema_version": 1,
+            "name": "typed-action",
+            "jobs": {
+                "run": {
+                    "steps": [
+                        {
+                            "id": "count",
+                            "plugin": "demo",
+                            "action": "count",
+                            "with": {"count": "not-an-integer"},
+                        }
+                    ]
+                }
+            },
+        }
+    )
+    with pytest.raises(CrossgrainError, match="declared type 'integer'"):
+        compile_workflow(workflow, workspace, actions={("demo", "count"): registered})
+    assert called == []
+
+
+def test_plugin_action_host_platform_is_checked_before_execution(
+    workspace_factory, monkeypatch
+):
+    workspace = workspace_factory(tasks={})
+    context = PluginContext(
+        "demo", PluginWorkspaceSnapshot.from_workspace(workspace), MappingProxyType({})
+    )
+    registered = RegisteredWorkflowAction(
+        "demo",
+        1,
+        context,
+        WorkflowActionDescriptor(
+            action_id="windows-only",
+            version="1.0.0",
+            inputs={},
+            outputs={},
+            platforms=("win-64",),
+            effects=(),
+            run=lambda context, values: {},
+        ),
+    )
+    workflow = _workflow(
+        {
+            "schema_version": 1,
+            "name": "platform-action",
+            "jobs": {
+                "run": {
+                    "steps": [
+                        {
+                            "id": "platform",
+                            "plugin": "demo",
+                            "action": "windows-only",
+                        }
+                    ]
+                }
+            },
+        }
+    )
+    monkeypatch.setattr(
+        "crossgrain.services.workflow_execution._current_platform",
+        lambda: "linux-64",
+    )
+    with pytest.raises(CrossgrainError, match="does not support host platform"):
+        compile_workflow(
+            workflow,
+            workspace,
+            actions={("demo", "windows-only"): registered},
+        )
+
+
+def test_plugin_action_output_contract_is_enforced_at_runtime(workspace_factory):
+    workspace = workspace_factory(tasks={})
+    context = PluginContext(
+        "demo", PluginWorkspaceSnapshot.from_workspace(workspace), MappingProxyType({})
+    )
+    registered = RegisteredWorkflowAction(
+        "demo",
+        1,
+        context,
+        WorkflowActionDescriptor(
+            action_id="bad-output",
+            version="1.0.0",
+            inputs={},
+            outputs={"result": WorkflowActionPort("string")},
+            platforms=(_current_platform(),),
+            effects=(),
+            run=lambda context, values: {"unexpected": "value"},
+        ),
+    )
+    workflow = _workflow(
+        {
+            "schema_version": 1,
+            "name": "bad-output-flow",
+            "jobs": {
+                "run": {
+                    "steps": [
+                        {
+                            "id": "bad",
+                            "plugin": "demo",
+                            "action": "bad-output",
+                        }
+                    ]
+                }
+            },
+        }
+    )
+    compiled = compile_workflow(
+        workflow, workspace, actions={("demo", "bad-output"): registered}
+    )
+    assert not execute_workflow(
+        compiled, RunOptions(jobs=1, fresh=False, cache_enabled=False)
+    )
 
 
 def test_workflow_compiles_step_and_needs_edges_as_control_edges(workspace_factory):

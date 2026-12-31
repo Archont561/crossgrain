@@ -24,6 +24,8 @@ def test_project_list_show_json(repo):
     assert set(json.loads(result.stdout)["tasks"]) == {
         "build",
         "check-boundaries",
+        "generate-project-docs",
+        "generate-workspace-docs",
         "test",
         "test-fast",
     }
