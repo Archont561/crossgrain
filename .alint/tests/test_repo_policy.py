@@ -387,6 +387,7 @@ def test_crossgrain_owns_git_hooks_and_ci_lint():
     assert "[tasks.lint-staged]" in manifest
     assert "[tasks.secrets-staged]" in manifest
     assert "[tasks.lint-commit-message]" in manifest
+    assert 'command = "python -m tools commit-message"' in manifest
     assert 'event = "git-hook.pre-commit"' in manifest
     assert 'event = "git-hook.commit-msg"' in manifest
 

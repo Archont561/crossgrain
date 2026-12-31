@@ -85,6 +85,22 @@ def test_commit_message_hook_uses_message_file_without_interpolating_argument(
     )
     assert valid.returncode == 0, valid.stdout + valid.stderr
     assert not sentinel.exists()
+    trailer = (
+        "Co-authored-by: arena-ai-coding-agent[bot] "
+        "<298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>"
+    )
+    assert argument.read_text(encoding="utf-8").count(trailer) == 1
+    repeated = subprocess.run(
+        [str(hook), str(argument)],
+        check=False,
+        cwd=hook_repo,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    assert repeated.returncode == 0, repeated.stdout + repeated.stderr
+    assert argument.read_text(encoding="utf-8").count(trailer) == 1
 
     argument.write_text("a bad commit message\n", newline="\n")
     invalid = subprocess.run(
@@ -132,6 +148,18 @@ def test_real_git_commit_rejects_bad_message_and_accepts_conventional(hook_repo)
         errors="replace",
     )
     assert log.stdout.strip() == "feat: valid subject"
+    body = subprocess.run(
+        [*git, "log", "-1", "--format=%B"],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    assert (
+        "Co-authored-by: arena-ai-coding-agent[bot] "
+        "<298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>"
+    ) in body.stdout
 
 
 def test_non_slow_task_excludes_only_slow_tests(tmp_path):

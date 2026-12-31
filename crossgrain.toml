@@ -252,12 +252,12 @@ inputs = ["tools/**/*", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["release", "ci"]
 
-# The commit-msg hook feeds Git's message file through standard input.
+# The commit-msg hook appends the standard co-author trailer, then validates the message.
 [tasks.lint-commit-message]
-command = "convco check --from-stdin --strip"
+command = "python -m tools commit-message"
 triggers = [{ type = "git-hook", event = "git-hook.commit-msg", context = "commit-message" }]
 hook-stdin = true
-inputs = ["crossgrain.toml", "pixi.lock"]
+inputs = ["crossgrain.toml", "pixi.lock", "tools/src/tools/commands/commit_message.py"]
 cache = false
 tags = ["check", "commits"]
 
