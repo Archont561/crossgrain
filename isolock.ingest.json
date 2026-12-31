@@ -2244,8 +2244,8 @@
     {
       "registry": "generic",
       "name": "pixi-lock",
-      "version": "dd16149e955f",
-      "sha256": "dd16149e955ffc21185d7d4fc71207873f583545be7d43b411d9ea9fe06c4a00",
+      "version": "6c365099ed7b",
+      "sha256": "6c365099ed7b58366bd0075992da9c2223db32dfe288d077da8c98c1acda364a",
       "filename": "pixi.lock",
       "source": "file://pixi.lock",
       "metadata": {
@@ -2258,8 +2258,8 @@
     {
       "registry": "generic",
       "name": "pixi-toml",
-      "version": "6804efa858c8",
-      "sha256": "6804efa858c8599130a09bebca5550007166f9b3ee5dd39beb3a353148284714",
+      "version": "4d2d3267db48",
+      "sha256": "4d2d3267db48aa3939a5fcf16684e03c16d6c4ca2795efa9244d8ce1f49b0cad",
       "filename": "pixi.toml",
       "source": "file://pixi.toml",
       "metadata": {
