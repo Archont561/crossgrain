@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CI lint and repository policy test tasks",
+  "title": "Crossgrain CI lint and repository policy test tasks",
   "type": "object",
   "required": [
     "tasks"
@@ -9,7 +9,6 @@
     "tasks": {
       "type": "object",
       "required": [
-        "ci-lint",
         "lint-changed",
         "repo-check",
         "repo-policy-test",
@@ -27,21 +26,6 @@
         "check"
       ],
       "properties": {
-        "ci-lint": {
-          "type": "object",
-          "required": [
-            "command",
-            "cache"
-          ],
-          "properties": {
-            "command": {
-              "const": "lefthook run ci --no-auto-install"
-            },
-            "cache": {
-              "const": false
-            }
-          }
-        },
         "lint-changed": {
           "type": "object",
           "required": [

@@ -33,13 +33,13 @@ tags = ["check", "architecture"]
 # Policy tests exercise this repository's alint configuration, separately from Crossgrain.
 [tasks.repo-policy-test]
 command = "python -m pytest -q -c packages/crossgrain/pyproject.toml .alint/tests"
-inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "packages/crossgrain/**/*", "packages/crossgrain/.importlinter", "packages/crossgrain-github/**/*", "docs/**/*", ".github/**/*", "tools/**/*", "lefthook.yml"]
+inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "packages/crossgrain/**/*", "packages/crossgrain/.importlinter", "packages/crossgrain-github/**/*", "docs/**/*", ".github/**/*", "tools/**/*"]
 cache = false
 tags = ["test", "repository"]
 
 [tasks.repo-policy-test-fast]
 command = "python -m pytest -q -m 'not slow' -c packages/crossgrain/pyproject.toml .alint/tests"
-inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "packages/crossgrain/**/*", "packages/crossgrain/.importlinter", "packages/crossgrain-github/**/*", "docs/**/*", ".github/**/*", "tools/**/*", "lefthook.yml"]
+inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "packages/crossgrain/**/*", "packages/crossgrain/.importlinter", "packages/crossgrain-github/**/*", "docs/**/*", ".github/**/*", "tools/**/*"]
 cache = false
 tags = ["test", "repository", "non-slow"]
 
@@ -88,7 +88,7 @@ tags = ["check", "repository", "dependencies"]
 [tasks.repo-check]
 command = "alint check"
 depends = ["repo-policy-test", "json-schema-check"]
-inputs = [".alint.yml", ".alint/**/*", "pixi.toml", "crossgrain.toml", "packages/crossgrain/**/*", "packages/crossgrain/.importlinter", "packages/crossgrain-github/**/*", "docs/**/*", ".github/**/*", "tools/**/*", "lefthook.yml"]
+inputs = [".alint.yml", ".alint/**/*", "pixi.toml", "crossgrain.toml", "packages/crossgrain/**/*", "packages/crossgrain/.importlinter", "packages/crossgrain-github/**/*", "docs/**/*", ".github/**/*", "tools/**/*"]
 cache = false
 tags = ["check", "repository"]
 
@@ -170,7 +170,7 @@ cache = false
 [tasks.lint-staged]
 command = "python -m tools lint-staged"
 triggers = [{ type = "git-hook", event = "git-hook.pre-commit", context = "git-index" }]
-inputs = ["tools/**/*", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml", "lefthook.yml", "pixi.toml", "pixi.lock"]
+inputs = ["tools/**/*", ".rumdl.toml", "lychee.toml", ".vale.ini", ".vale/**/*", "rude.toml", "pixi.toml", "pixi.lock"]
 cache = false
 tags = ["check", "lint"]
 
@@ -281,13 +281,6 @@ command = "gitleaks git --log-opts=--all --redact --verbose --no-banner"
 inputs = ["crossgrain.toml", "pixi.lock"]
 cache = false
 tags = ["check", "security", "ci"]
-
-# CI calls a dedicated Lefthook group, which reuses the staged lint tools.
-[tasks.ci-lint]
-command = "lefthook run ci --no-auto-install"
-inputs = ["lefthook.yml", "tools/**/*", "pixi.toml", "pixi.lock"]
-cache = false
-tags = ["check", "lint", "ci"]
 
 [tasks.lint-changed]
 command = "python -m tools lint-changed"

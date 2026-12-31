@@ -46,7 +46,6 @@ REQUIRED = (
     "tools/src/tools/commands/linting.py",
     "tools/src/tools/commands/isolation.py",
     "tools/src/tools/_utils/lint.py",
-    ".alint/schemas/lefthook.schema.json",
     ".alint/schemas/codecov.schema.json",
     ".alint/schemas/lychee-config.schema.json",
     ".alint/schemas/rude-config.schema.json",
@@ -58,7 +57,6 @@ REQUIRED = (
     ".agents/skills/clean-code-principles/SKILL.md",
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml",
-    "lefthook.yml",
     "packages/crossgrain/scripts/build.py",
     "packages/crossgrain/crossgrain.toml",
     "packages/crossgrain/pyproject.toml",
@@ -136,7 +134,7 @@ def test_pixi_tasks_are_rejected(policy_tree, addition):
         ),
         (
             ".github/workflows/ci.yml",
-            "pixi run --locked crossgrain run ci-lint",
+            "pixi run --locked crossgrain run lint-changed",
             "pixi run lint",
             "ci-uses-crossgrain",
         ),
@@ -381,14 +379,11 @@ def test_policy_assets_are_required(policy_tree, path, rule):
     )
 
 
-def test_lefthook_is_ci_only_after_native_hook_ownership():
-    config = (ROOT / "lefthook.yml").read_text(encoding="utf-8")
-    assert "ci:" in config
-    assert "lint-changed" in config
-    for hook in ("pre-commit:", "prepare-commit-msg:", "commit-msg:", "pre-push:"):
-        assert hook not in config
-
+def test_crossgrain_owns_git_hooks_and_ci_lint():
+    assert not (ROOT / "lefthook.yml").exists()
     manifest = (ROOT / "crossgrain.toml").read_text(encoding="utf-8")
+    assert "[tasks.lint-changed]" in manifest
+    assert 'command = "python -m tools lint-changed"' in manifest
     assert "[tasks.lint-staged]" in manifest
     assert "[tasks.secrets-staged]" in manifest
     assert "[tasks.lint-commit-message]" in manifest
@@ -492,15 +487,10 @@ def test_agent_skills_stay_out_of_repository_markdown_lint(policy_tree):
     ), result.stdout + result.stderr
 
 
-def test_native_hook_subscriptions_replace_lefthook_client_ownership(policy_tree):
-    path = policy_tree / "lefthook.yml"
-    path.write_text(path.read_text() + "\npre-push:\n  jobs: []\n")
+def test_lefthook_configuration_is_forbidden(policy_tree):
+    (policy_tree / "lefthook.yml").write_text("ci: {}\n")
     result = run_alint(policy_tree)
-    assert result.returncode != 0 and "hooks-use-crossgrain" in result.stdout
-
-    manifest = (policy_tree / "crossgrain.toml").read_text(encoding="utf-8")
-    assert 'event = "git-hook.commit-msg"' in manifest
-    assert "hook-stdin = true" in manifest
+    assert result.returncode != 0 and "no-lefthook-config" in result.stdout
 
 
 def test_github_scripts_must_be_in_root_scripts(policy_tree):
@@ -589,10 +579,8 @@ def test_python_coverage_report_cannot_be_removed(policy_tree, fragment):
     ), result.stdout + result.stderr
 
 
-@pytest.mark.parametrize(
-    "fragment", ["lefthook run ci --no-auto-install", "python -m tools lint-changed"]
-)
-def test_ci_lint_tasks_cannot_be_bypassed(policy_tree, fragment):
+def test_ci_lint_task_cannot_be_bypassed(policy_tree):
+    fragment = "python -m tools lint-changed"
     manifest = policy_tree / "crossgrain.toml"
     content = manifest.read_text()
     assert fragment in content
@@ -713,13 +701,3 @@ def test_tool_config_files_are_required(policy_tree, filename, rule):
     assert result.returncode != 0 and rule in result.stdout, (
         result.stdout + result.stderr
     )
-
-
-@pytest.mark.parametrize(
-    "hook", ["pre-commit", "prepare-commit-msg", "commit-msg", "pre-push"]
-)
-def test_lefthook_cannot_reclaim_native_client_hooks(policy_tree, hook):
-    path = policy_tree / "lefthook.yml"
-    path.write_text(path.read_text() + f"\n{hook}:\n  jobs: []\n")
-    result = run_alint(policy_tree)
-    assert result.returncode != 0 and "hooks-use-crossgrain" in result.stdout

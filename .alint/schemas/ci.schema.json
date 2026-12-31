@@ -64,7 +64,7 @@
                     ],
                     "properties": {
                       "run": {
-                        "const": "pixi run --locked crossgrain run ci-lint"
+                        "const": "pixi run --locked crossgrain run lint-changed"
                       },
                       "id": {
                         "const": "changed"

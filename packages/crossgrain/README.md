@@ -84,7 +84,7 @@ subscribers and prerequisites must explicitly declare the `git-index` context or
 dispatch fails closed. Do not use that context for a task that reads working-tree
 content instead of the index.
 
-Lefthook no longer owns the four client hooks; its CI group remains unchanged.
+Crossgrain owns the four modeled client hooks. CI invokes Crossgrain lint and check tasks directly; it does not install or invoke Git hooks.
 
 The repository includes an additive `docs-readonly` manual workflow for the
 existing `docs:css-test` and `docs:typecheck` tasks. Try

@@ -388,7 +388,7 @@ The staged change model must provide normalized records (aligned with TASK-18):
 - The dispatcher may print a hint to run the documented install command, but exits
   non-zero.
 
-## CI independence and Lefthook coexistence
+## CI independence and Crossgrain execution
 
 ### Existing checks to preserve
 
@@ -398,7 +398,7 @@ The staged change model must provide normalized records (aligned with TASK-18):
 | pre-commit secret scan | `secrets-staged` on `git-hook.pre-commit` (`git-index`) | staged secret scan with redaction and `--staged` |
 | commit-msg | `lint-commit-message` on `git-hook.commit-msg` (`commit-message`, stdin opted in) | existing commit-message validation behavior |
 | pre-push checks | `.crossgrain/workflows/pre-push.yaml` on `git-hook.pre-push` | non-slow fast tests and non-slow repo-policy tests |
-| CI `lint-changed` group | `pixi run --locked crossgrain run lint-changed` (Lefthook `ci` group) | changed-file lint, conservative full fallback, docs-only classification output |
+| CI `lint-changed` task | `pixi run --locked crossgrain run lint-changed` directly | changed-file lint, conservative full fallback, docs-only classification output |
 
 ### TASK-67 implementation status
 
@@ -415,12 +415,17 @@ The staged change model must provide normalized records (aligned with TASK-18):
   protocol forwarding, replacement/restore, worktree/custom-path consent, and
   injected install failure rollback. These tests do not constitute Windows validation
   or full behavioral parity for arbitrary external hook managers.
-- Lefthook no longer owns the four client hooks. Its `ci` group and hosted CI remain
-  unchanged. A CI migration is explicitly out of scope.
+- Crossgrain owns the four client hooks; Lefthook's configuration and Pixi dependency
+  have been removed. CI invokes `lint-changed` and the full `check` task directly,
+  without installing or invoking Git hooks.
+- This CI-path follow-up preserves the changed-file classifier, docs-only optimization,
+  repository-policy checks, history secret scan, full-suite coverage, and platform
+  verification; the task graph remains the source of dependencies.
 
 ### Non-regression rules
 
-- No CI weakening or hosted CI migration.
+- Preserve every CI check and its existing docs-only/fallback behavior while invoking
+  Crossgrain tasks directly.
 - No implicit hook install or foreign-hook replacement.
 - Preserve exact-index behavior for existing staged checks; do not infer staged safety
   from working-tree bytes or from an unverified task declaration.

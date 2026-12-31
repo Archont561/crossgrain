@@ -37,7 +37,6 @@ gitleaks = "==8.30.1"
 
 [feature.policy.pypi-dependencies]
 alint = "==0.22.1"
-lefthook = ">=2.3.2,<3"
 rude = "==0.1a4"
 rumdl = ">=0.1,<1"
 rude-clean-code = "==0.4.0"

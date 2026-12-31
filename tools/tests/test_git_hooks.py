@@ -30,7 +30,6 @@ def hook_repo(tmp_path, monkeypatch, init_git_repo):
     root.mkdir()
     for name in (
         "crossgrain.toml",
-        "lefthook.yml",
         "rude.toml",
         ".rumdl.toml",
         "lychee.toml",

@@ -38,12 +38,13 @@ For a narrower task, use `crossgrain list` to find it, then `crossgrain plan TAS
 
 ## Install Git hooks
 
-In a Git checkout, install Lefthook's configured hooks:
+In a Git checkout, inspect the effective hook files and install Crossgrain's native dispatchers:
 
 ```sh
-pixi run --locked lefthook install
+pixi run --locked crossgrain hooks status
+pixi run --locked crossgrain hooks install
 ```
 
-The pre-commit checks staged content, including lint and secret scans. The pre-push hook runs import-boundary and non-slow tests. CI runs the complete check for relevant changes and may skip the Python suite when every changed path is an MDX file under `docs/`.
+Installation refuses foreign hooks by default. Review any existing hook before using `--replace`; Crossgrain saves a backup that `crossgrain hooks uninstall` can restore. The pre-commit dispatch runs staged-content checks, including lint and secret scans. The pre-push dispatch runs import-boundary and non-slow tests. CI calls Crossgrain's changed-file lint task and full check task directly, without installing or invoking Git hooks, and may skip the Python suite when every changed path is an MDX file under `docs/`.
 
 For task graph and manifest details, see the [CLI reference](/docs/reference/cli) and [manifest reference](/docs/reference/manifests). The repository's root `SECURITY.md` file covers secret handling and its caveats.

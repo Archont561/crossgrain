@@ -274,9 +274,9 @@ def test_hook_dispatch_preserves_protocol_stdin_and_ordered_arguments(
 ):
     """Exercise the real CLI/task subprocess path, including inherited stdin.
 
-    For commit-msg, opening the Git message file as CLI stdin models the
-    existing Lefthook file-to-stdin redirection. For pre-push, input is a Git
-    ref-record stream; the one task consumes it so byte preservation is clear.
+    For commit-msg, opening the Git message file as CLI stdin models Git's
+    protocol while the opted-in task reads the original message-file argument.
+    For pre-push, input is a Git ref-record stream consumed by the opted-in task.
     """
     # These cases model a fresh parent invocation; nested-dispatch refusal is
     # covered separately above.
@@ -380,11 +380,18 @@ def test_git_hook_trigger_schema_is_closed_and_context_typed():
             validate_workflow_data(data)
 
 
-def test_native_hooks_replace_lefthook_ownership_but_preserve_ci():
+def test_native_hooks_own_local_dispatch_and_ci_uses_crossgrain_tasks():
     repo = Path(__file__).resolve().parents[5]
-    config = yaml.safe_load((repo / "lefthook.yml").read_text(encoding="utf-8"))
-    assert set(config) == {"ci"}
-    assert [job["name"] for job in config["ci"]["jobs"]] == ["lint-changed"]
+    assert not (repo / "lefthook.yml").exists()
+    workflow = yaml.safe_load((repo / ".github/workflows/ci.yml").read_text())
+    assert any(
+        step.get("run") == "pixi run --locked crossgrain run lint-changed"
+        for step in workflow["jobs"]["check"]["steps"]
+    )
+    assert any(
+        step.get("run") == "pixi run --locked crossgrain check"
+        for step in workflow["jobs"]["check"]["steps"]
+    )
 
     manifest = tomlkit.parse((repo / "crossgrain.toml").read_text(encoding="utf-8"))
     assert manifest["tasks"]["lint-staged"]["triggers"] == [
