@@ -184,7 +184,7 @@ def test_no_cache_does_not_create_cache_directory(demo, monkeypatch, clean_env):
     monkeypatch.setenv("CROSSGRAIN_CACHE", "false")
     w = Workspace(demo)
     assert run(w, ["core:build"], 1, False, lambda _: None)
-    assert not (demo / ".crossgrain").exists()
+    assert not (demo / ".crossgrain/cache").exists()
 
 
 def test_per_task_cache_false_wins_over_global_cache(demo, clean_env):

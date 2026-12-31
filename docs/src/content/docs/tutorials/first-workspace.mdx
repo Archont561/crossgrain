@@ -15,10 +15,10 @@ You need Python 3.11 or newer and Crossgrain installed. If you are using this re
 python -m pip install -e .
 ```
 
-The example workspace is `example/`. Move into it:
+The example workspace lives at `crossgrain/example/`. Its task commands are declared in project TOML manifests, and the release flow is a Crossgrain workflow; it does not rely on standalone helper scripts. Move into the workspace:
 
 ```sh
-cd example
+cd crossgrain/example
 ```
 
 ## Discover the projects
@@ -81,7 +81,13 @@ Run the task graph:
 crossgrain run app:build
 ```
 
-Crossgrain runs `core:build` before `app:build`. The core task writes its declared `core_bundle` output. The app task receives that path through the `CROSSGRAIN_INPUT_CORE_BUNDLE` environment variable and uses the bundle to create its own output.
+Crossgrain runs `core:build` before `app:build`. Both tasks are declared in TOML; the core task writes its declared `core_bundle` output, and the app task receives that path through `CROSSGRAIN_INPUT_CORE_BUNDLE` to create its output. The sample defines commands in the task manifests rather than keeping standalone build or test scripts.
+
+The workspace-level `release` task delegates to `.crossgrain/workflows/release.yml`, which runs the test tasks before the build tasks. Run the workflow through the task runner:
+
+```sh
+crossgrain run release
+```
 
 List the declared outputs and check that they now exist:
 

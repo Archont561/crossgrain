@@ -1,0 +1,15 @@
+schema_version: 1
+name: release
+triggers:
+  - id: manual
+    type: manual
+jobs:
+  verify:
+    steps:
+      - task: core:test
+      - task: app:test
+  build:
+    needs: [verify]
+    steps:
+      - task: core:build
+      - task: app:build

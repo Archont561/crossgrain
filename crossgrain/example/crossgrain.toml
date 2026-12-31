@@ -1,0 +1,8 @@
+[workspace]
+projects = ["packages/*"]
+
+[tasks.release]
+command = "crossgrain workflow run release"
+inputs = [".crossgrain/workflows/release.yml"]
+cache = false
+tags = ["release", "workflow"]

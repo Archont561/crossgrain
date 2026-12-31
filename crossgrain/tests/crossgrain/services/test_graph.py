@@ -12,7 +12,6 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pixi.toml").is_file())
-DEMO = ROOT / "example"
 
 
 def test_services_share_graph_and_plan():

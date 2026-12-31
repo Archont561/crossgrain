@@ -7,7 +7,6 @@ from crossgrain.services.selectors import SelectorService
 from hypothesis import given
 from hypothesis import strategies as st
 
-
 PROJECT_TAGS = ("library", "backend", "ci")
 
 
@@ -18,7 +17,7 @@ def test_selectors_and_plan(demo):
     assert w.select("packages/a*:test") == ["app:test"]
     assert w.select(":test", ["library"]) == ["core:test"]
     assert w.order(["app:build"]) == ["core:build", "app:build"]
-    assert w.order(["release"]).count("core:build") == 1
+    assert w.order(["release"]) == ["release"]
     with pytest.raises(CrossgrainError):
         w.select("nonexistent")
 

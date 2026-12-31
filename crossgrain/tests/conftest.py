@@ -55,8 +55,22 @@ def demo(tmp_path):
     )
     target = tmp_path / "demo"
     shutil.copytree(
-        root / "example",
+        root / "crossgrain/example",
         target,
-        ignore=shutil.ignore_patterns("generated", ".crossgrain", "__pycache__"),
+        ignore=shutil.ignore_patterns("generated", "cache", "__pycache__"),
     )
     return target
+
+
+@pytest.fixture
+def set_project_task_command(demo):
+    """Replace one example task command through its TOML project manifest."""
+    import tomlkit
+
+    def set_command(project, task, command):
+        manifest = demo / "packages" / project / "crossgrain.toml"
+        data = tomlkit.parse(manifest.read_text(encoding="utf-8"))
+        data["tasks"][task]["command"] = command
+        manifest.write_text(tomlkit.dumps(data), encoding="utf-8")
+
+    return set_command

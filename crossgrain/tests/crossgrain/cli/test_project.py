@@ -25,6 +25,8 @@ def test_project_list_show_json(repo):
         "generate-workspace-docs",
         "test",
         "test-fast",
+        "test-example",
+        "bench-example",
     }
     assert invoke(["project", "show", "missing"]).exit_code == 1
     assert "Languages: python" in invoke(["project", "show", "crossgrain"]).stdout

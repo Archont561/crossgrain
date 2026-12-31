@@ -1,5 +1,4 @@
 import pytest
-
 from crossgrain.core import Workspace, run
 
 
@@ -74,9 +73,8 @@ def test_fresh_run_bypasses_existing_cache(cached_demo):
     assert not any(message.startswith("cached") for message in messages)
 
 
-def test_failure_blocks_downstream(demo):
-    p = demo / "packages/core/scripts/build.py"
-    p.write_text("raise SystemExit(3)\n")
+def test_failure_blocks_downstream(demo, set_project_task_command):
+    set_project_task_command("core", "build", 'python -c "raise SystemExit(3)"')
     w = Workspace(demo)
     log = []
     assert not run(w, ["app:build"], 2, False, log.append)
@@ -84,8 +82,8 @@ def test_failure_blocks_downstream(demo):
     assert "blocked app:build" in log
 
 
-def test_missing_outputs_fail(demo):
-    (demo / "packages/core/scripts/build.py").write_text('print("no output")\n')
+def test_missing_outputs_fail(demo, set_project_task_command):
+    set_project_task_command("core", "build", "python -c \"print('no output')\"")
     w = Workspace(demo)
     log = []
     assert not run(w, ["core:build"], 1, False, log.append)

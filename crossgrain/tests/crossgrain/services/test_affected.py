@@ -15,7 +15,7 @@ def test_external_task_input_marks_project(demo):
     p = demo / "packages/app/crossgrain.toml"
     p.write_text(
         p.read_text().replace(
-            'inputs = ["scripts/*.py", "src.txt"]', 'inputs = ["../core/other.txt"]', 1
+            'inputs = ["src.txt"]', 'inputs = ["../core/other.txt"]', 1
         )
     )
     w = Workspace(demo)

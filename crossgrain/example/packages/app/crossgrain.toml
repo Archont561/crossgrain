@@ -1,0 +1,23 @@
+[project]
+name = "app"
+dependencies = ["core"]
+tags = ["application"]
+
+[tasks.build]
+command = "python -c \"import os; from pathlib import Path; core = Path(os.environ['CROSSGRAIN_INPUT_CORE_BUNDLE']).read_text().strip(); app = Path('src.txt').read_text().strip(); out = Path(os.environ['CROSSGRAIN_OUTPUT_APP_BUNDLE']); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(app + ' using ' + core + chr(10))\""
+depends = ["core:build"]
+inputs = ["src.txt"]
+tags = ["build"]
+[tasks.build.outputs.app_bundle]
+path = "generated/app.txt"
+role = "bundle"
+format = "text"
+
+[tasks.test]
+command = "python -c \"import os; from pathlib import Path; assert Path('src.txt').read_text().strip(); out = Path(os.environ['CROSSGRAIN_OUTPUT_APP_TESTS']); out.parent.mkdir(parents=True, exist_ok=True); out.write_text('<testsuite tests=' + chr(34) + '1' + chr(34) + '/>')\""
+inputs = ["src.txt"]
+tags = ["check"]
+[tasks.test.outputs.app_tests]
+path = "generated/tests.xml"
+role = "tests"
+format = "junit"

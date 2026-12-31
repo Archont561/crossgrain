@@ -208,6 +208,38 @@ rules:
     kind: file_exists
     paths: crossgrain/features/dogfood.feature
     level: error
+  - id: require-example-workspace-manifest
+    kind: file_exists
+    paths: crossgrain/example/crossgrain.toml
+    level: error
+  - id: require-example-release-workflow
+    kind: file_exists
+    paths: crossgrain/example/.crossgrain/workflows/release.yml
+    level: error
+  - id: require-example-core-manifest
+    kind: file_exists
+    paths: crossgrain/example/packages/core/crossgrain.toml
+    level: error
+  - id: require-example-app-manifest
+    kind: file_exists
+    paths: crossgrain/example/packages/app/crossgrain.toml
+    level: error
+  - id: require-example-tests
+    kind: file_exists
+    paths: crossgrain/example/tests/test_workflow.py
+    level: error
+  - id: require-example-benchmark
+    kind: file_exists
+    paths: crossgrain/example/benchmarks/test_bench_example.py
+    level: error
+  - id: no-example-standalone-scripts
+    kind: dir_absent
+    paths:
+      - crossgrain/example/scripts
+      - crossgrain/example/packages/core/scripts
+      - crossgrain/example/packages/app/scripts
+    level: error
+    message: "Keep example task commands in TOML and orchestrate release checks with workflows."
   - id: require-docs-crossgrain-toml
     kind: file_exists
     paths: docs/crossgrain.toml
