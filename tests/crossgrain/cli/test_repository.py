@@ -6,10 +6,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+from narthex.testing import run
+
+from crossgrain.cli import repository as app_module
 from crossgrain.core import Workspace
 from crossgrain.services.execution import TaskInvocationBuilder
-from narthex.testing import run
-from crossgrain.cli import repository as app_module
 from crossgrain.repository.commands import isolation as isolation_module
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -211,6 +213,10 @@ def test_crossgrain_repository_module_imports_outside_checkout(tmp_path):
     assert "complete lint command set" in cli_result.stdout
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="Isolock bootstrap profiles are Linux-only",
+)
 def test_restore_isolock_profiles_are_crossgrain_commands(monkeypatch, tmp_path):
     seed = tmp_path / ".isolock/bin/isolock"
     seed.parent.mkdir(parents=True)
