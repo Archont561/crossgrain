@@ -4,7 +4,7 @@ description = "Workspace-aware task runner prototype"
 kind = "application"
 languages = ["python"]
 tags = ["python", "cli"]
-sources = ["src/**/*", "tests/**/*", "features/**/*", "benchmarks/**/*", "pyproject.toml", "recipe.yml", "crossgrain.toml", "README.md", "AGENTS.md", "LICENSE"]
+sources = ["src/**/*", "tests/**/*", "features/**/*", "benchmarks/**/*", "example/**/*", "pyproject.toml", "recipe.yml", "crossgrain.toml", "README.md", "AGENTS.md", "LICENSE"]
 
 [documentation]
 readme_output = "README.md"
@@ -18,8 +18,8 @@ tags = ["check", "architecture"]
 
 [tasks.test]
 command = "python -m pytest -q -c pyproject.toml tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"
-depends = ["check-boundaries"]
-inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "../example/**/*", "pyproject.toml", "crossgrain.toml"]
+depends = ["check-boundaries", "test-example"]
+inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "example/**/*", "pyproject.toml", "crossgrain.toml"]
 cache = false
 tags = ["test", "ci"]
 
@@ -30,10 +30,23 @@ format = "cobertura"
 
 [tasks.test-fast]
 command = "python -m pytest -q -m 'not slow'"
-depends = ["check-boundaries"]
-inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "../example/**/*", "pyproject.toml", "crossgrain.toml"]
+depends = ["check-boundaries", "test-example"]
+inputs = ["src/**/*.py", "src/**/*.j2", "src/**/*.json", "tests/**/*.py", "features/**/*.feature", "example/**/*", "pyproject.toml", "crossgrain.toml"]
 cache = false
 tags = ["test", "non-slow"]
+
+[tasks.test-example]
+command = "python -m pytest -q -c pyproject.toml example/tests"
+depends = ["check-boundaries"]
+inputs = ["src/**/*.py", "example/**/*", "pyproject.toml", "crossgrain.toml"]
+cache = false
+tags = ["test", "example"]
+
+[tasks.bench-example]
+command = "python -m pytest -c pyproject.toml example/benchmarks --benchmark-only -q"
+inputs = ["src/**/*.py", "example/**/*", "pyproject.toml", "crossgrain.toml"]
+cache = false
+tags = ["bench", "example"]
 
 [tasks.generate-project-docs]
 command = "crossgrain project docs crossgrain"

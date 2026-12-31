@@ -15,6 +15,23 @@ def test_cli_validates_runs_and_reports_demo_test_artifacts(demo, monkeypatch):
     assert "tests=1" in result.stdout
 
 
+def test_release_task_runs_toml_tasks_through_a_crossgrain_workflow(demo, monkeypatch):
+    runner = NarthexTestRunner()
+    monkeypatch.chdir(demo)
+
+    result = runner.invoke(app, ["run", "release"])
+
+    assert result.exit_code == 0, result.output
+    assert (demo / "packages/core/generated/core.txt").read_text() == "core-v1\n"
+    assert (
+        demo / "packages/app/generated/app.txt"
+    ).read_text() == "app-v1 using core-v1\n"
+    assert (demo / "packages/core/generated/tests.xml").is_file()
+    assert (demo / "packages/app/generated/tests.xml").is_file()
+    assert (demo / ".crossgrain/workflows/release.yml").is_file()
+    assert not list(demo.rglob("scripts"))
+
+
 def test_cli_scaffold_lint_creates_script_and_refuses_overwrite(demo, monkeypatch):
     runner = NarthexTestRunner()
     monkeypatch.chdir(demo)

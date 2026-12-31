@@ -24,13 +24,13 @@ tags = ["check", "architecture"]
 # Policy tests exercise this repository's alint configuration, separately from Crossgrain.
 [tasks.repo-policy-test]
 command = "python -m pytest -q -c crossgrain/pyproject.toml .alint/tests"
-inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
+inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/example/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
 cache = false
 tags = ["test", "repository"]
 
 [tasks.repo-policy-test-fast]
 command = "python -m pytest -q -m 'not slow' -c crossgrain/pyproject.toml .alint/tests"
-inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
+inputs = [".alint/**/*", ".alint.yml", ".gitignore", "*", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/example/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
 cache = false
 tags = ["test", "repository", "non-slow"]
 
@@ -61,7 +61,7 @@ tags = ["check", "repository", "dependencies"]
 [tasks.repo-check]
 command = "alint check"
 depends = ["repo-policy-test", "json-schema-check"]
-inputs = [".alint.yml", ".alint/**/*", "pixi.toml", "crossgrain.toml", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
+inputs = [".alint.yml", ".alint/**/*", "pixi.toml", "crossgrain.toml", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/example/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "docs/**/*", ".github/**/*", "crossgrain/src/crossgrain/repository/**/*"]
 cache = false
 tags = ["check", "repository"]
 
@@ -74,7 +74,7 @@ tags = ["test", "ci"]
 
 [tasks.platform-test]
 command = "tox -e platform"
-inputs = ["tox.ini", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "pixi.lock"]
+inputs = ["tox.ini", "crossgrain/src/**/*", "crossgrain/tests/**/*", "crossgrain/features/**/*", "crossgrain/benchmarks/**/*", "crossgrain/example/**/*", "crossgrain/pyproject.toml", "crossgrain/recipe.yml", "pixi.lock"]
 cache = false
 tags = ["test", "platform", "ci"]
 

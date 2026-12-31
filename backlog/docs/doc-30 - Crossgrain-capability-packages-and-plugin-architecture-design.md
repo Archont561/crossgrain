@@ -22,7 +22,7 @@ This is the design target for TASK-49 and the implementation guide for staged fo
 │   └── crossgrain-templates/       # Optional shared rendering library, if justified
 ├── tools/                          # Keep repository-local Narthex app here
 ├── docs/
-└── example/
+└── crossgrain/example/
 ```
 
 The initial implementation has `packages/crossgrain` plus the inert

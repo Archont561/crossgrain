@@ -1,0 +1,21 @@
+[project]
+name = "core"
+tags = ["library"]
+
+[tasks.build]
+command = "python -c \"import os; from pathlib import Path; out = Path(os.environ['CROSSGRAIN_OUTPUT_CORE_BUNDLE']); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(Path('src.txt').read_text())\""
+inputs = ["src.txt"]
+tags = ["build"]
+[tasks.build.outputs.core_bundle]
+path = "generated/core.txt"
+role = "bundle"
+format = "text"
+
+[tasks.test]
+command = "python -c \"import os; from pathlib import Path; assert Path('src.txt').read_text().strip(); out = Path(os.environ['CROSSGRAIN_OUTPUT_CORE_TESTS']); out.parent.mkdir(parents=True, exist_ok=True); out.write_text('<testsuite tests=' + chr(34) + '1' + chr(34) + '/>')\""
+inputs = ["src.txt"]
+tags = ["check"]
+[tasks.test.outputs.core_tests]
+path = "generated/tests.xml"
+role = "tests"
+format = "junit"

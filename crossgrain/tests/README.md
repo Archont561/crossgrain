@@ -5,8 +5,10 @@
 focused tests may use a descriptive suffix, such as `test_execution_behavior.py`.
 
 `integration/` contains cross-module workflows and executable step definitions;
-`../features/` contains their Gherkin specifications. `policy/` tests the repository's
-alint rules and import contracts. Pytest uses importlib import mode to avoid module
+`../features/` contains their Gherkin specifications. Tests that specifically exercise the
+runnable sample workspace live beside it in `../example/tests`; its opt-in benchmarks live in
+`../example/benchmarks` and are exposed by the `test-example` and `bench-example` tasks.
+`policy/` tests the repository's alint rules and import contracts. Pytest uses importlib import mode to avoid module
 name collisions between mirrored directories. Hypothesis generates and shrinks inputs
 for suitable Python invariants; explicit examples remain for distinct regressions and
 policy rules. Its local example database is ignored by Git.

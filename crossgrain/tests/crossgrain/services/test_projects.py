@@ -9,7 +9,6 @@ from crossgrain.services.projects import ProjectService
 from crossgrain.services.workspace import WorkspaceService
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pixi.toml").is_file())
-DEMO = ROOT / "example"
 
 
 def test_project_and_artifact_services():

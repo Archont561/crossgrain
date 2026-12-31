@@ -159,9 +159,8 @@ def test_cache_hit_event_includes_timing(demo):
         _assert_timing(event)
 
 
-def test_failed_task_event_includes_timing(demo):
-    script = demo / "packages/core/scripts/build.py"
-    script.write_text("raise SystemExit(7)\n")
+def test_failed_task_event_includes_timing(demo, set_project_task_command):
+    set_project_task_command("core", "build", 'python -c "raise SystemExit(7)"')
     events = []
 
     class Recorder:

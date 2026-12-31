@@ -53,17 +53,20 @@ def test_dogfood_workspace_plan_and_task_contracts():
         "docs:typecheck",
         "docs:css-test",
         "crossgrain:check-boundaries",
+        "crossgrain:test-example",
         "crossgrain:test",
         "test",
         "check",
     )
     assert PlanningService(workspace).plan("crossgrain:test").order == (
         "crossgrain:check-boundaries",
+        "crossgrain:test-example",
         "crossgrain:test",
     )
     assert workspace.select(":test") == ["crossgrain:test"]
     assert PlanningService(workspace).plan(":test-fast", ["non-slow"]).order == (
         "crossgrain:check-boundaries",
+        "crossgrain:test-example",
         "crossgrain:test-fast",
     )
     for name in (
@@ -197,7 +200,7 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
 ):
     from crossgrain.services import execution
 
-    project = workspace_copy(tmp_path)
+    workspace_copy(tmp_path)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("PIXI_EXE", "/test/pixi")
     monkeypatch.setenv("PIXI_ENVIRONMENT_NAME", "default")
@@ -231,6 +234,7 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         "/test/pixi run --locked --environment=docs -- bun run typecheck",
         "/test/pixi run --locked --environment=docs -- bun run test",
         "lint-imports pyproject.toml",
+        "python -m pytest -q -c pyproject.toml example/tests",
         "python -m pytest -q -c pyproject.toml tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml",
         "python -c \"print('Tests complete')\"",
         "python -c \"print('Crossgrain checks complete')\"",
@@ -239,6 +243,7 @@ def test_dogfood_check_invokes_actual_manifest_dag_without_recursion(
         *(tmp_path for _ in range(13)),
         tmp_path / "docs",
         tmp_path / "docs",
+        tmp_path / "crossgrain",
         tmp_path / "crossgrain",
         tmp_path / "crossgrain",
         tmp_path,

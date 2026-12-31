@@ -58,6 +58,14 @@ REQUIRED = (
     "crossgrain/crossgrain.toml",
     "crossgrain/pyproject.toml",
     "crossgrain/recipe.yml",
+    "crossgrain/example/crossgrain.toml",
+    "crossgrain/example/packages/core/crossgrain.toml",
+    "crossgrain/example/packages/app/crossgrain.toml",
+    "crossgrain/example/.crossgrain/workflows/release.yml",
+    "crossgrain/example/tests/test_workflow.py",
+    "crossgrain/example/tests/test_execution.py",
+    "crossgrain/example/tests/conftest.py",
+    "crossgrain/example/benchmarks/test_bench_example.py",
     "lychee.toml",
     "rude.toml",
     ".rumdl.toml",
@@ -347,6 +355,24 @@ def test_nested_crossgrain_package_is_rejected(policy_tree):
         (".alint/schemas/vale-config.schema.json", "require-vale-config-schema"),
         ("crossgrain/pyproject.toml", "require-crossgrain-pyproject"),
         ("crossgrain/recipe.yml", "require-crossgrain-recipe"),
+        ("crossgrain/example/crossgrain.toml", "require-example-workspace-manifest"),
+        (
+            "crossgrain/example/.crossgrain/workflows/release.yml",
+            "require-example-release-workflow",
+        ),
+        (
+            "crossgrain/example/packages/core/crossgrain.toml",
+            "require-example-core-manifest",
+        ),
+        (
+            "crossgrain/example/packages/app/crossgrain.toml",
+            "require-example-app-manifest",
+        ),
+        ("crossgrain/example/tests/test_workflow.py", "require-example-tests"),
+        (
+            "crossgrain/example/benchmarks/test_bench_example.py",
+            "require-example-benchmark",
+        ),
         ("skills-lock.json", "require-agent-skills-lock"),
         (".agents/skills/bdd-scenarios", "require-agent-skills"),
         (".agents/skills/tdd", "require-agent-skills"),
@@ -504,6 +530,54 @@ def test_features_must_be_outside_tests(policy_tree):
 
 
 @pytest.mark.parametrize(
+    "script_directory",
+    [
+        "crossgrain/example/scripts",
+        "crossgrain/example/packages/core/scripts",
+        "crossgrain/example/packages/app/scripts",
+    ],
+)
+def test_example_commands_must_not_move_into_standalone_scripts(
+    policy_tree, script_directory
+):
+    (policy_tree / script_directory).mkdir(parents=True)
+    result = run_alint(policy_tree)
+    assert (
+        result.returncode != 0 and "no-example-standalone-scripts" in result.stdout
+    ), result.stdout + result.stderr
+
+
+def test_example_uses_toml_tasks_and_a_release_workflow(policy_tree):
+    import tomllib
+
+    example = policy_tree / "crossgrain/example"
+    manifest = tomllib.loads((example / "crossgrain.toml").read_text())
+    project_manifest = tomllib.loads(
+        (policy_tree / "crossgrain/crossgrain.toml").read_text()
+    )
+    workflow = (example / ".crossgrain/workflows/release.yml").read_text()
+
+    assert manifest["tasks"]["release"]["command"] == "crossgrain workflow run release"
+    assert manifest["tasks"]["release"]["cache"] is False
+    assert project_manifest["tasks"]["test-example"]["command"].endswith(
+        "example/tests"
+    )
+    assert project_manifest["tasks"]["bench-example"]["command"].endswith(
+        "example/benchmarks --benchmark-only -q"
+    )
+    assert "test-example" in project_manifest["tasks"]["test"]["depends"]
+    assert "- task: core:test" in workflow
+    assert "- task: app:test" in workflow
+    executable_python = [
+        path
+        for path in example.rglob("*.py")
+        if not path.is_relative_to(example / "tests")
+        and not path.is_relative_to(example / "benchmarks")
+    ]
+    assert not executable_python
+
+
+@pytest.mark.parametrize(
     ("old", "new"),
     [
         ('command = "lint-imports pyproject.toml"', 'command = "echo bypass"'),
@@ -512,13 +586,13 @@ def test_features_must_be_outside_tests(policy_tree):
             'command = "lint-imports pyproject.toml"\ninputs = ["src/**/*.py", "pyproject.toml"]\ncache = true',
         ),
         (
-            '[tasks.test]\ncommand = "python -m pytest -q -c pyproject.toml tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"\ndepends = ["check-boundaries"]',
+            '[tasks.test]\ncommand = "python -m pytest -q -c pyproject.toml tests --cov=src/crossgrain --cov-config=pyproject.toml --cov-report=term --cov-report=xml:coverage/python.xml"\ndepends = ["check-boundaries", "test-example"]',
             '[tasks.test]\ncommand = "python -m pytest -q"\ndepends = []',
         ),
         (
             """[tasks.test-fast]
 command = "python -m pytest -q -m 'not slow'"
-depends = ["check-boundaries"]""",
+depends = ["check-boundaries", "test-example"]""",
             """[tasks.test-fast]
 command = "python -m pytest -q -m 'not slow'"
 depends = []""",
