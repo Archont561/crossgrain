@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from narthex import CommandGroup, Depends, Option
 
+from ..plugins import registered_workflow_actions
 from ..services.checks import CheckService
 from ._app import CrossgrainContext, Text, app
 from .common import checked, get_check_service
@@ -17,7 +18,12 @@ app.include(check_app)
 def _run(
     ctx: CrossgrainContext, service: CheckService, kind: str, base: str | None = None
 ) -> None:
-    if not service.run(kind, base=base, emit=lambda line: ctx.output(Text(line))):
+    if not service.run(
+        kind,
+        base=base,
+        emit=lambda line: ctx.output(Text(line)),
+        actions=registered_workflow_actions(app),
+    ):
         raise SystemExit(1)
 
 

@@ -32,6 +32,7 @@ requirements:
     - pyyaml >=6,<7
     - jsonschema >=4.23,<5
     - filelock >=4.4.2,<5
+    - lupa >=2.9,<3
 
 tests:
   - python:

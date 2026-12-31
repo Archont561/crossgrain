@@ -1,0 +1,69 @@
+---
+title: Lua workflow steps
+description: Run trusted, typed Lua data transformations as static nodes in the local workflow DAG.
+---
+
+Crossgrain supports a first-party `lua` workflow step for small transformations of explicitly declared values. It runs locally in the existing task DAG and executor; Lua cannot add jobs, create dependencies, schedule tasks, or mutate the graph. Lua is **trusted in-process code, not a sandbox**. A script has the caller's operating-system permissions and can affect its process even though Crossgrain supplies a deliberately small convenience environment.
+
+## Declare and bind a Lua step
+
+Each Lua step has a stable step `id`, a workspace-relative `.lua` source path, typed input and output declarations, and explicit `with` bindings. A binding can use a job input, an output from a job listed in `needs`, an output from an earlier Lua step in the same job, or a literal value matching the declared type.
+
+```yaml
+schema_version: 1
+name: prepare-release-note
+inputs:
+  title: {type: string}
+jobs:
+  prepare:
+    inputs:
+      title: {type: string, from: {workflow: title}}
+    steps:
+      - id: normalize
+        lua:
+          script: .crossgrain/lua/normalize.lua
+          inputs:
+            title: {type: string}
+          outputs:
+            normalized: {type: string}
+        with:
+          title: {job_input: title}
+      - id: summarize
+        lua:
+          script: .crossgrain/lua/summarize.lua
+          inputs:
+            title: {type: string}
+          outputs:
+            summary: {type: string}
+        with:
+          title: {step: normalize, output: normalized}
+    outputs:
+      summary:
+        type: string
+        from: {step: summarize, output: summary}
+```
+
+The script receives a read-only `inputs` table, writes declared values into `outputs`, and can emit bounded structured log messages:
+
+```lua
+log.info("normalizing title")
+outputs.normalized = string.gsub(inputs.title, "%s+", " ")
+```
+
+The supported data types are `string`, `boolean`, `integer`, `enum`, `path`, and `paths`. Enum declarations include unique string `values`. Optional inputs can use a type-matching `default`; otherwise required inputs must be bound. Outputs are always required and cannot have defaults. Crossgrain validates the binding types, path containment, output shape, and values before downstream nodes are allowed to continue.
+
+`{step: id, output: name}` must refer to a prior step in the same job with a declared Lua output. `{needs: job, output: name}` requires that job in the consumer's `needs` list and a matching declared job output. These references are static, visible data edges—not expression lookups. Literal shell scripts do not interpolate workflow values.
+
+## Planning, checks, and versioning
+
+`crossgrain plan` shows Lua nodes, declared input names, their DAG dependencies, the workspace-relative source, its SHA-256 content identity, the Lupa/Lua runtime version, and `cache: disabled`. It does not print values or execute source. Changing script bytes changes the displayed content identity. Workflow schema version 1 keeps this syntax closed; incompatible syntax changes require a later schema version.
+
+`crossgrain check` validates the workspace configuration through normal workspace loading, then discovers workflows and validates their closed YAML/JSON schema, bindings, source paths, Lua syntax, and shell-step shape before any configured check task runs. Execution also checks host shell availability and validates Lua outputs before dependent nodes run. Lua steps use a fresh runtime for every invocation; no outputs are persisted or cached.
+
+The runtime bounds Lua source to 256 KiB, workflow values to 1 MiB, nesting to 32 levels, and emitted logs to 64 messages / 32 KiB (each message is at most 4 KiB). It exposes basic Lua value/string/table/math libraries plus `inputs`, `outputs`, and `log.debug/info/warn/error`. It does not intentionally expose Python package imports, shell, filesystem, network, `io`, `os`, or `debug` globals. These are API constraints, **not a security boundary**: do not execute untrusted scripts in-process. For hostile code, a separately designed operating-system isolation boundary is required.
+
+The runtime version is pinned by Crossgrain's Lupa dependency (`>=2.9,<3`) and included in plans; Lua caching remains disabled until a complete versioned fingerprint and declared-effects model exist. Lupa's in-process execution does not provide a reliable hard cancellation boundary. Keep scripts small and trusted; a Lua instruction-count guard is best-effort, not a substitute for process isolation.
+
+## Limits
+
+Lua only transforms values declared in the workflow. It cannot discover hidden dependencies, read arbitrary workflow state, change job/step ordering, add task graph nodes, schedule another executor, invoke remote/GitHub `uses` actions, or receive secrets implicitly. Filesystem and process capabilities are not part of the convenience API. Hosted credentials, runner setup, artifacts, and GitHub event handling remain platform responsibilities.
