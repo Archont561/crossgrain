@@ -33,15 +33,18 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
     assert build["outputs"]["artifact_id"] == "${{ steps.upload.outputs.artifact-id }}"
     assert build["outputs"]["commit"] == "${{ steps.build.outputs.commit }}"
     assert any(
-        "pixi run --locked -e release crossgrain run release-ci-build"
-        in step.get("run", "")
+        step.get("run")
+        == "pixi run --locked -e release crossgrain workflow run release-build"
         for step in build["steps"]
     )
-    assert any(
-        "pixi run --locked -e release crossgrain run release-ci-conda-build"
-        in step.get("run", "")
-        for step in build["steps"]
+    release_build = yaml.safe_load(
+        (ROOT / ".crossgrain/workflows/release-build.yaml").read_text()
     )
+    assert [step["task"] for step in release_build["jobs"]["build"]["steps"]] == [
+        "release-ci-install-docs-deps",
+        "release-ci-build",
+        "release-ci-conda-build",
+    ]
     build_pixi = next(
         step
         for step in build["steps"]
@@ -52,11 +55,6 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         build_envs = build_envs.split()
     assert set(build_envs) >= {"docs", "release"}
     assert build_pixi["with"]["locked"] == "true"
-    assert any(
-        "pixi run --locked -e release crossgrain run release-ci-install-docs-deps"
-        in step.get("run", "")
-        for step in build["steps"]
-    )
     upload = next(step for step in build["steps"] if step.get("id") == "upload")
     paths = upload["with"]["path"].splitlines()
     assert paths == [
@@ -71,7 +69,7 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
     smoke = jobs["smoke-test"]
     assert smoke["needs"] == "build"
     assert any(
-        "pixi run --locked -e release crossgrain run release-ci-smoke"
+        "pixi run --locked -e release crossgrain workflow run release-smoke"
         in step.get("run", "")
         for step in smoke["steps"]
     )
@@ -123,8 +121,8 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         )
 
     for name, expected in (
-        ("publish-pypi", "release-ci-verify"),
-        ("publish-github", "release-ci-publish-github"),
+        ("publish-pypi", "release-verify"),
+        ("publish-github", "release-publish-github"),
     ):
         job = jobs[name]
         verification = next(
@@ -136,12 +134,12 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         )
         assert (
             verification["run"]
-            == f"pixi run --locked -e release crossgrain run {expected}"
+            == f"pixi run --locked -e release crossgrain workflow run {expected}"
         )
 
     prefix = jobs["publish-prefix"]
     assert any(
-        "pixi run --locked -e release crossgrain run release-ci-publish-prefix"
+        "pixi run --locked -e release crossgrain workflow run release-publish-prefix"
         in step.get("run", "")
         for step in prefix["steps"]
     )
@@ -165,7 +163,7 @@ def test_release_jobs_use_build_artifacts_and_safe_gates():
         step.get("env", {}).get("CROSSGRAIN_RELEASE_TAG")
         == "${{ inputs.publish_prefix_tag }}"
         and step.get("run")
-        == "pixi run --locked -e release crossgrain run release-ci-publish-prefix"
+        == "pixi run --locked -e release crossgrain workflow run release-publish-prefix"
         for step in recovery["steps"]
     )
 

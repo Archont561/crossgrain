@@ -1,0 +1,6 @@
+schema_version: 1
+name: release-verify
+jobs:
+  verify:
+    steps:
+      - task: release-ci-verify

@@ -1,0 +1,9 @@
+schema_version: 1
+name: continuous-integration
+jobs:
+  check:
+    steps:
+      - task: release-ci-install-docs-deps
+      - task: lint-changed
+      - task: secrets-history
+      - task: check

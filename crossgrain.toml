@@ -99,6 +99,16 @@ inputs = ["crossgrain.toml"]
 cache = false
 tags = ["test", "ci"]
 
+[tasks.platform-test]
+command = "tox -e platform"
+inputs = ["tox.ini", "packages/crossgrain/**/*", "packages/crossgrain/pyproject.toml", "pixi.lock"]
+cache = false
+tags = ["test", "platform", "ci"]
+
+[tasks.platform-test.pixi]
+environment = "release"
+locked = true
+
 [tasks.bench]
 command = "python -m pytest -c packages/crossgrain/pyproject.toml packages/crossgrain/benchmarks --benchmark-only -q"
 inputs = ["packages/crossgrain/benchmarks/**/*", "packages/crossgrain/src/crossgrain/**/*", "packages/crossgrain/pyproject.toml", "pixi.lock"]

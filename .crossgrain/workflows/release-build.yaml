@@ -1,0 +1,8 @@
+schema_version: 1
+name: release-build
+jobs:
+  build:
+    steps:
+      - task: release-ci-install-docs-deps
+      - task: release-ci-build
+      - task: release-ci-conda-build
