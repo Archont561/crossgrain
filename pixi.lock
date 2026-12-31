@@ -5823,6 +5823,7 @@ packages:
   - jsonschema>=4.23,<5
   - filelock>=4.4.2,<5
   - pluggy>=1,<2
+  - lupa>=2.9,<3
   - watchdog>=4,<6 ; extra == 'watch'
   requires_python: '>=3.11'
 - pypi: ./packages/crossgrain-github
