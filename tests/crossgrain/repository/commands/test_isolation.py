@@ -1,10 +1,17 @@
 """Isolock restoration uses Git remote fetch before locked offline sync."""
 
 import subprocess
+import sys
+
+import pytest
 
 from crossgrain.repository.commands import isolation
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="Isolock bootstrap profiles are Linux-only",
+)
 def test_remote_restore_fetches_every_profile_before_offline_sync(
     monkeypatch, tmp_path
 ):
