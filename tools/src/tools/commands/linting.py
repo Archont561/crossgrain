@@ -18,13 +18,20 @@ SKIP_DIRS = {
     ".git",
     ".tools",
     ".pixi",
+    ".isolock",
     ".venv",
     ".tox",
+    ".ruff_cache",
+    ".rumdl_cache",
+    ".hypothesis",
+    ".pytest_cache",
     "node_modules",
     "__pycache__",
     "build",
     "dist",
     "target",
+    "coverage",
+    "release-artifacts",
 }
 
 

@@ -1,10 +1,10 @@
 ---
 id: TASK-74
 title: Consolidate Crossgrain at repository root and migrate tools and plugins
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-13T00:00:00Z'
-updated_date: '2026-12-13T00:00:00Z'
+updated_date: '2026-12-13T12:00:00Z'
 labels: []
 dependencies:
   - TASK-70
@@ -45,4 +45,9 @@ Make the repository's Crossgrain implementation self-contained at the repository
 
 ## Completion Evidence
 
-_Not started._
+Initial dogfood baseline (2026-12-13):
+
+- `pixi run --locked crossgrain plan check` showed the live DAG still includes `crossgrain-github:check-boundaries`, `crossgrain-github:test`, and `tools/`-backed repository commands; project tests and manifests still assume `packages/crossgrain`.
+- Ran the complete `crossgrain check` against this repository after installing the locked docs environment. It passed: repository policy (118 tests), Crossgrain core (520 passed, 3 skipped), GitHub capability (19 passed), and the full configured check DAG.
+- Dogfooding exposed generated Isolock cache content being scanned by shell/Jinja discovery. Added `.isolock` and other generated caches to the discovery exclusions; targeted shell/Jinja tests pass.
+- This is only a passing baseline and discovery fix. It does not establish command-by-command migration parity; `tools/`, `packages/crossgrain`, and the GitHub capability remain in place. Do not remove them until the remaining TASK-72/TASK-73 gates and this task's migration/rollback criteria are satisfied.

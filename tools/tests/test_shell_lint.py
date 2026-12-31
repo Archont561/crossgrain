@@ -73,6 +73,9 @@ def test_full_tree_ignores_tox_environment_symlinks(tmp_path, monkeypatch):
     generated_python = tmp_path / ".tox/platform/bin/python"
     generated_python.parent.mkdir(parents=True)
     generated_python.symlink_to(target)
+    isolock_script = tmp_path / ".isolock/bin/isolock"
+    isolock_script.parent.mkdir(parents=True)
+    isolock_script.symlink_to(target)
     assert linting.lint_repo().code == 0
 
 
